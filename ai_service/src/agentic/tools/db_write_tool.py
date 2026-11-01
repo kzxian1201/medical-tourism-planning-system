@@ -1,69 +1,159 @@
 # ai_service/src/agentic/tools/db_write_tool.py
+from __future__ import annotations
+import asyncio
+import hashlib
 import json
 import shutil
 import uuid
-import hashlib
-import asyncio
-from datetime import datetime
+from datetime import datetime, timezone
+from typing import Any
 from langchain_core.tools import tool
-from ..logger import logging
+
 from ..config import AppConfig
+from ..logger import logging
+from ..models.common import AgenticBaseModel, OperationResult, OperationStatus
+
+class DBWriteInput(AgenticBaseModel):
+    category: str
+    data: dict[str, Any]
+
+def _calculate_checksum(data: dict[str, Any]) -> str:
+    content = json.dumps(data,sort_keys=True,ensure_ascii=False,separators=(",", ":"))
+    return hashlib.sha256(content.encode("utf-8")).hexdigest()
 
 def create_db_write_tool(config: AppConfig):
     """
-    [Factory] Creates the DB Write Tool.
-    Writes verified data into a persistent storage (JSON File simulation).
-    Features Atomic Writes (ACID-like) and Checksums for Data Integrity.
+    Create the human-review queue tool for proposed knowledge updates.
+
+    The factory binds application storage configuration to a LangChain tool
+    that safely stages structured knowledge records for human review instead
+    of directly modifying the production knowledge base.
     """
 
-    def _calculate_checksum(data: dict) -> str:
-        """Generates a SHA256 checksum for the given data dictionary."""
-        content = json.dumps(data, sort_keys=True)
-        return hashlib.sha256(content.encode('utf-8')).hexdigest()
-    
-    def _write_sync(category: str, data: dict) -> str:
-        """Blocking write logic."""
+    def _write_sync(category: str,data: dict[str, Any]) -> OperationResult:
         file_path = config.storage.pending_review_file
-        file_path.parent.mkdir(parents=True, exist_ok=True)
 
-        # Read existing
-        current_data = {}
+        file_path.parent.mkdir(parents=True,exist_ok=True)
+
+        if file_path.exists() and not file_path.is_file():
+            return OperationResult(
+                status=OperationStatus.FAILED,
+                message="Review queue path is not a regular file.",
+                error=f"Invalid review queue path: {file_path}",
+            )
+
+        current_data: dict[str, Any] = {}
+
         if file_path.exists():
             try:
-                with open(file_path, 'r', encoding='utf-8') as f:
-                    current_data = json.load(f)
-            except json.JSONDecodeError:
-                current_data = {}
+                with file_path.open("r",encoding="utf-8") as handle:
+                    loaded = json.load(handle)
+                    if isinstance(loaded, dict):
+                        current_data = loaded
+            except json.JSONDecodeError as exc:
+                logging.warning(
+                    "⚠️ Review queue contains malformed JSON; "
+                    "starting with an empty queue: %s",
+                    exc,
+                )
 
-        if category not in current_data:
-            current_data[category] = []
+            except OSError as exc:
+                logging.error(
+                    "❌ Could not read review queue: %s",
+                    exc,
+                )
+                return OperationResult(
+                    status=OperationStatus.FAILED,
+                    message="Could not read review queue.",
+                    error=str(exc),
+                )
 
-        # Metadata Injection
-        enriched_data = data.copy()
-        enriched_data['meta_id'] = f"pending_{uuid.uuid4().hex[:8]}"
-        enriched_data['meta_status'] = "PENDING_HUMAN_REVIEW"
-        enriched_data['meta_created_at'] = datetime.now().isoformat()
-        enriched_data['meta_source_agent'] = "MediJourney_Agent_v1"
-        enriched_data['meta_checksum'] = _calculate_checksum(data)
+        queue = current_data.setdefault(category,[],)
 
-        # Append
-        current_data[category].append(enriched_data)
+        if not isinstance(queue, list):
+            queue = []
+            current_data[category] = queue
 
-        # Atomic Write
-        temp_file = str(file_path) + ".tmp"
-        with open(temp_file, 'w', encoding='utf-8') as f:
-            json.dump(current_data, f, indent=2, ensure_ascii=False)
-        
-        shutil.move(temp_file, file_path)
-        return f"✅ [Safe Write] Queued new {category} data with Checksum: {enriched_data['meta_checksum'][:8]}..."
+        checksum = _calculate_checksum(data)
 
-    @tool("db_write_tool")
-    async def db_write(category: str, data: dict) -> str:
-        """Writes verified new data into the 'pending_review' database for human audit."""
+        enriched = dict(data)
+        enriched.update(
+            {
+                "meta_id": (f"pending_{uuid.uuid4().hex[:12]}"),
+                "meta_status": "PENDING_HUMAN_REVIEW",
+                "meta_created_at": datetime.now(timezone.utc).isoformat(),
+                "meta_source_agent": "GoCare_Agent_v1",
+                "meta_checksum": checksum,
+            }
+        )
+
+        queue.append(enriched)
+        temp_file = file_path.with_suffix(file_path.suffix + ".tmp")
+
         try:
-            return await asyncio.to_thread(_write_sync, category, data)
-        except Exception as e:
-            logging.error(f"DB Write Failed: {e}", exc_info=True)
-            return f"Failed to write data: {e}"
+            with temp_file.open("w",encoding="utf-8") as handle:
+                json.dump(current_data,handle,indent=2,ensure_ascii=False)
+
+            shutil.move(str(temp_file),str(file_path))
+
+        finally:
+            if temp_file.exists():temp_file.unlink(missing_ok=True)
+
+        return OperationResult(
+            status=OperationStatus.SUCCESS,
+            message=(
+                f"Queued {category} data for human review."
+            ),
+            data={
+                "meta_id": enriched["meta_id"],
+                "checksum": checksum,
+                "file": str(file_path),
+            },
+        )
+
+    @tool(
+        "db_write",
+        args_schema=DBWriteInput,
+    )
+    async def db_write(category: str,data: dict[str, Any],) -> OperationResult:
+        """
+        Queue structured knowledge data for human review.
+
+        The tool writes a pending-review record to the configured local review
+        queue instead of directly modifying the production knowledge database.
+        Each record receives a unique metadata ID, timestamp, source-agent
+        marker, and deterministic checksum.
+
+        It does not approve, publish, overwrite, or directly mutate production
+        knowledge.
+
+        Args:
+            category: Knowledge category under which the pending record should
+                be queued.
+            data: Structured knowledge data proposed for human or curator review.
+
+        Returns:
+            An OperationResult containing the pending review ID, checksum,
+            queue location, and operation status.
+
+        Important:
+            Data written by this tool remains pending until an external review
+            or curation process accepts it.
+        """
+        try:
+            return await asyncio.to_thread(_write_sync,category,data)
+
+        except Exception as exc:
+            logging.error(
+                "❌ Review queue write failed: %s",
+                exc,
+                exc_info=True,
+            )
+
+            return OperationResult(
+                status=OperationStatus.FAILED,
+                message="Review queue write failed.",
+                error=str(exc),
+            )
 
     return db_write

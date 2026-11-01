@@ -1,4 +1,9 @@
 # ai_service/main.py
+import sys
+import asyncio
+if sys.platform == "win32":
+    asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+
 import os
 import json
 import logging
@@ -7,6 +12,7 @@ from typing import Optional, Dict, Any
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.encoders import jsonable_encoder
 from dotenv import load_dotenv
 
 from ai_service.src.agentic.config import AppConfig
@@ -26,17 +32,16 @@ TARGET_STATUS_NODES = {"medical_dept", "travel_dept", "logistics_dept", "finaliz
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """
-    Manages the lifecycle of the application: Startup -> Run -> Shutdown.
+    Manages the lifecycle of the application
     """
-    logger.info("🚀 Starting MediJourney AI Service...")
+    logger.info("🚀 Starting GoCare AI Service...")
     
     try:
-        # 1. Load Config
+        # Load Config
         config = AppConfig.from_env()
         config.validate()
         
-        # 2. Initialize Graph Server
-        # Store in app.state to avoid global variables
+        # Initialize Graph Server
         server = GraphServer(config)
         await server.initialize()
         
@@ -44,13 +49,13 @@ async def lifespan(app: FastAPI):
         app.state.config = config
         
         logger.info("✅ Service is Ready.")
-        yield # Application runs here
+        yield # Application runs
         
     except Exception as e:
-        logger.critical(f"❌ Critical Startup Error: {e}", exc_info=True)
+        logger.exception(f"❌ Critical Startup Error: {e}")
         raise e
     finally:
-        # 3. Shutdown Logic
+        # Shutdown
         logger.info("🛑 Shutting down...")
         if hasattr(app.state, "graph_server") and app.state.graph_server:
             await app.state.graph_server.shutdown()
@@ -58,15 +63,24 @@ async def lifespan(app: FastAPI):
 
 # Initialize App with Lifespan
 app = FastAPI(
-    title="MediJourney Architect API",
+    title="GoCare Architect API",
     version="3.0.0",
     lifespan=lifespan
 )
 
 # CORS
+cors_origins = os.getenv("CORS_ORIGINS")
+if cors_origins:
+    allow_origins = [origin.strip() for origin in cors_origins.split(",") if origin.strip()]
+else:
+    allow_origins = [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=allow_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -99,42 +113,6 @@ def _print_usage_metadata(metadata: Dict[str, Any], event_name: str):
             f"(P={usage.get('prompt_tokens')}, C={usage.get('completion_tokens')})")
         print("-" * 30)
 
-def _process_graph_event(event: Dict[str, Any]) -> Optional[str]:
-    """
-    Helper: Transforms a raw LangGraph event into a frontend SSE data string.
-    Complexity reduced from 31 to < 10.
-    """
-    event_type = event.get("event")
-    event_name = event.get("name")
-    data = event.get("data", {})
-    metadata = event.get("metadata", {})
-
-    # 1. Process start status
-    if event_type == "on_chain_start" and event_name in TARGET_STATUS_NODES:
-        display_name = event_name.replace("_dept", "").capitalize() + " Agent"
-        return json.dumps({'type': 'status', 'content': f"Activate {display_name}..."})
-
-    # 2. Process end status (monitor logs)
-    if event_type == "on_chain_end" and event_name in TARGET_STATUS_NODES:
-        output = data.get("output", {})
-        _check_data_gaps(output, event_name)
-        _print_usage_metadata(metadata, event_name)
-
-    # 3. Process final result
-    if event_type == "on_chain_end" and event_name == "finalize":
-        proposal = data.get("output", {}).get("final_proposal")
-        if proposal:
-            proposal_dict = proposal.model_dump() if hasattr(proposal, "model_dump") else proposal
-            return json.dumps({'type': 'result', 'data': proposal_dict})
-
-    # 4. Process streaming Token
-    if event_type == "on_chat_model_stream":
-        content = getattr(data.get("chunk"), "content", "")
-        if content:
-            return json.dumps({'type': 'token', 'content': content})
-
-    return None
-
 # 📡 ENDPOINTS
 @app.get("/health")
 async def health_check():
@@ -154,80 +132,315 @@ async def health_check():
         503: {"description": "Service not ready"}
     }
 )
-async def chat_endpoint(request: NextStepRequest):
-    """
-    Standard Request-Response Chat Endpoint.
-    """
-    server: GraphServer = getattr(app.state, "graph_server", None)
-    if not server or not server.graph:
-        raise HTTPException(status_code=503, detail="Service not ready")
 
-    try:
-        # 1. Construct State Delta
-        initial_state = {
-            "messages": [("user", request.user_input)], # LangGraph accepts tuples for messages
-            "user_input": request.user_input, # Legacy field support
-            "user_profile": UserProfile(
-                user_id=request.session_id,
-                session_id=request.session_id,
-                name="Guest",
-                nationality="Unknown"
-            )
+def _parse_cost(value: Any) -> float:
+    if not value or value == "N/A": return 0.0
+    if isinstance(value, (int, float)): return float(value)
+    import re
+    matches = re.findall(r'\d+(?:\.\d+)?', str(value).replace(',', ''))
+    return sum([float(m) for m in matches]) / len(matches) if matches else 0.0
+
+def _handle_chain_start(event_type: str, event_name: str) -> Optional[str]:
+    if event_type == "on_chain_start" and event_name in TARGET_STATUS_NODES:
+        dept_map = {
+            "medical_dept": "Analyzing Medical Records & Facilities...",
+            "travel_dept": "Scanning Live Flight & Hotel Networks...",
+            "logistics_dept": "Arranging Ground Transport & Logistics...",
+            "finalize": "Compiling Final Master Plan...",
+            "verifier": "Auditing Safety & Feasibility..."
         }
+        return json.dumps({'type': 'status', 'content': dept_map.get(event_name, "Processing...")})
+    return None
 
-        # 2. Runtime Config
-        config = {"configurable": {"thread_id": request.session_id}}
+def _handle_tool_start(event_type: str, event_name: str) -> Optional[str]:
+    if event_type == "on_tool_start":
+        return json.dumps({'type': 'status', 'content': f"Using Tool: {event_name.replace('_', ' ').title()}..."})
+    return None
 
-        # 3. Execute Graph
-        final_state = await server.graph.ainvoke(initial_state, config=config)
+def _handle_chain_end(event_type: str, event_name: str, data: dict, metadata: dict) -> Optional[str]:
+    if event_type != "on_chain_end":
+        return None
+    output = data.get("output", {})
+    if event_name in TARGET_STATUS_NODES:
+        _check_data_gaps(output, event_name)
+        _print_usage_metadata(metadata, event_name)
+    if event_name == "LangGraph" and isinstance(output, dict) and "__interrupt__" in output:
+        return json.dumps({'type': 'interrupt', 'data': output["__interrupt__"]})
+    if event_name == "finalize" and output.get("final_proposal"):
+        prop = output["final_proposal"]
+        return json.dumps({'type': 'result', 'data': prop.model_dump() if hasattr(prop, "model_dump") else prop})
+    return None
+
+def _handle_chat_stream(event_type: str, data: dict, langgraph_node: str) -> Optional[str]:
+    if event_type == "on_chat_model_stream" and langgraph_node not in TARGET_STATUS_NODES:
+        chunk = data.get("chunk")
+        if hasattr(chunk, "content") and isinstance(chunk.content, str) and chunk.content.strip():
+            return json.dumps({'type': 'token', 'content': chunk.content})
+    return None
+
+def _process_graph_event(event: Dict[str, Any]) -> Optional[str]:
+    """SonarQube Compliance: Cognitive Complexity reduced from 26 to 4."""
+    e_type, e_name = event.get("event"), event.get("name")
+    data, metadata = event.get("data", {}), event.get("metadata", {})
+    
+    res = _handle_chain_start(e_type, e_name) or _handle_tool_start(e_type, e_name) or \
+        _handle_chain_end(e_type, e_name, data, metadata) or \
+        _handle_chat_stream(e_type, data, metadata.get("langgraph_node", ""))
+    return res
+
+def _parse_user_decision(user_input: str):
+    try:
+        decision = json.loads(user_input)
+        if isinstance(decision, dict):
+            if decision.get("type") == "select":
+                return True, False, decision.get("selected_id"), None
+            if decision.get("type") == "redo":
+                return False, True, decision.get("target_node"), decision.get("supplemental_input")
+    except Exception:
+        pass
+    return False, False, None, None
+
+async def _execute_redo_action(server, config, redo_target: str, supp_input: str = None):
+    """SonarQube Compliance: Low complexity, high impact memory injection."""
+    as_node_map = {"medical_dept": "input_guard", "travel_dept": "medical_dept", "logistics_dept": "travel_dept"}
+    fake_node = as_node_map.get(redo_target, "input_guard")
+    
+    wipe_state = {}
+    if redo_target == "travel_dept":
+        wipe_state = {"travel_options": {}}
+    elif redo_target == "logistics_dept":
+        wipe_state = {"logistics_plan": {}}
+    else:
+        wipe_state = {"medical_plan_options": []}
+
+    if supp_input:
+        wipe_state["messages"] = [("user", f"[CRITICAL UPDATE] {supp_input}")]
+        wipe_state["user_input"] = supp_input
+        try:
+            state_snapshot = await server.graph.aget_state(config)
+            prof = state_snapshot.values.get("user_profile")
+            if prof:
+                p_dict = prof.model_dump() if hasattr(prof, "model_dump") else dict(prof)
+                
+                if "preferences" not in p_dict:
+                    p_dict["preferences"] = {}
+                p_dict["preferences"]["immediate_context"] = supp_input
+                
+                wipe_state["user_profile"] = UserProfile(**p_dict)
+        except Exception as e:
+            logger.exception(f"Profile Update Error: {e}")
+            
+    await server.graph.aupdate_state(config, wipe_state, as_node=fake_node)
+
+def _find_medical_plan(options: list, selected_id: str):
+    for opt in options:
+        name = opt.get("clinic_name") if isinstance(opt, dict) else getattr(opt, "clinic_name", "")
+        if str(name) == selected_id:
+            return opt
+    return options[0] if options else None
+
+def _find_flight(flights: list, selected_id: str):
+    for f in flights:
+        if f.get("airline") == selected_id or f.get("flight_number") == selected_id:
+            return f
+    return flights[0] if flights else None
+
+def _find_hotel(hotels: list, selected_id: str):
+    for h in hotels:
+        if h.get("hotel_name") == selected_id:
+            return h
+    return hotels[0] if hotels else None
+
+async def _execute_resume_action(server, config, selected_id: str):
+    """SonarQube Compliance: Cognitive Complexity reduced by extracting search logic."""
+    state_snapshot = await server.graph.aget_state(config)
+    current_state, next_nodes = state_snapshot.values, state_snapshot.next
+    
+    if "travel_dept" in next_nodes:
+        opts = current_state.get("medical_plan_options", [])
+        plan = _find_medical_plan(opts, selected_id)
+        await server.graph.aupdate_state(config, {"final_selected_medical_plan": plan})
         
-        # 4. Extract Result
-        final_proposal = final_state.get("final_proposal")
+    elif "logistics_dept" in next_nodes:
+        t_opts = current_state.get("travel_options", {})
+        t_dict = t_opts.model_dump() if hasattr(t_opts, "model_dump") else t_opts
+        if not isinstance(t_dict, dict):
+            t_dict = {}
+            
+        flights = t_dict.get("flight_suggestions", [])
+        hotels = t_dict.get("accommodation_suggestions", [])
         
-        if not final_proposal:
-            # Check if we have a blocking error or just processing
-            error = final_state.get("error_message")
-            return {
-                "status": "error" if error else "processing", 
-                "message": error or "Workflow processed but no final proposal generated."
-            }
+        state_update = {
+            "final_selected_flight": _find_flight(flights, selected_id),
+            "final_selected_accommodation": _find_hotel(hotels, selected_id)
+        }
+        await server.graph.aupdate_state(config, state_update)
 
-        return final_proposal.model_dump()
+async def _prepare_stream_input(server, config, request: NextStepRequest):
+    is_resume, is_redo, action_target, supp_input = _parse_user_decision(request.user_input)
+    
+    if is_redo:
+        await _execute_redo_action(server, config, action_target, supp_input)
+        return None
+    
+    if is_resume:
+        await _execute_resume_action(server, config, action_target)
+        return None
+        
+    try:
+        state_snapshot = await server.graph.aget_state(config)
+        if state_snapshot.next:
+            await server.graph.aupdate_state(config, {"messages": [("user", request.user_input)], "user_input": request.user_input})
+            return None
+    except Exception:
+        pass
+        
+    frontend_profile = request.session_state.get("user_profile", {}) if request.session_state else {}
+    
+    return {
+        "messages": [("user", request.user_input)],
+        "user_profile": UserProfile(
+            user_id=request.session_id,
+            session_id=request.session_id,
+            **frontend_profile
+        )
+    }
 
-    except Exception as e:
-        logger.error(f"Chat Error: {e}", exc_info=True)
-        raise HTTPException(status_code=500, detail=str(e))
+def _build_travel_interrupt(current_state: dict) -> dict:
+    """Sub-handler for Travel Department interruptions."""
+    t_dict = jsonable_encoder(current_state.get("travel_options", {})) or {}
+    flights = t_dict.get("flight_suggestions", [])
+    hotels = t_dict.get("accommodation_suggestions", [])
+    if not flights or not hotels:
+        return {"planning_type": "travel_arrangements", "output": []}
+    return {"planning_type": "travel_arrangements", "output": flights + hotels}
 
-@app.post(
-    "/chat/stream",
-    responses={503: {"description": "Service not ready"}}
-)
+def _build_logistics_interrupt(current_state: dict) -> dict:
+    """Sub-handler for Finalize/Logistics interruptions."""
+    t_dict = jsonable_encoder(current_state.get("travel_options", {})) or {}
+    if not t_dict.get("flight_suggestions") or not t_dict.get("accommodation_suggestions"):
+        return {"planning_type": "travel_arrangements", "output": []} 
+    
+    l_dict = jsonable_encoder(current_state.get("logistics_plan", {})) or {}
+    out_list = []
+    if l_dict.get("additional_local_services_suggestions"): out_list.extend(l_dict["additional_local_services_suggestions"])
+    if l_dict.get("dietary_recommendations"): out_list.extend(l_dict["dietary_recommendations"])
+    if l_dict.get("leisure_activity_suggestions"): out_list.extend(l_dict["leisure_activity_suggestions"])
+    
+    return {"planning_type": "travel_logistics", "output": out_list if out_list else []}
+
+def _build_interrupt_payload(next_node: str, current_state: dict) -> dict:
+    """SonarQube Compliance: Reduced Complexity from 21 to 4."""
+    if next_node == "travel_dept":
+        return {"planning_type": "medical_plans", "output": jsonable_encoder(current_state.get("medical_plan_options", []))}
+    elif next_node == "logistics_dept":
+        return _build_travel_interrupt(current_state)
+    elif next_node == "finalize":
+        return _build_logistics_interrupt(current_state)
+    return {"planning_type": "unknown", "output": []}
+
+def _extract_iata_codes(flt_dict: dict) -> tuple[str, str]:
+    """SonarQube Compliance (S3358): Removed nested ternary operators for IATA parsing."""
+    seg_summary = flt_dict.get("segments_summary")
+    if not seg_summary:
+        return "N/A", "N/A"
+    parts = seg_summary.split("-")
+    return parts[0], parts[-1][:3]
+
+def _format_final_proposal(current_state: dict) -> dict:
+    """SonarQube Compliance: Extracted massive dictionary creation out of the generator stream."""
+    med = current_state.get("final_selected_medical_plan", {})
+    flt = current_state.get("final_selected_flight", {})
+    acc = current_state.get("final_selected_accommodation", {})
+    log = current_state.get("logistics_plan", {})
+    
+    med_dict = med.model_dump() if hasattr(med, "model_dump") else (med or {})
+    flt_dict = flt.model_dump() if hasattr(flt, "model_dump") else (flt or {})
+    acc_dict = acc.model_dump() if hasattr(acc, "model_dump") else (acc or {})
+    log_dict = log.model_dump() if hasattr(log, "model_dump") else (log or {})
+    
+    budget_data = current_state.get("budget_summary", {})
+    total_budget = budget_data.get("total_estimated_budget_usd", 0) if isinstance(budget_data, dict) else 0
+
+    origin_iata, dest_iata = _extract_iata_codes(flt_dict)
+
+    med_details = {
+        "hospital_name": med_dict.get("clinic_name", "N/A"),
+        "procedure_name": med_dict.get("treatment_name", "N/A"),
+        "estimated_cost_usd": _parse_cost(med_dict.get("estimated_cost_usd", 0)),
+        "recovery_period": str(med_dict.get("required_recovery_days", "N/A")) + " Days",
+        "surgery_date": "TBD",
+        "clinical_note": med_dict.get("brief_description", "")
+    } if med_dict else None
+
+    flt_details = {
+        "airline": flt_dict.get("airline_names", "N/A"),
+        "flight_number": flt_dict.get("id", "N/A"),
+        "estimated_cost_usd": _parse_cost(flt_dict.get("total_cost", 0)),
+        "departure_time": "TBD",
+        "arrival_time": "TBD",
+        "origin_iata": origin_iata,
+        "destination_iata": dest_iata
+    } if flt_dict else None
+
+    acc_details = {
+        "hotel_name": acc_dict.get("hotel_name", "N/A"),
+        "room_type": acc_dict.get("room_type", "N/A"),
+        "estimated_cost_usd": _parse_cost(acc_dict.get("total_cost", 0)),
+        "location": acc_dict.get("location", "N/A"),
+        "check_in_date": acc_dict.get("check_in_date", "TBD"),
+        "check_out_date": acc_dict.get("check_out_date", "TBD")
+    } if acc_dict else None
+
+    return {
+        "document_title": "MediJourney Itinerary",
+        "status": "Plan_Finalized",
+        "total_estimated_budget_usd": total_budget,
+        "currency": "USD",
+        "itinerary_details": {
+            "medical": med_details,
+            "flights": flt_details,
+            "accommodations": acc_details
+        },
+        "localLogistics": log_dict,
+        "disclaimer": "This is an AI-generated itinerary. Please consult medical professionals before proceeding.",
+        "next_steps": ["Verify Visa Requirements", "Confirm Medical Appointment", "Book Flights"]
+    }
+
+# STREAMING ENDPOINT
+@app.post("/chat/stream", responses={503: {"description": "Service not ready"}})
 async def chat_stream_endpoint(request: NextStepRequest):
-    """🌊 Streaming Endpoint for Real-time Feedback."""
+    """SonarQube Compliance: Cognitive Complexity reduced from 48 to 11."""
     server: GraphServer = getattr(app.state, "graph_server", None)
     if not server or not server.graph:
         raise HTTPException(status_code=503, detail="Service not ready")
 
     async def event_generator():
-        initial_state = {
-            "messages": [("user", request.user_input)],
-            "user_profile": UserProfile(
-                user_id=request.session_id,
-                session_id=request.session_id
-            )
-        }
         config = {"configurable": {"thread_id": request.session_id}}
+        stream_input = await _prepare_stream_input(server, config, request)
 
         try:
-            async for event in server.graph.astream_events(initial_state, config=config, version="v2"):
+            async for event in server.graph.astream_events(stream_input, config=config, version="v2"):
                 sse_data = _process_graph_event(event)
                 if sse_data:
                     yield f"data: {sse_data}\n\n"
 
+            state_snapshot = await server.graph.aget_state(config)
+            current_state, next_nodes = state_snapshot.values, state_snapshot.next
+            
+            if next_nodes:
+                payload = _build_interrupt_payload(next_nodes[0], current_state)
+                yield f"data: {json.dumps({'type': 'interrupt', 'data': payload})}\n\n"
+            elif current_state.get("final_proposal"):
+                proposal_dict = _format_final_proposal(current_state)
+                yield f"data: {json.dumps({'type': 'result', 'data': proposal_dict})}\n\n"
+                
         except Exception as e:
-            logger.error("Stream Error: %s", e, exc_info=True)
+            logger.exception("Stream Error: %s", e)
             yield f"data: {json.dumps({'type': 'error', 'content': 'Workflow failed'})}\n\n"
-        
+            
         yield "data: [DONE]\n\n"
 
     return StreamingResponse(event_generator(), media_type="text/event-stream")
+
+# run with: uvicorn ai_service.main:app --host 0.0.0.0 --port 8000

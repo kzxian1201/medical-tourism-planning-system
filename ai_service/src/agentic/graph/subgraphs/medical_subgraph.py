@@ -118,7 +118,7 @@ async def _execute_medical_agent_with_retry(agent, agent_input: dict, max_retrie
             logging.warning(f"⚠️ Attempt {attempt}: No structured response.")
             
         except Exception as e:
-            logging.error(f"❌ Attempt {attempt} Failed: {str(e)}")
+            logging.exception(f"❌ Attempt {attempt} Failed: {str(e)}")
             if attempt >= max_retries:
                 return {
                     "final_selected_medical_plan": None,

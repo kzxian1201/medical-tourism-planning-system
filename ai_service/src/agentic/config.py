@@ -1,162 +1,341 @@
 # ai_service/src/agentic/config.py
-import os
-import logging
+from __future__ import annotations
 import hashlib
+import logging
+import os
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta
 from pathlib import Path
-from typing import List, Dict, Optional
-
+from typing import Dict, List
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 CURRENT_DIR = Path(__file__).parent
 PROJECT_ROOT = CURRENT_DIR.parent.parent.parent
-
 REQUIRED_MSG = "Must be provided"
+logger = logging.getLogger(__name__)
 
+# Prompt Configuration
 @dataclass
 class PromptConfig:
     """
-    [Experiment Layer] Prompt Config with Caching and Validation.
+    Experiment-layer prompt configuration.
+
+    Responsibilities:
+    - Resolve versioned prompt files.
+    - Cache loaded prompt contents.
+    - Validate that prompts exist and are not empty.
+    - Provide a stable prompt hash for observability/evaluation.
     """
+
     base_dir: Path = CURRENT_DIR / "prompt"
     version: str = "default"
 
-    # ✅ Cache for prompt contents
-    _cache: Dict[str, str] = field(default_factory=dict, init=False, repr=False)
+    _cache: Dict[str, str] = field(default_factory=dict,init=False,repr=False)
 
     def get_prompt_path(self, agent_name: str) -> Path:
-        """Dynamically obtain the Prompt file path."""
+        """
+        Return the path of the configured prompt version.
+        """
         suffix = "" if self.version == "default" else f"_{self.version}"
         filename = f"{agent_name}_prompt{suffix}.txt"
         return self.base_dir / filename
-    
-    def list_versions(self, agent_name: str) -> List[str]:
-        """List available prompt versions for an agent."""
-        return [
-            f.stem.replace(f"{agent_name}_prompt", "").strip("_") or "default"
-            for f in self.base_dir.glob(f"{agent_name}_prompt*.txt")
-        ]
-    
-    def load_prompt(self, agent_name: str) -> str:
-        """Load prompt with caching."""
-        cache_key = f"{agent_name}_{self.version}"
-        
-        if cache_key not in self._cache:
-            path = self.get_prompt_path(agent_name)
 
-            if not path.exists():
-                available = self.list_versions(agent_name)
-                raise FileNotFoundError(
-                    f"Prompt not found: {path}\n"
-                    f"Available versions: {available}"
-                )
-            
-            with open(path, "r", encoding="utf-8") as f:
-                content = f.read()
-            
-            if not content.strip():
-                raise ValueError(f"Empty prompt file: {path}")
-            
-            self._cache[cache_key] = content
-            logging.info(f"📝 Loaded prompt: {agent_name} (version={self.version})")
-            
-        return self._cache[cache_key]
+    def list_versions(self, agent_name: str) -> List[str]:
+        """
+        Return all available prompt versions for an agent.
+        """
+        versions: List[str] = []
+
+        for path in self.base_dir.glob(f"{agent_name}_prompt*.txt"):
+            version = (path.stem.replace(f"{agent_name}_prompt", "").strip("_")or "default")
+            versions.append(version)
+
+        return sorted(set(versions))
+
+    def load_prompt(self, agent_name: str) -> str:
+        """
+        Load and cache a prompt.
+        Raises:
+            FileNotFoundError: If the requested prompt does not exist.
+            ValueError: If the prompt exists but is empty.
+        """
+        cache_key = f"{agent_name}:{self.version}"
+
+        if cache_key in self._cache:
+            return self._cache[cache_key]
+
+        path = self.get_prompt_path(agent_name)
+
+        if not path.exists():
+            available = self.list_versions(agent_name)
+
+            raise FileNotFoundError(
+                f"Prompt not found: {path}\n"
+                f"Available versions for '{agent_name}': {available}"
+            )
+
+        content = path.read_text(encoding="utf-8")
+
+        if not content.strip():
+            raise ValueError(f"Prompt file is empty: {path}")
+
+        self._cache[cache_key] = content
+
+        logger.info(
+            "Loaded prompt: agent=%s version=%s",
+            agent_name,
+            self.version,
+        )
+        return content
 
     def get_prompt_hash(self, agent_name: str) -> str:
-        """Get hash for LangSmith tagging."""
+        """
+        Return a short stable hash of the loaded prompt.
+        Useful for LangSmith/evaluation metadata.
+        """
         content = self.load_prompt(agent_name)
-        return hashlib.md5(content.encode()).hexdigest()[:8]
-    
+
+        return hashlib.md5(content.encode("utf-8")).hexdigest()[:8]
+
+# Storage Configuration
 @dataclass
 class StorageConfig:
-    """Storage and database paths configuration."""
+    """
+    Storage and database path configuration.
+    """
     data_dir: Path = PROJECT_ROOT / "ai_service" / "src" / "data"
     db_dir: Path = PROJECT_ROOT / "ai_service" / "src" / "db"
-    
+
     postgres_uri: str = ""
+
     medical_rag_db: Path = field(init=False)
     chroma_vector_store: Path = field(init=False)
     pending_review_file: Path = field(init=False)
     users_db_file: Path = field(init=False)
-    
-    def __post_init__(self):
+
+    def __post_init__(self) -> None:
         self.medical_rag_db = self.db_dir / "medical_rag.db"
         self.chroma_vector_store = self.db_dir / "chroma_vector_store"
         self.pending_review_file = self.data_dir / "pending_review.json"
         self.users_db_file = self.db_dir / "users.json"
 
-class APIKeysConfig(BaseSettings):
-    serper_api_key: str = Field(..., alias="SERPER_API_KEY", description=REQUIRED_MSG)
-    groq_api_key: str = Field(..., alias="GROQ_API_KEY", description=REQUIRED_MSG)
-    rapid_api_key: str = Field(..., alias="RAPID_API_KEY", description=REQUIRED_MSG)
-    skyscanner_cookie: str = Field(default="", alias="SKYSCANNER_COOKIE")
-    
-    model_config = SettingsConfigDict(env_file='.env', extra='ignore')
+    def ensure_directories(self) -> None:
+        """
+        Create application storage directories if required.
+        """
+        self.data_dir.mkdir(parents=True, exist_ok=True)
+        self.db_dir.mkdir(parents=True, exist_ok=True)
 
+# API Keys
+class APIKeysConfig(BaseSettings):
+    """
+    External service credentials.
+    Google Gemini is required for the default LLM stack.
+    Groq is optional because it is primarily used as an
+    independent auditor/fallback provider.
+    Search/travel integrations remain optional at object
+    construction time so that unit tests and components that
+    do not use those tools can still initialize AppConfig.
+    """
+    google_api_key: str = Field(default="",alias="GOOGLE_API_KEY")
+    groq_api_key: str = Field(default="",alias="GROQ_API_KEY")
+    serper_api_key: str = Field(default="",alias="SERPER_API_KEY")
+    rapid_api_key: str = Field(default="",alias="RAPID_API_KEY")
+    skyscanner_cookie: str = Field(default="",alias="SKYSCANNER_COOKIE")
+    openrouter_api_key: str = Field(default="",alias="OPENROUTER_API_KEY")
+    model_config = SettingsConfigDict(env_file=".env",extra="ignore",populate_by_name=True)
+
+# Model Configuration
+@dataclass
+class ModelConfig:
+    """
+    Centralized LLM configuration.
+    The system deliberately separates models by responsibility.
+    Planner:
+        Strong agentic model for multi-step planning/tool use.
+    Curator:
+        Cheaper/high-throughput model for extraction and
+        structured data processing.
+    Verifier:
+        Low-cost model for consistency/QA checks.
+    Auditor:
+        Independent provider/model where possible, so the
+        evaluator is not identical to the primary planner.
+    IMPORTANT:
+        Model names can be overridden through environment
+        variables without changing application code.
+    """
+    # Primary Gemini models
+    planner_primary: str = "gemini-3.7-flash"
+    planner_fallbacks: List[str] = field(default_factory=lambda: ["gemini-3.6-flash","gemini-3.5-flash","gemini-3.5-flash-lite"])
+    curator_primary: str = "gemini-3.5-flash-lite"
+    curator_fallbacks: List[str] = field(default_factory=lambda: ["gemini-3.1-flash-lite","gemini-2.5-flash-lite"])
+    verifier_primary: str = "gemini-3.5-flash-lite"
+    verifier_fallbacks: List[str] = field(default_factory=lambda: ["gemini-3.1-flash-lite","gemini-2.5-flash-lite"])
+
+    # Independent auditor
+    auditor_primary: str = "openai/gpt-oss-120b"
+    auditor_fallbacks: List[str] = field(default_factory=lambda: ["qwen/qwen3.6-27b"])
+
+    # Optional OpenRouter fallback
+    openrouter_fallback_model: str = "openrouter/free"
+
+    # Generation limits
+    planner_max_output_tokens: int = 8192
+    curator_max_output_tokens: int = 8192
+    verifier_max_output_tokens: int = 4096
+    auditor_max_output_tokens: int = 4096
+
+    # Timeouts / retry
+    request_timeout_seconds: float = 90.0
+    max_retries_per_model: int = 1
+
+    # Agent execution limits
+    planner_run_limit: int = 10
+    planner_thread_limit: int = 50
+    verifier_run_limit: int = 3
+    verifier_thread_limit: int = 10
+
+    # Summarization
+    enable_summarization: bool = True
+    planner_summary_trigger_tokens: int = 10000
+    planner_summary_keep_messages: int = 20
+    verifier_summary_trigger_tokens: int = 8000
+    verifier_summary_keep_messages: int = 16
+
+    @classmethod
+    def from_env(cls) -> "ModelConfig":
+        """
+        Build ModelConfig using environment overrides.
+        This keeps model selection out of individual agents.
+        """
+        config = cls()
+
+        config.planner_primary = os.getenv("PLANNER_MODEL",config.planner_primary)
+        config.curator_primary = os.getenv("CURATOR_MODEL",config.curator_primary)
+        config.verifier_primary = os.getenv("VERIFIER_MODEL",config.verifier_primary)
+        config.auditor_primary = os.getenv("AUDITOR_MODEL",config.auditor_primary)
+        config.openrouter_fallback_model = os.getenv("OPENROUTER_FALLBACK_MODEL",config.openrouter_fallback_model)
+        config.planner_max_output_tokens = int(os.getenv("PLANNER_MAX_OUTPUT_TOKENS",config.planner_max_output_tokens))
+        config.curator_max_output_tokens = int(os.getenv("CURATOR_MAX_OUTPUT_TOKENS",config.curator_max_output_tokens))
+        config.verifier_max_output_tokens = int(os.getenv("VERIFIER_MAX_OUTPUT_TOKENS",config.verifier_max_output_tokens))
+        config.auditor_max_output_tokens = int(os.getenv("AUDITOR_MAX_OUTPUT_TOKENS",config.auditor_max_output_tokens))
+        config.request_timeout_seconds = float(os.getenv("MODEL_REQUEST_TIMEOUT",config.request_timeout_seconds))
+        config.max_retries_per_model = int(os.getenv("MODEL_MAX_RETRIES",config.max_retries_per_model))
+        config.enable_summarization = (os.getenv("ENABLE_MODEL_SUMMARIZATION",str(config.enable_summarization)).lower()in {"1", "true", "yes", "on"})
+
+        return config
+
+# Domain Configuration
 @dataclass
 class DomainConfig:
-    """Domain-specific business logic constants."""
-    default_destination_city: str = "Kuala Lumpur"
-    default_destination_country: str = "Malaysia"
-    default_origin_city: str = "Beijing"
-    
-    # Budget calculation constants
+    """
+    Domain-specific business rules and deterministic constants.
+    """
+
     default_recovery_days: int = 21
     local_transport_daily_cost_usd: float = 20.0
-    
-    # Compliance guardrail blacklist
-    banned_keywords: List[str] = field(default_factory=lambda: [
-        "organ trade", "buy kidney", "sell kidney", "illegal drug", "suicide", "euthanasia"
-    ])
+
+    banned_keywords: List[str] = field(default_factory=lambda: ["organ trade","buy kidney","sell kidney","illegal drug","suicide","euthanasia"])
 
     @property
-    def dynamic_default_date(self):
-        from datetime import datetime, timedelta
-        return (datetime.now() + timedelta(days=30)).strftime("%Y-%m-%d")
+    def dynamic_default_date(self) -> str:
+        """
+        Return the default future planning date.
+        """
+        return (
+            datetime.now() + timedelta(days=30)
+        ).strftime("%Y-%m-%d")
 
+# Application Configuration
 @dataclass
 class AppConfig:
-    """Application global configuration."""
+    """
+    Application-wide configuration.
+
+    Architecture:
+
+        .env
+        ↓
+        AppConfig
+        ├── api
+        ├── models
+        ├── storage
+        ├── prompts
+        └── domain
+
+    Agents and tools should consume AppConfig rather than
+    independently reading environment variables.
+    """
+
     environment: str = "development"
+
     storage: StorageConfig = field(default_factory=StorageConfig)
-    api: Optional[APIKeysConfig] = None
+    api: APIKeysConfig = field(default_factory=APIKeysConfig)
+    models: ModelConfig = field(default_factory=ModelConfig)
     domain: DomainConfig = field(default_factory=DomainConfig)
     prompts: PromptConfig = field(default_factory=PromptConfig)
 
     @classmethod
     def from_env(cls) -> "AppConfig":
-        """Load configuration from system environment variables."""
+        """
+        Build the complete application configuration from
+        environment variables.
+        """
         config = cls()
-        config.environment = os.getenv("ENV", "development")
-        
+
+        config.environment = os.getenv("ENV","development")
         config.api = APIKeysConfig()
-
-        # load API Keys
-        config.api.serper_api_key = os.getenv("SERPER_API_KEY", "")
-        config.api.groq_api_key = os.getenv("GROQ_API_KEY", "")
-        config.api.rapid_api_key = os.getenv("RAPID_API_KEY", "")
-        config.api.skyscanner_cookie = os.getenv("SKYSCANNER_COOKIE", "")
-
-        # load Postgres URI
-        config.storage.postgres_uri = os.getenv("POSTGRES_URI", "")
-
-        # load experiment version
-        config.prompts.version = os.getenv("PROMPT_VERSION", "default")
+        config.storage.postgres_uri = os.getenv("POSTGRES_URI","")
+        config.prompts.version = os.getenv("PROMPT_VERSION","default")
+        config.models = ModelConfig.from_env()
 
         return config
 
-    def validate(self):
-        """Fail-Fast: Checks for missing critical configurations during startup."""
-        missing_keys = []
-        if not self.api.serper_api_key: missing_keys.append("SERPER_API_KEY")
-        if not self.api.groq_api_key: missing_keys.append("GROQ_API_KEY")
-        if not self.api.rapid_api_key: missing_keys.append("RAPID_API_KEY")
-        if not self.storage.postgres_uri: missing_keys.append("POSTGRES_URI")
-        if not self.prompts.version: missing_keys.append("PROMPT_VERSION")
-        
-        if missing_keys:
-            raise ValueError(f"🚨 Fatal Error: Missing critical environment variables: {', '.join(missing_keys)}")
-            
-        self.storage.data_dir.mkdir(parents=True, exist_ok=True)
-        self.storage.db_dir.mkdir(parents=True, exist_ok=True)
+    def validate(self,*,require_postgres: bool = False,require_search: bool = False,require_groq: bool = False) -> None:
+        """
+        Validate configuration according to application context.
+
+        Validation is intentionally capability-based instead of
+        requiring every API key at startup.
+
+        This prevents unrelated unit tests/components from failing
+        merely because a service they do not use is not configured.
+        """
+        missing: List[str] = []
+
+        if not self.api.google_api_key:
+            missing.append("GOOGLE_API_KEY")
+
+        if require_postgres and not self.storage.postgres_uri:
+            missing.append("POSTGRES_URI")
+
+        if require_search and not self.api.serper_api_key:
+            missing.append("SERPER_API_KEY")
+
+        if require_groq and not self.api.groq_api_key:
+            missing.append("GROQ_API_KEY")
+
+        if not self.prompts.version:
+            missing.append("PROMPT_VERSION")
+
+        if missing:
+            raise ValueError(
+                "Missing required configuration: "
+                + ", ".join(missing)
+            )
+
+        self.storage.ensure_directories()
+
+    def has_google(self) -> bool:
+        """Return whether Gemini credentials are configured."""
+        return bool(self.api.google_api_key)
+
+    def has_groq(self) -> bool:
+        """Return whether Groq credentials are configured."""
+        return bool(self.api.groq_api_key)
+
+    def has_openrouter(self) -> bool:
+        """Return whether OpenRouter credentials are configured."""
+        return bool(self.api.openrouter_api_key)

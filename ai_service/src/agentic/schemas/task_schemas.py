@@ -1,5 +1,4 @@
 from pydantic import BaseModel, Field
-from typing import Optional # 导入 Optional
 
 class TaskflowAITaskDefinition(BaseModel):
     """

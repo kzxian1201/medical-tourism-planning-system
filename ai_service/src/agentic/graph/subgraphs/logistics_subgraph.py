@@ -39,44 +39,78 @@ def _extract_accessibility(user_profile: Any) -> List[str]:
         return getattr(user_profile.preferences, "accessibility_needs", [])
     return []
 
+def _get_profile_dict(user_profile: Any) -> dict:
+    """Helper: Extracts dictionary safely from UserProfile object."""
+    if hasattr(user_profile, "model_dump"):
+        return user_profile.model_dump()
+    elif user_profile:
+        return dict(user_profile)
+    return {}
+
+def _merge_profile_updates(state: AgentState, current_profile_updates: dict) -> dict:
+    """Helper: Merges newly captured preferences back into the user profile dictionary."""
+    p_dict = _get_profile_dict(state.get("user_profile"))
+    if "preferences" not in p_dict:
+        p_dict["preferences"] = {}
+    p_dict["preferences"].update(current_profile_updates)
+    return p_dict
+
+def _build_logistics_prompt(state: AgentState, accessibility_str: str) -> dict:
+    """Helper: Constructs inputs for the logistics agent."""
+    safe_flight = _safe_dump(state.get("final_selected_flight"))
+    safe_hotel = _safe_dump(state.get("final_selected_accommodation"))
+    hospital_name = _extract_hospital_name(state.get("final_selected_medical_plan"))
+    weather_context = state.get("weather_info", "Weather unknown.")
+
+    travel_context = f"Flight: {safe_flight}\nHotel: {safe_hotel}\nHospital: {hospital_name}"
+
+    prompt_content = f"""
+    Plan local logistics based on this itinerary:
+    
+    [TRAVEL CONTEXT]
+    {travel_context}
+    
+    [CRITICAL WEATHER FORECAST]
+    {weather_context}
+    
+    =========================================================
+    [SINGLE SOURCE OF TRUTH: SPECIAL NEEDS]
+    Accessibility & Dietary: {accessibility_str}
+    
+    ⚠️ CRITICAL INSTRUCTION: The needs listed above are the absolute Single Source of Truth derived from the latest user profile. 
+    You MUST adhere to these accessibility and dietary needs strictly. Do NOT make assumptions outside of these parameters.
+    =========================================================
+    
+    *** ACTION REQUIRED ***: If the forecast shows RAIN, explicitly recommend indoor malls (like Gurney Paragon) and door-to-door transport (GrabAssist) to prevent slipping hazards for wheelchair/post-op users.
+    """
+    
+    return {"messages": [HumanMessage(content=prompt_content)]}
+
 def create_logistics_subgraph(config: AppConfig):
     """[Factory] Creates the Logistics Subgraph."""
     logistics_agent = create_logistics_agent(config)
 
     async def node_logistics_plan(state: AgentState):
-        """Node Logic: Plans local logistics based on the final medical plan, user profile, and weather context."""
+        """SonarQube Compliance: Core node logic flattened for readability."""
         logging.info("🚕 Planning Logistics...")
-        
-        safe_flight = _safe_dump(state.get("final_selected_flight"))
-        safe_hotel = _safe_dump(state.get("final_selected_accommodation"))
-        hospital_name = _extract_hospital_name(state.get("final_selected_medical_plan"))
-        accessibility_needs = _extract_accessibility(state.get("user_profile"))
-        weather_context = state.get("weather_info", "Weather unknown.")
 
-        travel_context = f"Flight: {safe_flight}\nHotel: {safe_hotel}\nHospital: {hospital_name}"
+        p_dict = _get_profile_dict(state.get("user_profile"))
+        prefs = p_dict.get("preferences", {}) or {}
+        
+        dietary_needs = prefs.get("dietary_needs", [])
+        accessibility_needs = prefs.get("accessibility_needs", [])
+        immediate_context = prefs.get("immediate_context", "")
 
-        # Construct the weather-aware Prompt
-        prompt_content = f"""
-        Plan local logistics based on this itinerary:
+        # 🛑 [TOKEN SAVER] If no dietary or accessibility needs are present, bypass the LLM.
+        if not dietary_needs and not accessibility_needs and not immediate_context:
+            logging.warning("🛑 [TOKEN SAVER] Missing dietary/accessibility preferences. Bypassing LLM to ask user directly.")
+            return {
+                "logistics_plan": None,
+                "current_stage": "logistics_missing_info"
+            }
         
-        [TRAVEL CONTEXT]
-        {travel_context}
-        
-        [CRITICAL WEATHER FORECAST]
-        {weather_context}
-        
-        =========================================================
-        [SINGLE SOURCE OF TRUTH: SPECIAL NEEDS]
-        Accessibility & Dietary: {accessibility_needs}
-        
-        ⚠️ CRITICAL INSTRUCTION: The needs listed above are the absolute Single Source of Truth derived from the latest user profile. 
-        You MUST adhere to these accessibility and dietary needs strictly. Do NOT make assumptions outside of these parameters.
-        =========================================================
-        
-        *** ACTION REQUIRED ***: If the forecast shows RAIN, explicitly recommend indoor malls (like Gurney Paragon) and door-to-door transport (GrabAssist) to prevent slipping hazards for wheelchair/post-op users.
-        """
-        
-        agent_input = {"messages": [HumanMessage(content=prompt_content)]}
+        accessibility_str = _extract_accessibility(state.get("user_profile"))
+        agent_input = _build_logistics_prompt(state, str(accessibility_str))
 
         # Context of mounted image update
         current_profile_updates = {}
@@ -84,25 +118,16 @@ def create_logistics_subgraph(config: AppConfig):
         
         try:
             response = await logistics_agent.ainvoke(agent_input)
-            logistics_output = response.get("structured_response")
+            result_payload = {"logistics_plan": response.get("structured_response")}
             
-            result_payload = {"logistics_plan": logistics_output}
-            
-            # If a new profile is captured during settlement, it is sent back to the State's Reducer
+            # If a new profile is captured during settlement, send back to State
             if current_profile_updates:
-                existing_profile = state.get("user_profile", {})
-                p_dict = existing_profile.model_dump() if hasattr(existing_profile, "model_dump") else dict(existing_profile)
-                
-                if "preferences" not in p_dict:
-                    p_dict["preferences"] = {}
-                p_dict["preferences"].update(current_profile_updates)
-                
-                result_payload["user_profile"] = p_dict
+                result_payload["user_profile"] = _merge_profile_updates(state, current_profile_updates)
                 
             return result_payload
             
         except Exception as e:
-            logging.error(f"Logistics Agent Failed: {e}", exc_info=True)
+            logging.exception(f"Logistics Agent Failed: {e}", exc_info=True)
             return {"error_message": f"Logistics failed: {str(e)}"}
         finally:
             # Cleanup Context

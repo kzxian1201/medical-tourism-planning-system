@@ -29,43 +29,6 @@ def _safe_dump(obj: Any) -> Union[dict, Any]:
         return obj.model_dump()
     return obj
 
-def _extract_dates_from_profile(user_profile: Any) -> tuple[str, str]:
-    """Safely extract departure and return dates from user profile."""
-    dep_date, ret_date = "Unknown", "Unknown"
-    if not user_profile:
-        return dep_date, ret_date
-
-    try:
-        profile_json_str = user_profile.model_dump_json() if hasattr(user_profile, "model_dump_json") else json.dumps(user_profile, default=str)
-        pure_dict = json.loads(profile_json_str)
-        
-        current_trip = pure_dict.get("current_trip")
-        if current_trip:
-            dep_date = current_trip.get("departure_date", "Unknown")
-            ret_date = current_trip.get("return_date", "Unknown")
-    except Exception as e:
-        logging.error(f"⚠️ Profile date extraction failed: {e}")
-        
-    return dep_date, ret_date
-
-def _extract_dates_from_text(user_input: str, messages: list) -> tuple[str, str]:
-    """Fallback: Regex extraction from raw text inputs and messages."""
-    msg_texts = []
-    for m in messages:
-        if hasattr(m, "content"):
-            msg_texts.append(str(m.content))
-        elif isinstance(m, dict) and "content" in m:
-            msg_texts.append(str(m["content"]))
-            
-    all_text = str(user_input) + " " + " ".join(msg_texts)
-    
-    dates_found = re.findall(r"\d{4}-\d{2}-\d{2}", all_text)
-    
-    dep_date = dates_found[0] if len(dates_found) >= 1 else "Unknown"
-    ret_date = dates_found[1] if len(dates_found) >= 2 else "Unknown"
-    
-    return dep_date, ret_date
-
 def _build_travel_prompt(state: AgentState) -> dict:
     """Helper: Constructs inputs for the travel agent."""
     medical_plan = state.get("final_selected_medical_plan")
@@ -73,22 +36,23 @@ def _build_travel_prompt(state: AgentState) -> dict:
     user_input = state.get("user_input", "")
     messages = state.get("messages", [])
     
-    dep_date, ret_date = _extract_dates_from_profile(user_profile)
-
-    if dep_date == "Unknown" or not dep_date:
-        dep_date, ret_date = _extract_dates_from_text(user_input, messages)
-
-    logging.warning(f"🎯 [DEBUG] FINAL DATES SENT TO LLM -> DEPARTURE: {dep_date}, RETURN: {ret_date}")
+    chat_history = "\n".join([str(m.content) for m in messages[-4:] if hasattr(m, "content")])
+    
+    logging.warning("🎯 [DEBUG] SENDING RAW CHAT HISTORY TO LLM FOR DATE EXTRACTION")
 
     prompt_content = f"""
     ====================================================
-    🚨 CRITICAL MANDATORY DATES (NO TIME TRAVEL!) 🚨
+    🚨 STRICT MEDICAL TRAVEL LOGIC (ZERO ASSUMPTIONS) 🚨
     ====================================================
-    USER REQUESTED DEPARTURE DATE: {dep_date}
-    USER REQUESTED RETURN DATE: {ret_date}
+    You are planning a serious, high-stakes medical trip. Read the recent chat history carefully:
     
-    RULE 1: You MUST begin the itinerary and flight search exactly on the DEPARTURE DATE: {dep_date}.
-    RULE 2: If the medical recovery requires more time, you may push back the RETURN DATE, but NEVER change the DEPARTURE DATE.
+    [RECENT CHAT HISTORY & USER INPUT]:
+    {chat_history}
+    {user_input}
+    
+    RULE 1 (NO HALLUCINATIONS): You MUST extract the EXACT Departure City and Travel Dates. First, check the text above. If the Departure City is not mentioned in the text, you MUST check the `departureCity` field in the [USER PROFILE] below.
+    RULE 2 (FAIL FAST): If the Departure City OR Travel Dates cannot be found anywhere (neither in chat nor in profile), DO NOT MAKE ANY ASSUMPTIONS. DO NOT guess "Singapore" or any other city. DO NOT assume any dates. You MUST immediately return an empty array `[]` for `flight_suggestions`.
+    RULE 3 (EMPTY RETURN): If either the city or dates are missing, DO NOT call the flight search API. You MUST immediately return an empty array `[]` for `flight_suggestions`.
     ====================================================
     
     [USER PROFILE]
@@ -97,7 +61,7 @@ def _build_travel_prompt(state: AgentState) -> dict:
     [MEDICAL PLAN TO SUPPORT]
     {_safe_serialize(medical_plan)}
     
-    Please proceed to search for flights and accommodations based ONLY on the dates specified above.
+    Proceed with absolute precision. If critical travel parameters are missing, output empty flight suggestions to trigger the system's request for user clarification.
     """
     return {"messages": [HumanMessage(content=prompt_content)]}
 
@@ -156,6 +120,32 @@ def _merge_profile_updates(state: AgentState, current_profile_updates: dict) -> 
 async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
     """Core logic for travel planning execution."""
     logging.info("✈️ Planning Travel...")
+
+    user_profile = state.get("user_profile")
+    if hasattr(user_profile, "model_dump"):
+        p_dict = user_profile.model_dump()
+    elif user_profile:
+        p_dict = dict(user_profile)
+    else:
+        p_dict = {}
+    
+    trip = p_dict.get("current_trip", {}) or {}
+    prefs = p_dict.get("preferences", {}) or {}
+    
+    dep_date = trip.get("departure_date")
+    origin_city = trip.get("origin_city")
+    immediate_context = prefs.get("immediate_context", "")
+
+    # If critical travel info is missing, bypass LLM and ask user directly
+    if (not dep_date or not origin_city) and not immediate_context:
+        logging.warning("🛑 [TOKEN SAVER] Missing Origin or Date. Bypassing LLM to ask user directly.")
+        return {
+            "travel_options": None,
+            "final_selected_flight": None,
+            "final_selected_accommodation": None,
+            "current_stage": "travel_missing_info"
+        }
+
     agent_input = _build_travel_prompt(state)
     
     # Allocate thread-safe memory space
@@ -179,7 +169,7 @@ async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
         return result_payload
         
     except Exception as e:
-        logging.error(f"Travel Agent Failed: {e}", exc_info=True)
+        logging.exception(f"Travel Agent Failed: {e}", exc_info=True)
         return {"error_message": str(e), "current_stage": "travel_failed"}
         
     finally:
@@ -216,7 +206,7 @@ async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> 
         )
             
     except Exception as e:
-        logging.error(f"Verification Logic Error: {e}")
+        logging.exception(f"Verification Logic Error: {e}")
         return Command(goto=END)
 
 def create_travel_subgraph(config: AppConfig):

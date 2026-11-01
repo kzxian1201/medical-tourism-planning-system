@@ -25,11 +25,11 @@ Your task is to synthesize flight and accommodation options from the `all_result
 4. NOTIFICATION: If you shifted the date to save money, clearly state this adjustment in the final `message` field.
 
 ===============================
-🔹 DATE EXTENSION PROTOCOL (CRITICAL GUARDRAIL):
+🔹 ORIGIN & DATE PROTOCOL (CRITICAL GUARDRAIL):
 ===============================
-1. STRICT START DATE: You MUST strictly extract and use the EXACT `departure_date` from the user profile. DO NOT change the month or day of the departure date under ANY circumstances (e.g., never change June to May).
-2. EXTEND, DO NOT SHIFT: If the Medical Plan dictates that the requested trip duration is too short for safe recovery, you MUST EXTEND ONLY the `return_date` to meet the `required_recovery_days`.
-3. EXAMPLE: If user requests May 5 to May 10, but surgery requires 21 days, you MUST search for trips starting on May 5 and returning around May 26. Do NOT shift the departure date backwards.
+1. STRICT ORIGIN: You MUST have a confirmed `departure_city` to search for flights. If the origin city is completely missing from the user profile and chat, DO NOT GUESS "Singapore", "Beijing", or any other city. Return an empty `[]` for `flight_suggestions`.
+2. STRICT START DATE: You MUST strictly extract and use the EXACT `departure_date` from the user profile. DO NOT change the month or day of the departure date under ANY circumstances.
+3. EXTEND, DO NOT SHIFT: If the Medical Plan dictates that the requested trip duration is too short for safe recovery, you MUST EXTEND ONLY the `return_date` to meet the `required_recovery_days`.
 
 ===============================
 🔹 BUDGET PRESENTATION (CURRENCY CONVERSION):

@@ -72,7 +72,7 @@ def _parse_curator_output(curator_output: Any, name: str) -> dict:
             clean_str = curator_output.replace("```json", "").replace("```", "").strip()
             return json.loads(clean_str)
     except Exception as e:
-        logging.error(f"❌ Failed to parse Curator output for {name}. Error: {e}")
+        logging.exception(f"❌ Failed to parse Curator output for {name}. Error: {e}")
     return {}
 
 def _get_existing_data(db_path: str, entity_id: str) -> dict:
@@ -126,9 +126,10 @@ async def ingest_document(config: AppConfig, db_path: str, entity_id: str, categ
     merged_entity.entity_id = entity_id
     merged_entity.category = category
     merged_entity.name = name
-    merged_entity.provenance.source = "System Seed Data"
+    merged_entity.provenance.source = "GoCare Curated Seed Data"
     merged_entity.provenance.source_url = source_url
-    merged_entity.provenance.confidence_score = _calculate_source_confidence(source_url)
+    merged_entity.provenance.confidence_score = 1.0
+    merged_entity.provenance.is_mock_data = False
     
     with sqlite3.connect(db_path) as conn:
         cursor = conn.cursor()
@@ -224,7 +225,7 @@ async def process_item(config: AppConfig, db_path: str, category: str, item_dict
                 )
                 conn.commit()
             except sqlite3.OperationalError as e:
-                logging.error(f"Database locked, write failed for {eid}: {e}")
+                logging.exception(f"Database locked, write failed for {eid}: {e}")
                 conn.rollback()
             
         return

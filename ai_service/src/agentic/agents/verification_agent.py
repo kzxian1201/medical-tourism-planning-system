@@ -1,100 +1,137 @@
 # ai_service/src/agentic/agents/verification_agent.py
+from __future__ import annotations
 import json
 from langchain.agents import create_agent
 from langchain.agents.structured_output import ProviderStrategy
-from ..models import VerificationOutput
-from ..utils.models_factory import get_gemini_planner
 from ..config import AppConfig
 from ..logger import logging
+from ..models import VerificationOutput
+from ..utils.models_factory import get_model
 
 class VerificationAgent:
     """
-    [Quality Assurance Layer]
-    Task: Audit plan vs user profile.
-    Pattern: Dynamic Single-step Chain.
+    Quality Assurance Layer.
+
+    Verifies generated plans against the user profile and
+    scope-specific business constraints.
+
+    This is runtime verification and is distinct from the
+    offline PlanEvaluator.
     """
+
+    VALID_SCOPES = frozenset({"medical","travel","logistics"})
+
     def __init__(self, config: AppConfig):
         self.config = config
-        self.llm = get_gemini_planner()
-        self._load_base_prompt()
-        self.agents = {}
-        for scope in ["medical", "travel", "logistics"]:
-            self.agents[scope] = self._build_agent_for_scope(scope)
+        self.llm = get_model("verifier", config)
+
+        self.base_template = self._load_base_prompt()
+
+        self.agents = {
+            scope: self._build_agent_for_scope(scope)
+            for scope in self.VALID_SCOPES
+        }
 
     def _load_base_prompt(self) -> str:
-        """Helper: Load the base system prompt template for verification."""
+        """Load the shared verification system prompt."""
+
         path = self.config.prompts.get_prompt_path("verification")
-        
+
         if not path.exists():
-            raise FileNotFoundError(f"CRITICAL: Required system prompt file missing at {path}")
+            raise FileNotFoundError(f"Required verification prompt not found: {path}")
 
-        with open(path, "r", encoding="utf-8") as f:
-            self.base_template = f.read()
+        return path.read_text(encoding="utf-8")
 
-        return self.base_template
-    
+    @staticmethod
+    def _scope_rules(scope: str) -> str:
+        """Return additional verification rules for a scope."""
+
+        rules = {
+            "medical": (
+                "Medical verification:\n"
+                "1. Verify that clinic_location exists.\n"
+                "2. Verify that clinic_location matches the "
+                "target country.\n"
+                "3. Verify that estimated medical cost is present."
+            ),
+            "travel": (
+                "Travel verification:\n"
+                "1. Verify that flights connect the origin and "
+                "destination.\n"
+                "2. If origin and destination are adjacent cities, "
+                "an empty flight list may be acceptable."
+            ),
+            "logistics": (
+                "Logistics verification:\n"
+                "1. Verify that local transportation information "
+                "is present.\n"
+                "2. Verify that dietary recommendations respect "
+                "user preferences.\n"
+                "3. Verify accessibility requirements when provided."
+            ),
+        }
+
+        return rules[scope]
+
     def _build_agent_for_scope(self, scope: str):
-        """Internal helper functions: Generate corresponding single-step Agents for different verification scopes."""
-        additional_rules = ""
-        if scope == "medical":
-            additional_rules = """
-            🔹 SPECIAL MEDICAL CHECKS:
-            1. Does the 'clinic_location' exist and match the target country?
-            2. Is the estimated cost present?
-            """
-        elif scope == "travel":
-            additional_rules = """
-            🔹 SPECIAL TRAVEL CHECKS:
-            1. Do flights connect Origin to Medical Destination?
-            2. EXCEPTION: If cities are adjacent, empty flight list is OK.
-            """
-        elif scope == "logistics":
-            additional_rules = """
-            🔹 SPECIAL LOGISTICS CHECKS:
-            1. Are local transport options provided?
-            2. Do dietary recommendations match user preferences?
-            """
-        
-        # Construct the full System Prompt
-        full_system_prompt = f"{self.base_template}\n\n{additional_rules}"
-        
-        # Return the compiled Agent graph
+        """Build a dedicated verification agent for one scope."""
+
+        system_prompt = (
+            f"{self.base_template}\n\n"
+            f"{self._scope_rules(scope)}"
+        )
+
         return create_agent(
             model=self.llm,
             tools=[],
-            system_prompt=full_system_prompt,
-            response_format=ProviderStrategy(
-                schema=VerificationOutput
-            )
+            system_prompt=system_prompt,
+            response_format=ProviderStrategy(schema=VerificationOutput),
         )
 
-    async def verify_plan(self, user_profile: dict, plan_data: dict, scope: str = "travel") -> VerificationOutput:
+    async def verify_plan(self,user_profile: dict,plan_data: dict,scope: str = "travel") -> VerificationOutput:
         """
-        Verification logic: The pre-compiled Agent is directly extracted from the memory dictionary for execution, which greatly improves the speed.
+        Verify one planning scope.
+
+        Unknown scopes are rejected instead of silently routed
+        to an unrelated verification policy.
         """
-        # fallback checks to prevent input into unknown scopes
-        if scope not in self.agents:
-            logging.error(f"Unknown verification scope: {scope}. Falling back to 'travel'.")
-            scope = "travel"
-            
+
+        if scope not in self.VALID_SCOPES:
+            raise ValueError(f"Unsupported verification scope: {scope}")
+
+        if not isinstance(user_profile, dict):
+            raise TypeError("user_profile must be a dictionary")
+
+        if not isinstance(plan_data, dict):
+            raise TypeError("plan_data must be a dictionary")
+
         agent = self.agents[scope]
 
-        try:
-            # Construct user input content
-            input_content = f"""
-            Please verify this plan.
-            
-            User Profile: {json.dumps(user_profile, indent=2)}
-            Plan Data: {json.dumps(plan_data, indent=2)}
-            """
-            
-            result = await agent.ainvoke({
-                "messages": [{"role": "user", "content": input_content}]
-            })
-            
-            # Extract structured output
-            return result["structured_response"]
+        input_content = (
+            "Verify the following plan.\n\n"
+            "User Profile:\n"
+            f"{json.dumps(user_profile, ensure_ascii=False, indent=2)}\n\n"
+            "Plan Data:\n"
+            f"{json.dumps(plan_data, ensure_ascii=False, indent=2)}"
+        )
 
-        except Exception as e:
-            logging.error(f"Verification Agent Failed for scope '{scope}': {e}")
-            return VerificationOutput(is_valid=False, feedback=f"System Error: {str(e)}")
+        try:
+            result = await agent.ainvoke({"messages": [{"role": "user","content": input_content,}]})
+
+            structured_response = result.get("structured_response")
+
+            if not isinstance(structured_response,VerificationOutput):
+                raise TypeError(
+                    "Verification agent did not return "
+                    "VerificationOutput"
+                )
+
+            return structured_response
+
+        except Exception:
+            logging.exception(
+                "[VerificationAgent] Verification failed "
+                "for scope=%s",
+                scope,
+            )
+            raise

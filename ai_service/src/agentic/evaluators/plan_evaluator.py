@@ -1,78 +1,103 @@
 # ai_service/src/agentic/evaluators/plan_evaluator.py
-import json
+from __future__ import annotations
 import asyncio
+import json
 from langchain_core.prompts import ChatPromptTemplate
 from langsmith import Client
-from ..logger import logging
-from ..utils.models_factory import get_auditor_model
-from ..models import AuditorVerdict
 from ..config import AppConfig
+from ..logger import logging
+from ..models import AuditorVerdict
+from ..utils.models_factory import get_model
 
-def load_prompt_content(config: AppConfig, agent_name: str) -> str:
-    """Helper: Load raw prompt text from file based on experiment config."""
+def load_prompt_content(config: AppConfig,agent_name: str) -> str:
+    """Load a required evaluator prompt."""
+
     path = config.prompts.get_prompt_path(agent_name)
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            return f.read()
-    except FileNotFoundError:
-        return "Audit this plan: {plan}"
+
+    if not path.exists():
+        raise FileNotFoundError(f"Required evaluator prompt not found: {path}")
+
+    return path.read_text(encoding="utf-8")
 
 class PlanEvaluator:
     """
-    [Offline Evaluation Layer]
-    Independent Auditor using Meta's Llama 3.3 (70B) via Groq.
-    Refactored for Config Injection.
+    Offline Evaluation Layer.
+
+    Uses an independently configured auditor model to assess
+    completed medical tourism planning runs.
+
+    This evaluation is intentionally separate from runtime
+    verification.
     """
+    FEEDBACK_KEY = "agentic_plan_audit"
+
     def __init__(self, config: AppConfig):
         self.config = config
-        self.client = Client()
-        self.auditor = None
-        
-        # Load Prompt via Config
-        self.template = load_prompt_content(config, "evaluator")
 
-        # Check API Key via Config
-        if not self.config.api.groq_api_key:
-            logging.warning("⚠️ GROQ_API_KEY missing in Config. Auditor disabled.")
-        else:
-            # We assume get_auditor_model handles the key injection or env var
-            # Better practice: pass key to factory if supported, or set env var temporarily
-            # For now, assuming factory reads env var or we can patch it here if needed.
-            self.auditor = get_auditor_model()
+        self.auditor = get_model("auditor",config)
 
-    async def evaluate_run(self, run_id: str, plan_data: dict):
-        """
-        Executes the audit asynchronously.
-        """
-        if not self.auditor or not run_id:
-            return
+        prompt_text = load_prompt_content(config,"evaluator")
 
-        logging.info(f"🦁 [Auditor] Llama-3.3 (Meta) is auditing Run ID: {run_id}...")
-        
-        try:
-            plan_str = json.dumps(plan_data, indent=2, ensure_ascii=False)
-            
-            chain = (
-                ChatPromptTemplate.from_template(self.template)
-                | self.auditor.with_structured_output(AuditorVerdict)
+        self.prompt = ChatPromptTemplate.from_template(prompt_text)
+
+        self.chain = (
+            self.prompt
+            | self.auditor.with_structured_output(
+                AuditorVerdict
             )
-            
-            result = await chain.ainvoke({"plan": plan_str})
-            
-            # Wrap the synchronous LangSmith call in a thread
+        )
+
+        self.client = Client()
+
+    async def evaluate_run(self,run_id: str,plan_data: dict) -> AuditorVerdict | None:
+        """
+        Evaluate a completed planning run.
+
+        The audit result is returned locally and, when a run ID
+        is available, published to LangSmith.
+        """
+
+        if not run_id:
+            logging.warning(
+                "[PlanEvaluator] Missing run_id; "
+                "skipping LangSmith feedback."
+            )
+            return None
+
+        if not isinstance(plan_data, dict):
+            raise TypeError("plan_data must be a dictionary")
+
+        try:
+            plan_str = json.dumps(plan_data,indent=2,ensure_ascii=False,default=str)
+
+            result = await self.chain.ainvoke({"plan": plan_str,})
+
+            if not isinstance(result, AuditorVerdict):
+                raise TypeError(
+                    "Plan evaluator did not return "
+                    "AuditorVerdict"
+                )
+
             await asyncio.to_thread(
                 self.client.create_feedback,
                 run_id=run_id,
-                key="audit_llama_3_3",
+                key=self.FEEDBACK_KEY,
                 score=result.score,
                 comment=result.reason,
-                value=str(result.is_pass)
+                value=str(result.is_pass),
             )
-            
-            status_icon = "✅" if result.is_pass else "❌"
-            logging.info(f"{status_icon} [Auditor Verdict] Score: {result.score}/5. Reason: {result.reason}")
-            
+
+            status = "PASS" if result.is_pass else "FAIL"
+
+            logging.info(
+                "[PlanEvaluator] Audit %s | score=%s | reason=%s",
+                status,
+                result.score,
+                result.reason,
+            )
+
             return result
 
-        except Exception as e:
-            logging.error(f"Auditor Error: {e}", exc_info=True)
+        except Exception:
+            logging.exception("[PlanEvaluator] Plan evaluation failed")
+            raise

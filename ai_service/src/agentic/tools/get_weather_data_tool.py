@@ -1,63 +1,278 @@
 # ai_service/src/agentic/tools/get_weather_data_tool.py
+from __future__ import annotations
 import asyncio
+from datetime import date as date_type
+from typing import Any, Dict, Optional
 import requests
 from langchain_core.tools import tool
-from ..logger import logging
-from ..models import GetWeatherDataInput, GetWeatherDataOutput, DataProvenance
+from pydantic import Field
 from ..config import AppConfig
+from ..logger import logging
+from ..models.common import AgenticBaseModel, DataProvenance, OperationStatus
+from ..models.travel import WeatherData
+
+GEO_URL = "https://geocoding-api.open-meteo.com/v1/search"
+WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
+
+class GetWeatherDataInput(AgenticBaseModel):
+    destination: str = Field(
+        ...,
+        min_length=1,
+        description="Destination city or place for which weather is requested.",
+    )
+    date: str = Field(
+        ...,
+        pattern=r"^\d{4}-\d{2}-\d{2}$",
+        description="Exact requested date in YYYY-MM-DD format.",
+    )
+
+class GetWeatherDataOutput(AgenticBaseModel):
+    status: OperationStatus = OperationStatus.SUCCESS
+    weather_data: Dict[str, Any] = Field(default_factory=dict)
+    weather_summary: Optional[WeatherData] = None
+    provenance: Optional[DataProvenance] = None
+    message: str = "Weather retrieval completed."
+    error: Optional[str] = None
+
+def _validate_requested_date(value: str) -> None:
+    date_type.fromisoformat(value)
+
+def _geocode_sync(destination: str) -> dict:
+    response = requests.get(
+        GEO_URL,
+        params={
+            "name": destination,
+            "count": 1,
+            "language": "en",
+            "format": "json",
+        },
+        timeout=10,
+    )
+    response.raise_for_status()
+
+    results = response.json().get("results") or []
+
+    if not results:
+        raise ValueError(f"Could not locate destination: {destination}")
+
+    return results[0]
+
+def _weather_sync(latitude: float,longitude: float,requested_date: str) -> dict:
+    response = requests.get(
+        WEATHER_URL,
+        params={
+            "latitude": latitude,
+            "longitude": longitude,
+            "daily": (
+                "temperature_2m_max,"
+                "temperature_2m_min,"
+                "precipitation_probability_max,"
+                "rain_sum,"
+                "weather_code"
+            ),
+            "timezone": "auto",
+            "start_date": requested_date,
+            "end_date": requested_date,
+        },
+        timeout=10,
+    )
+    response.raise_for_status()
+    return response.json()
+
+def _weather_code_to_condition(code: Any) -> str:
+    try:
+        code = int(code)
+    except (TypeError, ValueError):
+        return "Unknown"
+
+    if code == 0:
+        return "Clear"
+    if code in {1, 2, 3}:
+        return "Partly cloudy / cloudy"
+    if code in {45, 48}:
+        return "Fog"
+    if code in {51, 53, 55, 56, 57}:
+        return "Drizzle"
+    if code in {61, 63, 65, 66, 67, 80, 81, 82}:
+        return "Rain"
+    if code in {71, 73, 75, 77, 85, 86}:
+        return "Snow"
+    if code in {95, 96, 99}:
+        return "Thunderstorm"
+
+    return "Unknown"
 
 def create_get_weather_data_tool(config: AppConfig):
     """
-    [Factory] Creates the Get Weather Data Tool.
-    Retrieves real-time and forecast weather data using WeatherAPI.com.
+    Create the weather retrieval tool for obtaining destination weather
+    information used by medical-tourism travel planning and risk assessment.
     """
-    GEO_URL = "https://geocoding-api.open-meteo.com/v1/search"
-    WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
-    
-    @tool("get_weather_data", args_schema=GetWeatherDataInput)
-    async def get_weather_data(destination: str, date: str) -> GetWeatherDataOutput:
-        """Get real-time weather forecasts based on actual city names.
-        Automatically perform geographic coordinate transformation and return medically sensitive weather data including precipitation probability.
+    @tool(
+        "get_weather_data",
+        args_schema=GetWeatherDataInput,
+    )
+    async def get_weather_data(destination: str,date: str) -> GetWeatherDataOutput:
         """
-        if config.environment == "development":
-            logging.info(f"🌦️ [DEV MODE] Fetching real-time weather for: {destination}")
+        Retrieve weather information for an exact destination and date.
+
+        The tool geocodes the requested destination and retrieves weather data
+        for the exact requested date from Open-Meteo.
+
+        It does not choose destinations, change the requested date, select
+        travel dates, or return an arbitrary forecast window.
+
+        Args:
+            destination: Destination city or place name to geocode.
+            date: Requested date in YYYY-MM-DD format.
+
+        Returns:
+            A GetWeatherDataOutput containing temperature, precipitation,
+            weather condition, travel advice, location information, and
+            provenance metadata.
+
+        Important:
+            Weather availability depends on the provider's forecast horizon.
+            The tool does not substitute another date when the requested date
+            is unavailable.
+        """
+        logging.info(
+            "🌦️ Weather lookup: %s on %s",
+            destination,
+            date,
+        )
 
         try:
-            # Real geocoding
-            geo_res = await asyncio.to_thread(
-                requests.get,
-                GEO_URL,
-                params={"name": destination, "count": 1},
-                timeout=10
+            _validate_requested_date(date)
+
+            location = await asyncio.to_thread(
+                _geocode_sync,
+                destination,
             )
-            geo_data = geo_res.json().get("results", [])
-            if not geo_data:
-                raise ValueError(f"Could not locate city: {destination}")
-            
-            lat, lon = geo_data[0]["latitude"], geo_data[0]["longitude"]
-            city_full = f"{geo_data[0].get('name')}, {geo_data[0].get('country')}"
 
-            # Get real-time weather (Open-Meteo)
-            weather_params = {
-                "latitude": lat,
-                "longitude": lon,
-                "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,rain_sum",
-                "timezone": "auto"
-            }
-            weather_res = await asyncio.to_thread(requests.get, WEATHER_URL, params=weather_params)
-            weather_data = weather_res.json()
+            latitude = float(location["latitude"])
+            longitude = float(location["longitude"])
 
-            prov = DataProvenance(
-                source=f"Open-Meteo Real-time (Location: {city_full})",
+            payload = await asyncio.to_thread(_weather_sync,latitude,longitude,date)
+
+            daily = payload.get("daily") or {}
+            dates = daily.get("time") or []
+
+            if date not in dates:
+                return GetWeatherDataOutput(
+                    status=OperationStatus.PARTIAL,
+                    weather_data={},
+                    message=(
+                        "Weather provider did not return the "
+                        "requested date."
+                    ),
+                    error=f"No forecast available for {date}.",
+                )
+
+            index = dates.index(date)
+
+            def value(key: str, default: Any = None) -> Any:
+                values = daily.get(key) or []
+                return (
+                    values[index]
+                    if index < len(values)
+                    else default
+                )
+
+            max_temp = value("temperature_2m_max")
+            min_temp = value("temperature_2m_min")
+            rain_probability = value("precipitation_probability_max",0)
+            rain_sum = value("rain_sum", 0)
+            weather_code = value("weather_code")
+
+            condition = _weather_code_to_condition(weather_code)
+
+            weather_summary = WeatherData(
+                city=str(
+                    location.get("name")
+                    or destination
+                ),
+                date_range=date,
+                temperature_range=(
+                    f"{min_temp}°C - {max_temp}°C"
+                ),
+                precipitation_probability=(
+                    f"{rain_probability}%"
+                ),
+                condition=condition,
+                weather_advice=(
+                    "Allow extra travel time and consider "
+                    "weather protection."
+                    if float(rain_probability or 0) >= 50
+                    else "Weather conditions appear generally suitable "
+                        "for normal travel."
+                ),
+            )
+
+            provenance = DataProvenance(
+                source="Open-Meteo",
                 source_url="https://open-meteo.com/",
-                confidence_score=1.0,
-                is_mock_data=False
+                confidence_score=0.95,
+                authority_score=0.9,
+                is_mock_data=False,
             )
-            
-            return GetWeatherDataOutput(weather_data=weather_data, provenance=prov)
 
-        except Exception as e:
-            logging.error(f"Weather Tool Error: {e}")
-            return GetWeatherDataOutput(weather_data={}, error=str(e))
-            
+            return GetWeatherDataOutput(
+                status=OperationStatus.SUCCESS,
+                weather_data={
+                    "location": {
+                        "name": location.get("name"),
+                        "country": location.get("country"),
+                        "latitude": latitude,
+                        "longitude": longitude,
+                    },
+                    "date": date,
+                    "temperature_min_c": min_temp,
+                    "temperature_max_c": max_temp,
+                    "precipitation_probability_percent": rain_probability,
+                    "rain_sum_mm": rain_sum,
+                    "weather_code": weather_code,
+                    "condition": condition,
+                },
+                weather_summary=weather_summary,
+                provenance=provenance,
+                message=(
+                    f"Weather retrieved for "
+                    f"{location.get('name', destination)} on {date}."
+                ),
+            )
+
+        except ValueError as exc:
+            return GetWeatherDataOutput(
+                status=OperationStatus.FAILED,
+                weather_data={},
+                message="Invalid weather request.",
+                error=str(exc),
+            )
+
+        except requests.RequestException as exc:
+            logging.error(
+                "❌ Weather API request failed: %s",
+                exc,
+                exc_info=True,
+            )
+            return GetWeatherDataOutput(
+                status=OperationStatus.FAILED,
+                weather_data={},
+                message="Weather provider is unavailable.",
+                error=str(exc),
+            )
+
+        except Exception as exc:
+            logging.error(
+                "❌ Weather tool failed: %s",
+                exc,
+                exc_info=True,
+            )
+            return GetWeatherDataOutput(
+                status=OperationStatus.FAILED,
+                weather_data={},
+                message="Weather retrieval failed.",
+                error=str(exc),
+            )
+
     return get_weather_data

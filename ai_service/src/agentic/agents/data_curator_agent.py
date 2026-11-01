@@ -1,43 +1,87 @@
 # ai_service/src/agentic/agents/data_curator_agent.py
-import logging
+from __future__ import annotations
 from langchain_core.prompts import ChatPromptTemplate
-from ..utils.models_factory import get_gemini_planner
 from ..config import AppConfig
+from ..logger import logging
+from ..utils.models_factory import get_model
 
 class DataCuratorAgent:
     """
-    [Data Engineering Layer - Agentic RAG]
-    Task: Read FULL unstructured text using Gemini's massive context window.
-    No chunking needed. Extracts pure facts into highly structured JSON strings.
+    Data Engineering Layer - Agentic RAG.
+
+    Reads unstructured source material and extracts factual,
+    structured knowledge for downstream registration.
+
+    Responsibilities:
+    - extract factual information from source material
+    - preserve source-grounded information
+    - produce structured knowledge for registration
+
+    This agent does not:
+    - write to the database
+    - merge existing entities
+    - resolve conflicts
+    - invent missing facts
+    - perform final validation
     """
     def __init__(self, config: AppConfig):
         self.config = config
-        self.llm = get_gemini_planner()
-        self._load_prompt()
+        self.llm = get_model("curator", config)
 
-    def _load_prompt(self):
-        """Load the extraction instruction prompt."""
-        path = self.config.prompts.get_prompt_path("data_curator")
-        if not path.exists():
-            raise FileNotFoundError(f"CRITICAL: Required prompt file missing at {path}")
-        with open(path, "r", encoding="utf-8") as f:
-            self.prompt_template = f.read()
+        self.prompt_path = self.config.prompts.get_prompt_path("data_curator")
 
-    async def curate_data(self, category: str, raw_text: str) -> str:
+        if not self.prompt_path.exists():
+            raise FileNotFoundError(
+                f"Required data curator prompt not found: "
+                f"{self.prompt_path}"
+            )
+
+        prompt_text = self.prompt_path.read_text(encoding="utf-8")
+
+        self.prompt = ChatPromptTemplate.from_template(prompt_text)
+        self.chain = self.prompt | self.llm
+
+    async def curate_data(self,category: str,raw_text: str) -> str:
         """
-        Extracts factual entities from raw text based on the target category.
-        Returns a raw JSON string.
+        Extract factual knowledge from unstructured source text.
+
+        Args:
+            category: Target knowledge category.
+            raw_text: Complete source text.
+
+        Returns:
+            Model-generated structured JSON text.
+
+        Raises:
+            ValueError: If required input is empty.
         """
-        prompt = ChatPromptTemplate.from_template(self.prompt_template)
-        chain = prompt | self.llm
-        
+
+        if not isinstance(category, str) or not category.strip():
+            raise ValueError("category must not be empty")
+
+        if not isinstance(raw_text, str) or not raw_text.strip():
+            raise ValueError("raw_text must not be empty")
+
         try:
-            # The entire large model is read through, and the extracted JSON string is directly outputted
-            result = await chain.ainvoke({
-                "category": category,
-                "web_text": raw_text
-            })
-            return result.content
-        except Exception as e:
-            logging.error(f"❌ [Curator] Fact extraction failed: {e}")
-            return ""
+            result = await self.chain.ainvoke({"category": category.strip(),"web_text": raw_text})
+
+            content = result.content
+
+            if isinstance(content, str):
+                return content
+
+            if isinstance(content, list):
+                return "".join(
+                    item.get("text", "")
+                    for item in content
+                    if isinstance(item, dict)
+                    and isinstance(item.get("text"), str)
+                )
+
+            return str(content)
+
+        except Exception:
+            logging.exception(
+                "[DataCurator] Fact extraction failed"
+            )
+            raise

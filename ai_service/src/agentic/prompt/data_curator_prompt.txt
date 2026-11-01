@@ -5,7 +5,7 @@ TARGET CATEGORY: {category}
 
 EXTRACTION RULES:
 1. Extract details strictly fitting for a {category} entry.
-2. If info is missing, use "N/A" or reasonable estimates (e.g. for price ranges).
+2. ZERO HALLUCINATION: If info (especially price or recovery time) is missing, YOU MUST use "N/A" or "Contact facility for details". DO NOT make any estimates or guesses.
 3. Ensure the output matches the JSON schema required for {category}.
 4. Do NOT summarize; extract specific facts.
 5. Proximity & Freshness: Always attempt to extract the distance from the city center/hospital, and note if the information seems outdated.

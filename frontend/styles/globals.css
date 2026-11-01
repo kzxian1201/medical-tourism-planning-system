@@ -55,3 +55,12 @@ body {
   background: var(--tw-colors-primary-light);
   color: var(--tw-colors-primary-dark);
 }
+
+:root {
+  --motion-fast: 0.18s;
+  --motion-ui: 0.2s;
+  --motion-page: 0.45s;
+
+  --blur-soft: 10px;
+  --blur-heavy: 24px;
+}

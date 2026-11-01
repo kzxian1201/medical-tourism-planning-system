@@ -7,7 +7,7 @@ import uuid
 from typing import Literal, Dict, Any, Set
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import MemorySaver
-# Production： from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+# Production: from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from langchain_core.tools import BaseTool
 from ai_service.src.agentic.graph.state import AgentState, GraphConfig, FinalProposal
 from ai_service.src.agentic.config import AppConfig
@@ -107,7 +107,7 @@ def make_finalize_node(budget_tool: BaseTool, evaluator: PlanEvaluator):
             if state.get("status") in ["error", "blocked"] or state.get("error_message"):
                 error_msg = state.get("error_message", "Unknown system error occurred.")
                 proposal = FinalProposal(
-                    document_title="MediJourney Itinerary - ERROR",
+                    document_title="GoCare Itinerary - ERROR",
                     status="Plan_Failed",
                     total_estimated_budget_usd=0.0,
                     currency="USD",
@@ -139,7 +139,7 @@ def make_finalize_node(budget_tool: BaseTool, evaluator: PlanEvaluator):
 
             # Build Final Proposal Object
             proposal = FinalProposal(
-                document_title="MediJourney Itinerary",
+                document_title="GoCare Itinerary",
                 status=final_status,
                 total_estimated_budget_usd=total_budget,
                 currency="USD",
@@ -161,7 +161,7 @@ def make_finalize_node(budget_tool: BaseTool, evaluator: PlanEvaluator):
             return {"final_proposal": proposal, "status": "completed"}
 
         except Exception as e:
-            logging.error(f"Finalize Failed: {e}", exc_info=True)
+            logging.exception(f"Finalize Failed: {e}", exc_info=True)
             return {"error_message": str(e), "status": "error"}
             
     return node_finalize_proposal
@@ -180,7 +180,7 @@ def make_output_guard_node():
             safe_json_str = proposal.model_dump_json()
             safe_dict = json.loads(safe_json_str)
         except Exception as e:
-            logging.error(f"❌ Output Guard JSON Validation Failed: {e}")
+            logging.exception(f"❌ Output Guard JSON Validation Failed: {e}")
             return {"error_message": "Final proposal format corrupted.", "status": "error"}
 
         passport_pattern = re.compile(r'\b[A-Z]{1,2}\d{6,8}\b')
@@ -209,11 +209,11 @@ def route_after_input_guard(state: AgentState) -> RouteResult:
 
 def route_after_medical(state: AgentState) -> RouteResult:
     """Check if medical planning was successful"""
-    if state.get("status") == "error" or state.get("error_message"):
+    if state.get("status") in ["error", "blocked"] or state.get("error_message"):
         logging.error(f"⛔ Route: Medical Error -> Routing to Finalize. Error: {state.get('error_message')}")
         return "finalize"
             
-    if not state.get("final_selected_medical_plan"):
+    if not state.get("medical_plan_options"):
         logging.error("⛔ Route: No medical plan -> Routing to Finalize.")
         return "finalize"
     
@@ -225,14 +225,18 @@ def route_after_medical(state: AgentState) -> RouteResult:
 
 def route_after_travel(state: AgentState) -> RouteResult:
     """Check travel planning status"""
-    if state.get("status") == "error" or state.get("error_message"):
+    if state.get("status") in ["error", "blocked"] or state.get("error_message"):
         logging.error(f"⛔ Route: Travel Error -> Routing to Finalize. Error: {state.get('error_message')}")
         return "finalize"
             
-    flight = state.get("final_selected_flight")
-    hotel = state.get("final_selected_accommodation")
+    t_opts = state.get("travel_options")
+    if not t_opts:
+        return "finalize"
+    t_dict = t_opts.model_dump() if hasattr(t_opts, "model_dump") else t_opts
+    flights = t_dict.get("flight_suggestions", [])
+    hotels = t_dict.get("accommodation_suggestions", [])
         
-    if not flight and not hotel:
+    if not flights or not hotels:
         logging.warning("⚠️ Route: No travel options found -> Routing to Finalize.")
         return "finalize"
             

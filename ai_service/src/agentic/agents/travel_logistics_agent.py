@@ -1,61 +1,77 @@
 # ai_service/src/agentic/agents/travel_logistics_agent.py
+from __future__ import annotations
 from langchain.agents import create_agent
+from langchain.agents.middleware import (ModelCallLimitMiddleware,SummarizationMiddleware)
 from langchain.agents.structured_output import ProviderStrategy
-from langchain.agents.middleware import ModelCallLimitMiddleware, SummarizationMiddleware
 from ..config import AppConfig
-from ..tools.web_research_tool import create_web_research_tool
-from ..tools.medical_knowledge_base_tool import medical_knowledge_base
-from ..tools.insurance_quote_tool import create_insurance_quote_tool
-from ..tools.update_profile_tool import create_update_profile_tool
 from ..models import TravelLogisticsOutput
-from ..utils.models_factory import get_gemini_planner
+from ..tools.insurance_quote_tool import create_insurance_quote_tool
+from ..tools.medical_knowledge_base_tool import medical_knowledge_base
+from ..tools.update_profile_tool import create_update_profile_tool
+from ..tools.web_research_tool import create_web_research_tool
+from ..utils.models_factory import get_model
 
-class PromptNotFoundError(Exception):
-    """Custom exception for missing mission-critical prompt files."""
-    pass
+class PromptNotFoundError(FileNotFoundError):
+    """Raised when a required Agent prompt is missing."""
 
-def load_prompt_content(config: AppConfig, agent_name: str) -> str:
-    """Helper: Load raw prompt text from file based on experiment config."""
+def load_prompt_content(config: AppConfig,agent_name: str) -> str:
+    """Load a required Agent system prompt."""
+
     path = config.prompts.get_prompt_path(agent_name)
+
     if not path.exists():
-        raise PromptNotFoundError(f"CRITICAL: Required system prompt file missing at {path}")
-        
-    with open(path, "r", encoding="utf-8") as f:
-        return f.read()
+        raise PromptNotFoundError(f"Required prompt not found: {path}")
+
+    return path.read_text(encoding="utf-8")
 
 def create_logistics_agent(config: AppConfig):
-    """
-    Factory: Creates the Logistics Department Agent.
-    """
+    """Create the Travel Logistics Agent."""
+
+    llm = get_model("planner", config)
+
     tools = [
         create_web_research_tool(config),
         medical_knowledge_base,
         create_insurance_quote_tool(config),
-        create_update_profile_tool(config)
+        create_update_profile_tool(config),
     ]
 
-    system_prompt_text = load_prompt_content(config, "travel_logistics")
-    system_prompt_text += "\nIf the user mentions any new dietary or accessibility needs, USE the `update_user_preferences` tool."
+    prompt = load_prompt_content(config,"travel_logistics")
 
-    agent = create_agent(
-        model=get_gemini_planner(),
+    system_prompt = (
+        f"{prompt}\n\n"
+        "Operational requirements:\n"
+        "1. Use evidence from tools instead of inventing "
+        "logistics details.\n"
+        "2. Respect dietary and accessibility requirements.\n"
+        "3. If new dietary or accessibility requirements are "
+        "explicitly provided by the user, use "
+        "`update_user_preferences`.\n"
+        "4. Do not claim availability or prices that were not "
+        "returned by the available tools.\n"
+    )
+
+    return create_agent(
+        model=llm,
         tools=tools,
-        system_prompt=system_prompt_text,
-        response_format=ProviderStrategy(
-            schema=TravelLogisticsOutput
-        ),
+        system_prompt=system_prompt,
+        response_format=ProviderStrategy(schema=TravelLogisticsOutput),
         middleware=[
             ModelCallLimitMiddleware(
-                run_limit=10,
-                thread_limit=50,
+                run_limit=config.models.planner_run_limit,
+                thread_limit=config.models.planner_thread_limit,
                 exit_behavior="end",
             ),
             SummarizationMiddleware(
-                model=get_gemini_planner(),
-                trigger=("tokens", 10000),
-                keep=("messages", 20),
-            )
-        ]
+                model=llm,
+                trigger=(
+                    "tokens",
+                    config.models.planner_summary_trigger_tokens,
+                ),
+                keep=(
+                    "messages",
+                    config.models.planner_summary_keep_messages,
+                ),
+            ),
+        ],
     )
-    
-    return agent
