@@ -285,7 +285,7 @@ def make_minimal_output():
     }
 
 class MinimalOutputChain:
-    """返回合法的 TravelArrangementOutput JSON"""
+    """Return a valid TravelArrangementOutput JSON payload."""
     async def arun(self, *args, **kwargs):
         valid_output = TravelArrangementOutput(
             medical_destination_city="Bangkok",

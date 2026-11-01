@@ -1,0 +1,114 @@
+........................................................................ [ 36%]
+..........................................F..F.....F..........F......... [ 73%]
+.....................................................                    [100%]
+================================== FAILURES ===================================
+______________________ test_destination_requires_country ______________________
+
+    def test_destination_requires_country():
+        requirements = PlanningRequirements()
+    
+        result = DestinationPolicy().evaluate(
+            PolicyContext(
+                {
+                    "requirements": requirements
+                }
+            )
+        )
+    
+        assert result.passed is False
+    
+>       assert (
+            result.violations[0].rule
+            == "destination_required"
+        )
+E       AssertionError: assert 'destination_country_required' == 'destination_required'
+E         
+E         - destination_required
+E         + destination_country_required
+E         ?             ++++++++
+
+ai_service\test\agentic\test_policies.py:213: AssertionError
+___________________ test_medical_safety_accepts_valid_plan ____________________
+
+    def test_medical_safety_accepts_valid_plan():
+        result = MedicalSafetyPolicy().evaluate(
+            PolicyContext(
+                {
+                    "final_selected_medical_plan":
+                        make_medical_plan()
+                }
+            )
+        )
+    
+>       assert result.passed is True
+E       AssertionError: assert False is True
+E        +  where False = PolicyResult(violations=[PolicyViolation(policy='medical_safety_policy', rule='medical_evidence_linked', severity=<Pol...evidence or provenance.', field='supporting_evidence_ids', retryable=False, human_review_required=False, metadata={})]).passed
+
+ai_service\test\agentic\test_policies.py:261: AssertionError
+_______________________ test_budget_reports_over_budget _______________________
+
+    def test_budget_reports_over_budget():
+        requirements = make_requirements(
+            budget=MoneyRange(
+                min=10000,
+                max=20000,
+                currency="MYR",
+            )
+        )
+    
+        financial = FinancialSummary(
+            estimated_total=Money(
+                amount=25000,
+                currency="MYR",
+            )
+        )
+    
+        result = BudgetPolicy().evaluate(
+            PolicyContext(
+                {
+                    "requirements": requirements,
+                    "financial_summary": financial,
+                }
+            )
+        )
+    
+>       assert result.passed is True
+E       AssertionError: assert False is True
+E        +  where False = PolicyResult(violations=[PolicyViolation(policy='budget_policy', rule='budget_limit', severity=<PolicySeverity.ERROR: ....00 MYR by approximately 25.0%.', field='estimated_total', retryable=False, human_review_required=False, metadata={})]).passed
+
+ai_service\test\agentic\test_policies.py:395: AssertionError
+_____________________ test_default_policies_are_complete ______________________
+
+    def test_default_policies_are_complete():
+        expected = {
+            "destination_policy",
+            "medical_safety_policy",
+            "travel_policy",
+            "budget_policy",
+            "accessibility_policy",
+            "freshness_policy",
+            "compliance_policy",
+        }
+    
+        actual = {
+            policy.name
+            for policy in DEFAULT_POLICIES
+        }
+    
+>       assert actual == expected
+E       AssertionError: assert {'accessibili..._policy', ...} == {'accessibili..._policy', ...}
+E         
+E         Extra items in the left set:
+E         'data_integrity_policy'
+E         'recovery_policy'
+E         'provenance_policy'
+E         'visa_policy'
+E         Use -v to get more diff
+
+ai_service\test\agentic\test_policies.py:734: AssertionError
+=========================== short test summary info ===========================
+FAILED ai_service/test/agentic/test_policies.py::test_destination_requires_country
+FAILED ai_service/test/agentic/test_policies.py::test_medical_safety_accepts_valid_plan
+FAILED ai_service/test/agentic/test_policies.py::test_budget_reports_over_budget
+FAILED ai_service/test/agentic/test_policies.py::test_default_policies_are_complete
+4 failed, 193 passed in 6.38s

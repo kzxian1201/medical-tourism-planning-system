@@ -1,0 +1,18 @@
+Repo: E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system
+Python: 3.11.9
+
+[ 2026-11-01 22:10:17,259 ] root - INFO - Logging configured. Log file: E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\log\11_01_2026_22_10_17.log
+[CONFIRMED     ] C1 backend import: ImportError: cannot import name 'medical_knowledge_base' from 'ai_service.src.agentic.tools.medical_knowledge_base_tool' (E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\ai_service\src\agentic\tools\medical_knowledge_base_tool.py)
+[CONFIRMED     ] C2 AgentState vs graph: graph.py reads/writes ['budget_summary', 'error_message', 'status'] but AgentState does not declare them
+[CONFIRMED     ] C3 undeclared keys: node wrote status/error_message, final state = {'x': 1} (silently dropped)
+[CONFIRMED     ] C4 input_guard routing: router can return ['finalize'] but path map only has ['__end__', 'medical_dept'] -> KeyError at runtime
+[CONFIRMED     ] C5 profile dropped: UserProfile(**frontend_profile) -> current_trip=None (trip fields discarded)
+[CONFIRMED     ] C6 budget breaker key: model stores estimated_budget='3000'; medical_subgraph reads estimated_budget_usd -> 0
+[CONFIRMED     ] C7 frontend profile: plan page passes only {sessionId}; hook reads profileData -> user_profile = {}
+[CONFIRMED     ] C8 backend auth: no token verification / auth dependency in main.py
+[CONFIRMED     ] C8b shared default thread: frontend falls back to session_id='default-session'
+[CONFIRMED     ] C9 checkpointer fallback: Postgres init failure falls back to in-process MemorySaver
+[CONFIRMED     ] C10 companions: prompt reads current_trip.companions but TripContext has num_guests (field does not exist); budget tool uses guest count: False
+[CONFIRMED     ] C11 verifier fail-open: verification prompt instructs PASS when data is missing
+
+12 confirmed / 12 checks
