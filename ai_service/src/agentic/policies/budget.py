@@ -3,23 +3,28 @@ from __future__ import annotations
 from ..models.verification import PolicySeverity, PolicyViolation
 from .base import BasePolicy, PolicyContext, PolicyResult
 
+# Shared with the medical subgraph so the early check and the final check
+# agree on what "too far over budget" means.
+BUDGET_TOLERANCE = 0.20
+
+
 class BudgetPolicy(BasePolicy):
     """
     Deterministic financial constraint policy.
 
-    Severity:
-        within budget = PASS
+    within budget                -> pass
+    up to BUDGET_TOLERANCE over  -> warning, plan continues
+    beyond that                  -> error flagged for human review
 
-        up to 10% over budget = WARNING
-
-        more than 10% over budget = ERROR
+    Going over budget is the user's call, not ours, so this never halts the
+    workflow on its own; it asks the user to confirm or change the budget.
 
     Currency mismatch is always blocking because comparing different
     currencies without conversion is invalid.
     """
     name = "budget_policy"
 
-    DEFAULT_WARNING_OVERAGE_RATIO = 0.10
+    DEFAULT_WARNING_OVERAGE_RATIO = BUDGET_TOLERANCE
 
     def evaluate(self, context: PolicyContext) -> PolicyResult:
         requirements = context.state.get("requirements")
@@ -92,10 +97,8 @@ class BudgetPolicy(BasePolicy):
 
         overage_ratio = (total.amount - budget.max) / max(budget.max, 1.0)
 
-        if (overage_ratio <= self.DEFAULT_WARNING_OVERAGE_RATIO):
-            severity = PolicySeverity.WARNING
-        else:
-            severity = PolicySeverity.ERROR
+        needs_review = overage_ratio > self.DEFAULT_WARNING_OVERAGE_RATIO
+        severity = PolicySeverity.ERROR if needs_review else PolicySeverity.WARNING
 
         percentage = overage_ratio * 100
 
@@ -116,6 +119,7 @@ class BudgetPolicy(BasePolicy):
                         f"{percentage:.1f}%."
                     ),
                     field="estimated_total",
+                    human_review_required=needs_review,
                 )
             ]
         )

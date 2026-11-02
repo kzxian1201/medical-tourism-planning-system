@@ -17,12 +17,12 @@ from ai_service.src.agentic.models.common import WorkflowStatus
 from ai_service.src.agentic.models.medical import MedicalPlanOption
 from ai_service.src.agentic.models.profile import UserProfile
 from ai_service.src.agentic.models.workflow import WorkflowStage
+from ai_service.src.agentic.policies.budget import BUDGET_TOLERANCE
 
 STAGE = WorkflowStage.MEDICAL_PLANNING
 
-# Up to this much over budget we warn and carry on; beyond it the user has to
-# decide (raise the budget or pick something else) before we search travel.
-BUDGET_TOLERANCE = 0.20
+# Within BUDGET_TOLERANCE over budget we warn and carry on; beyond it the user
+# has to decide (raise the budget or pick something else) before we search travel.
 
 
 def _numbers(text: str) -> List[float]:

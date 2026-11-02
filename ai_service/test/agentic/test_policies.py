@@ -28,6 +28,7 @@ from ai_service.src.agentic.policies import (
     DEFAULT_POLICIES,
 )
 
+from ai_service.src.agentic.policies.decision import PolicyAction, build_policy_decision
 from ai_service.src.agentic.policies.base import (
     PolicyContext,
     PolicyResult,
@@ -102,14 +103,17 @@ def make_requirements(
     )
 
 
-def make_medical_plan():
-    return MedicalPlanOption(
+def make_medical_plan(**overrides):
+    fields = dict(
         id="plan-001",
         treatment_name="Dental Implant",
         clinic_name="Example Hospital",
         clinic_location="Kuala Lumpur",
         required_recovery_days=3,
+        provenance=DataProvenance(source="medical_knowledge_base"),
     )
+    fields.update(overrides)
+    return MedicalPlanOption(**fields)
 
 
 def make_accommodation(features):
@@ -212,7 +216,7 @@ def test_destination_requires_country():
 
     assert (
         result.violations[0].rule
-        == "destination_required"
+        == "destination_country_required"
     )
 
 
@@ -246,6 +250,15 @@ def test_medical_safety_requires_plan():
         result.violations[0].rule
         == "medical_plan_required"
     )
+
+
+def test_medical_safety_rejects_plan_without_evidence():
+    result = MedicalSafetyPolicy().evaluate(
+        PolicyContext({"final_selected_medical_plan": make_medical_plan(provenance=None)})
+    )
+
+    assert result.passed is False
+    assert result.violations[0].rule == "medical_evidence_linked"
 
 
 def test_medical_safety_accepts_valid_plan():
@@ -367,42 +380,36 @@ def test_budget_detects_currency_mismatch():
     )
 
 
-def test_budget_reports_over_budget():
+def _budget_check(total):
     requirements = make_requirements(
-        budget=MoneyRange(
-            min=10000,
-            max=20000,
-            currency="MYR",
-        )
+        budget=MoneyRange(min=10000, max=20000, currency="MYR")
+    )
+    financial = FinancialSummary(estimated_total=Money(amount=total, currency="MYR"))
+    return BudgetPolicy().evaluate(
+        PolicyContext({"requirements": requirements, "financial_summary": financial})
     )
 
-    financial = FinancialSummary(
-        estimated_total=Money(
-            amount=25000,
-            currency="MYR",
-        )
-    )
 
-    result = BudgetPolicy().evaluate(
-        PolicyContext(
-            {
-                "requirements": requirements,
-                "financial_summary": financial,
-            }
-        )
-    )
+def test_budget_slightly_over_warns_and_continues():
+    result = _budget_check(23000)  # 15% over
 
     assert result.passed is True
+    violation = result.violations[0]
+    assert violation.rule == "budget_limit"
+    assert violation.severity == PolicySeverity.WARNING
+    assert violation.human_review_required is False
 
-    assert (
-        result.violations[0].rule
-        == "budget_limit"
-    )
 
-    assert (
-        result.violations[0].severity
-        == PolicySeverity.WARNING
-    )
+def test_budget_far_over_asks_for_review_not_halt():
+    result = _budget_check(25000)  # 25% over
+
+    violation = result.violations[0]
+    assert violation.rule == "budget_limit"
+    assert violation.severity == PolicySeverity.ERROR
+    assert violation.human_review_required is True
+
+    decision = build_policy_decision({"budget_policy": result})
+    assert decision.action == PolicyAction.HUMAN_REVIEW
 
 
 def test_budget_passes_within_budget():
@@ -724,6 +731,10 @@ def test_default_policies_are_complete():
         "accessibility_policy",
         "freshness_policy",
         "compliance_policy",
+        "visa_policy",
+        "recovery_policy",
+        "data_integrity_policy",
+        "provenance_policy",
     }
 
     actual = {
