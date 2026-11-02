@@ -43,7 +43,7 @@ def _extract_accessibility(user_profile: Any) -> List[str]:
     return []
 
 def _get_profile_dict(user_profile: Any) -> dict:
-    """Helper: Extracts dictionary safely from UserProfile object."""
+    """UserProfile (model or dict) as a plain dict."""
     if hasattr(user_profile, "model_dump"):
         return user_profile.model_dump()
     elif user_profile:
@@ -51,7 +51,7 @@ def _get_profile_dict(user_profile: Any) -> dict:
     return {}
 
 def _build_logistics_prompt(state: AgentState, accessibility_str: str) -> dict:
-    """Helper: Constructs inputs for the logistics agent."""
+    """Prompt input for the logistics agent."""
     safe_flight = _safe_dump(state.get("final_selected_flight"))
     safe_hotel = _safe_dump(state.get("final_selected_accommodation"))
     hospital_name = _extract_hospital_name(state.get("final_selected_medical_plan"))
@@ -82,7 +82,7 @@ def _build_logistics_prompt(state: AgentState, accessibility_str: str) -> dict:
     return {"messages": [HumanMessage(content=prompt_content)]}
 
 def create_logistics_subgraph(config: AppConfig):
-    """[Factory] Creates the Logistics Subgraph."""
+    """Logistics department: local transport, SIM, dietary and leisure suggestions."""
     logistics_agent = create_logistics_agent(config)
 
     async def node_logistics_plan(state: AgentState):

@@ -209,9 +209,9 @@ def make_finalize_node(budget_tool: BaseTool, early: bool = False):
     return node_finalize_proposal
 
 def make_output_guard_node():
-    """Factory: Create output guard node (DLP + JSON Strict Validation)"""
+    """Last check before the proposal leaves the graph: it must serialise
+    cleanly, and passport-like numbers are masked."""
     def node_output_guard(state: AgentState) -> Dict[str, Any]:
-        """Node Logic: Sanitize and validate the final proposal output."""
         proposal = state.get("final_proposal")
         
         if not proposal:
@@ -221,7 +221,7 @@ def make_output_guard_node():
             safe_json_str = proposal.model_dump_json()
             safe_dict = json.loads(safe_json_str)
         except Exception as e:
-            logging.exception(f"❌ Output Guard JSON Validation Failed: {e}")
+            logging.exception("Output guard could not serialise the proposal")
             return update_workflow(state, error="Final proposal could not be serialised.")
 
         passport_pattern = re.compile(r'\b[A-Z]{1,2}\d{6,8}\b')
@@ -280,13 +280,10 @@ def create_main_graph(config: AppConfig, checkpointer=None, enable_interrupts: b
     Any stage can short-circuit to close_early instead. Both end nodes always
     produce a FinalProposal (refused, failed and draft ones included).
     """
-    # Infrastructure Initialization
     budget_tool = create_calculate_budget_tool(config)
 
-    # Graph Declaration
     workflow = StateGraph(AgentState, config_schema=GraphConfig)
 
-    # Node Registration
     workflow.add_node("input_guard", make_input_guard_node(config))
     workflow.add_node("medical_dept", create_medical_subgraph(config))
     workflow.add_node("travel_dept", create_travel_subgraph(config))
@@ -295,7 +292,6 @@ def create_main_graph(config: AppConfig, checkpointer=None, enable_interrupts: b
     workflow.add_node("close_early", make_finalize_node(budget_tool, early=True))
     workflow.add_node("output_guard", make_output_guard_node())
 
-    # Connection and Routing Logic
     workflow.add_edge(START, "input_guard")
     
     workflow.add_conditional_edges(
@@ -330,9 +326,9 @@ def create_main_graph(config: AppConfig, checkpointer=None, enable_interrupts: b
     if enable_interrupts:
         if checkpointer is not None:
             interrupt_nodes = ["travel_dept", "logistics_dept", "finalize"]
-            logging.info(f"🛑 HITL Interrupts Enabled before: {interrupt_nodes}")
+            logging.info("Approval pauses before: %s", interrupt_nodes)
         else:
-            logging.warning("⚠️ enable_interrupts is True, but no checkpointer provided. Interrupts disabled.")
+            logging.warning("enable_interrupts needs a checkpointer; running without approval pauses")
 
     if checkpointer is not None:
         app = workflow.compile(

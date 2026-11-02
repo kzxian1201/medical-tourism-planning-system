@@ -16,7 +16,7 @@ from ai_service.src.agentic.models.common import WorkflowStatus
 from ai_service.src.agentic.models.workflow import WorkflowStage
 
 def _safe_serialize(obj: Any) -> str:
-    """Helper: Safely serialize Pydantic object or Dict to JSON string."""
+    """JSON for a model, dict or None."""
     if obj is None:
         return "None"
     if hasattr(obj, "model_dump_json"):
@@ -26,13 +26,13 @@ def _safe_serialize(obj: Any) -> str:
     return str(obj)
 
 def _safe_dump(obj: Any) -> Union[dict, Any]:
-    """Helper: Safely dump Pydantic object to dict."""
+    """Plain dict from a model or dict."""
     if hasattr(obj, "model_dump"):
         return obj.model_dump()
     return obj
 
 def _build_travel_prompt(state: AgentState) -> dict:
-    """Helper: Constructs inputs for the travel agent."""
+    """Prompt input for the travel agent."""
     medical_plan = state.get("final_selected_medical_plan")
     user_profile = state.get("user_profile")
     user_input = state.get("user_input", "")
@@ -40,7 +40,7 @@ def _build_travel_prompt(state: AgentState) -> dict:
     
     chat_history = "\n".join([str(m.content) for m in messages[-4:] if hasattr(m, "content")])
     
-    logging.warning("🎯 [DEBUG] SENDING RAW CHAT HISTORY TO LLM FOR DATE EXTRACTION")
+    logging.debug("Passing recent chat history to the travel agent for date extraction")
 
     prompt_content = f"""
     ====================================================
@@ -88,7 +88,7 @@ def _extract_travel_success_data(response: Any) -> Optional[dict]:
     }
 
 def _prepare_verification_data(state: AgentState) -> tuple[dict, dict] | None:
-    """Helper: Prepares data for verification. Returns None if missing critical data."""
+    """(plan snapshot, profile) for the verifier, or None if there's nothing to check."""
     flight = state.get("final_selected_flight")
     hotel = state.get("final_selected_accommodation")
     
@@ -103,7 +103,7 @@ def _prepare_verification_data(state: AgentState) -> tuple[dict, dict] | None:
     return plan_snapshot, profile_dict
 
 async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
-    """Core logic for travel planning execution."""
+    """Search flights and hotels, unless we already know we can't."""
     user_profile = state.get("user_profile")
     if hasattr(user_profile, "model_dump"):
         p_dict = user_profile.model_dump()
@@ -156,7 +156,7 @@ async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
     return result_payload
 
 async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> Command[Literal["__end__"]]:
-    """Core logic for travel verification execution."""
+    """Have the verifier check the selected flight and hotel against the profile."""
     data = _prepare_verification_data(state)
     if not data:
         logging.warning("Skipping verification: Missing flight and hotel.")
@@ -193,13 +193,10 @@ async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> 
         return Command(goto=END)
 
 def create_travel_subgraph(config: AppConfig):
-    """
-    [Factory] Creates the Travel Arrangement Subgraph.
-    """
+    """Travel department: plan flights and hotel, then verify them."""
     travel_agent = create_travel_agent(config)
     verifier = VerificationAgent(config)
 
-    # Clean wrapper nodes using standard delegation
     async def node_travel_plan(state: AgentState):
         return await _run_travel_plan(state, travel_agent)
 
