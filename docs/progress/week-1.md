@@ -8,12 +8,14 @@ Branch `overhaul/2026-11`, starting from `5a98492`.
 |---|---|---|
 | Backend starts | Met | `ai_service.main` imports; `/health`, `/chat/stream` registered; graph compiles without provider keys |
 | C1–C7, C8b, C9, C10, C12 not reproduced | Met | [`reproduce-2026-11-02.txt`](reproduce-2026-11-02.txt) |
-| CI green | Pending first push | `.github/workflows/ci.yml`; the same commands pass locally from a clean venv (254 tests) |
+| CI green | Met | CI #1 on `26ad3a5` (backend + frontend jobs) |
 | Changing the budget trips the breaker | Met | `test_graph_flow.py`: 2,000 vs 2,700 budget on a 3,000 plan → review stop vs warn-and-continue |
 | Changing the party size changes the cost | Partly met | Party size now reaches the travel agent as `adults=N` (C10 fixed, prompt test). Flight prices from the provider already cover all passengers, so the budget tool must not multiply again. Enforcing `adults` in code, rather than via the prompt, moves to W2-8/W2-9 with the flight provider rewrite. |
 | Every run produces a run report | Met | `callbacks.py` → `log/runs/<date>/<time>-<thread>.json` (dev default) |
 
 Still confirmed, as planned: **C3** is LangGraph's own behaviour (undeclared keys are dropped); GoCare is now guarded by a test that every node writes only declared keys. **C8** (backend auth) is week 4, **C11** (verifier fails open) is W2-5.
+
+Test environments: developer machine `.venv` (Python 3.11.9) and a clean sandbox venv (3.11.15) both give 254 passed; CI uses the latest 3.11.x from `actions/setup-python`. Patch versions of 3.11 are not pinned.
 
 ## What changed
 
