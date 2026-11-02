@@ -17,7 +17,7 @@ from ai_service.src.agentic.models.proposal import (
     LogisticsSection,
     MedicalPlanSection,
 )
-from ai_service.src.agentic.models.travel import AccommodationOption, FlightOptionSummary
+from ai_service.src.agentic.models.travel import AccommodationOption, FlightOptionSummary, WeatherData
 from ai_service.src.agentic.models.workflow import WorkflowStage
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.tools.calculate_budget_tool import create_calculate_budget_tool
@@ -28,36 +28,45 @@ from ai_service.src.agentic.graph.subgraphs.logistics_subgraph import create_log
 RouteResult = Literal["medical_dept", "travel_dept", "logistics_dept", "close_early"]
 
 def _check_if_flight_mocked(travel_options: Any) -> bool:
-    """Helper: Check if flight data is mocked"""
-    if not travel_options:
-        return False
-    
-    t_dict = travel_options.model_dump() if hasattr(travel_options, "model_dump") else travel_options
-    flight_data = t_dict.get("flight_suggestions", [])
-    
-    if flight_data and len(flight_data) > 0:
-        first_flight = flight_data[0]
-        prov = first_flight.get("provenance", {})
-        return prov.get("is_mock_data", False)
-    return False
+    flights = _options(travel_options, "flight_suggestions", FlightOptionSummary)
+    return bool(flights and flights[0].provenance and flights[0].provenance.is_mock_data)
+
+
+HOT_DAY_CELSIUS = 32
+
 
 def _build_dynamic_disclaimer(is_flight_mocked: bool, weather_data: Any) -> str:
-    """Helper: Generate dynamic disclaimers based on context."""
     disclaimer = "This is an AI-generated itinerary. Please consult medical professionals before proceeding."
     if is_flight_mocked:
-        disclaimer += " WARNING: Flight schedules are currently based on system estimates and require verification."
-        
-    if weather_data and isinstance(weather_data, dict):
-        condition = str(weather_data).lower()
-        if "rain" in condition or "storm" in condition:
-            disclaimer += " [SAFETY ALERT]: Rainy weather detected in destination. To prevent post-op falls, we have prioritized door-to-door GrabAssist transport and indoor recovery activities."
-        elif "32" in condition or "33" in condition or "hot" in condition:
-            disclaimer += " [HEALTH ALERT]: High temperatures forecasted. Ensure wound areas are kept dry and cool to prevent infection; outdoor activities recommended only for early morning."
-            
+        disclaimer += " Flight details are estimates and must be checked before booking."
+
+    weather = _as_model(WeatherData, weather_data)
+    if weather is None:
+        return disclaimer
+
+    condition = weather.condition.lower()
+    # "26-34°C": the dash is a range, not a minus sign.
+    temps = [float(t) for t in re.findall(r"\d+(?:\.\d+)?", weather.temperature_range)]
+    if "rain" in condition or "storm" in condition:
+        disclaimer += (
+            " Rain is forecast at the destination. Wet pavements raise the risk of falls after"
+            " surgery, so door-to-door transport is worth arranging."
+        )
+    elif temps and max(temps) >= HOT_DAY_CELSIUS:
+        disclaimer += (
+            " High temperatures are forecast. Keep wound areas cool and dry, and keep any"
+            " outdoor activity to the early morning."
+        )
     return disclaimer
 
 def _log_data_gaps(proposal: FinalProposal):
-    gaps = [k for k, v in proposal.itinerary_details.items() if v is None]
+    selected = {
+        "medical": proposal.medical_plan.selected_plan,
+        "flight": proposal.flights.selected_flight,
+        "accommodation": proposal.accommodation.selected_accommodation,
+        "logistics": proposal.logistics.plan,
+    }
+    gaps = [name for name, value in selected.items() if value is None]
     if gaps:
         logging.info("Final proposal has empty sections: %s", gaps)
 
