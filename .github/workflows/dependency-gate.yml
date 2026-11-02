@@ -1,0 +1,44 @@
+name: Dependency update gate
+
+# Patch updates whose release notes don't mention breaking changes are
+# queued for auto-merge (they still have to pass CI first). Anything else
+# is labelled for a person to read before merging.
+
+on: pull_request_target
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  triage:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v2
+      - name: Look for risky wording in the release notes
+        id: notes
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          if printf '%s' "$BODY" | grep -Eiq 'breaking|deprecat|removed|no longer|migration'; then
+            echo "risky=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "risky=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Queue safe patch updates
+        if: steps.meta.outputs.update-type == 'version-update:semver-patch' && steps.notes.outputs.risky == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr edit "$PR" --add-label "deps: auto-merge" || true
+          gh pr merge "$PR" --auto --squash
+      - name: Flag everything else for review
+        if: steps.meta.outputs.update-type != 'version-update:semver-patch' || steps.notes.outputs.risky == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: |
+          gh pr edit "$PR" --add-label "deps: needs review" || true

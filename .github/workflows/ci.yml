@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "overhaul/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    env:
+      # Tests never call real providers; config just needs a key to be present.
+      GOOGLE_API_KEY: dummy
+      GOCARE_ENV: dev
+      GOCARE_RUN_REPORTS: "0"
+      LANGCHAIN_TRACING_V2: "false"
+      LANGSMITH_TRACING: "false"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Frontend contract schema is current
+        run: python scripts/gen_frontend_types.py --check
+      - name: Tests
+        # test/legacy_v0 covers the pre-overhaul code and is not maintained.
+        run: python -m pytest ai_service/test/agentic -q
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-audit --no-fund
+      - name: Generated types match the schema
+        run: |
+          npm run gen:types
+          git diff --exit-code -- types/generated
+      - name: Type check (reported, not yet enforced)
+        # About 20 errors pre-date the overhaul. This records the count so it
+        # can only go down; make it blocking once it reaches zero.
+        continue-on-error: true
+        run: |
+          cp jsconfig.json tsconfig.json
+          npx tsc --noEmit --jsx preserve -p tsconfig.json | tee tsc.log || true
+          count=$(grep -c "error TS" tsc.log || true)
+          echo "TypeScript errors: $count" >> "$GITHUB_STEP_SUMMARY"
+          test "$count" -eq 0

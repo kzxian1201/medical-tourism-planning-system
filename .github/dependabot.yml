@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    # Overhaul work lives on this branch for now; switch back to main after it merges.
+    target-branch: overhaul/2026-11
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      # These move together and break together, so update them as one PR.
+      langchain:
+        patterns: ["langchain*", "langgraph*", "langsmith"]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: npm
+    directory: /frontend
+    target-branch: overhaul/2026-11
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: overhaul/2026-11
+    schedule:
+      interval: monthly
