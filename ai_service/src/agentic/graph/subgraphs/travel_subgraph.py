@@ -2,7 +2,7 @@
 import logging
 import json
 import re
-from typing import Any, Union, Literal
+from typing import Any, Literal, Optional, Union
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Command
 from langchain_core.messages import HumanMessage
@@ -11,6 +11,9 @@ from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.agents.travel_arrangement_agent import create_travel_agent
 from ai_service.src.agentic.agents.verification_agent import VerificationAgent
 from ai_service.src.agentic.graph.subgraphs.tool_outputs import collect_knowledge_events, collect_profile_patch
+from ai_service.src.agentic.graph.workflow_state import update_workflow
+from ai_service.src.agentic.models.common import WorkflowStatus
+from ai_service.src.agentic.models.workflow import WorkflowStage
 
 def _safe_serialize(obj: Any) -> str:
     """Helper: Safely serialize Pydantic object or Dict to JSON string."""
@@ -64,11 +67,11 @@ def _build_travel_prompt(state: AgentState) -> dict:
     """
     return {"messages": [HumanMessage(content=prompt_content)]}
 
-def _extract_travel_success_data(response: Any) -> dict:
-    """Helper: Parses successful travel agent response."""
+def _extract_travel_success_data(response: Any) -> Optional[dict]:
+    """State update from a travel agent response, or None if it returned nothing usable."""
     travel_output = response.get("structured_response")
     if not travel_output:
-        return {"error_message": "Travel Agent returned empty response"}
+        return None
     
     flight = None
     hotel = None
@@ -77,17 +80,11 @@ def _extract_travel_success_data(response: Any) -> dict:
     if hasattr(travel_output, "accommodation_suggestions") and travel_output.accommodation_suggestions:
         hotel = travel_output.accommodation_suggestions[0]
 
-    weather_info = getattr(travel_output, "weather_info", None)
-
-    new_queue = []
-
     return {
         "travel_options": travel_output,
         "final_selected_flight": flight,
         "final_selected_accommodation": hotel,
-        "weather_info": weather_info,
-        "data_update_queue": new_queue,
-        "current_stage": "travel_completed"
+        "weather_info": getattr(travel_output, "weather_info", None),
     }
 
 def _prepare_verification_data(state: AgentState) -> tuple[dict, dict] | None:
@@ -107,8 +104,6 @@ def _prepare_verification_data(state: AgentState) -> tuple[dict, dict] | None:
 
 async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
     """Core logic for travel planning execution."""
-    logging.info("✈️ Planning Travel...")
-
     user_profile = state.get("user_profile")
     if hasattr(user_profile, "model_dump"):
         p_dict = user_profile.model_dump()
@@ -124,14 +119,15 @@ async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
     origin_city = trip.get("origin_city")
     immediate_context = prefs.get("immediate_context", "")
 
-    # If critical travel info is missing, bypass LLM and ask user directly
+    # Without an origin and a date there is nothing to search; ask the user
+    # instead of paying for an LLM call that can only guess.
     if (not dep_date or not origin_city) and not immediate_context:
-        logging.warning("🛑 [TOKEN SAVER] Missing Origin or Date. Bypassing LLM to ask user directly.")
+        logging.info("Travel skipped: origin or departure date missing.")
         return {
             "travel_options": None,
             "final_selected_flight": None,
             "final_selected_accommodation": None,
-            "current_stage": "travel_missing_info"
+            **update_workflow(state, stage=WorkflowStage.TRAVEL_PLANNING, status=WorkflowStatus.NEEDS_INPUT),
         }
 
     agent_input = _build_travel_prompt(state)
@@ -139,10 +135,13 @@ async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
     try:
         response = await travel_agent.ainvoke(agent_input)
     except Exception as e:
-        logging.exception(f"Travel Agent Failed: {e}")
-        return {"error_message": str(e), "current_stage": "travel_failed"}
+        logging.exception("Travel agent failed")
+        return update_workflow(state, stage=WorkflowStage.TRAVEL_PLANNING, error=f"Travel planning failed: {e}", recoverable=True)
 
     result_payload = _extract_travel_success_data(response)
+    if result_payload is None:
+        return update_workflow(state, stage=WorkflowStage.TRAVEL_PLANNING, error="The travel planner returned no options.", recoverable=True)
+    result_payload.update(update_workflow(state, stage=WorkflowStage.TRAVEL_PLANNING, status=WorkflowStatus.ACTIVE))
     messages = response.get("messages", [])
 
     patch = collect_profile_patch(messages)
@@ -158,8 +157,6 @@ async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
 
 async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> Command[Literal["__end__"]]:
     """Core logic for travel verification execution."""
-    logging.info("🔍 Verifying Travel Plan...")
-    
     data = _prepare_verification_data(state)
     if not data:
         logging.warning("Skipping verification: Missing flight and hotel.")
@@ -175,17 +172,24 @@ async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> 
         )
         
         if result.is_valid:
-            logging.info("✅ Travel Plan Approved")
+            logging.info("Travel plan passed verification")
             return Command(goto=END)
-        
-        logging.warning(f"❌ Travel Verification Failed: {result.feedback}")
+
+        logging.warning("Travel verification failed: %s", result.feedback)
         return Command(
-            update={"error_message": f"Travel plan invalid: {result.feedback}"},
-            goto=END
+            update=update_workflow(
+                state,
+                stage=WorkflowStage.TRAVEL_VERIFICATION,
+                error=f"Travel plan failed verification: {result.feedback}",
+                recoverable=True,
+            ),
+            goto=END,
         )
             
-    except Exception as e:
-        logging.exception(f"Verification Logic Error: {e}")
+    except Exception:
+        # TODO(W2-5): this still lets the plan through when the verifier itself
+        # breaks. Replace with an INCOMPLETE result once policy gates are wired in.
+        logging.exception("Travel verification errored")
         return Command(goto=END)
 
 def create_travel_subgraph(config: AppConfig):

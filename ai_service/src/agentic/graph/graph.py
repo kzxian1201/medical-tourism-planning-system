@@ -2,27 +2,30 @@
 import logging
 import re
 import json
-from typing import Literal, Dict, Any
+from typing import Any, Dict, List, Literal
 from langgraph.graph import StateGraph, START, END
 from langchain_core.tools import BaseTool
-from ai_service.src.agentic.graph.state import AgentState, GraphConfig, FinalProposal
+from ai_service.src.agentic.graph.state import AgentState, GraphConfig
+from ai_service.src.agentic.graph.workflow_state import is_stopped, last_error, status_of, update_workflow
+from ai_service.src.agentic.models.common import ProposalStatus, WorkflowStatus
+from ai_service.src.agentic.models.logistics import TravelLogisticsOutput
+from ai_service.src.agentic.models.medical import MedicalPlanOption
+from ai_service.src.agentic.models.proposal import (
+    AccommodationSection,
+    FinalProposal,
+    FlightSection,
+    LogisticsSection,
+    MedicalPlanSection,
+)
+from ai_service.src.agentic.models.travel import AccommodationOption, FlightOptionSummary
+from ai_service.src.agentic.models.workflow import WorkflowStage
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.tools.calculate_budget_tool import create_calculate_budget_tool
 from ai_service.src.agentic.graph.subgraphs.medical_subgraph import create_medical_subgraph
 from ai_service.src.agentic.graph.subgraphs.travel_subgraph import create_travel_subgraph
 from ai_service.src.agentic.graph.subgraphs.logistics_subgraph import create_logistics_subgraph
 
-RouteResult = Literal["medical_dept", "travel_dept", "logistics_dept", "finalize", "__end__"]
-
-def _parse_budget_data(budget_json: Any) -> tuple[Dict, float]:
-    """Helper: Parse budget data and extract total cost"""
-    try:
-        budget_data = json.loads(budget_json) if isinstance(budget_json, str) else budget_json
-        total_budget = float(budget_data.get("total_estimated_budget_usd", 0.0))
-        return budget_data, total_budget
-    except Exception as e:
-        logging.warning(f"Failed to parse budget for total cost: {e}")
-        return budget_json, 0.0
+RouteResult = Literal["medical_dept", "travel_dept", "logistics_dept", "close_early"]
 
 def _check_if_flight_mocked(travel_options: Any) -> bool:
     """Helper: Check if flight data is mocked"""
@@ -59,93 +62,147 @@ def _log_data_gaps(proposal: FinalProposal):
         logging.info("Final proposal has empty sections: %s", gaps)
 
 def make_input_guard_node(config: AppConfig):
-    """Factory: Create input guard node"""
+    """Reject requests that match the banned-keyword list before any planning runs."""
     def node_input_guard(state: AgentState) -> Dict[str, Any]:
-        if not state.get("messages"):
-            return {"status": "active"}
-            
-        last_msg = state["messages"][-1]
-        content = str(last_msg.content).lower() if hasattr(last_msg, "content") else ""
-        
+        messages = state.get("messages") or []
+        content = str(getattr(messages[-1], "content", "")).lower() if messages else ""
+
         if any(kw in content for kw in config.domain.banned_keywords):
-            logging.warning(f"⛔ Blocked input: {content[:50]}...")
-            return {
-                "status": "blocked",
-                "error_message": "Policy Violation: Request contains prohibited keywords."
-            }
-        return {"status": "active"}
+            logging.warning("Blocked input: %s...", content[:50])
+            return update_workflow(
+                state,
+                status=WorkflowStatus.BLOCKED,
+                stage=WorkflowStage.INTAKE,
+                error="This request falls outside what GoCare can help with.",
+            )
+
+        # A new message on an existing thread starts a fresh attempt.
+        return update_workflow(state, status=WorkflowStatus.ACTIVE, stage=WorkflowStage.INTAKE)
     return node_input_guard
 
-def make_finalize_node(budget_tool: BaseTool):
-    """Factory: Create finalize proposal node"""
+
+def _as_model(model_cls, value):
+    """Accept either the model or its dict form (main.py stores raw dicts on resume)."""
+    if value is None or isinstance(value, model_cls):
+        return value
+    try:
+        return model_cls.model_validate(value)
+    except Exception:
+        logging.warning("Could not read %s from state; leaving it out of the proposal.", model_cls.__name__)
+        return None
+
+
+def _options(travel_options: Any, field: str, model_cls) -> list:
+    if travel_options is None:
+        return []
+    raw = getattr(travel_options, field, None)
+    if raw is None and isinstance(travel_options, dict):
+        raw = travel_options.get(field)
+    return [m for m in (_as_model(model_cls, item) for item in raw or []) if m is not None]
+
+
+def _failed_proposal(state: AgentState) -> FinalProposal:
+    status = status_of(state)
+    reason = last_error(state) or "The plan could not be completed."
+    return FinalProposal(
+        document_title="GoCare Itinerary",
+        status=ProposalStatus.BLOCKED if status == WorkflowStatus.BLOCKED else ProposalStatus.FAILED,
+        disclaimer=reason,
+        next_steps=(
+            ["Rephrase the request or contact a licensed medical provider directly."]
+            if status == WorkflowStatus.BLOCKED
+            else ["Check the missing details and try again."]
+        ),
+    )
+
+
+def _early_next_steps(state: AgentState) -> List[str]:
+    if status_of(state) == WorkflowStatus.NEEDS_INPUT:
+        return ["Tell us your departure city and preferred travel dates."]
+    return ["Try different travel dates or a nearby departure airport."]
+
+
+def make_finalize_node(budget_tool: BaseTool, early: bool = False):
+    """Assemble the FinalProposal from whatever the departments produced.
+
+    The same logic is mounted twice. `finalize` runs after logistics and sits
+    behind the approval interrupt. `close_early` handles every route that
+    stops short (refused input, failed or over-budget medical plan, no travel
+    options); it is not interrupted, because there is nothing to approve.
+    """
     async def node_finalize_proposal(state: AgentState) -> Dict[str, Any]:
+        done = update_workflow(state, stage=WorkflowStage.FINALIZE)["workflow"]
+
+        if is_stopped(state):
+            return {"final_proposal": _failed_proposal(state), "workflow": done}
+
         try:
-            if state.get("status") in ["error", "blocked"] or state.get("error_message"):
-                error_msg = state.get("error_message", "Unknown system error occurred.")
-                proposal = FinalProposal(
-                    document_title="GoCare Itinerary - ERROR",
-                    status="Plan_Failed",
-                    total_estimated_budget_usd=0.0,
-                    currency="USD",
-                    itinerary_details={
-                        "medical": None,
-                        "travel": None,
-                        "logistics": None,
-                        "budget_summary": None
-                    },
-                    disclaimer="This plan could not be generated due to a critical missing requirement.",
-                    next_steps=["Please provide alternative dates or consult an agent."],
-                )
-                proposal.disclaimer = f"SYSTEM ERROR / VALIDATION FAILED: {error_msg}"
-                return {"final_proposal": proposal, "status": "completed"}
-            
-            # Budget Calculation
-            budget_json = await budget_tool.ainvoke({"session_state": state})
-            budget_data, total_budget = _parse_budget_data(budget_json)
+            budget = await budget_tool.ainvoke({"session_state": dict(state)})
+            financial = budget.financial_summary
 
-            # Determine Business Status & Next Steps
-            current_status = state.get("status")
-            is_insufficient = (current_status == "budget_insufficient")
-            final_status = "Budget_Insufficient" if is_insufficient else "Plan_Finalized"
-            next_steps = ["Revise Budget", "Consult Alternative Treatments"] if is_insufficient else ["Verify Visa Requirements", "Confirm Medical Appointment", "Book Flights"]
+            needs_review = status_of(state) == WorkflowStatus.NEEDS_REVIEW
+            if needs_review:
+                status = ProposalStatus.NEEDS_REVIEW
+                next_steps = ["Review the budget", "Consider alternative treatments or hospitals"]
+            elif early:
+                status = ProposalStatus.DRAFT
+                next_steps = _early_next_steps(state)
+            else:
+                status = ProposalStatus.PLAN_FINALIZED
+                next_steps = ["Confirm the treatment plan and date with the hospital",
+                              "Check visa requirements", "Book flights and accommodation"]
 
-            # Dynamic Disclaimer Generation
-            is_flight_mocked = _check_if_flight_mocked(state.get("travel_options"))
-            disclaimer = _build_dynamic_disclaimer(is_flight_mocked, state.get("weather_info"))
+            medical_options = [
+                m for m in (_as_model(MedicalPlanOption, o) for o in state.get("medical_plan_options") or [])
+                if m is not None
+            ]
+            travel = state.get("travel_options")
 
-            # Build Final Proposal Object
             proposal = FinalProposal(
                 document_title="GoCare Itinerary",
-                status=final_status,
-                total_estimated_budget_usd=total_budget,
-                currency="USD",
-                itinerary_details={
-                    "medical": state.get("final_selected_medical_plan"),
-                    "travel": state.get("travel_options"),
-                    "logistics": state.get("logistics_plan"),
-                    "budget_summary": budget_data
-                },
-                disclaimer=disclaimer,
-                next_steps=next_steps
+                status=status,
+                medical_plan=MedicalPlanSection(
+                    selected_plan=_as_model(MedicalPlanOption, state.get("final_selected_medical_plan")),
+                    alternatives=medical_options,
+                ),
+                flights=FlightSection(
+                    selected_flight=_as_model(FlightOptionSummary, state.get("final_selected_flight")),
+                    alternatives=_options(travel, "flight_suggestions", FlightOptionSummary),
+                ),
+                accommodation=AccommodationSection(
+                    selected_accommodation=_as_model(AccommodationOption, state.get("final_selected_accommodation")),
+                    alternatives=_options(travel, "accommodation_suggestions", AccommodationOption),
+                ),
+                logistics=LogisticsSection(plan=_as_model(TravelLogisticsOutput, state.get("logistics_plan"))),
+                financial_summary=financial,
+                total_estimated_budget=financial.estimated_total,
+                disclaimer=_build_dynamic_disclaimer(
+                    _check_if_flight_mocked(travel), state.get("weather_info")
+                ),
+                next_steps=next_steps,
+                human_approval_required=needs_review,
             )
 
             # Plan quality is judged offline (see evaluators/plan_evaluator.py),
             # not on every request.
             _log_data_gaps(proposal)
-            
-            return {"final_proposal": proposal, "status": "completed"}
+
+            if status == ProposalStatus.PLAN_FINALIZED:
+                done.status = WorkflowStatus.COMPLETED
+                done.current_stage = WorkflowStage.COMPLETED
+            return {"final_proposal": proposal, "financial_summary": financial, "workflow": done}
 
         except Exception as e:
-            logging.exception(f"Finalize Failed: {e}", exc_info=True)
-            return {"error_message": str(e), "status": "error"}
-            
+            logging.exception("Finalize failed")
+            failed = update_workflow({"workflow": done}, error=f"Could not assemble the final plan: {e}")
+            return {"final_proposal": _failed_proposal(failed), **failed}
+
     return node_finalize_proposal
 
 def make_output_guard_node():
     """Factory: Create output guard node (DLP + JSON Strict Validation)"""
     def node_output_guard(state: AgentState) -> Dict[str, Any]:
         """Node Logic: Sanitize and validate the final proposal output."""
-        logging.info("🛡️ Running Output Guard (DLP & JSON Check)...")
         proposal = state.get("final_proposal")
         
         if not proposal:
@@ -156,7 +213,7 @@ def make_output_guard_node():
             safe_dict = json.loads(safe_json_str)
         except Exception as e:
             logging.exception(f"❌ Output Guard JSON Validation Failed: {e}")
-            return {"error_message": "Final proposal format corrupted.", "status": "error"}
+            return update_workflow(state, error="Final proposal could not be serialised.")
 
         passport_pattern = re.compile(r'\b[A-Z]{1,2}\d{6,8}\b')
         
@@ -177,50 +234,42 @@ def make_output_guard_node():
     return node_output_guard
 
 def route_after_input_guard(state: AgentState) -> RouteResult:
-    """Determine next route based on input guard status."""
-    if state.get("status") == "blocked":
-        return "finalize"
-    return "medical_dept"
+    return "close_early" if status_of(state) == WorkflowStatus.BLOCKED else "medical_dept"
+
 
 def route_after_medical(state: AgentState) -> RouteResult:
-    """Check if medical planning was successful"""
-    if state.get("status") in ["error", "blocked"] or state.get("error_message"):
-        logging.error(f"⛔ Route: Medical Error -> Routing to Finalize. Error: {state.get('error_message')}")
-        return "finalize"
-            
+    if is_stopped(state):
+        logging.error("Medical stage stopped: %s", last_error(state))
+        return "close_early"
     if not state.get("medical_plan_options"):
-        logging.error("⛔ Route: No medical plan -> Routing to Finalize.")
-        return "finalize"
-    
-    if state.get("status") == "budget_insufficient":
-        logging.warning("🛑 Route: Budget Insufficient -> Skipping Travel & Logistics, routing to Finalize.")
-        return "finalize"
-            
+        logging.error("No medical options produced; skipping travel and logistics.")
+        return "close_early"
+    if status_of(state) == WorkflowStatus.NEEDS_REVIEW:
+        # Over budget: don't spend API calls on flights the user may not take.
+        logging.warning("Budget needs review; skipping travel and logistics.")
+        return "close_early"
     return "travel_dept"
 
+
 def route_after_travel(state: AgentState) -> RouteResult:
-    """Check travel planning status"""
-    if state.get("status") in ["error", "blocked"] or state.get("error_message"):
-        logging.error(f"⛔ Route: Travel Error -> Routing to Finalize. Error: {state.get('error_message')}")
-        return "finalize"
-            
-    t_opts = state.get("travel_options")
-    if not t_opts:
-        return "finalize"
-    t_dict = t_opts.model_dump() if hasattr(t_opts, "model_dump") else t_opts
-    flights = t_dict.get("flight_suggestions", [])
-    hotels = t_dict.get("accommodation_suggestions", [])
-        
-    if not flights or not hotels:
-        logging.warning("⚠️ Route: No travel options found -> Routing to Finalize.")
-        return "finalize"
-            
+    if is_stopped(state):
+        logging.error("Travel stage stopped: %s", last_error(state))
+        return "close_early"
+    travel = state.get("travel_options")
+    if not _options(travel, "flight_suggestions", FlightOptionSummary) or not _options(
+        travel, "accommodation_suggestions", AccommodationOption
+    ):
+        logging.warning("No flight or accommodation options; skipping logistics.")
+        return "close_early"
     return "logistics_dept"
-    
+
+
 def create_main_graph(config: AppConfig, checkpointer=None, enable_interrupts: bool = False):
-    """
-    [Master Graph Factory]
-    CEO-level orchestrator: Assemble departmental subgraphs and compliance layers.
+    """Build the main planning graph.
+
+    input_guard -> medical -> travel -> logistics -> finalize -> output_guard.
+    Any stage can short-circuit to close_early instead. Both end nodes always
+    produce a FinalProposal (refused, failed and draft ones included).
     """
     # Infrastructure Initialization
     budget_tool = create_calculate_budget_tool(config)
@@ -234,6 +283,7 @@ def create_main_graph(config: AppConfig, checkpointer=None, enable_interrupts: b
     workflow.add_node("travel_dept", create_travel_subgraph(config))
     workflow.add_node("logistics_dept", create_logistics_subgraph(config))
     workflow.add_node("finalize", make_finalize_node(budget_tool))
+    workflow.add_node("close_early", make_finalize_node(budget_tool, early=True))
     workflow.add_node("output_guard", make_output_guard_node())
 
     # Connection and Routing Logic
@@ -242,15 +292,14 @@ def create_main_graph(config: AppConfig, checkpointer=None, enable_interrupts: b
     workflow.add_conditional_edges(
         "input_guard",
         route_after_input_guard,
-        {"medical_dept": "medical_dept", "__end__": END})
+        {"medical_dept": "medical_dept", "close_early": "close_early"})
     
     workflow.add_conditional_edges(
         "medical_dept",
         route_after_medical,
         {
             "travel_dept": "travel_dept",
-            "finalize": "finalize",
-            "__end__": END
+            "close_early": "close_early",
         }
     )
     
@@ -259,13 +308,13 @@ def create_main_graph(config: AppConfig, checkpointer=None, enable_interrupts: b
         route_after_travel,
         {
             "logistics_dept": "logistics_dept",
-            "finalize": "finalize",
-            "__end__": END
+            "close_early": "close_early",
         }
     )
     
     workflow.add_edge("logistics_dept", "finalize")
     workflow.add_edge("finalize", "output_guard")
+    workflow.add_edge("close_early", "output_guard")
     workflow.add_edge("output_guard", END)
 
     interrupt_nodes = []

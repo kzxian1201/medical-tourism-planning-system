@@ -14,13 +14,18 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 from ai_service.src.agentic.config import AppConfig
+from ai_service.src.agentic.graph.checkpointing import (
+    make_serializer,
+    memory_checkpointer,
+    require_persistent_store,
+)
 from ai_service.src.agentic.graph.graph import create_main_graph
+from ai_service.src.agentic.env import is_production
 from ai_service.src.agentic.logger import logging
 from ai_service.src.agentic.models import UserProfile
-from langgraph.checkpoint.memory import MemorySaver
 from langchain_core.messages import HumanMessage
 
-# Optional imports for Production
+# Postgres support is an optional install for local development.
 try:
     from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
     from psycopg_pool import AsyncConnectionPool
@@ -28,105 +33,93 @@ try:
 except ImportError:
     HAS_POSTGRES = False
 
+
 class GraphServer:
-    """
-    [Lifecycle Manager]
-    Manages the lifecycle of the Graph Engine and its Persistence Layer.
-    """
+    """Owns the compiled graph and its checkpoint store for the app's lifetime."""
+
     def __init__(self, config: AppConfig):
         self.config = config
         self.graph = None
         self._pool = None
         self._checkpointer = None
 
+    async def _postgres_checkpointer(self, uri: str):
+        self._pool = AsyncConnectionPool(
+            conninfo=uri,
+            min_size=1,
+            max_size=5,
+            kwargs={"autocommit": True, "prepare_threshold": 0},
+            open=False,
+        )
+        await self._pool.open()
+        saver = AsyncPostgresSaver(self._pool, serde=make_serializer())
+        await saver.setup()
+        return saver
+
     async def initialize(self):
-        """
-        Initialization: Setup DB Pool and Checkpointer.
-        """
-        if HAS_POSTGRES:
+        uri = self.config.storage.postgres_uri
+        # Raises in production if Postgres isn't configured; no-op in dev.
+        require_persistent_store(uri, HAS_POSTGRES)
+
+        if HAS_POSTGRES and uri:
             try:
-                DB_URI = self.config.storage.postgres_uri
-                
-                if not DB_URI:
-                    raise ValueError("POSTGRES_URI is not set in environment variables.")
+                self._checkpointer = await self._postgres_checkpointer(uri)
+                logging.info("Using Postgres checkpointer")
+            except Exception:
+                if is_production():
+                    raise
+                logging.exception("Postgres unavailable, falling back to in-memory checkpoints")
+                await self._close_pool()
+        if self._checkpointer is None:
+            self._checkpointer = memory_checkpointer()
+            logging.info("Using in-memory checkpointer (dev only, state is lost on restart)")
 
-                logging.info("🐘 Connecting to PostgreSQL for State Management...")
-                self._pool = AsyncConnectionPool(
-                    conninfo=DB_URI,
-                    min_size=1,
-                    max_size=5,
-                    kwargs={"autocommit": True, "prepare_threshold": 0},
-                )
-
-                await self._pool.open()
-
-                self._checkpointer = AsyncPostgresSaver(self._pool)
-                await self._checkpointer.setup()
-                logging.info("✅ PostgreSQL Checkpointer Ready & Tables Setup.")
-            except Exception as e:
-                logging.error(f"❌ Failed to init Postgres: {e}. Falling back to MemorySaver.")
-                self._checkpointer = MemorySaver()
-        else:
-            self._checkpointer = MemorySaver()
-            logging.info("🧠 Using in-memory checkpointer (Postgres missing).")
-
-        # Compile Graph with the selected checkpointer AND Enable Interrupts for UI
         self.graph = create_main_graph(
             self.config,
             checkpointer=self._checkpointer,
-            enable_interrupts=True
+            enable_interrupts=True,
         )
-        logging.info("✅ Graph Compiled Successfully with HITL enabled.")
+        logging.info("Graph compiled")
 
-    async def shutdown(self):
-        """Cleanup logic."""
+    async def _close_pool(self):
         if self._pool:
             await self._pool.close()
-            logging.info("🛑 Database connection closed.")
+            self._pool = None
+
+    async def shutdown(self):
+        await self._close_pool()
+
 
 async def run_demo():
-    """
-    Local testing function to verify graph execution.
-    """
+    """Run one request end to end against the real models. Needs API keys."""
     config = AppConfig.from_env()
-    
     server = GraphServer(config)
     await server.initialize()
-    
-    app = server.graph
-    
-    my_user_profile_object = UserProfile(
+
+    profile = UserProfile(
         user_id="test_user_01",
         session_id="test_session_01",
         name="Demo User",
         nationality="Australian",
-        preferences={
-            "dietary_needs": ["Vegetarian"],
-            "preferred_language": "English"
-        }
+        preferences={"dietary_needs": ["Vegetarian"], "preferred_language": "English"},
     )
-    
     runtime_config = {
         "configurable": {"thread_id": "test_thread_01", "max_retries": 5},
-        "recursion_limit": 50
+        "recursion_limit": 50,
     }
-    
     inputs = {
         "messages": [HumanMessage(content="I need a general medical checkup in a good hospital in Malaysia.")],
-        "user_profile": my_user_profile_object,
+        "user_profile": profile,
         "data_update_queue": [],
-        "status": "active"
     }
-    
-    print("\n🚀 Starting Demo Run...\n")
-    
+
     try:
-        async for event in app.astream_events(inputs, config=runtime_config, version="v2"):
-            kind = event["event"]
-            if kind == "on_chain_end":
-                print(f"📍 Finished: {event['name']}")
+        async for event in server.graph.astream_events(inputs, config=runtime_config, version="v2"):
+            if event["event"] == "on_chain_end":
+                print(f"finished: {event['name']}")
     finally:
         await server.shutdown()
+
 
 def get_studio_graph():
     """Graph factory for LangGraph Studio (`langgraph dev`).
@@ -134,11 +127,10 @@ def get_studio_graph():
     Referenced from langgraph.json. Building the graph here instead of at import
     time keeps `import server` cheap and side-effect free.
     """
-    _config = AppConfig.from_env()
-    memory = MemorySaver()
-    return create_main_graph(_config, checkpointer=memory, enable_interrupts=True)
+    return create_main_graph(AppConfig.from_env(), checkpointer=memory_checkpointer(), enable_interrupts=True)
+
 
 if __name__ == "__main__":
     asyncio.run(run_demo())
 
-# run this: langgraph dev --host localhost
+# Studio: langgraph dev --host localhost

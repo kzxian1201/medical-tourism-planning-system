@@ -41,6 +41,9 @@ class OperationStatus(str, Enum):
 
 class WorkflowStatus(str, Enum):
     ACTIVE = "active"
+    # Waiting on the user: missing details or a decision (e.g. over budget).
+    NEEDS_INPUT = "needs_input"
+    NEEDS_REVIEW = "needs_review"
     BLOCKED = "blocked"
     COMPLETED = "completed"
     ERROR = "error"
@@ -48,7 +51,10 @@ class WorkflowStatus(str, Enum):
 class ProposalStatus(str, Enum):
     DRAFT = "draft"
     PLAN_FINALIZED = "plan_finalized"
+    # Plan exists but the user has to decide something first (budget, dates).
+    NEEDS_REVIEW = "needs_review"
     BLOCKED = "blocked"
+    FAILED = "failed"
 
 class Money(AgenticBaseModel):
     """

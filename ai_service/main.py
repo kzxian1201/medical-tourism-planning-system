@@ -6,6 +6,7 @@ if sys.platform == "win32":
 
 import os
 import json
+import re
 import logging
 from contextlib import asynccontextmanager
 from typing import Optional, Dict, Any
@@ -15,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.encoders import jsonable_encoder
 
 from ai_service.src.agentic.config import AppConfig
+from ai_service.src.agentic.env import app_env
 from ai_service.src.agentic.graph.server import GraphServer
 from ai_service.src.agentic.models import NextStepRequest, UserProfile
 
@@ -22,7 +24,7 @@ from ai_service.src.agentic.models import NextStepRequest, UserProfile
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("main")
 
-TARGET_STATUS_NODES = {"medical_dept", "travel_dept", "logistics_dept", "finalize", "verifier"}
+TARGET_STATUS_NODES = {"medical_dept", "travel_dept", "logistics_dept", "finalize", "close_early", "verifier"}
 
 # LIFESPAN MANAGER
 @asynccontextmanager
@@ -115,26 +117,28 @@ async def health_check():
     server_ready = hasattr(app.state, "graph_server") and app.state.graph_server.graph is not None
     return {
         "status": "ok" if server_ready else "initializing",
-        "environment": os.getenv("ENV", "development"),
+        "environment": app_env(),
         "components": {
             "graph_engine": "ready" if server_ready else "not_ready"
         }
     }
 
-@app.post(
-    "/chat",
-    responses={
-        500: {"description": "Internal Server Error"},
-        503: {"description": "Service not ready"}
-    }
-)
-
 def _parse_cost(value: Any) -> float:
-    if not value or value == "N/A": return 0.0
-    if isinstance(value, (int, float)): return float(value)
-    import re
+    """Best-effort number from a Money, MoneyRange, plain number or legacy string."""
+    if hasattr(value, "model_dump"):
+        value = value.model_dump()
+    if isinstance(value, dict):
+        if value.get("amount") is not None:
+            return float(value["amount"])
+        if value.get("min") is not None and value.get("max") is not None:
+            return (float(value["min"]) + float(value["max"])) / 2.0
+        return 0.0
+    if not value or value == "N/A":
+        return 0.0
+    if isinstance(value, (int, float)):
+        return float(value)
     matches = re.findall(r'\d+(?:\.\d+)?', str(value).replace(',', ''))
-    return sum([float(m) for m in matches]) / len(matches) if matches else 0.0
+    return sum(float(m) for m in matches) / len(matches) if matches else 0.0
 
 def _handle_chain_start(event_type: str, event_name: str) -> Optional[str]:
     if event_type == "on_chain_start" and event_name in TARGET_STATUS_NODES:
@@ -143,6 +147,7 @@ def _handle_chain_start(event_type: str, event_name: str) -> Optional[str]:
             "travel_dept": "Scanning Live Flight & Hotel Networks...",
             "logistics_dept": "Arranging Ground Transport & Logistics...",
             "finalize": "Compiling Final Master Plan...",
+            "close_early": "Wrapping up...",
             "verifier": "Auditing Safety & Feasibility..."
         }
         return json.dumps({'type': 'status', 'content': dept_map.get(event_name, "Processing...")})
@@ -162,7 +167,7 @@ def _handle_chain_end(event_type: str, event_name: str, data: dict, metadata: di
         _print_usage_metadata(metadata, event_name)
     if event_name == "LangGraph" and isinstance(output, dict) and "__interrupt__" in output:
         return json.dumps({'type': 'interrupt', 'data': output["__interrupt__"]})
-    if event_name == "finalize" and output.get("final_proposal"):
+    if event_name in ("finalize", "close_early") and output.get("final_proposal"):
         prop = output["final_proposal"]
         return json.dumps({'type': 'result', 'data': prop.model_dump() if hasattr(prop, "model_dump") else prop})
     return None
@@ -230,20 +235,20 @@ async def _execute_redo_action(server, config, redo_target: str, supp_input: str
 
 def _find_medical_plan(options: list, selected_id: str):
     for opt in options:
-        name = opt.get("clinic_name") if isinstance(opt, dict) else getattr(opt, "clinic_name", "")
-        if str(name) == selected_id:
+        get = opt.get if isinstance(opt, dict) else (lambda k, o=opt: getattr(o, k, None))
+        if selected_id in (get("id"), get("clinic_name")):
             return opt
     return options[0] if options else None
 
 def _find_flight(flights: list, selected_id: str):
     for f in flights:
-        if f.get("airline") == selected_id or f.get("flight_number") == selected_id:
+        if selected_id in (f.get("id"), f.get("airline_names")):
             return f
     return flights[0] if flights else None
 
 def _find_hotel(hotels: list, selected_id: str):
     for h in hotels:
-        if h.get("hotel_name") == selected_id:
+        if selected_id in (h.get("id"), h.get("name")):
             return h
     return hotels[0] if hotels else None
 
@@ -355,15 +360,15 @@ def _format_final_proposal(current_state: dict) -> dict:
     acc_dict = acc.model_dump() if hasattr(acc, "model_dump") else (acc or {})
     log_dict = log.model_dump() if hasattr(log, "model_dump") else (log or {})
     
-    budget_data = current_state.get("budget_summary", {})
-    total_budget = budget_data.get("total_estimated_budget_usd", 0) if isinstance(budget_data, dict) else 0
+    # TODO(W1-7): send the FinalProposal itself instead of this hand-built shape.
+    total_budget = _parse_cost(getattr(current_state.get("final_proposal"), "total_estimated_budget", None))
 
     origin_iata, dest_iata = _extract_iata_codes(flt_dict)
 
     med_details = {
         "hospital_name": med_dict.get("clinic_name", "N/A"),
         "procedure_name": med_dict.get("treatment_name", "N/A"),
-        "estimated_cost_usd": _parse_cost(med_dict.get("estimated_cost_usd", 0)),
+        "estimated_cost_usd": _parse_cost(med_dict.get("estimated_cost")),
         "recovery_period": str(med_dict.get("required_recovery_days", "N/A")) + " Days",
         "surgery_date": "TBD",
         "clinical_note": med_dict.get("brief_description", "")
@@ -372,7 +377,7 @@ def _format_final_proposal(current_state: dict) -> dict:
     flt_details = {
         "airline": flt_dict.get("airline_names", "N/A"),
         "flight_number": flt_dict.get("id", "N/A"),
-        "estimated_cost_usd": _parse_cost(flt_dict.get("total_cost", 0)),
+        "estimated_cost_usd": _parse_cost(flt_dict.get("total_cost")),
         "departure_time": "TBD",
         "arrival_time": "TBD",
         "origin_iata": origin_iata,
@@ -380,9 +385,9 @@ def _format_final_proposal(current_state: dict) -> dict:
     } if flt_dict else None
 
     acc_details = {
-        "hotel_name": acc_dict.get("hotel_name", "N/A"),
-        "room_type": acc_dict.get("room_type", "N/A"),
-        "estimated_cost_usd": _parse_cost(acc_dict.get("total_cost", 0)),
+        "hotel_name": acc_dict.get("name", "N/A"),
+        "room_type": acc_dict.get("accommodation_type") or "N/A",
+        "estimated_cost_usd": _parse_cost(acc_dict.get("total_cost_estimate")),
         "location": acc_dict.get("location", "N/A"),
         "check_in_date": acc_dict.get("check_in_date", "TBD"),
         "check_out_date": acc_dict.get("check_out_date", "TBD")
