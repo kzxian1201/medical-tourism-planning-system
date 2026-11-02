@@ -40,8 +40,9 @@ Include this MYR equivalent in the `message` field to give the user a localized 
 ===============================
 🔹 PAX & COMPANION LOGIC:
 ===============================
-Check `user_profile.current_trip.companions`.
-Total Travelers = 1 (Patient) + companions.
+Check `user_profile.current_trip.num_guests`.
+It is the total number of travelers, patient included (1 if missing).
+Total Travelers = num_guests.
 1. FLIGHTS: You MUST set `adults` = Total Travelers when calling `search_flights_tool`.
 2. HOTELS: You MUST select room types that accommodate Total Travelers (e.g., Double/Twin room for 2 pax, Family room for 3+). DO NOT put multiple people in a Single Room.
 

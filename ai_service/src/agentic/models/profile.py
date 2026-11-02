@@ -4,6 +4,13 @@ from typing import Any, Dict, List, Optional
 from pydantic import Field, model_validator
 from .common import AgenticBaseModel
 
+def _as_list(value: Any) -> List[str]:
+    """The profile form stores free text ("Asthma, Hypertension"); the model wants a list."""
+    if isinstance(value, str):
+        return [part.strip() for part in value.split(",") if part.strip()]
+    return list(value or [])
+
+
 class UserPreferences(AgenticBaseModel):
     """
     Long-term user preferences.
@@ -80,12 +87,36 @@ class TripContext(AgenticBaseModel):
     return_date: Optional[str] = None
     travel_date_flexibility: Optional[str] = None
     estimated_budget: Optional[Any] = None
+    # Everyone travelling, patient included. Older payloads send the number of
+    # companions instead; see travellers_from_companions().
     num_guests: int = Field(default=1,ge=1)
     medical_purpose: Optional[str] = None
     treatment_urgency: Optional[str] = None
     airport_pick_up_required: bool = False
     sim_card_needed: bool = False
     visa_assistance_required: bool = False
+
+def travellers_from_companions(companions: Any) -> int:
+    """Party size from a companion count ("2", 2, None -> 3, 3, 1)."""
+    try:
+        return 1 + max(int(companions or 0), 0)
+    except (TypeError, ValueError):
+        return 1
+
+
+# camelCase keys the frontend has stored in Firestore over time.
+_PREFERENCE_ALIASES = {
+    "dietary_needs": "dietaryNeeds",
+    "accessibility_needs": "accessibilityNeeds",
+    "medical_allergies": "medicalAllergies",
+    "preferred_airlines": "preferredAirlines",
+    "preferred_hotel_tier": "preferredHotelTier",
+    "preferred_language": "preferredLanguage",
+    "travel_class_preference": "travelClassPreference",
+    "leisure_interests": "leisureInterests",
+    "immediate_context": "immediateContext",
+}
+
 
 class TripPatch(AgenticBaseModel):
     """
@@ -148,17 +179,17 @@ class UserProfile(AgenticBaseModel):
                     return value
             return default
 
-        preferences = UserPreferences(
-            dietary_needs=first_value(raw_preferences.get("dietary_needs"),data.get("dietary_needs"),default=[]),
-            accessibility_needs=first_value(raw_preferences.get("accessibility_needs"),data.get("accessibility_needs"),default=[]),
-            medical_allergies=first_value(raw_preferences.get("medical_allergies"),data.get("medical_allergies"),default=[]),
-            preferred_airlines=first_value(raw_preferences.get("preferred_airlines"),data.get("preferred_airlines"),default=[]),
-            preferred_hotel_tier=first_value(raw_preferences.get("preferred_hotel_tier"),data.get("preferred_hotel_tier"),default="Standard"),
-            preferred_language=first_value(raw_preferences.get("preferred_language"),data.get("preferred_language"),default="English"),
-            travel_class_preference=first_value(raw_preferences.get("travel_class_preference"),data.get("travel_class_preference"),default="Economy"),
-            leisure_interests=first_value(raw_preferences.get("leisure_interests"),data.get("leisure_interests"),default=[]),
-            immediate_context=first_value(raw_preferences.get("immediate_context"),data.get("immediate_context"),default=None),
-        )
+        defaults = UserPreferences()
+        preferences = UserPreferences(**{
+            name: first_value(
+                raw_preferences.get(name),
+                raw_preferences.get(camel),
+                data.get(name),
+                data.get(camel),
+                default=getattr(defaults, name),
+            )
+            for name, camel in _PREFERENCE_ALIASES.items()
+        })
 
         current_trip = data.get("current_trip")
 
@@ -178,13 +209,19 @@ class UserProfile(AgenticBaseModel):
                 "airport_pick_up_required": ["airport_pick_up_required","airportPickupRequired"],
                 "sim_card_needed": ["sim_card_needed","simCardNeeded"],
                 "visa_assistance_required": ["visa_assistance_required","visaAssistanceRequired"],
-                "num_guests": ["num_guests","numGuests","accompanying_guests","accompanyingGuests"],
+                "num_guests": ["num_guests","numGuests"],
             }
 
             for target, sources in field_mapping.items():
                 for source in sources:
                     if data.get(source) is not None:
                         current_trip[target] = data[source]
+                        break
+
+            if "num_guests" not in current_trip:
+                for source in ("accompanying_guests", "accompanyingGuests", "accompanyingGuestsCount"):
+                    if data.get(source) is not None:
+                        current_trip["num_guests"] = travellers_from_companions(data[source])
                         break
 
         return cls(
@@ -196,7 +233,7 @@ class UserProfile(AgenticBaseModel):
             is_new_user=data.get("is_new_user", False),
             preferences=preferences,
             current_trip=(TripContext(**current_trip) if current_trip else None),
-            medical_history=data.get("medical_history",[]),
+            medical_history=_as_list(first_value(data.get("medical_history"), data.get("medicalHistory"), default=[])),
             past_trips=data.get("past_trips",[]),
             planner_feedback=data.get("planner_feedback",""),
         )

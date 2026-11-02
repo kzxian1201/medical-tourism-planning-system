@@ -283,7 +283,8 @@ def test_user_profile_from_legacy():
         == "Kuala Lumpur"
     )
 
-    assert profile.current_trip.num_guests == 2
+    # Two companions plus the patient.
+    assert profile.current_trip.num_guests == 3
 
 
 def test_user_profile_rejects_negative_age():
@@ -784,3 +785,27 @@ def test_final_proposal_is_typed_boundary():
     ]
 
 # pytest -q ai_service/test/agentic/test_models_domain.py
+
+def test_from_legacy_reads_profile_page_fields():
+    # Shape the profile page actually stores in Firestore.
+    profile = UserProfile.from_legacy({
+        "user_id": "u1",
+        "nationality": "Indonesian",
+        "originCity": "Jakarta",
+        "estimatedBudget": 5000,
+        "dietaryNeeds": ["Halal"],
+        "accessibilityNeeds": ["Wheelchair"],
+        "medicalHistory": "Asthma, Hypertension",
+        "isPersonalizationEnabled": True,
+    })
+
+    assert profile.preferences.dietary_needs == ["Halal"]
+    assert profile.preferences.accessibility_needs == ["Wheelchair"]
+    assert profile.medical_history == ["Asthma", "Hypertension"]
+    assert profile.current_trip.origin_city == "Jakarta"
+    assert profile.current_trip.num_guests == 1
+
+
+def test_explicit_party_size_wins_over_companion_count():
+    profile = UserProfile.from_legacy({"user_id": "u", "num_guests": 4, "accompanyingGuests": 1})
+    assert profile.current_trip.num_guests == 4

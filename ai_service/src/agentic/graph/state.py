@@ -7,6 +7,7 @@ from langgraph.graph.message import add_messages
 from typing_extensions import TypedDict
 from ..models import EvidenceCollection, FinalProposal, KnowledgeUpdateEvent, PlanningRequirements, UserProfile, UserProfilePatch, WorkflowContext
 from ..models.budget import FinancialSummary
+from ..models.profile import travellers_from_companions
 from ..models.logistics import TravelLogisticsOutput
 from ..models.medical import MedicalPlanOption
 from ..models.travel import AccommodationOption, FlightOptionSummary, TravelArrangementOutput
@@ -217,6 +218,8 @@ _LEGACY_PROFILE_KEYS = {
     "travelDateFlexibility",
     "treatmentUrgency",
     "accompanyingGuests",
+    "accompanyingGuestsCount",
+    "accompanying_guests",
     "numGuests",
 
     # Legacy trip snake_case
@@ -258,9 +261,11 @@ _CAMEL_TO_SNAKE = {
     "returnDate": "return_date",
     "travelDateFlexibility": "travel_date_flexibility",
     "treatmentUrgency": "treatment_urgency",
-    "accompanyingGuests": "num_guests",
     "numGuests": "num_guests",
 }
+
+# These carry a companion count, not a party size.
+_COMPANION_KEYS = {"accompanyingGuests", "accompanying_guests", "accompanyingGuestsCount"}
 
 def _is_legacy_profile_dict(data: dict[str, Any]) -> bool:
     """
@@ -278,6 +283,9 @@ def _normalize_legacy_patch(data: dict[str, Any]) -> dict[str, Any]:
     normalized: dict[str, Any] = {}
 
     for key, value in data.items():
+        if key in _COMPANION_KEYS:
+            normalized.setdefault("num_guests", travellers_from_companions(value))
+            continue
         normalized_key = _CAMEL_TO_SNAKE.get(key,key)
         normalized[normalized_key] = value
 
