@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
+from ai_service.src.agentic.callbacks import RunReportHandler, run_reports_enabled
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.env import app_env
 from ai_service.src.agentic.graph.server import GraphServer
@@ -289,7 +290,7 @@ async def _prepare_stream_input(server: GraphServer, config: dict, request: Next
     }
 
 
-async def _closing_event(server: GraphServer, config: dict) -> Optional[BaseModel]:
+async def _closing_event(server: GraphServer, config: dict) -> BaseModel:
     snapshot = await server.graph.aget_state(config)
     state, next_nodes = snapshot.values, snapshot.next
 
@@ -307,6 +308,14 @@ async def _closing_event(server: GraphServer, config: dict) -> Optional[BaseMode
     return ResultEvent(data=proposal)
 
 
+def _describe(event: BaseModel) -> str:
+    if isinstance(event, InterruptEvent):
+        return f"interrupt:{event.data.planning_type}"
+    if isinstance(event, ResultEvent):
+        return f"result:{event.data.status.value}"
+    return event.type
+
+
 @app.post("/chat/stream", responses={503: {"description": "Service not ready"}})
 async def chat_stream_endpoint(request: NextStepRequest):
     server: GraphServer = getattr(app.state, "graph_server", None)
@@ -315,6 +324,9 @@ async def chat_stream_endpoint(request: NextStepRequest):
 
     async def event_generator():
         config = {"configurable": {"thread_id": request.session_id}}
+        report = RunReportHandler(request.session_id) if run_reports_enabled() else None
+        if report is not None:
+            config["callbacks"] = [report]
         try:
             stream_input = await _prepare_stream_input(server, config, request)
             async for event in server.graph.astream_events(stream_input, config=config, version="v2"):
@@ -323,11 +335,13 @@ async def chat_stream_endpoint(request: NextStepRequest):
                     yield sse(translated)
 
             closing = await _closing_event(server, config)
-            if closing is not None:
-                yield sse(closing)
         except Exception:
             logger.exception("Stream failed for session %s", request.session_id)
-            yield sse(ErrorEvent(content="Something went wrong while planning. Please try again."))
+            closing = ErrorEvent(content="Something went wrong while planning. Please try again.")
+
+        if report is not None:
+            report.record_outcome(_describe(closing))
+        yield sse(closing)
 
         yield "data: [DONE]\n\n"
 

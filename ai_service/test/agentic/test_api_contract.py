@@ -31,8 +31,11 @@ def _stream(client, **body):
 
 @pytest.fixture(scope="module")
 def client():
-    with TestClient(app) as c:
-        yield c
+    # Keep run reports out of the real log folder.
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setenv("GOCARE_RUN_REPORTS", "0")
+        with TestClient(app) as c:
+            yield c
 
 
 def test_refused_request_ends_with_one_blocked_result(client):

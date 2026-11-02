@@ -168,3 +168,6 @@ venv/*
 ai_service/src/db/medical_knowledge.db
 ai_service/test/test_report.json
 .langgraph_api/
+
+# Per-request run reports (ai_service/src/agentic/callbacks.py)
+log/runs/
