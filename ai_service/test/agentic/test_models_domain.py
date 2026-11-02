@@ -809,3 +809,17 @@ def test_from_legacy_reads_profile_page_fields():
 def test_explicit_party_size_wins_over_companion_count():
     profile = UserProfile.from_legacy({"user_id": "u", "num_guests": 4, "accompanyingGuests": 1})
     assert profile.current_trip.num_guests == 4
+
+
+def test_current_form_value_beats_stale_snake_case_copy():
+    # Older profile docs hold both spellings; the camelCase one is what the
+    # user edited last.
+    profile = UserProfile.from_legacy({
+        "user_id": "u",
+        "originCity": "Medan",
+        "origin_city": "Jakarta",
+        "dietaryNeeds": ["Vegetarian"],
+        "dietary_needs": ["Halal"],
+    })
+    assert profile.current_trip.origin_city == "Medan"
+    assert profile.preferences.dietary_needs == ["Vegetarian"]

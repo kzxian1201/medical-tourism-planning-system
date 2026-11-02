@@ -1,0 +1,1516 @@
+{
+  "$defs": {
+    "AccommodationOption": {
+      "properties": {
+        "accessibility_features": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "accommodation_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "availability": {
+          "default": "Unknown",
+          "type": "string"
+        },
+        "booking_link": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "city": {
+          "type": "string"
+        },
+        "contact_info": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "cost_per_night": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "country": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "location": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "nearby_landmarks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "pet_friendly": {
+          "default": false,
+          "type": "boolean"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DataProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "star_rating": {
+          "anyOf": [
+            {
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "total_cost_estimate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "with_kitchen": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "accessibility_features",
+        "accommodation_type",
+        "availability",
+        "booking_link",
+        "city",
+        "contact_info",
+        "cost_per_night",
+        "country",
+        "id",
+        "image_url",
+        "location",
+        "name",
+        "nearby_landmarks",
+        "notes",
+        "pet_friendly",
+        "provenance",
+        "star_rating",
+        "total_cost_estimate",
+        "with_kitchen"
+      ],
+      "type": "object"
+    },
+    "AccommodationSection": {
+      "properties": {
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/AccommodationOption"
+          },
+          "type": "array"
+        },
+        "selected_accommodation": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AccommodationOption"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "alternatives",
+        "selected_accommodation"
+      ],
+      "type": "object"
+    },
+    "BudgetComponent": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "estimated_cost": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "category",
+        "estimated_cost",
+        "notes",
+        "source"
+      ],
+      "type": "object"
+    },
+    "DataProvenance": {
+      "description": "Provenance attached to important facts/recommendations.",
+      "properties": {
+        "authority_score": {
+          "default": 1.0,
+          "description": "Authority/reliability of the source.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "confidence_score": {
+          "default": 1.0,
+          "description": "Confidence level from 0 to 1.",
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "type": "number"
+        },
+        "is_mock_data": {
+          "default": false,
+          "description": "Whether this data came from mock/fallback data.",
+          "type": "boolean"
+        },
+        "source": {
+          "description": "Origin of the data.",
+          "type": "string"
+        },
+        "source_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Direct source URL if available."
+        },
+        "timestamp": {
+          "description": "UTC time when the data was obtained.",
+          "format": "date-time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "authority_score",
+        "confidence_score",
+        "is_mock_data",
+        "source",
+        "source_url",
+        "timestamp"
+      ],
+      "type": "object"
+    },
+    "ErrorEvent": {
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "type": {
+          "const": "error",
+          "default": "error",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content",
+        "type"
+      ],
+      "type": "object"
+    },
+    "FinalProposal": {
+      "description": "Final boundary of the planning workflow.\n\nNothing should be presented to the frontend as a\nfinalized medical tourism plan without passing through\nthis model.",
+      "properties": {
+        "accommodation": {
+          "$ref": "#/$defs/AccommodationSection"
+        },
+        "disclaimer": {
+          "type": "string"
+        },
+        "document_title": {
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "financial_summary": {
+          "$ref": "#/$defs/FinancialSummary"
+        },
+        "flights": {
+          "$ref": "#/$defs/FlightSection"
+        },
+        "human_approval_granted": {
+          "default": false,
+          "type": "boolean"
+        },
+        "human_approval_required": {
+          "default": false,
+          "type": "boolean"
+        },
+        "logistics": {
+          "$ref": "#/$defs/LogisticsSection"
+        },
+        "medical_plan": {
+          "$ref": "#/$defs/MedicalPlanSection"
+        },
+        "next_steps": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "status": {
+          "$ref": "#/$defs/ProposalStatus"
+        },
+        "total_estimated_budget": {
+          "$ref": "#/$defs/Money"
+        },
+        "verification_passed": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "accommodation",
+        "disclaimer",
+        "document_title",
+        "evidence_ids",
+        "financial_summary",
+        "flights",
+        "human_approval_granted",
+        "human_approval_required",
+        "logistics",
+        "medical_plan",
+        "next_steps",
+        "status",
+        "total_estimated_budget",
+        "verification_passed"
+      ],
+      "type": "object"
+    },
+    "FinancialSummary": {
+      "properties": {
+        "budget_range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MoneyRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "components": {
+          "items": {
+            "$ref": "#/$defs/BudgetComponent"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "default": "USD",
+          "type": "string"
+        },
+        "estimated_total": {
+          "$ref": "#/$defs/Money"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "within_budget": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "budget_range",
+        "components",
+        "currency",
+        "estimated_total",
+        "notes",
+        "within_budget"
+      ],
+      "type": "object"
+    },
+    "FlightOptionSummary": {
+      "properties": {
+        "airline_names": {
+          "default": "",
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "layovers_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DataProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "segments": {
+          "items": {
+            "$ref": "#/$defs/FlightSegmentSummary"
+          },
+          "type": "array"
+        },
+        "segments_summary": {
+          "default": "",
+          "type": "string"
+        },
+        "total_cost": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "airline_names",
+        "duration",
+        "id",
+        "layovers_description",
+        "notes",
+        "provenance",
+        "segments",
+        "segments_summary",
+        "total_cost"
+      ],
+      "type": "object"
+    },
+    "FlightSection": {
+      "properties": {
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/FlightOptionSummary"
+          },
+          "type": "array"
+        },
+        "selected_flight": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FlightOptionSummary"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "alternatives",
+        "selected_flight"
+      ],
+      "type": "object"
+    },
+    "FlightSegmentSummary": {
+      "properties": {
+        "arrival_iata": {
+          "type": "string"
+        },
+        "arrival_time": {
+          "type": "string"
+        },
+        "carrier_code": {
+          "type": "string"
+        },
+        "departure_iata": {
+          "type": "string"
+        },
+        "departure_time": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "number": {
+          "type": "string"
+        },
+        "number_of_stops": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "arrival_iata",
+        "arrival_time",
+        "carrier_code",
+        "departure_iata",
+        "departure_time",
+        "duration",
+        "number",
+        "number_of_stops"
+      ],
+      "type": "object"
+    },
+    "HospitalDetails": {
+      "properties": {
+        "certifications": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hospital_type": {
+          "default": "Unknown",
+          "type": "string"
+        },
+        "international_services": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "key_specializations": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "certifications",
+        "hospital_type",
+        "international_services",
+        "key_specializations"
+      ],
+      "type": "object"
+    },
+    "InterruptEvent": {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/InterruptPayload"
+        },
+        "type": {
+          "const": "interrupt",
+          "default": "interrupt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "data",
+        "type"
+      ],
+      "type": "object"
+    },
+    "InterruptPayload": {
+      "description": "What the user is being asked to choose or fill in.\n\nAn empty `output` means we need more details from the user before this\nstep can run; `message` says what is missing or why we stopped.",
+      "properties": {
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "output": {
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/MedicalPlanOption"
+              },
+              {
+                "$ref": "#/$defs/FlightOptionSummary"
+              },
+              {
+                "$ref": "#/$defs/AccommodationOption"
+              },
+              {
+                "additionalProperties": true,
+                "type": "object"
+              }
+            ]
+          },
+          "type": "array"
+        },
+        "planning_type": {
+          "enum": [
+            "medical_plans",
+            "travel_arrangements",
+            "travel_logistics"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "message",
+        "output",
+        "planning_type"
+      ],
+      "type": "object"
+    },
+    "LogisticsSection": {
+      "properties": {
+        "plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TravelLogisticsOutput"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "plan"
+      ],
+      "type": "object"
+    },
+    "MedicalPlanOption": {
+      "description": "A candidate medical treatment plan.",
+      "properties": {
+        "brief_description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "clinic_location": {
+          "default": "Unknown",
+          "type": "string"
+        },
+        "clinic_name": {
+          "default": "Unknown",
+          "type": "string"
+        },
+        "estimated_cost": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MoneyRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "full_hospital_details": {
+          "$ref": "#/$defs/HospitalDetails"
+        },
+        "full_treatment_details": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "image_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DataProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "required_recovery_days": {
+          "default": 0,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "supporting_evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "treatment_name": {
+          "default": "Unknown",
+          "type": "string"
+        },
+        "visa_notes": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "brief_description",
+        "clinic_location",
+        "clinic_name",
+        "estimated_cost",
+        "full_hospital_details",
+        "full_treatment_details",
+        "id",
+        "image_url",
+        "provenance",
+        "required_recovery_days",
+        "supporting_evidence_ids",
+        "treatment_name",
+        "visa_notes"
+      ],
+      "type": "object"
+    },
+    "MedicalPlanSection": {
+      "properties": {
+        "alternatives": {
+          "items": {
+            "$ref": "#/$defs/MedicalPlanOption"
+          },
+          "type": "array"
+        },
+        "selected_plan": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MedicalPlanOption"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "alternatives",
+        "selected_plan"
+      ],
+      "type": "object"
+    },
+    "Money": {
+      "description": "A single monetary amount.\n\nMonetary values are represented numerically internally.",
+      "properties": {
+        "amount": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "currency": {
+          "default": "USD",
+          "maxLength": 3,
+          "minLength": 3,
+          "type": "string"
+        }
+      },
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "type": "object"
+    },
+    "MoneyRange": {
+      "description": "Represents a monetary range.\n\nInvariants:\n    min >= 0\n    max >= 0\n    min <= max",
+      "properties": {
+        "currency": {
+          "default": "USD",
+          "maxLength": 3,
+          "minLength": 3,
+          "type": "string"
+        },
+        "max": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "min": {
+          "minimum": 0,
+          "type": "number"
+        }
+      },
+      "required": [
+        "currency",
+        "max",
+        "min"
+      ],
+      "type": "object"
+    },
+    "NextStepRequest": {
+      "properties": {
+        "chat_history": {
+          "items": {},
+          "type": "array"
+        },
+        "current_stage": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "initial_query"
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "session_state": {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": "active"
+        },
+        "user_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "user_input": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_input",
+        "session_id"
+      ],
+      "type": "object"
+    },
+    "OperationStatus": {
+      "enum": [
+        "success",
+        "partial",
+        "failed",
+        "blocked"
+      ],
+      "type": "string"
+    },
+    "ProposalStatus": {
+      "enum": [
+        "draft",
+        "plan_finalized",
+        "needs_review",
+        "blocked",
+        "failed"
+      ],
+      "type": "string"
+    },
+    "ResultEvent": {
+      "properties": {
+        "data": {
+          "$ref": "#/$defs/FinalProposal"
+        },
+        "type": {
+          "const": "result",
+          "default": "result",
+          "type": "string"
+        }
+      },
+      "required": [
+        "data",
+        "type"
+      ],
+      "type": "object"
+    },
+    "StatusEvent": {
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "type": {
+          "const": "status",
+          "default": "status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content",
+        "type"
+      ],
+      "type": "object"
+    },
+    "StreamEvent": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/StatusEvent"
+        },
+        {
+          "$ref": "#/$defs/TokenEvent"
+        },
+        {
+          "$ref": "#/$defs/InterruptEvent"
+        },
+        {
+          "$ref": "#/$defs/ResultEvent"
+        },
+        {
+          "$ref": "#/$defs/ErrorEvent"
+        }
+      ]
+    },
+    "TokenEvent": {
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "type": {
+          "const": "token",
+          "default": "token",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content",
+        "type"
+      ],
+      "type": "object"
+    },
+    "TransportOption": {
+      "properties": {
+        "accessibility_features": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "city": {
+          "type": "string"
+        },
+        "contact_info": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "country": {
+          "type": "string"
+        },
+        "estimated_cost_per_transfer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "id": {
+          "type": "string"
+        },
+        "notes": {
+          "default": "",
+          "type": "string"
+        },
+        "provenance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DataProvenance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provider": {
+          "type": "string"
+        },
+        "service_name": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "accessibility_features",
+        "city",
+        "contact_info",
+        "country",
+        "estimated_cost_per_transfer",
+        "id",
+        "notes",
+        "provenance",
+        "provider",
+        "service_name",
+        "type"
+      ],
+      "type": "object"
+    },
+    "TravelLogisticsOutput": {
+      "properties": {
+        "additional_local_services_suggestions": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "airport_pick_up_details": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TransportOption"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "dietary_recommendations": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "leisure_activity_suggestions": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "local_transport_suggestions": {
+          "items": {
+            "$ref": "#/$defs/TransportOption"
+          },
+          "type": "array"
+        },
+        "message": {
+          "default": "Travel logistics planned.",
+          "type": "string"
+        },
+        "sim_card_assistance_info": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "status": {
+          "$ref": "#/$defs/OperationStatus",
+          "default": "success"
+        }
+      },
+      "required": [
+        "additional_local_services_suggestions",
+        "airport_pick_up_details",
+        "dietary_recommendations",
+        "error",
+        "leisure_activity_suggestions",
+        "local_transport_suggestions",
+        "message",
+        "sim_card_assistance_info",
+        "status"
+      ],
+      "type": "object"
+    },
+    "TripContext": {
+      "description": "Session-specific trip information.",
+      "properties": {
+        "airport_pick_up_required": {
+          "default": false,
+          "type": "boolean"
+        },
+        "departure_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "destination_country": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "estimated_budget": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "medical_destination_city": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "medical_purpose": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "num_guests": {
+          "default": 1,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "origin_city": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "return_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "sim_card_needed": {
+          "default": false,
+          "type": "boolean"
+        },
+        "travel_date_flexibility": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "treatment_urgency": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "visa_assistance_required": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "airport_pick_up_required",
+        "departure_date",
+        "destination_country",
+        "estimated_budget",
+        "medical_destination_city",
+        "medical_purpose",
+        "num_guests",
+        "origin_city",
+        "return_date",
+        "sim_card_needed",
+        "travel_date_flexibility",
+        "treatment_urgency",
+        "visa_assistance_required"
+      ],
+      "type": "object"
+    },
+    "UserPreferences": {
+      "description": "Long-term user preferences.",
+      "properties": {
+        "accessibility_needs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "dietary_needs": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "immediate_context": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "leisure_interests": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "medical_allergies": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "preferred_airlines": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "preferred_hotel_tier": {
+          "default": "Standard",
+          "type": "string"
+        },
+        "preferred_language": {
+          "default": "English",
+          "type": "string"
+        },
+        "travel_class_preference": {
+          "default": "Economy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "accessibility_needs",
+        "dietary_needs",
+        "immediate_context",
+        "leisure_interests",
+        "medical_allergies",
+        "preferred_airlines",
+        "preferred_hotel_tier",
+        "preferred_language",
+        "travel_class_preference"
+      ],
+      "type": "object"
+    },
+    "UserProfile": {
+      "description": "Single source of truth for user identity,\nlong-term preferences and current trip context.",
+      "properties": {
+        "age": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "current_trip": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TripContext"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "is_new_user": {
+          "default": false,
+          "type": "boolean"
+        },
+        "medical_history": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "default": "Guest",
+          "type": "string"
+        },
+        "nationality": {
+          "default": "Unknown",
+          "type": "string"
+        },
+        "past_trips": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "planner_feedback": {
+          "default": "",
+          "type": "string"
+        },
+        "preferences": {
+          "$ref": "#/$defs/UserPreferences"
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "user_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "age",
+        "current_trip",
+        "is_new_user",
+        "medical_history",
+        "name",
+        "nationality",
+        "past_trips",
+        "planner_feedback",
+        "preferences",
+        "session_id",
+        "user_id"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "Everything the frontend sends or receives. Not used at runtime.",
+  "properties": {
+    "interrupt": {
+      "$ref": "#/$defs/InterruptPayload"
+    },
+    "proposal": {
+      "$ref": "#/$defs/FinalProposal"
+    },
+    "proposals": {
+      "items": {
+        "$ref": "#/$defs/FinalProposal"
+      },
+      "type": "array"
+    },
+    "request": {
+      "$ref": "#/$defs/NextStepRequest"
+    },
+    "stream_event": {
+      "$ref": "#/$defs/StreamEvent"
+    },
+    "user_profile": {
+      "$ref": "#/$defs/UserProfile"
+    }
+  },
+  "required": [
+    "request",
+    "stream_event",
+    "interrupt",
+    "proposal",
+    "user_profile",
+    "proposals"
+  ],
+  "title": "FrontendContract",
+  "type": "object"
+}

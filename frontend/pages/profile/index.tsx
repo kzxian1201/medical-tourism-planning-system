@@ -9,6 +9,7 @@ import SingleSelectPillBoxField from '../../components/ui/SingleSelectPillBoxFie
 import MultiSelectPillBoxField from '../../components/ui/MultiSelectPillBoxField';
 import LiquidGlassModal from '../../components/ui/LiquidGlassModal';
 import { FaPlusCircle, FaCamera, FaToggleOn, FaToggleOff } from 'react-icons/fa';
+import { deleteField } from 'firebase/firestore';
 
 import treatmentsData from '../../../ai_service/src/data/treatments.json';
 import accommodationsData from '../../../ai_service/src/data/accommodations.json';
@@ -171,13 +172,15 @@ const ProfilePage: React.FC = () => {
       return;
     }
     try {
+      // Profiles used to be stored twice (camelCase and snake_case). Store
+      // the form shape only and clear the old copies so they can't go stale.
       const payloadToSave = {
         ...profileData,
-        origin_city: profileData.originCity,
-        estimated_budget_usd: profileData.estimatedBudget,
-        dietary_needs: profileData.dietaryNeeds,
-        accessibility_needs: profileData.accessibilityNeeds,
-        medical_allergies: profileData.medicalAllergies
+        origin_city: deleteField(),
+        estimated_budget_usd: deleteField(),
+        dietary_needs: deleteField(),
+        accessibility_needs: deleteField(),
+        medical_allergies: deleteField(),
       };
 
       const success = await saveUserProfile(userId, payloadToSave);

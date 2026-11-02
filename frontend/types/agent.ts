@@ -1,79 +1,45 @@
 // frontend/types/agent.ts
+//
+// Backend contract types live in ./generated/contract.ts (regenerate with
+// `npm run gen:types`). This file only holds UI-side types.
+export type {
+  FinalProposal,
+  InterruptPayload,
+  NextStepRequest,
+  StreamEvent,
+} from './generated/contract';
+
+export type InterruptData = import('./generated/contract').InterruptPayload;
+
 export interface ChatMessage {
-    id: number;
-    sender: 'user' | 'agent';
-    content: string;
-    is_streaming?: boolean;
+  id: number;
+  sender: 'user' | 'agent';
+  content: string;
+  is_streaming?: boolean;
 }
 
-export interface StreamEvent {
-    event: 'tool_start' | 'on_chat_model_stream' | 'on_chain_end' | 'error';
-    name?: string;
-    data?: {
-        chunk?: { content: string };
-        output?: any;
-    };
+// What the profile page stores in Firestore. The backend accepts this shape
+// and maps it onto UserProfile (see UserProfile.from_legacy).
+export interface ProfileFormData {
+  profilePhotoUrl?: string;
+  isPersonalizationEnabled?: boolean;
+  nationality: string;
+  medicalPurpose: string;
+  estimatedBudget: number | string;
+  originCity: string;
+  dietaryNeeds: string[];
+  accessibilityNeeds: string[];
+  medicalAllergies: string[];
+  medicalHistory?: string;
 }
 
-export interface UserProfile {
-    profilePhotoUrl?: string;
-    isPersonalizationEnabled?: boolean;
-    nationality: string;
-    medicalPurpose: string;
-    estimatedBudget: number | string;
-    originCity: string;
-    dietaryNeeds: string[];
-    accessibilityNeeds: string[];
-    medicalAllergies: string[];
-    medicalHistory?: string;
+// A saved planning session as listed on the history page.
+export interface SavedSession {
+  id: string;
+  timestamp?: { toDate?: () => Date } | null;
+  final_report?: unknown;
 }
 
-export interface FinalProposalData {
-    id?: string;
-    document_title: string;
-    status: string;
-    total_estimated_budget_usd: number;
-    currency: string;
-    itinerary_details: {
-        medical?: {
-            hospital_name: string;
-            procedure_name: string;
-            estimated_cost_usd: number;
-            recovery_period: string;
-            surgery_date: string;
-            clinical_note?: string;
-        };
-        flights?: {
-            airline: string;
-            flight_number: string;
-            estimated_cost_usd: number;
-            departure_time: string;
-            arrival_time: string;
-            origin_iata: string;
-            destination_iata: string;
-        };
-        accommodations?: {
-            hotel_name: string;
-            room_type: string;
-            estimated_cost_usd: number;
-            location: string;
-            check_in_date: string;
-            check_out_date: string;
-        };
-    };
-    localLogistics?: {
-        airportPickupService: string;
-        localTransportationNeeds: string[];
-        specificDietaryPreferences: string[];
-        localSimCardAssistance: string;
-        leisureActivityInterest: string[];
-    };
-    disclaimer: string;
-    next_steps: string[];
-    timestamp?: any;
-}
-
-export interface InterruptData {
-    planning_type: 'medical_plans' | 'travel_arrangements' | 'travel_logistics';
-    output: any[];
-}
+export type UserDecision =
+  | { type: 'select'; selected_id: string; display_name?: string }
+  | { type: 'redo'; target_node: 'medical_dept' | 'travel_dept' | 'logistics_dept'; supplemental_input?: string };

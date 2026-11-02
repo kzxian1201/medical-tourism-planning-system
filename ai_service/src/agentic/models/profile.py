@@ -181,11 +181,13 @@ class UserProfile(AgenticBaseModel):
 
         defaults = UserPreferences()
         preferences = UserPreferences(**{
+            # camelCase first: it is what the profile page writes today, while
+            # snake_case copies in older Firestore documents may be stale.
             name: first_value(
-                raw_preferences.get(name),
                 raw_preferences.get(camel),
-                data.get(name),
+                raw_preferences.get(name),
                 data.get(camel),
+                data.get(name),
                 default=getattr(defaults, name),
             )
             for name, camel in _PREFERENCE_ALIASES.items()
@@ -197,19 +199,19 @@ class UserProfile(AgenticBaseModel):
             current_trip = {}
 
             field_mapping = {
-                "origin_city": ["origin_city","originCity"],
-                "destination_country": ["destination_country","destinationCountry"],
-                "medical_destination_city": ["medical_destination_city","medicalDestinationCity"],
-                "medical_purpose": ["medical_purpose","medicalPurpose"],
-                "departure_date": ["departure_date","departureDate"],
-                "return_date": ["return_date","returnDate"],
-                "travel_date_flexibility": ["travel_date_flexibility","travelDateFlexibility"],
-                "estimated_budget": ["estimated_budget","estimated_budget_usd","estimatedBudget"],
-                "treatment_urgency": ["treatment_urgency","treatmentUrgency"],
-                "airport_pick_up_required": ["airport_pick_up_required","airportPickupRequired"],
-                "sim_card_needed": ["sim_card_needed","simCardNeeded"],
-                "visa_assistance_required": ["visa_assistance_required","visaAssistanceRequired"],
-                "num_guests": ["num_guests","numGuests"],
+                "origin_city": ["originCity","origin_city"],
+                "destination_country": ["destinationCountry","destination_country"],
+                "medical_destination_city": ["medicalDestinationCity","medical_destination_city"],
+                "medical_purpose": ["medicalPurpose","medical_purpose"],
+                "departure_date": ["departureDate","departure_date"],
+                "return_date": ["returnDate","return_date"],
+                "travel_date_flexibility": ["travelDateFlexibility","travel_date_flexibility"],
+                "estimated_budget": ["estimatedBudget","estimated_budget","estimated_budget_usd"],
+                "treatment_urgency": ["treatmentUrgency","treatment_urgency"],
+                "airport_pick_up_required": ["airportPickupRequired","airport_pick_up_required"],
+                "sim_card_needed": ["simCardNeeded","sim_card_needed"],
+                "visa_assistance_required": ["visaAssistanceRequired","visa_assistance_required"],
+                "num_guests": ["numGuests","num_guests"],
             }
 
             for target, sources in field_mapping.items():

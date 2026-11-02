@@ -1,6 +1,6 @@
 // frontend/hooks/useMedicalAgent.ts
 import { useState, useRef, useCallback, useContext } from 'react';
-import { ChatMessage, InterruptData } from '../types/agent';
+import { ChatMessage, InterruptData, NextStepRequest, StreamEvent } from '../types/agent';
 import { SessionContext } from '../contexts/SessionContext';
 
 const extractTokenChunk = (content: any): string => {
@@ -13,11 +13,6 @@ const extractTokenChunk = (content: any): string => {
     console.warn('Failed to stringify token content:', stringifyError);
     return String(content);
   }
-};
-
-const extractInterruptValue = (data: any): any => {
-  if (!data) return null;
-  return (Array.isArray(data) && data.length > 0) ? data[0].value : data;
 };
 
 export const useMedicalAgent = (backendUrl: string) => {
@@ -74,36 +69,34 @@ export const useMedicalAgent = (backendUrl: string) => {
   }, []);
 
   // Handle individual parsed stream events (Complexity reduced significantly)
-  const handleStreamEvent = useCallback((parsed: any, currentText: string) => {
+  const handleStreamEvent = useCallback((parsed: StreamEvent, currentText: string) => {
     switch (parsed.type) {
       case 'token':
         return currentText + extractTokenChunk(parsed.content);
-        
+
       case 'status':
         setAgentStatus(parsed.content);
         return currentText;
-        
-      case 'interrupt': {
-        const interruptVal = extractInterruptValue(parsed.data);
-        if (interruptVal) {
-          setInterruptData(interruptVal);
-          setAgentStatus('Waiting for your approval...');
 
-          const isMissingInfo = !interruptVal.output || interruptVal.output.length === 0;
-          if (isMissingInfo) {
-              return currentText || "I need a few more details to proceed. Please provide the missing information below:";
-          }
+      case 'interrupt': {
+        const payload = parsed.data;
+        setInterruptData(payload);
+        setAgentStatus('Waiting for your approval...');
+        if (payload.message) return currentText || payload.message;
+        if (payload.output.length === 0) {
+          return currentText || 'I need a few more details to proceed. Please provide the missing information below:';
         }
-        return currentText || "I have analyzed your request and prepared some top-tier medical options for you. Please review the details and select an option below:";
+        return currentText || 'Here are the options I found. Please review them and pick one below:';
       }
-        
+
       case 'result':
-        if (parsed.data) {
-          updateSessionState({ final_report: parsed.data });
-          setAgentStatus('Plan finalized!');
-        }
+        updateSessionState({ final_report: parsed.data });
+        setAgentStatus('');
         return currentText;
-        
+
+      case 'error':
+        return currentText ? `${currentText}\n\n${parsed.content}` : parsed.content;
+
       default:
         return currentText;
     }
@@ -120,7 +113,7 @@ export const useMedicalAgent = (backendUrl: string) => {
     }
 
     try {
-      const parsed = JSON.parse(dataStr);
+      const parsed = JSON.parse(dataStr) as StreamEvent;
       return handleStreamEvent(parsed, currentText);
     } catch (error) {
       console.debug('Skipped non-JSON stream chunk safely:', dataStr, error);
@@ -156,6 +149,12 @@ export const useMedicalAgent = (backendUrl: string) => {
   }, [processStreamLine]);
 
   const sendMessage = useCallback(async (userInput: string, currentSessionState: any, isResume: boolean = false) => {
+    const sessionId = currentSessionState?.sessionId;
+    if (!sessionId) {
+      // Sharing one fallback id would mix different users' checkpoints.
+      console.error('sendMessage called before a planning session was created');
+      return;
+    }
     setIsLoading(true);
     setStreamingContent('');
     setAgentStatus(isResume ? 'Processing your choice...' : 'Thinking...');
@@ -168,10 +167,11 @@ export const useMedicalAgent = (backendUrl: string) => {
     try {
       const cleanBaseUrl = backendUrl.replace(/\/$/, '');
 
-      const payload = {
-        session_id: currentSessionState?.sessionId || 'default-session',
+      const payload: NextStepRequest = {
+        session_id: sessionId,
+        user_id: currentSessionState?.userId ?? null,
         user_input: userInput || '',
-        status: isResume ? "resume" : "active",
+        status: isResume ? 'resume' : 'active',
         session_state: {
           user_profile: currentSessionState?.profileData || {}
         }

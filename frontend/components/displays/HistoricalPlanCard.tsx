@@ -2,18 +2,21 @@
 import React from 'react';
 import LiquidGlassCard from '../ui/LiquidGlassCard';
 import LiquidGlassButton from '../ui/LiquidGlassButton';
-import { FinalProposalData } from '../../types/agent';
+import { SavedSession } from '../../types/agent';
+import { toPlanView } from '../../lib/planView';
 
 interface HistoricalPlanProps {
-  plan: FinalProposalData;
-  onLoad: (plan: FinalProposalData) => void;
+  plan: SavedSession;
+  onLoad: (plan: SavedSession) => void;
   onDelete?: (planId: string) => void;
 }
 
 const HistoricalPlanCard: React.FC<HistoricalPlanProps> = ({ plan, onLoad, onDelete }) => {
-  const purpose = plan?.itinerary_details?.medical?.procedure_name || 'Medical Consultation';
-  const destination = plan?.itinerary_details?.medical?.hospital_name || 'N/A';
-  const date = plan?.itinerary_details?.medical?.surgery_date || 'N/A';
+  // The plan itself sits under final_report on the saved session document.
+  const view = toPlanView(plan.final_report);
+  const purpose = view?.medical?.treatment || 'Medical Consultation';
+  const destination = view?.medical?.facility || 'N/A';
+  const status = view?.statusLabel || 'In progress';
   const timestamp = plan.timestamp?.toDate
     ? plan.timestamp.toDate().toLocaleDateString()
     : 'Recently Saved';
@@ -31,7 +34,7 @@ const HistoricalPlanCard: React.FC<HistoricalPlanProps> = ({ plan, onLoad, onDel
         <div className="space-y-2 text-sm text-gray-300">
           <p><span className="font-semibold text-gray-500">Procedure:</span> {purpose}</p>
           <p><span className="font-semibold text-gray-500">Facility:</span> {destination}</p>
-          <p><span className="font-semibold text-gray-500">Travel Date:</span> {date}</p>
+          <p><span className="font-semibold text-gray-500">Status:</span> {status}</p>
         </div>
       </div>
       

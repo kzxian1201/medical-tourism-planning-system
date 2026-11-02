@@ -3,6 +3,7 @@ import React from 'react';
 import LiquidGlassCard from '../ui/LiquidGlassCard';
 import LiquidGlassButton from '../ui/LiquidGlassButton';
 import { InterruptData } from '../../types/agent';
+import { toOptionCard } from '../../lib/planView';
 
 interface PlanSummaryProps {
   content: {
@@ -29,16 +30,15 @@ const PlanSummaryDisplay: React.FC<PlanSummaryProps> = ({ content, onSelect }) =
 
   const title = titleMap[planning_type] || 'AVAILABLE OPTIONS';
   const targetNode = redoTargetMap[planning_type];
-  const cards = payload?.output || [];
-  
-  const isOutputEmpty = !cards || cards.length === 0 || (cards.length === 1 && Object.keys(cards[0]).length === 0);
+  const cards = (payload?.output || []).map(toOptionCard);
+  const isOutputEmpty = cards.length === 0;
 
   if (isOutputEmpty) {
     const isTravel = planning_type === 'travel_arrangements';
     const emptyTitle = isTravel ? 'CRITICAL TRAVEL DETAILS REQUIRED' : 'LOGISTICS PREFERENCES REQUIRED';
     const emptyIcon = isTravel ? '✈️' : '🚕';
     const emptyDesc = isTravel 
-      ? <>I noticed your <span className="text-amber-400 font-semibold">Departure City</span> or <span className="text-amber-400 font-semibold">Travel Dates</span> are missing. Please provide them below (e.g., <span className="italic text-gray-300">&quot;Flying from London, June 10 to June 15&quot;</span>) to fetch live flight data.</>
+      ? payload?.message ?? <>I noticed your <span className="text-amber-400 font-semibold">Departure City</span> or <span className="text-amber-400 font-semibold">Travel Dates</span> are missing. Please provide them below (e.g., <span className="italic text-gray-300">&quot;Flying from London, June 10 to June 15&quot;</span>) to fetch live flight data.</>
       : <>To provide tailored transport and dining options, please specify any <span className="text-amber-400 font-semibold">Dietary Restrictions</span> or <span className="text-amber-400 font-semibold">Accessibility Needs</span> (e.g., <span className="italic text-gray-300">&quot;Wheelchair access, Halal diet&quot;</span>).</>;
 
     return (
@@ -76,37 +76,40 @@ const PlanSummaryDisplay: React.FC<PlanSummaryProps> = ({ content, onSelect }) =
         </button>
       </div>
       
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 pb-2">
-        {cards.map((card: any, index: number) => {
-          const displayName = card.name || card.clinic_name || card.airline || card.hotel_name || `Option ${index + 1}`;
-          const backendId = card.id || card.clinic_name || card.airline || card.flight_number || card.hotel_name || index.toString();
+      {payload?.message && (
+        <p className="text-sm text-amber-300 bg-amber-950/30 border border-amber-500/30 rounded-xl px-4 py-3">
+          {payload.message}
+        </p>
+      )}
 
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 pb-2">
+        {cards.map((card) => {
           return (
             <LiquidGlassCard
-              key={backendId}
+              key={card.id}
               className="p-5 flex flex-col hover:border-emerald-400/60 hover:shadow-[0_0_20px_rgba(52,211,153,0.1)] transition-all duration-300 bg-gray-900/80 border border-white/10 h-full"
             >
               <div className="flex justify-between items-start gap-3 pb-3 border-b border-white/5 shrink-0">
                 <h3 className="text-base font-bold text-gray-100 leading-tight">
-                  {displayName}
+                  {card.title}
                 </h3>
                 <span className="text-emerald-400 text-sm font-mono font-bold whitespace-nowrap bg-emerald-950/40 px-2 py-1 rounded border border-emerald-500/20 shadow-inner mt-[-2px]">
-                  {card.cost_usd || card.estimated_cost_usd || card.total_cost || card.estimated_cost_per_transfer_usd || "N/A"}
+                  {card.price}
                 </span>
               </div>
               
               <div className="flex-1 flex flex-col pt-3 pb-4">
                 <p className="text-[11px] font-semibold text-emerald-500/80 uppercase tracking-wider mb-2 shrink-0 flex items-center gap-1">
-                  <span>📍</span> {card.location || card.clinic_location || card.city || card.origin_iata || "Details"}
+                  <span>📍</span> {card.location || "Details"}
                 </p>
                 <div className="text-sm text-gray-300 leading-relaxed">
-                  {card.brief_description || card.notes || card.duration || "Specific details will be processed..."}
+                  {card.description || "More details will follow once you select this option."}
                 </div>
               </div>
               
               <div className="shrink-0 mt-auto pt-2">
                 <LiquidGlassButton
-                  onClick={() => onSelect({ type: 'select', selected_id: backendId, display_name: displayName })}
+                  onClick={() => onSelect({ type: 'select', selected_id: card.id, display_name: card.title })}
                   className="w-full bg-emerald-600/20 hover:bg-gradient-to-r hover:from-emerald-600 hover:to-teal-600 border border-emerald-500/30 hover:border-emerald-400 text-emerald-300 hover:text-white font-bold py-2.5 transition-all"
                 >
                   Select This Option

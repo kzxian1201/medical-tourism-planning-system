@@ -8,7 +8,7 @@ import { SessionContext } from '../../contexts/SessionContext';
 import { useMedicalAgent } from '../../hooks/useMedicalAgent';
 
 const PlanPage: React.FC = () => {
-  const { userId, sessionState, startNewPlan } = useContext(SessionContext) as any;
+  const { sessionState, startNewPlan } = useContext(SessionContext) as any;
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_BASE_URL || 'http://127.0.0.1:8000';
 
   const {
@@ -43,11 +43,11 @@ const PlanPage: React.FC = () => {
         target_node: targetNode,
         supplemental_input: currentInput
       };
-      await sendMessage(JSON.stringify(redoPayload), { sessionId: sessionState?.sessionId || userId }, true);
+      await sendMessage(JSON.stringify(redoPayload), sessionState, true);
       return;
     }
 
-    await sendMessage(currentInput, { sessionId: sessionState?.sessionId || userId }, false);
+    await sendMessage(currentInput, sessionState, false);
   };
 
   const isInputDisabled = isLoading || (!!interruptData && !isMissingInfo);

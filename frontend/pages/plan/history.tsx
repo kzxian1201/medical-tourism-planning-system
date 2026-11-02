@@ -8,7 +8,7 @@ import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import { useRouter } from 'next/router';
 import HistoricalPlanCard from '../../components/displays/HistoricalPlanCard';
 import LiquidGlassModal from "../../components/ui/LiquidGlassModal";
-import { FinalProposalData } from '../../types/agent';
+import { SavedSession } from '../../types/agent';
 
 interface MessageProps {
   message: string | null | undefined;
@@ -30,7 +30,7 @@ const HistoryPage: React.FC = () => {
   const { userId, authReady, fetchUserPlans, loadPlan, deleteSession, startNewPlan } = useContext(SessionContext) as any;
   const router = useRouter();
 
-  const [historicalPlans, setHistoricalPlans] = useState<FinalProposalData[]>([]);
+  const [historicalPlans, setHistoricalPlans] = useState<SavedSession[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [message, setMessage] = useState<{ text: string; type: 'error' | 'success' } | null>(null);
   
