@@ -234,12 +234,25 @@ async def test_rejected_travel_plan_is_not_finalized(app, agents):
 
 
 @pytest.mark.asyncio
-async def test_checkpoints_load_without_unregistered_type_warnings(app, agents):
-    with warnings.catch_warnings(record=True) as caught:
+async def test_checkpoints_load_without_unregistered_type_warnings(app, agents, caplog):
+    # LangGraph logs this (it is not a Python warning), so check the log records.
+    with caplog.at_level("WARNING"), warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         await run(app, start())
         await app.aget_state(CONFIG)
-    assert not [w for w in caught if "unregistered" in str(w.message).lower()]
+    seen = [r.getMessage() for r in caplog.records] + [str(w.message) for w in caught]
+    assert not [m for m in seen if "unregistered" in m.lower()]
+
+
+@pytest.mark.asyncio
+async def test_unregistered_type_check_would_catch_a_plain_memorysaver(agents, caplog):
+    # Control for the test above: same run without our serializer must complain.
+    from langgraph.checkpoint.memory import MemorySaver
+    plain = graph_module.create_main_graph(AppConfig.from_env(), checkpointer=MemorySaver(), enable_interrupts=True)
+    with caplog.at_level("WARNING"):
+        await run(plain, start())
+        await plain.aget_state(CONFIG)
+    assert any("unregistered" in r.getMessage().lower() for r in caplog.records)
 
 
 def _weather(condition, temps):
@@ -264,3 +277,16 @@ def test_weather_disclaimer(weather, expected):
 
 def test_disclaimer_flags_estimated_flights():
     assert "estimates" in graph_module._build_dynamic_disclaimer(True, None)
+
+
+@pytest.mark.parametrize("companions, expected", [(None, 1), (2, 3)])
+def test_travel_prompt_states_party_size(companions, expected):
+    data = {"user_id": "u", "originCity": "Dhaka", "departureDate": "2026-12-01"}
+    if companions is not None:
+        data["accompanyingGuests"] = companions
+    state = {"user_profile": UserProfile.from_legacy(data), "messages": [], "user_input": ""}
+
+    prompt = travel_subgraph._build_travel_prompt(state)["messages"][0].content
+
+    assert f"adults={expected}" in prompt
+    assert "current_trip.origin_city" in prompt

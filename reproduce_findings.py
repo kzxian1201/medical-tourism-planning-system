@@ -113,12 +113,21 @@ def c5_c6_profile() -> None:
         return
     fp = {"originCity": "Sydney", "estimatedBudget": "3000",
           "origin_city": "Sydney", "estimated_budget_usd": "3000"}
-    p = UserProfile(user_id="u", session_id="s", **fp)  # what main.py does
-    if p.current_trip is None:
-        record("C5 profile dropped", "CONFIRMED",
-               "UserProfile(**frontend_profile) -> current_trip=None (trip fields discarded)")
+    main_src = read("ai_service/main.py")
+    if "_profile_from_request" in main_src:
+        # Since W1 the request path goes through main._profile_from_request.
+        from ai_service.main import _profile_from_request
+        from ai_service.src.agentic.models import NextStepRequest
+        p = _profile_from_request(NextStepRequest(user_input="x", session_id="s",
+                                                  session_state={"user_profile": fp}))
+        how = "main._profile_from_request"
     else:
-        record("C5 profile dropped", "NOT REPRODUCED", str(p.current_trip))
+        p = UserProfile(user_id="u", session_id="s", **fp)  # what main.py did at baseline
+        how = "UserProfile(**frontend_profile)"
+    if p.current_trip is None:
+        record("C5 profile dropped", "CONFIRMED", f"{how} -> current_trip=None (trip fields discarded)")
+    else:
+        record("C5 profile dropped", "NOT REPRODUCED", f"{how} -> {p.current_trip.origin_city}, budget {p.current_trip.estimated_budget}")
 
     if hasattr(UserProfile, "from_legacy"):
         d = UserProfile.from_legacy({"user_id": "u", "session_id": "s", **fp}).model_dump()
@@ -192,11 +201,63 @@ def c11_verifier_fail_open() -> None:
         record("C11 verifier fail-open", "CONFIRMED", "verification prompt instructs PASS when data is missing")
 
 
+# C12 --------------------------------------------------------------------
+def c12_checkpoint_types() -> None:
+    import asyncio
+    import warnings
+
+    try:
+        from ai_service.src.agentic.graph.checkpointing import memory_checkpointer
+    except ImportError:
+        from langgraph.checkpoint.memory import MemorySaver as _MS
+        memory_checkpointer = _MS
+    from typing import TypedDict
+    from langgraph.graph import StateGraph, START, END
+    from ai_service.src.agentic.models import UserProfile
+
+    # Functional form: annotations are real objects, not strings to resolve later.
+    S = TypedDict("S", {"user_profile": UserProfile}, total=False)
+
+    g = StateGraph(S)
+    g.add_node("n", lambda s: {"user_profile": UserProfile(user_id="u", session_id="s")})
+    g.add_edge(START, "n")
+    g.add_edge("n", END)
+    app = g.compile(checkpointer=memory_checkpointer())
+    cfg = {"configurable": {"thread_id": "c12"}}
+
+    # LangGraph reports this through logging, not the warnings module.
+    import logging
+
+    class Collect(logging.Handler):
+        def __init__(self):
+            super().__init__()
+            self.messages = []
+
+        def emit(self, record):
+            self.messages.append(record.getMessage())
+
+    collector = Collect()
+    logging.getLogger().addHandler(collector)
+    try:
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            asyncio.run(app.ainvoke({}, cfg))
+            app.get_state(cfg)
+    finally:
+        logging.getLogger().removeHandler(collector)
+    seen = collector.messages + [str(w.message) for w in caught]
+    hits = [m for m in seen if "unregistered" in m.lower()]
+    if hits:
+        record("C12 checkpoint types", "CONFIRMED", hits[0][:120])
+    else:
+        record("C12 checkpoint types", "NOT REPRODUCED", "domain models load from checkpoints without warnings")
+
+
 if __name__ == "__main__":
     print(f"Repo: {ROOT}\nPython: {sys.version.split()[0]}\n")
     for fn in (c1_backend_import, c2_state_fields, c3_undeclared_keys_dropped, c4_input_guard_route,
                c5_c6_profile, c7_frontend_profile_not_sent, c8_backend_auth, c9_memory_fallback,
-               c10_companions, c11_verifier_fail_open):
+               c10_companions, c11_verifier_fail_open, c12_checkpoint_types):
         try:
             fn()
         except Exception:  # noqa: BLE001

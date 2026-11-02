@@ -1,0 +1,17 @@
+Repo: /home/claude/gocare
+Python: 3.11.15
+
+[NOT REPRODUCED] C1 backend import: ai_service.main imports cleanly
+[NOT REPRODUCED] C2 AgentState vs graph: all control fields declared
+[CONFIRMED     ] C3 undeclared keys: node wrote status/error_message, final state = {'x': 1} (silently dropped)
+[NOT REPRODUCED] C4 input_guard routing: returns {'close_early'} all mapped
+[NOT REPRODUCED] C5 profile dropped: main._profile_from_request -> Sydney, budget 3000
+[NOT REPRODUCED] C6 budget breaker key: breaker reads '0'
+[NOT REPRODUCED] C7 frontend profile: profile appears to be passed
+[CONFIRMED     ] C8 backend auth: no token verification / auth dependency in main.py
+[NOT REPRODUCED] C9 checkpointer fallback: 
+[NOT REPRODUCED] C10 companions: 
+[CONFIRMED     ] C11 verifier fail-open: verification prompt instructs PASS when data is missing
+[NOT REPRODUCED] C12 checkpoint types: domain models load from checkpoints without warnings
+
+3 confirmed / 12 checks

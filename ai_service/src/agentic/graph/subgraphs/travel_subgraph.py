@@ -39,6 +39,8 @@ def _build_travel_prompt(state: AgentState) -> dict:
     messages = state.get("messages", [])
     
     chat_history = "\n".join([str(m.content) for m in messages[-4:] if hasattr(m, "content")])
+    trip = getattr(user_profile, "current_trip", None)
+    travellers = getattr(trip, "num_guests", 1) or 1
     
     logging.debug("Passing recent chat history to the travel agent for date extraction")
 
@@ -52,9 +54,10 @@ def _build_travel_prompt(state: AgentState) -> dict:
     {chat_history}
     {user_input}
     
-    RULE 1 (NO HALLUCINATIONS): You MUST extract the EXACT Departure City and Travel Dates. First, check the text above. If the Departure City is not mentioned in the text, you MUST check the `departureCity` field in the [USER PROFILE] below.
+    RULE 1 (NO HALLUCINATIONS): You MUST extract the EXACT Departure City and Travel Dates. First, check the text above. If the Departure City is not mentioned in the text, you MUST check `current_trip.origin_city` in the [USER PROFILE] below (and `current_trip.departure_date` / `current_trip.return_date` for dates).
     RULE 2 (FAIL FAST): If the Departure City OR Travel Dates cannot be found anywhere (neither in chat nor in profile), DO NOT MAKE ANY ASSUMPTIONS. DO NOT guess "Singapore" or any other city. DO NOT assume any dates. You MUST immediately return an empty array `[]` for `flight_suggestions`.
     RULE 3 (EMPTY RETURN): If either the city or dates are missing, DO NOT call the flight search API. You MUST immediately return an empty array `[]` for `flight_suggestions`.
+    RULE 4 (PARTY SIZE): {travellers} traveller(s) in total, patient included. Call `search_flights_tool` with adults={travellers} and pick rooms that fit {travellers} people.
     ====================================================
     
     [USER PROFILE]
