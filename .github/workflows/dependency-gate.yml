@@ -3,6 +3,10 @@ name: Dependency update gate
 # Patch updates whose release notes don't mention breaking changes are
 # queued for auto-merge (they still have to pass CI first). Anything else
 # is labelled for a person to read before merging.
+#
+# Auto-merge needs a public repo (or a paid plan for private ones). While
+# the repo is private the merge step just leaves the "auto-merge" label,
+# meaning "safe to merge with one click once CI is green".
 
 on: pull_request_target
 
@@ -34,7 +38,7 @@ jobs:
           PR: ${{ github.event.pull_request.html_url }}
         run: |
           gh pr edit "$PR" --add-label "deps: auto-merge" || true
-          gh pr merge "$PR" --auto --squash
+          gh pr merge "$PR" --auto --squash || echo "Auto-merge not available on this repo; merge by hand once CI passes."
       - name: Flag everything else for review
         if: steps.meta.outputs.update-type != 'version-update:semver-patch' || steps.notes.outputs.risky == 'true'
         env:

@@ -46,8 +46,11 @@ The new tests found these; none were in the original list:
 - `config_schema` deprecation warning from LangGraph → with the W2-1 upgrade.
 - Template leftovers `deploy.yml` and `FUNDING.yml` were removed now rather than in week 4: the workflow ran on every push to `main` against a hard-coded server.
 
-## Needs the repo owner (GitHub settings)
+## GitHub settings
 
-1. Settings → General → enable **Allow auto-merge** (used by the dependency gate).
-2. Branch protection on `overhaul/2026-11` (and later `main`): require the `CI / backend` and `CI / frontend` checks, so auto-merge waits for green.
-3. Create labels `deps: auto-merge` and `deps: needs review` (the workflow tolerates them missing, but labelling is skipped).
+Nothing is required while the repo is private. GitHub Free has no auto-merge or branch protection for private repos, so patch PRs that pass the gate are labelled `deps: auto-merge` and merged by hand with one click once CI is green. If the repo goes public (W4-6):
+
+1. Settings → General → enable **Allow auto-merge**.
+2. Branch protection on `main`: require the `CI / backend` and `CI / frontend` checks, so auto-merge waits for green.
+
+Optional now: create the labels `deps: auto-merge` and `deps: needs review` (without them the gate skips labelling).
