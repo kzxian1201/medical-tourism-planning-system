@@ -47,14 +47,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm install --no-audit --no-fund
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
       - name: Generated types match the schema
         run: |
           npm run gen:types
           git diff --exit-code -- types/generated
       - name: Type check (reported, not yet enforced)
-        # About 20 errors pre-date the overhaul. This records the count so it
-        # can only go down; make it blocking once it reaches zero.
+        # 30 errors pre-date the overhaul (same count on the baseline code with
+        # the locked versions). This records the count so it can only go down;
+        # make it blocking once it reaches zero.
         continue-on-error: true
         run: |
           cp jsconfig.json tsconfig.json

@@ -42,7 +42,7 @@ The new tests found these; none were in the original list:
 ## Not done / moved
 
 - Party-size enforcement in code → W2-8/W2-9 (see above).
-- Frontend type errors: 22, all pre-existing (implicit `any`, missing `@types/react-dom`). CI reports the count without blocking for now.
+- Frontend type errors: 30 with the locked package versions, the same 30 as the baseline code (implicit `any`, missing `@types/react-dom`, Next.js internals). CI reports the count without blocking for now.
 - `config_schema` deprecation warning from LangGraph → with the W2-1 upgrade.
 - Template leftovers `deploy.yml` and `FUNDING.yml` were removed now rather than in week 4: the workflow ran on every push to `main` against a hard-coded server.
 
