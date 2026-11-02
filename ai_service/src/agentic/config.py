@@ -10,6 +10,8 @@ from typing import Dict, List
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from .env import app_env
+
 CURRENT_DIR = Path(__file__).parent
 PROJECT_ROOT = CURRENT_DIR.parent.parent.parent
 REQUIRED_MSG = "Must be provided"
@@ -143,7 +145,6 @@ class APIKeysConfig(BaseSettings):
     serper_api_key: str = Field(default="",alias="SERPER_API_KEY")
     rapid_api_key: str = Field(default="",alias="RAPID_API_KEY")
     skyscanner_cookie: str = Field(default="",alias="SKYSCANNER_COOKIE")
-    openrouter_api_key: str = Field(default="",alias="OPENROUTER_API_KEY")
     model_config = SettingsConfigDict(env_file=".env",extra="ignore",populate_by_name=True)
 
 # Model Configuration
@@ -178,8 +179,6 @@ class ModelConfig:
     auditor_primary: str = "openai/gpt-oss-120b"
     auditor_fallbacks: List[str] = field(default_factory=lambda: ["qwen/qwen3.6-27b"])
 
-    # Optional OpenRouter fallback
-    openrouter_fallback_model: str = "openrouter/free"
 
     # Generation limits
     planner_max_output_tokens: int = 8192
@@ -216,7 +215,6 @@ class ModelConfig:
         config.curator_primary = os.getenv("CURATOR_MODEL",config.curator_primary)
         config.verifier_primary = os.getenv("VERIFIER_MODEL",config.verifier_primary)
         config.auditor_primary = os.getenv("AUDITOR_MODEL",config.auditor_primary)
-        config.openrouter_fallback_model = os.getenv("OPENROUTER_FALLBACK_MODEL",config.openrouter_fallback_model)
         config.planner_max_output_tokens = int(os.getenv("PLANNER_MAX_OUTPUT_TOKENS",config.planner_max_output_tokens))
         config.curator_max_output_tokens = int(os.getenv("CURATOR_MAX_OUTPUT_TOKENS",config.curator_max_output_tokens))
         config.verifier_max_output_tokens = int(os.getenv("VERIFIER_MAX_OUTPUT_TOKENS",config.verifier_max_output_tokens))
@@ -269,7 +267,7 @@ class AppConfig:
     independently reading environment variables.
     """
 
-    environment: str = "development"
+    environment: str = "dev"
 
     storage: StorageConfig = field(default_factory=StorageConfig)
     api: APIKeysConfig = field(default_factory=APIKeysConfig)
@@ -285,7 +283,7 @@ class AppConfig:
         """
         config = cls()
 
-        config.environment = os.getenv("ENV","development")
+        config.environment = app_env()
         config.api = APIKeysConfig()
         config.storage.postgres_uri = os.getenv("POSTGRES_URI","")
         config.prompts.version = os.getenv("PROMPT_VERSION","default")
@@ -335,7 +333,3 @@ class AppConfig:
     def has_groq(self) -> bool:
         """Return whether Groq credentials are configured."""
         return bool(self.api.groq_api_key)
-
-    def has_openrouter(self) -> bool:
-        """Return whether OpenRouter credentials are configured."""
-        return bool(self.api.openrouter_api_key)

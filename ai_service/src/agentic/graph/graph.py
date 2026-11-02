@@ -1,31 +1,18 @@
 # ai_service/src/agentic/graph/graph.py
 import logging
-import asyncio
 import re
 import json
-import uuid
-from typing import Literal, Dict, Any, Set
+from typing import Literal, Dict, Any
 from langgraph.graph import StateGraph, START, END
-from langgraph.checkpoint.memory import MemorySaver
-# Production: from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
 from langchain_core.tools import BaseTool
 from ai_service.src.agentic.graph.state import AgentState, GraphConfig, FinalProposal
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.tools.calculate_budget_tool import create_calculate_budget_tool
-from ai_service.src.agentic.evaluators.plan_evaluator import PlanEvaluator
 from ai_service.src.agentic.graph.subgraphs.medical_subgraph import create_medical_subgraph
 from ai_service.src.agentic.graph.subgraphs.travel_subgraph import create_travel_subgraph
 from ai_service.src.agentic.graph.subgraphs.logistics_subgraph import create_logistics_subgraph
 
 RouteResult = Literal["medical_dept", "travel_dept", "logistics_dept", "finalize", "__end__"]
-
-_background_tasks: Set[asyncio.Task] = set()
-
-def fire_and_forget_evaluation(evaluator: PlanEvaluator, run_id: str, plan_data: dict):
-    """Safe, Asynchronous Background Task Trigger"""
-    task = asyncio.create_task(evaluator.evaluate_run(run_id, plan_data))
-    _background_tasks.add(task)
-    task.add_done_callback(_background_tasks.discard)
 
 def _parse_budget_data(budget_json: Any) -> tuple[Dict, float]:
     """Helper: Parse budget data and extract total cost"""
@@ -51,13 +38,6 @@ def _check_if_flight_mocked(travel_options: Any) -> bool:
         return prov.get("is_mock_data", False)
     return False
 
-def _get_valid_run_id(raw_session_id: str) -> str:
-    """Helper: Get a valid UUID with fallback to random if invalid"""
-    try:
-        return str(uuid.UUID(raw_session_id))
-    except (ValueError, TypeError):
-        return str(uuid.uuid4())
-    
 def _build_dynamic_disclaimer(is_flight_mocked: bool, weather_data: Any) -> str:
     """Helper: Generate dynamic disclaimers based on context."""
     disclaimer = "This is an AI-generated itinerary. Please consult medical professionals before proceeding."
@@ -73,14 +53,10 @@ def _build_dynamic_disclaimer(is_flight_mocked: bool, weather_data: Any) -> str:
             
     return disclaimer
 
-def _print_performance_report(proposal: FinalProposal):
-    """Helper: Print performance report with RAG gaps"""
-    print("\n" + "📊" * 15)
-    print("PERFORMANCE REPORT:")
+def _log_data_gaps(proposal: FinalProposal):
     gaps = [k for k, v in proposal.itinerary_details.items() if v is None]
     if gaps:
-        print(f"⚠️  RAG DATA GAPS: {gaps}")
-    print("📊" * 15 + "\n")
+        logging.info("Final proposal has empty sections: %s", gaps)
 
 def make_input_guard_node(config: AppConfig):
     """Factory: Create input guard node"""
@@ -100,7 +76,7 @@ def make_input_guard_node(config: AppConfig):
         return {"status": "active"}
     return node_input_guard
 
-def make_finalize_node(budget_tool: BaseTool, evaluator: PlanEvaluator):
+def make_finalize_node(budget_tool: BaseTool):
     """Factory: Create finalize proposal node"""
     async def node_finalize_proposal(state: AgentState) -> Dict[str, Any]:
         try:
@@ -153,10 +129,9 @@ def make_finalize_node(budget_tool: BaseTool, evaluator: PlanEvaluator):
                 next_steps=next_steps
             )
 
-            # Print Reporting & Trigger Evaluation
-            _print_performance_report(proposal)
-            run_id = _get_valid_run_id(str(state.get("session_id", "")))
-            fire_and_forget_evaluation(evaluator, run_id, proposal.model_dump())
+            # Plan quality is judged offline (see evaluators/plan_evaluator.py),
+            # not on every request.
+            _log_data_gaps(proposal)
             
             return {"final_proposal": proposal, "status": "completed"}
 
@@ -249,7 +224,6 @@ def create_main_graph(config: AppConfig, checkpointer=None, enable_interrupts: b
     """
     # Infrastructure Initialization
     budget_tool = create_calculate_budget_tool(config)
-    plan_evaluator = PlanEvaluator(config)
 
     # Graph Declaration
     workflow = StateGraph(AgentState, config_schema=GraphConfig)
@@ -259,7 +233,7 @@ def create_main_graph(config: AppConfig, checkpointer=None, enable_interrupts: b
     workflow.add_node("medical_dept", create_medical_subgraph(config))
     workflow.add_node("travel_dept", create_travel_subgraph(config))
     workflow.add_node("logistics_dept", create_logistics_subgraph(config))
-    workflow.add_node("finalize", make_finalize_node(budget_tool, plan_evaluator))
+    workflow.add_node("finalize", make_finalize_node(budget_tool))
     workflow.add_node("output_guard", make_output_guard_node())
 
     # Connection and Routing Logic

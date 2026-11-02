@@ -5,11 +5,9 @@ import re
 import sys
 import warnings
 from typing import Optional
-from dotenv import load_dotenv
 from proto.marshal.rules import enums
 from ..exception import CustomException
 
-load_dotenv()
 
 logger = logging.getLogger(__name__)
 

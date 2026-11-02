@@ -27,6 +27,12 @@ class AgenticBaseModel(BaseModel):
         str_strip_whitespace=True,
     )
 
+    def __str__(self) -> str:
+        # LangChain falls back to str() when a tool returns a model it cannot
+        # json.dumps. Emitting JSON keeps tool results readable for the LLM and
+        # lets the graph parse them back into typed objects.
+        return self.model_dump_json()
+
 class OperationStatus(str, Enum):
     SUCCESS = "success"
     PARTIAL = "partial"

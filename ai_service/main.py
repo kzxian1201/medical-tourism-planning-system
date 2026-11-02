@@ -13,14 +13,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.encoders import jsonable_encoder
-from dotenv import load_dotenv
 
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.graph.server import GraphServer
 from ai_service.src.agentic.models import NextStepRequest, UserProfile
-
-# Load .env
-load_dotenv()
 
 # Setup Logging
 logging.basicConfig(level=logging.INFO)

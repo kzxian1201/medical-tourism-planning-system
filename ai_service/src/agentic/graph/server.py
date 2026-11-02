@@ -2,7 +2,6 @@
 import sys
 import os
 import asyncio
-from dotenv import load_dotenv
 
 if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
@@ -10,12 +9,9 @@ if sys.platform == "win32":
 current_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.abspath(os.path.join(current_dir, "../../../../"))
 
+# `langgraph dev` loads this file by path, so the repo root may not be importable yet.
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
-    print(f"🔧 [System] Added project root to sys.path: {project_root}")
-
-env_path = os.path.join(project_root, ".env")
-load_dotenv(dotenv_path=env_path)
 
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.graph.graph import create_main_graph
@@ -133,14 +129,14 @@ async def run_demo():
         await server.shutdown()
 
 def get_studio_graph():
-    """
-    A lazy-initialized graph instance, specifically designed for use with LangGraph Studio.
+    """Graph factory for LangGraph Studio (`langgraph dev`).
+
+    Referenced from langgraph.json. Building the graph here instead of at import
+    time keeps `import server` cheap and side-effect free.
     """
     _config = AppConfig.from_env()
     memory = MemorySaver()
     return create_main_graph(_config, checkpointer=memory, enable_interrupts=True)
-
-studio_graph = get_studio_graph()
 
 if __name__ == "__main__":
     asyncio.run(run_demo())

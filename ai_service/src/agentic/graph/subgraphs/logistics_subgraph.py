@@ -6,7 +6,7 @@ from langchain_core.messages import HumanMessage
 from ai_service.src.agentic.graph.state import AgentState
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.agents.travel_logistics_agent import create_logistics_agent
-from ai_service.src.agentic.tools.update_profile_tool import profile_updates_ctx
+from ai_service.src.agentic.graph.subgraphs.tool_outputs import collect_profile_patch
 
 def _safe_dump(obj: Any) -> Any:
     """Securely extract the representation of objects or dictionaries."""
@@ -46,14 +46,6 @@ def _get_profile_dict(user_profile: Any) -> dict:
     elif user_profile:
         return dict(user_profile)
     return {}
-
-def _merge_profile_updates(state: AgentState, current_profile_updates: dict) -> dict:
-    """Helper: Merges newly captured preferences back into the user profile dictionary."""
-    p_dict = _get_profile_dict(state.get("user_profile"))
-    if "preferences" not in p_dict:
-        p_dict["preferences"] = {}
-    p_dict["preferences"].update(current_profile_updates)
-    return p_dict
 
 def _build_logistics_prompt(state: AgentState, accessibility_str: str) -> dict:
     """Helper: Constructs inputs for the logistics agent."""
@@ -112,26 +104,17 @@ def create_logistics_subgraph(config: AppConfig):
         accessibility_str = _extract_accessibility(state.get("user_profile"))
         agent_input = _build_logistics_prompt(state, str(accessibility_str))
 
-        # Context of mounted image update
-        current_profile_updates = {}
-        token = profile_updates_ctx.set(current_profile_updates)
-        
         try:
             response = await logistics_agent.ainvoke(agent_input)
-            result_payload = {"logistics_plan": response.get("structured_response")}
-            
-            # If a new profile is captured during settlement, send back to State
-            if current_profile_updates:
-                result_payload["user_profile"] = _merge_profile_updates(state, current_profile_updates)
-                
-            return result_payload
-            
         except Exception as e:
-            logging.exception(f"Logistics Agent Failed: {e}", exc_info=True)
+            logging.exception(f"Logistics Agent Failed: {e}")
             return {"error_message": f"Logistics failed: {str(e)}"}
-        finally:
-            # Cleanup Context
-            profile_updates_ctx.reset(token)
+
+        result_payload = {"logistics_plan": response.get("structured_response")}
+        patch = collect_profile_patch(response.get("messages", []))
+        if patch is not None:
+            result_payload["user_profile"] = patch
+        return result_payload
 
     # Compile Graph
     workflow = StateGraph(AgentState)

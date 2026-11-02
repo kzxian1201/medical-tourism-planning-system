@@ -110,7 +110,7 @@ def create_currency_converter_tool(config: AppConfig):
         # API configuration
         url = EXCHANGE_RATE_API.format(base_currency=base)
 
-        timeout = (10 if config.environment == "development" else 5)
+        timeout = (10 if config.environment == "dev" else 5)
 
         logger.info(
             "Fetching exchange rate: %s -> %s",

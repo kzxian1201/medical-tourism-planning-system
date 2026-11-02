@@ -3,11 +3,9 @@ from __future__ import annotations
 import logging
 from functools import lru_cache
 from typing import Literal, Optional
-from dotenv import load_dotenv
 from langchain_core.language_models import BaseChatModel
 from ..config import AppConfig, ModelConfig
 
-load_dotenv()
 
 logger = logging.getLogger(__name__)
 
@@ -63,31 +61,6 @@ def _load_groq(model_name: str,api_key: str,*,max_output_tokens: int) -> BaseCha
         temperature=0.1,
         max_tokens=max_output_tokens,
         groq_api_key=api_key,
-    )
-
-def _load_openrouter(model_name: str,api_key: str,*,max_output_tokens: int) -> BaseChatModel:
-    """
-    Construct an OpenRouter-compatible chat model.
-
-    This remains optional. It is not required by the default
-    configuration and is only used when explicitly configured.
-    """
-    from langchain_openai import ChatOpenAI
-
-    if not api_key:
-        raise ModelFactoryError("OPENROUTER_API_KEY is not configured.")
-
-    logger.info(
-        "Initializing OpenRouter model: %s",
-        model_name,
-    )
-
-    return ChatOpenAI(
-        model=model_name,
-        api_key=api_key,
-        base_url="https://openrouter.ai/api/v1",
-        max_tokens=max_output_tokens,
-        temperature=0.1,
     )
 
 # Model Specification
@@ -169,9 +142,6 @@ def _build_model(provider: str,model_name: str,config: AppConfig,*,role: ModelRo
     if provider == "groq":
         return _load_groq(model_name,config.api.groq_api_key,max_output_tokens=max_output_tokens,)
 
-    if provider == "openrouter":
-        return _load_openrouter(model_name,config.api.openrouter_api_key,max_output_tokens=max_output_tokens,)
-
     raise ModelFactoryError(
         f"Unsupported provider '{provider}' "
         f"for model '{model_name}'."
@@ -180,11 +150,11 @@ def _build_model(provider: str,model_name: str,config: AppConfig,*,role: ModelRo
 # Public Model Router
 def get_model(role: ModelRole,config: Optional[AppConfig] = None,) -> BaseChatModel:
     """
-    Return the best available configured model for a role.
+    Return the first model in the role's candidate list that can be built.
 
-    Model initialization falls back through the configured
-    candidate list. Runtime request failures are not silently
-    switched here.
+    Note: this only falls back when a model fails to *construct* (missing key,
+    bad provider). A 429 or 5xx at call time is not handled here; runtime
+    fallback is done with LangChain's fallback middleware instead.
     """
     if config is None:
         config = AppConfig.from_env()
@@ -217,30 +187,6 @@ def get_model(role: ModelRole,config: Optional[AppConfig] = None,) -> BaseChatMo
             logger.warning(
                 "Model unavailable: %s",
                 error,
-            )
-
-    # Optional OpenRouter emergency fallback
-
-    if (role in {"planner", "curator", "verifier"} and config.api.openrouter_api_key and config.models.openrouter_fallback_model):
-        try:
-            model_name = (config.models.openrouter_fallback_model)
-
-            model = _build_model("openrouter",model_name,config,role=role,)
-
-            logger.warning(
-                "Using OpenRouter emergency fallback: "
-                "role=%s model=%s",
-                role,
-                model_name,
-            )
-
-            return model
-
-        except Exception as exc:
-            errors.append(
-                "openrouter:"
-                f"{config.models.openrouter_fallback_model}"
-                f" -> {type(exc).__name__}: {exc}"
             )
 
     raise ModelFactoryError(

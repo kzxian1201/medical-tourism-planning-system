@@ -11,3 +11,4 @@ from .finance import (CurrencyConverterInput)
 from .verification import (AuditorVerdict, PolicySeverity, PolicyViolation, VerificationDecision, VerificationOutput, VerificationVerdict)
 from .workflow import (WorkflowContext, WorkflowDecision, WorkflowError, WorkflowStage)
 from .proposal import (AccommodationSection, FinalProposal, FlightSection, LogisticsSection, MedicalPlanSection)
+from .api import NextStepRequest

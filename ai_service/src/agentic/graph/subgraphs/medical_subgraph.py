@@ -9,7 +9,7 @@ from langgraph.graph import StateGraph, START, END
 from ai_service.src.agentic.graph.state import AgentState
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.agents.medical_planning_agent import create_medical_agent
-from ai_service.src.agentic.tools.update_profile_tool import profile_updates_ctx
+from ai_service.src.agentic.graph.subgraphs.tool_outputs import collect_profile_patch
 
 def _parse_cost(value: Any) -> float:
     """Robust string to cost parser."""
@@ -94,16 +94,22 @@ def _apply_financial_circuit_breaker(result_payload: Dict[str, Any], state: Agen
         else:
             med_plan.brief_description = warning_msg + " " + str(getattr(med_plan, "brief_description", ""))
 
-async def _execute_medical_agent_with_retry(agent, agent_input: dict, max_retries: int) -> dict:
-    """Helper: Handles the retry loop and response parsing."""
+async def _execute_medical_agent_with_retry(agent, agent_input: dict, max_retries: int) -> tuple[dict, list]:
+    """Run the medical agent with retries.
+
+    Returns the state update plus the messages from the last attempt, so the
+    caller can pick up any profile patches the agent produced.
+    """
     attempt = 0
     backoff_delay = 1
+    messages: list = []
 
     while attempt < max_retries:
         try:
             attempt += 1
             response = await agent.ainvoke(agent_input)
-            
+            messages = response.get("messages", [])
+
             # Check Structured Output
             if "structured_response" in response:
                 output_obj = response["structured_response"]
@@ -114,7 +120,7 @@ async def _execute_medical_agent_with_retry(agent, agent_input: dict, max_retrie
                         "final_selected_medical_plan": output_obj.medical_plan_options[0],
                         "current_stage": "medical_completed",
                         "error_message": None
-                    }
+                    }, messages
             logging.warning(f"⚠️ Attempt {attempt}: No structured response.")
             
         except Exception as e:
@@ -124,13 +130,13 @@ async def _execute_medical_agent_with_retry(agent, agent_input: dict, max_retrie
                     "final_selected_medical_plan": None,
                     "current_stage": "medical_failed",
                     "error_message": f"Medical planning failed: {str(e)}"
-                }
+                }, messages
         
         # Exponential Backoff
         if attempt < max_retries:
             await asyncio.sleep(backoff_delay * (2 ** (attempt - 1)))
 
-    return {"current_stage": "medical_failed", "error_message": "Max retries exceeded"}
+    return {"current_stage": "medical_failed", "error_message": "Max retries exceeded"}, messages
 
 def create_medical_subgraph(config: AppConfig):
     """
@@ -150,33 +156,16 @@ def create_medical_subgraph(config: AppConfig):
         except ValueError as e:
             return {"error_message": str(e), "current_stage": "medical_failed"}
 
-        # Context of mounted image update
-        current_profile_updates = {}
-        token = profile_updates_ctx.set(current_profile_updates)
+        result_payload, messages = await _execute_medical_agent_with_retry(medical_agent, agent_input, max_retries)
 
-        try:
-            # Execute Agent with Retry
-            result_payload = await _execute_medical_agent_with_retry(medical_agent, agent_input, max_retries)
+        # Mutates result_payload when the plan is far over budget.
+        _apply_financial_circuit_breaker(result_payload, state)
 
-            # Apply Financial Circuit Breaker (Mutates result_payload safely)
-            _apply_financial_circuit_breaker(result_payload, state)
+        patch = collect_profile_patch(messages)
+        if patch is not None:
+            result_payload["user_profile"] = patch
 
-            # Inject new user preferences if captured
-            if current_profile_updates:
-                existing_profile = state.get("user_profile", {})
-                p_dict = existing_profile.model_dump() if hasattr(existing_profile, "model_dump") else dict(existing_profile)
-                
-                if "preferences" not in p_dict:
-                    p_dict["preferences"] = {}
-                p_dict["preferences"].update(current_profile_updates)
-                
-                result_payload["user_profile"] = p_dict
-                
-            return result_payload
-        
-        finally:
-            # Release memory context
-            profile_updates_ctx.reset(token)
+        return result_payload
 
     workflow = StateGraph(AgentState)
     workflow.add_node("planner", node_medical_planner)

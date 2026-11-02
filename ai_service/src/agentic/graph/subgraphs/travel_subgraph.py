@@ -10,8 +10,7 @@ from ai_service.src.agentic.graph.state import AgentState
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.agents.travel_arrangement_agent import create_travel_agent
 from ai_service.src.agentic.agents.verification_agent import VerificationAgent
-from ai_service.src.agentic.tools.update_profile_tool import profile_updates_ctx
-from ai_service.src.agentic.tools.update_visa_knowledge_tool import visa_queue_ctx
+from ai_service.src.agentic.graph.subgraphs.tool_outputs import collect_knowledge_events, collect_profile_patch
 
 def _safe_serialize(obj: Any) -> str:
     """Helper: Safely serialize Pydantic object or Dict to JSON string."""
@@ -106,17 +105,6 @@ def _prepare_verification_data(state: AgentState) -> tuple[dict, dict] | None:
     profile_dict = _safe_dump(state.get("user_profile"))
     return plan_snapshot, profile_dict
 
-def _merge_profile_updates(state: AgentState, current_profile_updates: dict) -> dict:
-    """Helper: Safely merges new preferences into the existing user profile."""
-    existing_profile = state.get("user_profile", {})
-    p_dict = existing_profile.model_dump() if hasattr(existing_profile, "model_dump") else dict(existing_profile)
-    
-    if "preferences" not in p_dict:
-        p_dict["preferences"] = {}
-    p_dict["preferences"].update(current_profile_updates)
-    
-    return p_dict
-
 async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
     """Core logic for travel planning execution."""
     logging.info("✈️ Planning Travel...")
@@ -148,34 +136,25 @@ async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
 
     agent_input = _build_travel_prompt(state)
     
-    # Allocate thread-safe memory space
-    current_profile_updates = {}
-    current_visa_queue = []
-    
-    token_profile = profile_updates_ctx.set(current_profile_updates)
-    token_visa = visa_queue_ctx.set(current_visa_queue)
-    
     try:
         response = await travel_agent.ainvoke(agent_input)
-        result_payload = _extract_travel_success_data(response)
-        
-        # Merge new data retrieved by tools into the State
-        if current_profile_updates:
-            result_payload["user_profile"] = _merge_profile_updates(state, current_profile_updates)
-        
-        if current_visa_queue:
-            result_payload["data_update_queue"] = current_visa_queue
-            
-        return result_payload
-        
     except Exception as e:
-        logging.exception(f"Travel Agent Failed: {e}", exc_info=True)
+        logging.exception(f"Travel Agent Failed: {e}")
         return {"error_message": str(e), "current_stage": "travel_failed"}
-        
-    finally:
-        # Ultimate memory management cleanup
-        profile_updates_ctx.reset(token_profile)
-        visa_queue_ctx.reset(token_visa)
+
+    result_payload = _extract_travel_success_data(response)
+    messages = response.get("messages", [])
+
+    patch = collect_profile_patch(messages)
+    if patch is not None:
+        result_payload["user_profile"] = patch
+
+    # Visa findings are queued for human review, never written to the KB here.
+    events = collect_knowledge_events(messages)
+    if events:
+        result_payload["data_update_queue"] = events
+
+    return result_payload
 
 async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> Command[Literal["__end__"]]:
     """Core logic for travel verification execution."""

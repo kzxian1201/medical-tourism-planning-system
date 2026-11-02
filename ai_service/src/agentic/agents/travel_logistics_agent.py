@@ -6,7 +6,7 @@ from langchain.agents.structured_output import ProviderStrategy
 from ..config import AppConfig
 from ..models import TravelLogisticsOutput
 from ..tools.insurance_quote_tool import create_insurance_quote_tool
-from ..tools.medical_knowledge_base_tool import medical_knowledge_base
+from ..tools.medical_knowledge_base_tool import create_medical_knowledge_base_tool
 from ..tools.update_profile_tool import create_update_profile_tool
 from ..tools.web_research_tool import create_web_research_tool
 from ..utils.models_factory import get_model
@@ -31,7 +31,7 @@ def create_logistics_agent(config: AppConfig):
 
     tools = [
         create_web_research_tool(config),
-        medical_knowledge_base,
+        create_medical_knowledge_base_tool(config),
         create_insurance_quote_tool(config),
         create_update_profile_tool(config),
     ]
