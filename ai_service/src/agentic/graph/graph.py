@@ -297,6 +297,16 @@ def route_after_travel(state: AgentState) -> RouteResult:
     ):
         logging.warning("No flight or accommodation options; skipping logistics.")
         return "close_early"
+    # Backstop: whatever happened inside the travel department, logistics is
+    # only reached with a recorded PASS. Only a real VerificationVerdict with
+    # the enum member counts: the enum is a str subclass, so a plain "pass"
+    # string or an unvalidated dict would otherwise compare equal.
+    verdict = state.get("travel_verification")
+    if not (isinstance(verdict, VerificationVerdict)
+            and isinstance(verdict.decision, VerificationDecision)
+            and verdict.decision is VerificationDecision.PASS):
+        logging.error("Travel has no passing verification; not continuing to logistics.")
+        return "close_early"
     return "logistics_dept"
 
 

@@ -335,3 +335,119 @@ async def test_retry_after_incomplete_reverifies_the_same_options(app, agents):
     assert agents.verifier.calls == 1                     # the real verifier ran once now
     assert after.values["travel_verification"].decision == VerificationDecision.PASS
     assert after.next == ("logistics_dept",)
+
+
+# ---------------------------------------------------------------------------
+# R2 follow-up: unusable verifier output and missing verification data
+# ---------------------------------------------------------------------------
+
+def _malformed_outputs():
+    from types import SimpleNamespace
+    from ai_service.src.agentic.models.verification import VerificationOutput, VerificationVerdict
+    return {
+        "none": None,
+        "namespace_without_verdict": SimpleNamespace(verdict=None),
+        "output_with_null_verdict": VerificationOutput.model_construct(verdict=None),
+        "output_with_dict_verdict": VerificationOutput.model_construct(verdict={"decision": "pass"}),
+        "verdict_with_unknown_decision": VerificationOutput.model_construct(
+            verdict=VerificationVerdict.model_construct(decision="approve", feedback="")),
+        "plain_dict": {"verdict": {"decision": "pass"}},
+        "plain_string": "PASS",
+    }
+
+
+@pytest.mark.parametrize("case", list(_malformed_outputs()))
+@pytest.mark.asyncio
+async def test_malformed_verifier_output_is_incomplete_and_stops(app, agents, case):
+    bad = _malformed_outputs()[case]
+
+    async def returns_bad(**_):
+        return bad
+    agents.verifier.verify_plan = returns_bad
+
+    await run(app, start())
+    nodes = [node for node, _ in await run(app, None)]   # approve medical; must not raise
+    snapshot = await app.aget_state(CONFIG)
+    state = snapshot.values
+
+    # The route actually taken: travel -> close_early -> output_guard.
+    assert nodes == ["travel_dept", "close_early", "output_guard"]
+    assert snapshot.next == ()
+    assert status_of(state) == WorkflowStatus.NEEDS_REVIEW
+    assert state["travel_verification"].decision == VerificationDecision.INCOMPLETE
+
+
+@pytest.mark.asyncio
+async def test_options_without_a_complete_selection_are_incomplete():
+    # The planner produced flights and hotels, but the selection to verify is
+    # missing. There is something that should have been checked, so this is
+    # INCOMPLETE, not a silent END.
+    from ai_service.src.agentic.graph.subgraphs.travel_subgraph import _run_verify_travel
+
+    class MustNotBeCalled:
+        async def verify_plan(self, **_):
+            raise AssertionError("nothing complete to verify")
+
+    state = {"travel_options": travel_output(), "final_selected_flight": None,
+             "final_selected_accommodation": None, "workflow": None}
+    command = await _run_verify_travel(state, MustNotBeCalled())
+
+    assert command.update["travel_verification"].decision == VerificationDecision.INCOMPLETE
+    assert command.update["workflow"].status == WorkflowStatus.NEEDS_REVIEW
+
+
+@pytest.mark.asyncio
+async def test_half_selected_plan_is_not_verified_as_a_pass():
+    from ai_service.src.agentic.graph.subgraphs.travel_subgraph import _run_verify_travel
+    from test_graph_flow import FakeVerifier
+    out = travel_output()
+    state = {"travel_options": out, "final_selected_flight": out.flight_suggestions[0],
+             "final_selected_accommodation": None, "workflow": None}
+    command = await _run_verify_travel(state, FakeVerifier())   # would say PASS
+
+    assert command.update["travel_verification"].decision == VerificationDecision.INCOMPLETE
+
+
+def test_travel_without_a_passing_verdict_never_routes_to_logistics():
+    # Backstop in the parent graph: options exist and nothing marked the run as
+    # stopped, but no PASS verdict was recorded.
+    from ai_service.src.agentic.graph.graph import route_after_travel
+    from ai_service.src.agentic.graph.workflow_state import update_workflow
+    from ai_service.src.agentic.models.verification import VerificationVerdict
+
+    base = {"travel_options": travel_output(), **update_workflow({}, status=WorkflowStatus.ACTIVE)}
+    assert route_after_travel({**base, "travel_verification": None}) == "close_early"
+    # Look-alikes of PASS that were never validated must not get through.
+    unvalidated = VerificationVerdict.model_construct(decision="pass", feedback="")
+    assert route_after_travel({**base, "travel_verification": unvalidated}) == "close_early"
+    assert route_after_travel({**base, "travel_verification": {"decision": "pass"}}) == "close_early"
+    assert route_after_travel({**base, "travel_verification": "pass"}) == "close_early"
+    for decision in VerificationDecision:
+        expected = "logistics_dept" if decision == VerificationDecision.PASS else "close_early"
+        verdict = VerificationVerdict(decision=decision)
+        assert route_after_travel({**base, "travel_verification": verdict}) == expected, decision
+
+
+@pytest.mark.asyncio
+async def test_nothing_planned_keeps_the_missing_details_flow(app, agents):
+    # When travel couldn't be planned at all (no origin), there is nothing to
+    # verify: keep asking for the details instead of reporting a failed check.
+    from ai_service.main import _early_stop_payload
+    await run(app, start(origin=None))
+    nodes = [node for node, _ in await run(app, None)]
+    snapshot = await app.aget_state(CONFIG)
+    state = snapshot.values
+
+    # Went travel -> close_early -> output_guard, never logistics.
+    assert nodes == ["travel_dept", "close_early", "output_guard"]
+    assert snapshot.next == ()
+    assert agents.verifier.calls == 0
+    assert state.get("travel_verification") is None
+    assert status_of(state) == WorkflowStatus.NEEDS_INPUT
+    proposal = state["final_proposal"]
+    assert proposal.status == ProposalStatus.DRAFT
+    # The user is asked for the missing details, not told a check failed.
+    assert proposal.next_steps == ["Tell us your departure city and preferred travel dates."]
+    payload = _early_stop_payload(state, proposal)
+    assert payload.planning_type == "travel_arrangements" and payload.output == []
+    assert "departure city" in payload.message and "verif" not in payload.message.lower()

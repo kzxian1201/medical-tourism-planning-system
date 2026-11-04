@@ -13,7 +13,7 @@ from ai_service.src.agentic.agents.verification_agent import VerificationAgent
 from ai_service.src.agentic.graph.subgraphs.tool_outputs import collect_knowledge_events, collect_profile_patch
 from ai_service.src.agentic.graph.workflow_state import update_workflow
 from ai_service.src.agentic.models.common import WorkflowStatus
-from ai_service.src.agentic.models.verification import VerificationDecision, VerificationVerdict
+from ai_service.src.agentic.models.verification import VerificationDecision, VerificationOutput, VerificationVerdict
 from ai_service.src.agentic.models.workflow import WorkflowStage
 
 def _safe_serialize(obj: Any) -> str:
@@ -167,6 +167,32 @@ async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
 
     return result_payload
 
+def _has_planned_options(state: AgentState) -> bool:
+    travel = state.get("travel_options")
+    return bool(getattr(travel, "flight_suggestions", None)) and bool(getattr(travel, "accommodation_suggestions", None))
+
+
+def _usable_verdict(result: Any) -> VerificationVerdict:
+    """The verdict from a verifier result, or raise if it can't be trusted.
+
+    Only a real VerificationOutput carrying a real VerificationVerdict with a
+    known decision counts. Anything else (None, dicts, objects built without
+    validation) raises, and the caller turns that into INCOMPLETE.
+    """
+    if not isinstance(result, VerificationOutput):
+        raise TypeError(f"verifier returned {type(result).__name__}, not VerificationOutput")
+    verdict = result.verdict
+    if not isinstance(verdict, VerificationVerdict):
+        raise TypeError(f"verifier verdict is {type(verdict).__name__}, not VerificationVerdict")
+    if not isinstance(verdict.decision, VerificationDecision):
+        raise ValueError(f"unknown verification decision {verdict.decision!r}")
+    return verdict
+
+
+def _incomplete(reason: str) -> VerificationVerdict:
+    return VerificationVerdict(decision=VerificationDecision.INCOMPLETE, feedback=reason)
+
+
 async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> Command[Literal["__end__"]]:
     """Have the verifier check the selected flight and hotel against the profile.
 
@@ -175,25 +201,31 @@ async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> 
     INCOMPLETE stop it for review. A verifier that errors or returns
     something unusable is INCOMPLETE, never a pass.
     """
-    data = _prepare_verification_data(state)
-    if not data:
-        logging.warning("Skipping verification: Missing flight and hotel.")
-        return Command(goto=END)
+    flight = state.get("final_selected_flight")
+    hotel = state.get("final_selected_accommodation")
 
-    plan_snapshot, profile_dict = data
-    try:
-        result = await verifier.verify_plan(
-            user_profile=profile_dict,
-            plan_data=plan_snapshot,
-            scope="travel"
-        )
-        verdict = result.verdict
-    except Exception as e:
-        logging.exception("Travel verification could not be completed")
-        verdict = VerificationVerdict(
-            decision=VerificationDecision.INCOMPLETE,
-            feedback=f"the check did not finish ({type(e).__name__})",
-        )
+    if not flight or not hotel:
+        if not _has_planned_options(state):
+            # Planning produced nothing to check (missing origin or dates, no
+            # results, planner error). No verdict is recorded; route_after_travel
+            # ends the run with the planning message and never goes on to
+            # logistics without a PASS.
+            logging.info("Nothing to verify: travel planning produced no complete options.")
+            return Command(goto=END)
+        # Options exist but the flight/hotel pair to check is incomplete.
+        verdict = _incomplete("no complete flight and hotel selection to verify")
+    else:
+        plan_snapshot, profile_dict = _prepare_verification_data(state)
+        try:
+            result = await verifier.verify_plan(
+                user_profile=profile_dict,
+                plan_data=plan_snapshot,
+                scope="travel"
+            )
+            verdict = _usable_verdict(result)
+        except Exception as e:
+            logging.exception("Travel verification could not be completed")
+            verdict = _incomplete(f"the check did not finish ({type(e).__name__})")
 
     update: dict = {"travel_verification": verdict}
     reason = verdict.feedback or "no reason given"
