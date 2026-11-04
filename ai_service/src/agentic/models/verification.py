@@ -53,6 +53,39 @@ class VerificationVerdict(AgenticBaseModel):
     evidence_gaps: List[str] = Field(default_factory=list)
     confidence: float = Field(default=1.0, ge=0.0, le=1.0,)
     feedback: str = ""
+    # The exact flight and hotel this verdict was produced for. A verdict says
+    # nothing about any other pair, so callers check `covers()` before relying
+    # on it. None means the pair was not recorded (e.g. verdicts stored before
+    # these fields existed) and never matches.
+    verified_flight_id: Optional[str] = None
+    verified_accommodation_id: Optional[str] = None
+
+    def covers(self, flight: Any, hotel: Any) -> bool:
+        """True only if this verdict was produced for exactly this flight and hotel."""
+        flight_id, hotel_id = option_id(flight), option_id(hotel)
+        return (flight_id is not None and hotel_id is not None
+                and flight_id == self.verified_flight_id
+                and hotel_id == self.verified_accommodation_id)
+
+
+def is_pass_for(verdict: Any, flight: Any, hotel: Any) -> bool:
+    """True only for a real PASS verdict produced for exactly this flight and hotel.
+
+    The enum is a str subclass, so the decision is compared by identity: a
+    plain "pass" string or an unvalidated dict never counts.
+    """
+    return (isinstance(verdict, VerificationVerdict)
+            and isinstance(verdict.decision, VerificationDecision)
+            and verdict.decision is VerificationDecision.PASS
+            and verdict.covers(flight, hotel))
+
+
+def option_id(option: Any) -> Optional[str]:
+    """The id of a flight or hotel option, whether a model or a plain dict."""
+    if option is None:
+        return None
+    value = option.get("id") if isinstance(option, dict) else getattr(option, "id", None)
+    return value if isinstance(value, str) and value else None
 
 class VerificationOutput(AgenticBaseModel):
     """

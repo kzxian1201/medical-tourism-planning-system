@@ -18,7 +18,7 @@ from ai_service.src.agentic.models.proposal import (
     MedicalPlanSection,
 )
 from ai_service.src.agentic.models.travel import AccommodationOption, FlightOptionSummary, WeatherData
-from ai_service.src.agentic.models.verification import VerificationDecision, VerificationVerdict
+from ai_service.src.agentic.models.verification import VerificationDecision, VerificationVerdict, is_pass_for
 from ai_service.src.agentic.models.workflow import WorkflowStage
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.tools.calculate_budget_tool import create_calculate_budget_tool
@@ -307,7 +307,21 @@ def route_after_travel(state: AgentState) -> RouteResult:
             and verdict.decision is VerificationDecision.PASS):
         logging.error("Travel has no passing verification; not continuing to logistics.")
         return "close_early"
+    # A PASS only vouches for the pair it checked. If the selected flight or
+    # hotel has changed since, that PASS says nothing about the new pair.
+    if not verdict.covers(state.get("final_selected_flight"), state.get("final_selected_accommodation")):
+        logging.error("Travel PASS was for a different flight/hotel; not continuing to logistics.")
+        return "close_early"
     return "logistics_dept"
+
+
+def route_after_logistics(state: AgentState) -> Literal["finalize", "close_early"]:
+    # Only the verification binding is checked here; how a failed logistics
+    # step is handled is R7's job.
+    if not is_pass_for(state.get("travel_verification"),
+                       state.get("final_selected_flight"), state.get("final_selected_accommodation")):
+        return "close_early"
+    return "finalize"
 
 
 def create_main_graph(config: AppConfig, checkpointer=None, enable_interrupts: bool = False):
@@ -354,7 +368,9 @@ def create_main_graph(config: AppConfig, checkpointer=None, enable_interrupts: b
         }
     )
     
-    workflow.add_edge("logistics_dept", "finalize")
+    workflow.add_conditional_edges(
+        "logistics_dept", route_after_logistics,
+        {"finalize": "finalize", "close_early": "close_early"})
     workflow.add_edge("finalize", "output_guard")
     workflow.add_edge("close_early", "output_guard")
     workflow.add_edge("output_guard", END)

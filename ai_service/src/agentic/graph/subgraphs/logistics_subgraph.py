@@ -2,6 +2,7 @@
 import logging
 from typing import Any, List
 from langgraph.graph import StateGraph, START, END
+from langgraph.types import Command
 from langchain_core.messages import HumanMessage
 from ai_service.src.agentic.graph.state import AgentState
 from ai_service.src.agentic.config import AppConfig
@@ -9,6 +10,7 @@ from ai_service.src.agentic.agents.travel_logistics_agent import create_logistic
 from ai_service.src.agentic.graph.subgraphs.tool_outputs import collect_profile_patch
 from ai_service.src.agentic.graph.workflow_state import update_workflow
 from ai_service.src.agentic.models.common import WorkflowStatus
+from ai_service.src.agentic.models.verification import VerificationDecision, VerificationVerdict, is_pass_for
 from ai_service.src.agentic.models.workflow import WorkflowStage
 
 def _safe_dump(obj: Any) -> Any:
@@ -81,6 +83,27 @@ def _build_logistics_prompt(state: AgentState, accessibility_str: str) -> dict:
     
     return {"messages": [HumanMessage(content=prompt_content)]}
 
+def check_travel_verified(state: AgentState) -> Command:
+    """Entry check: only plan logistics for a flight and hotel that passed verification.
+
+    Routing after travel already requires this, but a run can be resumed
+    straight into logistics without that routing running again (a checkpoint
+    saved before verdicts recorded their flight and hotel, or a bare resume
+    through the LangGraph server). Anything not covered by a PASS stops here
+    as INCOMPLETE, which the user can clear by retrying the verification.
+    """
+    if is_pass_for(state.get("travel_verification"),
+                   state.get("final_selected_flight"), state.get("final_selected_accommodation")):
+        return Command(goto="planner")
+    reason = "the selected flight and hotel have not been verified"
+    logging.error("Logistics not started: %s.", reason)
+    return Command(goto=END, update={
+        "travel_verification": VerificationVerdict(decision=VerificationDecision.INCOMPLETE, feedback=reason),
+        **update_workflow(state, stage=WorkflowStage.TRAVEL_VERIFICATION, status=WorkflowStatus.NEEDS_REVIEW,
+                          error=f"Travel verification: incomplete: {reason}", recoverable=True),
+    })
+
+
 def create_logistics_subgraph(config: AppConfig):
     """Logistics department: local transport, SIM, dietary and leisure suggestions."""
     logistics_agent = create_logistics_agent(config)
@@ -123,8 +146,9 @@ def create_logistics_subgraph(config: AppConfig):
 
     # Compile Graph
     workflow = StateGraph(AgentState)
+    workflow.add_node("check_travel_verified", check_travel_verified)
     workflow.add_node("planner", node_logistics_plan)
-    workflow.add_edge(START, "planner")
+    workflow.add_edge(START, "check_travel_verified")
     workflow.add_edge("planner", END)
     
     return workflow.compile()

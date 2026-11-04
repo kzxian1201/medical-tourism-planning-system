@@ -13,7 +13,12 @@ from ai_service.src.agentic.agents.verification_agent import VerificationAgent
 from ai_service.src.agentic.graph.subgraphs.tool_outputs import collect_knowledge_events, collect_profile_patch
 from ai_service.src.agentic.graph.workflow_state import update_workflow
 from ai_service.src.agentic.models.common import WorkflowStatus
-from ai_service.src.agentic.models.verification import VerificationDecision, VerificationOutput, VerificationVerdict
+from ai_service.src.agentic.models.verification import (
+    VerificationDecision,
+    VerificationOutput,
+    VerificationVerdict,
+    option_id,
+)
 from ai_service.src.agentic.models.workflow import WorkflowStage
 
 def _safe_serialize(obj: Any) -> str:
@@ -226,6 +231,12 @@ async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> 
         except Exception as e:
             logging.exception("Travel verification could not be completed")
             verdict = _incomplete(f"the check did not finish ({type(e).__name__})")
+        # Record exactly which pair was checked, so a later change of flight
+        # or hotel can't inherit this verdict.
+        verdict = verdict.model_copy(update={
+            "verified_flight_id": option_id(flight),
+            "verified_accommodation_id": option_id(hotel),
+        })
 
     update: dict = {"travel_verification": verdict}
     reason = verdict.feedback or "no reason given"

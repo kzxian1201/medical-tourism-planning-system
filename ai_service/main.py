@@ -31,7 +31,7 @@ from ai_service.src.agentic.models.api import (
 )
 from ai_service.src.agentic.models.common import ProposalStatus, WorkflowStatus
 from ai_service.src.agentic.models.proposal import FinalProposal
-from ai_service.src.agentic.models.verification import VerificationDecision
+from ai_service.src.agentic.models.verification import VerificationDecision, VerificationVerdict, is_pass_for
 from ai_service.src.agentic.models.workflow import WorkflowStage
 
 logging.basicConfig(level=logging.INFO)
@@ -299,11 +299,7 @@ async def _select(server: GraphServer, config: dict, selected_id: Optional[str])
         plan = _find_option(state.get("medical_plan_options") or [], selected_id, "id", "clinic_name")
         await server.graph.aupdate_state(config, {"final_selected_medical_plan": plan})
     elif "logistics_dept" in next_nodes:
-        flights, hotels = _travel_lists(state)
-        await server.graph.aupdate_state(config, {
-            "final_selected_flight": _find_option(flights, selected_id, "id"),
-            "final_selected_accommodation": _find_option(hotels, selected_id, "id", "name"),
-        })
+        await _select_travel(server, config, state, selected_id)
     elif not next_nodes and status_of(state) == WorkflowStatus.NEEDS_REVIEW:
         # The run stopped over budget. Picking a plan anyway is the user's
         # approval to continue, so pick up again right after medical.
@@ -311,6 +307,52 @@ async def _select(server: GraphServer, config: dict, selected_id: Optional[str])
         update = {"final_selected_medical_plan": plan}
         update.update(update_workflow(state, status=WorkflowStatus.ACTIVE))
         await server.graph.aupdate_state(config, update, as_node="medical_dept")
+
+
+async def _select_travel(server: GraphServer, config: dict, state: Dict[str, Any], selected_id: Optional[str]) -> None:
+    """Apply a flight or hotel choice at the travel approval step.
+
+    Choosing a flight keeps the current hotel and vice versa. The stored PASS
+    only covers the pair it checked, so if the resulting pair is different it
+    is checked again before the plan can go on; the options already found are
+    kept and travel is not re-planned.
+    """
+    flights, hotels = _travel_lists(state)
+    flight = state.get("final_selected_flight")
+    hotel = state.get("final_selected_accommodation")
+    if any(_get(f, "id") == selected_id for f in flights):
+        flight = _find_option(flights, selected_id, "id")
+    elif any(selected_id in (_get(h, "id"), _get(h, "name")) for h in hotels):
+        hotel = _find_option(hotels, selected_id, "id", "name")
+    else:
+        # Unknown id: unchanged pre-R3 behaviour (falls back to the first
+        # option of each). R3 turns this into an error.
+        flight = _find_option(flights, selected_id, "id")
+        hotel = _find_option(hotels, selected_id, "id", "name")
+    update: Dict[str, Any] = {"final_selected_flight": flight, "final_selected_accommodation": hotel}
+
+    if is_pass_for(state.get("travel_verification"), flight, hotel):
+        await server.graph.aupdate_state(config, update)
+        return
+    await _reverify_travel(server, config, update)
+
+
+async def _reverify_travel(server: GraphServer, config: dict, update: Dict[str, Any]) -> None:
+    """Check the selected flight and hotel again without re-planning travel.
+
+    Drops the old verdict and re-runs the travel department in verify-only
+    mode (an INCOMPLETE verdict with options present skips planning and goes
+    straight to the verifier).
+    """
+    update = {
+        **update,
+        "travel_verification": VerificationVerdict(
+            decision=VerificationDecision.INCOMPLETE,
+            feedback="the selected flight or hotel has not been checked yet",
+        ),
+        "final_proposal": None,
+    }
+    await server.graph.aupdate_state(config, update, as_node=REDO_FROM["travel_dept"])
 
 
 def _profile_from_request(request: NextStepRequest) -> UserProfile:
@@ -335,9 +377,17 @@ async def _prepare_stream_input(server: GraphServer, config: dict, request: Next
     snapshot = await server.graph.aget_state(config)
     if snapshot.next:
         # Free text while paused: treat it as extra context for the next step.
-        await server.graph.aupdate_state(
-            config, {"messages": [("user", request.user_input)], "user_input": request.user_input}
-        )
+        update = {"messages": [("user", request.user_input)], "user_input": request.user_input}
+        state = snapshot.values
+        if "logistics_dept" in snapshot.next and not is_pass_for(
+                state.get("travel_verification"),
+                state.get("final_selected_flight"), state.get("final_selected_accommodation")):
+            # Paused on a flight and hotel without a matching PASS (e.g. a
+            # session saved before verdicts recorded their pair): check them
+            # before going on, rather than ending the run.
+            await _reverify_travel(server, config, update)
+        else:
+            await server.graph.aupdate_state(config, update)
         return None
 
     return {

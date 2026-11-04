@@ -415,16 +415,20 @@ def test_travel_without_a_passing_verdict_never_routes_to_logistics():
     from ai_service.src.agentic.graph.workflow_state import update_workflow
     from ai_service.src.agentic.models.verification import VerificationVerdict
 
-    base = {"travel_options": travel_output(), **update_workflow({}, status=WorkflowStatus.ACTIVE)}
+    out = travel_output()
+    base = {"travel_options": out, **update_workflow({}, status=WorkflowStatus.ACTIVE),
+            "final_selected_flight": out.flight_suggestions[0],
+            "final_selected_accommodation": out.accommodation_suggestions[0]}
+    pair = {"verified_flight_id": "fl-1", "verified_accommodation_id": "h-1"}   # R2-b: verdicts are bound to a pair
     assert route_after_travel({**base, "travel_verification": None}) == "close_early"
     # Look-alikes of PASS that were never validated must not get through.
-    unvalidated = VerificationVerdict.model_construct(decision="pass", feedback="")
+    unvalidated = VerificationVerdict.model_construct(decision="pass", feedback="", **pair)
     assert route_after_travel({**base, "travel_verification": unvalidated}) == "close_early"
     assert route_after_travel({**base, "travel_verification": {"decision": "pass"}}) == "close_early"
     assert route_after_travel({**base, "travel_verification": "pass"}) == "close_early"
     for decision in VerificationDecision:
         expected = "logistics_dept" if decision == VerificationDecision.PASS else "close_early"
-        verdict = VerificationVerdict(decision=decision)
+        verdict = VerificationVerdict(decision=decision, **pair)
         assert route_after_travel({**base, "travel_verification": verdict}) == expected, decision
 
 
