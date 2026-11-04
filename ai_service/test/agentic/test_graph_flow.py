@@ -226,10 +226,14 @@ async def test_medical_failure_ends_with_failed_proposal(app, agents):
 async def test_rejected_travel_plan_is_not_finalized(app, agents):
     agents.verifier.valid = False
     await run(app, start())
-    await run(app, None)
+    nodes = [node for node, _ in await run(app, None)]
     snapshot = await app.aget_state(CONFIG)
 
-    assert agents.logistics.calls == 0
+    # Went straight to the early-exit node; never offered logistics.
+    # (Checking logistics.calls would prove nothing: with this profile the
+    # logistics department skips itself anyway.)
+    assert "close_early" in nodes
+    assert snapshot.next == ()
     assert snapshot.values["final_proposal"].status == ProposalStatus.FAILED
 
 
