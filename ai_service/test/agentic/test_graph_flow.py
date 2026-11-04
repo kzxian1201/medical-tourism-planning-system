@@ -21,6 +21,11 @@ from ai_service.src.agentic.models import UserProfile
 from ai_service.src.agentic.models.common import Money, MoneyRange, ProposalStatus, WorkflowStatus
 from ai_service.src.agentic.models.logistics import TravelLogisticsOutput
 from ai_service.src.agentic.models.medical import MedicalPlanOption, MedicalPlanningOutput
+from ai_service.src.agentic.models.verification import (
+    VerificationDecision,
+    VerificationOutput,
+    VerificationVerdict,
+)
 from ai_service.src.agentic.models.travel import (
     AccommodationOption,
     FlightOptionSummary,
@@ -46,11 +51,22 @@ class FakeAgent:
 
 
 class FakeVerifier:
-    def __init__(self, valid=True):
-        self.valid = valid
+    """Returns the same type the real VerificationAgent returns.
+
+    An earlier version returned a SimpleNamespace with `.is_valid` and
+    `.feedback`. The real VerificationOutput has no `.feedback` (it lives on
+    `.verdict.feedback`), so tests built on that fake passed while production
+    behaved differently.
+    """
+
+    def __init__(self, decision=VerificationDecision.PASS):
+        self.decision = decision
+        self.calls = 0
 
     async def verify_plan(self, **_):
-        return SimpleNamespace(is_valid=self.valid, feedback="hotel is 40 km from the hospital")
+        self.calls += 1
+        return VerificationOutput(verdict=VerificationVerdict(
+            decision=self.decision, feedback="hotel is 40 km from the hospital"))
 
 
 def medical_option(cost=3000.0, plan_id="kl-1"):
@@ -223,8 +239,11 @@ async def test_medical_failure_ends_with_failed_proposal(app, agents):
 
 
 @pytest.mark.asyncio
+@pytest.mark.xfail(strict=True, reason=(
+    "R2 (audit E1): with the real VerificationOutput, a BLOCK verdict raises on "
+    "result.feedback and is swallowed; this test only passed against the old fake"))
 async def test_rejected_travel_plan_is_not_finalized(app, agents):
-    agents.verifier.valid = False
+    agents.verifier.decision = VerificationDecision.BLOCK
     await run(app, start())
     nodes = [node for node, _ in await run(app, None)]
     snapshot = await app.aget_state(CONFIG)
