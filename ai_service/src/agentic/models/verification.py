@@ -10,6 +10,9 @@ class VerificationDecision(str, Enum):
     REVISE = "revise"
     BLOCK = "block"
     HUMAN_REVIEW = "human_review"
+    # The check could not be completed (error, timeout, unusable output).
+    # Says nothing about whether the plan is good, so it is never a pass.
+    INCOMPLETE = "incomplete"
 
 class PolicySeverity(str, Enum):
     INFO = "info"

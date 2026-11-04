@@ -52,7 +52,6 @@ async def test_verifier_pass_lets_travel_continue(app, agents):
     VerificationDecision.REVISE,
     VerificationDecision.HUMAN_REVIEW,
 ])
-@gap("R2", "a non-PASS verdict raises on result.feedback, is swallowed, and travel moves on")
 @pytest.mark.asyncio
 async def test_non_pass_verdict_stops_without_failing_the_plan(app, agents, decision):
     agents.verifier.decision = decision
@@ -69,7 +68,6 @@ async def test_non_pass_verdict_stops_without_failing_the_plan(app, agents, deci
     assert proposal is None or proposal.status not in (ProposalStatus.FAILED, ProposalStatus.PLAN_FINALIZED)
 
 
-@gap("R2", "a BLOCK verdict is swallowed the same way and the plan is offered for approval")
 @pytest.mark.asyncio
 async def test_block_verdict_fails_the_plan_with_its_reason(app, agents):
     agents.verifier.decision = VerificationDecision.BLOCK
@@ -81,7 +79,6 @@ async def test_block_verdict_fails_the_plan_with_its_reason(app, agents):
     assert "40 km" in state["workflow"].errors[-1].message
 
 
-@gap("R2", "verifier output that isn't a VerificationOutput is treated as a pass")
 @pytest.mark.asyncio
 async def test_unusable_verifier_output_is_incomplete_not_pass(app, agents):
     async def wrong_shape(**_):
@@ -201,3 +198,140 @@ async def test_failed_logistics_is_not_offered_for_approval(app, agents):
     assert agents.logistics.calls == 1            # precondition: logistics really ran
     assert snapshot.next != ("finalize",)
     assert "close_early" in nodes
+
+
+# ---------------------------------------------------------------------------
+# R2: what the user is offered after each verdict, and how redo behaves
+# ---------------------------------------------------------------------------
+
+def _api_after_travel(agents, monkeypatch, session):
+    """Drive the real API: ask, pick the medical plan, return the closing event."""
+    from ai_service.main import app as api
+    monkeypatch.setenv("GOCARE_RUN_REPORTS", "0")
+    events = TypeAdapter(StreamEvent)
+
+    def send(client, text):
+        body = {"session_id": session, "user_input": text,
+                "session_state": {"user_profile": {"originCity": "Jakarta", "departureDate": "2026-12-01"}}}
+        with client.stream("POST", "/chat/stream", json=body) as r:
+            lines = [l[6:] for l in r.iter_lines() if l.startswith("data: ") and l != "data: [DONE]"]
+        return events.validate_python(json.loads(lines[-1]))
+
+    with TestClient(api) as client:
+        send(client, "I need a knee replacement in Malaysia")
+        return send(client, json.dumps({"type": "select", "selected_id": "kl-1"}))
+
+
+def test_api_revise_returns_to_travel_choice_with_reason(monkeypatch, agents):
+    agents.verifier.decision = VerificationDecision.REVISE
+    closing = _api_after_travel(agents, monkeypatch, "r2-revise")
+
+    assert closing.type == "interrupt"
+    assert closing.data.planning_type == "travel_arrangements"
+    assert {o.id for o in closing.data.output} >= {"fl-1", "h-1"}
+    assert "40 km" in (closing.data.message or "")
+
+
+def test_api_human_review_stops_for_review(monkeypatch, agents):
+    agents.verifier.decision = VerificationDecision.HUMAN_REVIEW
+    closing = _api_after_travel(agents, monkeypatch, "r2-human-review")
+
+    # A result, not a travel-choice interrupt: clicking "regenerate" is not a review.
+    assert closing.type == "result"
+    assert closing.data.status == ProposalStatus.NEEDS_REVIEW
+    assert closing.data.human_approval_required is True
+    assert any("40 km" in step for step in closing.data.next_steps)
+
+
+def test_api_incomplete_offers_retry_not_approval(monkeypatch, agents):
+    async def times_out(**_):
+        raise TimeoutError("verifier model timed out")
+    agents.verifier.verify_plan = times_out
+    closing = _api_after_travel(agents, monkeypatch, "r2-incomplete")
+
+    assert closing.type == "interrupt"
+    assert closing.data.planning_type == "travel_arrangements"
+    assert "verif" in (closing.data.message or "").lower()
+
+
+@pytest.mark.asyncio
+async def test_redo_after_revise_clears_travel_only_and_reverifies(app, agents):
+    from types import SimpleNamespace
+    from ai_service.main import _redo
+    server = SimpleNamespace(graph=app)
+    agents.verifier.decision = VerificationDecision.REVISE
+    before = await to_travel_check(app)
+    medical_plan = before.values["final_selected_medical_plan"]
+    medical_ids = [o.id for o in before.values["medical_plan_options"]]
+    assert before.values["travel_verification"].decision == VerificationDecision.REVISE
+
+    agents.verifier.decision = VerificationDecision.PASS
+    await _redo(server, CONFIG, "travel_dept", None)
+    cleared = (await app.aget_state(CONFIG)).values
+
+    # Old travel verdict, selections and travel-stage errors are gone ...
+    assert cleared.get("travel_verification") is None
+    assert cleared.get("final_selected_flight") is None
+    assert cleared.get("final_selected_accommodation") is None
+    assert not [e for e in cleared["workflow"].errors if e.stage.value.startswith("travel")]
+    # ... but the medical stage is untouched.
+    assert cleared["final_selected_medical_plan"] == medical_plan
+    assert [o.id for o in cleared["medical_plan_options"]] == medical_ids
+
+    await run(app, None)
+    after = await app.aget_state(CONFIG)
+    assert agents.verifier.calls == 2                       # verified again
+    assert after.values["travel_verification"].decision == VerificationDecision.PASS
+    assert after.next == ("logistics_dept",)
+
+
+@pytest.mark.asyncio
+async def test_picking_an_option_during_revise_is_rejected(app, agents):
+    from types import SimpleNamespace
+    from ai_service.main import _select
+    agents.verifier.decision = VerificationDecision.REVISE
+    before = await to_travel_check(app)
+
+    # The flight/hotel shown with the REVISE note have not passed verification,
+    # so choosing one must not move the plan on.
+    with pytest.raises(ValueError):
+        await _select(SimpleNamespace(graph=app), CONFIG, "fl-1")
+
+    after = await app.aget_state(CONFIG)
+    assert after.next == before.next
+    assert after.values["final_selected_medical_plan"] == before.values["final_selected_medical_plan"]
+
+
+@pytest.mark.asyncio
+async def test_new_request_does_not_inherit_old_travel_verdict(app, agents):
+    # Passes trivially before R2 (nothing stores the verdict); guards R2 from
+    # carrying an old verdict into a new request on the same thread.
+    agents.verifier.decision = VerificationDecision.REVISE
+    await to_travel_check(app)
+
+    agents.verifier.decision = VerificationDecision.PASS
+    await run(app, start("Actually, I'd like a hip replacement instead"))
+    assert (await app.aget_state(CONFIG)).values.get("travel_verification") is None
+
+
+@pytest.mark.asyncio
+async def test_retry_after_incomplete_reverifies_the_same_options(app, agents):
+    from types import SimpleNamespace
+    from ai_service.main import _redo
+
+    async def times_out(**_):
+        raise TimeoutError("verifier model timed out")
+    real_verify = agents.verifier.verify_plan
+    agents.verifier.verify_plan = times_out
+    await to_travel_check(app)
+    assert agents.travel.calls == 1
+
+    agents.verifier.verify_plan = real_verify             # verifier is back
+    await _redo(SimpleNamespace(graph=app), CONFIG, "travel_dept", None)
+    await run(app, None)
+    after = await app.aget_state(CONFIG)
+
+    assert agents.travel.calls == 1                       # same options, not re-planned
+    assert agents.verifier.calls == 1                     # the real verifier ran once now
+    assert after.values["travel_verification"].decision == VerificationDecision.PASS
+    assert after.next == ("logistics_dept",)

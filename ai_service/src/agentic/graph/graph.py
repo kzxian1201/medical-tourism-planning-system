@@ -18,6 +18,7 @@ from ai_service.src.agentic.models.proposal import (
     MedicalPlanSection,
 )
 from ai_service.src.agentic.models.travel import AccommodationOption, FlightOptionSummary, WeatherData
+from ai_service.src.agentic.models.verification import VerificationDecision, VerificationVerdict
 from ai_service.src.agentic.models.workflow import WorkflowStage
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.tools.calculate_budget_tool import create_calculate_budget_tool
@@ -85,8 +86,11 @@ def make_input_guard_node(config: AppConfig):
                 error="This request falls outside what GoCare can help with.",
             )
 
-        # A new message on an existing thread starts a fresh attempt.
-        return update_workflow(state, status=WorkflowStatus.ACTIVE, stage=WorkflowStage.INTAKE)
+        # A new message on an existing thread starts a fresh attempt, so an
+        # earlier travel verdict no longer applies.
+        update = update_workflow(state, status=WorkflowStatus.ACTIVE, stage=WorkflowStage.INTAKE)
+        update["travel_verification"] = None
+        return update
     return node_input_guard
 
 
@@ -131,6 +135,24 @@ def _early_next_steps(state: AgentState) -> List[str]:
     return ["Try different travel dates or a nearby departure airport."]
 
 
+def _review_next_steps(state: AgentState) -> List[str]:
+    """What the user should do about a plan that stopped for review."""
+    verdict = _as_model(VerificationVerdict, state.get("travel_verification"))
+    if verdict is None or verdict.decision == VerificationDecision.PASS:
+        # Only the medical stage stops for review otherwise (over budget).
+        return ["Review the budget", "Consider alternative treatments or hospitals"]
+
+    reason = verdict.feedback or "no reason given"
+    if verdict.decision == VerificationDecision.HUMAN_REVIEW:
+        return [
+            f"Have the hospital or a qualified professional review the travel plan: {reason}",
+            "GoCare cannot approve this on your behalf.",
+        ]
+    if verdict.decision == VerificationDecision.REVISE:
+        return [f"Change the flight or hotel: {reason}"]
+    return ["The travel check did not finish. Retry it before relying on this plan."]
+
+
 def make_finalize_node(budget_tool: BaseTool, early: bool = False):
     """Assemble the FinalProposal from whatever the departments produced.
 
@@ -152,7 +174,7 @@ def make_finalize_node(budget_tool: BaseTool, early: bool = False):
             needs_review = status_of(state) == WorkflowStatus.NEEDS_REVIEW
             if needs_review:
                 status = ProposalStatus.NEEDS_REVIEW
-                next_steps = ["Review the budget", "Consider alternative treatments or hospitals"]
+                next_steps = _review_next_steps(state)
             elif early:
                 status = ProposalStatus.DRAFT
                 next_steps = _early_next_steps(state)
@@ -263,6 +285,11 @@ def route_after_medical(state: AgentState) -> RouteResult:
 def route_after_travel(state: AgentState) -> RouteResult:
     if is_stopped(state):
         logging.error("Travel stage stopped: %s", last_error(state))
+        return "close_early"
+    if status_of(state) == WorkflowStatus.NEEDS_REVIEW:
+        # The verifier wants changes, a review, or couldn't finish: don't
+        # offer this flight and hotel for approval.
+        logging.warning("Travel needs review; not continuing to logistics.")
         return "close_early"
     travel = state.get("travel_options")
     if not _options(travel, "flight_suggestions", FlightOptionSummary) or not _options(

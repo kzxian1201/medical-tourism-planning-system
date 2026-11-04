@@ -87,7 +87,6 @@ async def _verifier_times_out(**_):
     raise TimeoutError("verifier model timed out")
 
 
-@gap("W2-2", "when the verifier itself crashes, the travel plan goes through unverified")
 @pytest.mark.asyncio
 async def test_verifier_crash_does_not_count_as_a_pass(app, agents):
     agents.verifier.verify_plan = _verifier_times_out

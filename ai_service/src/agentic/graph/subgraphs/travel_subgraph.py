@@ -13,6 +13,7 @@ from ai_service.src.agentic.agents.verification_agent import VerificationAgent
 from ai_service.src.agentic.graph.subgraphs.tool_outputs import collect_knowledge_events, collect_profile_patch
 from ai_service.src.agentic.graph.workflow_state import update_workflow
 from ai_service.src.agentic.models.common import WorkflowStatus
+from ai_service.src.agentic.models.verification import VerificationDecision, VerificationVerdict
 from ai_service.src.agentic.models.workflow import WorkflowStage
 
 def _safe_serialize(obj: Any) -> str:
@@ -122,6 +123,14 @@ async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
     origin_city = trip.get("origin_city")
     immediate_context = prefs.get("immediate_context", "")
 
+    # Retrying a check that didn't finish: keep the options the user already
+    # saw and let the verifier run again, instead of planning new ones.
+    verdict = state.get("travel_verification")
+    if (verdict is not None and verdict.decision == VerificationDecision.INCOMPLETE
+            and state.get("travel_options") is not None):
+        logging.info("Re-running travel verification on the existing options")
+        return update_workflow(state, stage=WorkflowStage.TRAVEL_PLANNING, status=WorkflowStatus.ACTIVE)
+
     # Without an origin and a date there is nothing to search; ask the user
     # instead of paying for an LLM call that can only guess.
     if (not dep_date or not origin_city) and not immediate_context:
@@ -159,41 +168,56 @@ async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
     return result_payload
 
 async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> Command[Literal["__end__"]]:
-    """Have the verifier check the selected flight and hotel against the profile."""
+    """Have the verifier check the selected flight and hotel against the profile.
+
+    Every verdict is stored in `travel_verification` and acted on:
+    PASS carries on; BLOCK fails the plan; REVISE, HUMAN_REVIEW and
+    INCOMPLETE stop it for review. A verifier that errors or returns
+    something unusable is INCOMPLETE, never a pass.
+    """
     data = _prepare_verification_data(state)
     if not data:
         logging.warning("Skipping verification: Missing flight and hotel.")
         return Command(goto=END)
-        
+
     plan_snapshot, profile_dict = data
-    
     try:
         result = await verifier.verify_plan(
             user_profile=profile_dict,
             plan_data=plan_snapshot,
             scope="travel"
         )
-        
-        if result.is_valid:
-            logging.info("Travel plan passed verification")
-            return Command(goto=END)
-
-        logging.warning("Travel verification failed: %s", result.feedback)
-        return Command(
-            update=update_workflow(
-                state,
-                stage=WorkflowStage.TRAVEL_VERIFICATION,
-                error=f"Travel plan failed verification: {result.feedback}",
-                recoverable=True,
-            ),
-            goto=END,
+        verdict = result.verdict
+    except Exception as e:
+        logging.exception("Travel verification could not be completed")
+        verdict = VerificationVerdict(
+            decision=VerificationDecision.INCOMPLETE,
+            feedback=f"the check did not finish ({type(e).__name__})",
         )
-            
-    except Exception:
-        # TODO(W2-5): this still lets the plan through when the verifier itself
-        # breaks. Replace with an INCOMPLETE result once policy gates are wired in.
-        logging.exception("Travel verification errored")
-        return Command(goto=END)
+
+    update: dict = {"travel_verification": verdict}
+    reason = verdict.feedback or "no reason given"
+
+    if verdict.decision == VerificationDecision.PASS:
+        logging.info("Travel plan passed verification")
+        return Command(update=update, goto=END)
+
+    if verdict.decision == VerificationDecision.BLOCK:
+        logging.warning("Travel plan blocked by verification: %s", reason)
+        update.update(update_workflow(
+            state, stage=WorkflowStage.TRAVEL_VERIFICATION,
+            error=f"Travel plan failed verification: {reason}",
+        ))
+        return Command(update=update, goto=END)
+
+    logging.warning("Travel plan needs review (%s): %s", verdict.decision.value, reason)
+    update.update(update_workflow(
+        state, stage=WorkflowStage.TRAVEL_VERIFICATION,
+        status=WorkflowStatus.NEEDS_REVIEW,
+        error=f"Travel verification: {verdict.decision.value}: {reason}",
+        recoverable=True,
+    ))
+    return Command(update=update, goto=END)
 
 def create_travel_subgraph(config: AppConfig):
     """Travel department: plan flights and hotel, then verify them."""

@@ -239,9 +239,6 @@ async def test_medical_failure_ends_with_failed_proposal(app, agents):
 
 
 @pytest.mark.asyncio
-@pytest.mark.xfail(strict=True, reason=(
-    "R2 (audit E1): with the real VerificationOutput, a BLOCK verdict raises on "
-    "result.feedback and is swallowed; this test only passed against the old fake"))
 async def test_rejected_travel_plan_is_not_finalized(app, agents):
     agents.verifier.decision = VerificationDecision.BLOCK
     await run(app, start())

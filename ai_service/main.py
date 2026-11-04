@@ -19,7 +19,7 @@ from ai_service.src.agentic.callbacks import RunReportHandler, run_reports_enabl
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.env import app_env
 from ai_service.src.agentic.graph.server import GraphServer
-from ai_service.src.agentic.graph.workflow_state import status_of, update_workflow
+from ai_service.src.agentic.graph.workflow_state import status_of, update_workflow, workflow_of
 from ai_service.src.agentic.models import NextStepRequest, UserProfile
 from ai_service.src.agentic.models.api import (
     ErrorEvent,
@@ -31,6 +31,8 @@ from ai_service.src.agentic.models.api import (
 )
 from ai_service.src.agentic.models.common import ProposalStatus, WorkflowStatus
 from ai_service.src.agentic.models.proposal import FinalProposal
+from ai_service.src.agentic.models.verification import VerificationDecision
+from ai_service.src.agentic.models.workflow import WorkflowStage
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("main")
@@ -169,6 +171,22 @@ def _early_stop_payload(state: Dict[str, Any], proposal: FinalProposal) -> Optio
     Returns None when the proposal is final (finished, refused or failed).
     """
     status = status_of(state)
+    verdict = _pending_travel_verdict(state)
+    if verdict is not None and status == WorkflowStatus.NEEDS_REVIEW:
+        reason = verdict.feedback or "no reason given"
+        if verdict.decision == VerificationDecision.HUMAN_REVIEW:
+            # Needs the hospital or a professional, not a click from the
+            # user, so it ends here as a NEEDS_REVIEW proposal.
+            return None
+        flights, hotels = _travel_lists(state)
+        if verdict.decision == VerificationDecision.REVISE:
+            message = (f"The flight and hotel need changes before going further: {reason}. "
+                       "Regenerate the travel options, and say what to change if you like.")
+        else:
+            message = (f"Verification of these flight and hotel options did not finish ({reason}). "
+                       "Retry the verification; nothing has been approved yet.")
+        return InterruptPayload(planning_type="travel_arrangements", output=[*flights, *hotels], message=message)
+
     if proposal.status == ProposalStatus.NEEDS_REVIEW and status == WorkflowStatus.NEEDS_REVIEW:
         note = _get(state.get("final_selected_medical_plan"), "brief_description")
         return InterruptPayload(
@@ -188,6 +206,14 @@ def _early_stop_payload(state: Dict[str, Any], proposal: FinalProposal) -> Optio
 # ---------------------------------------------------------------------------
 # User decisions (select an option / redo a step)
 # ---------------------------------------------------------------------------
+
+def _pending_travel_verdict(state: Dict[str, Any]):
+    """The travel verifier's verdict if it stopped the plan, else None."""
+    verdict = state.get("travel_verification")
+    if verdict is None or verdict.decision == VerificationDecision.PASS:
+        return None
+    return verdict
+
 
 def _parse_user_decision(user_input: str) -> Optional[Dict[str, Any]]:
     try:
@@ -209,18 +235,44 @@ def _find_option(options: List[Any], selected_id: Optional[str], *keys: str) -> 
 # Redoing a department means replaying the graph as if the previous node had
 # just finished, with that department's output cleared.
 REDO_FROM = {"medical_dept": "input_guard", "travel_dept": "medical_dept", "logistics_dept": "travel_dept"}
+# Everything downstream of the redone step is stale; earlier steps are kept.
 REDO_CLEARS = {
-    "medical_dept": {"medical_plan_options": []},
-    "travel_dept": {"travel_options": None},
+    "medical_dept": {"medical_plan_options": [], "travel_verification": None},
+    "travel_dept": {
+        "travel_options": None,
+        "final_selected_flight": None,
+        "final_selected_accommodation": None,
+        "travel_verification": None,
+        "logistics_plan": None,
+        "final_proposal": None,
+    },
     "logistics_dept": {"logistics_plan": None},
 }
+TRAVEL_STAGES = {WorkflowStage.TRAVEL_PLANNING, WorkflowStage.TRAVEL_VERIFICATION}
+
+
+def _resumed_workflow(state: Dict[str, Any], target: str):
+    """Workflow set back to ACTIVE; a travel redo also drops travel-stage errors."""
+    ctx = workflow_of(state).model_copy(deep=True)
+    ctx.status = WorkflowStatus.ACTIVE
+    if target == "travel_dept":
+        ctx.errors = [e for e in ctx.errors if e.stage not in TRAVEL_STAGES]
+    return ctx
 
 
 async def _redo(server: GraphServer, config: dict, target: str, extra: Optional[str]) -> None:
     target = target if target in REDO_FROM else "medical_dept"
     snapshot = await server.graph.aget_state(config)
-    update: Dict[str, Any] = dict(REDO_CLEARS[target])
-    update.update(update_workflow(snapshot.values, status=WorkflowStatus.ACTIVE))
+    verdict = snapshot.values.get("travel_verification")
+
+    if (target == "travel_dept" and not extra and verdict is not None
+            and verdict.decision == VerificationDecision.INCOMPLETE):
+        # Retry the check on the same options; the travel planner sees the
+        # INCOMPLETE verdict and leaves the options alone.
+        update: Dict[str, Any] = {"final_proposal": None}
+    else:
+        update = dict(REDO_CLEARS[target])
+    update["workflow"] = _resumed_workflow(snapshot.values, target)
 
     if extra:
         update["messages"] = [("user", extra)]
@@ -237,6 +289,11 @@ async def _redo(server: GraphServer, config: dict, target: str, extra: Optional[
 async def _select(server: GraphServer, config: dict, selected_id: Optional[str]) -> None:
     snapshot = await server.graph.aget_state(config)
     state, next_nodes = snapshot.values, snapshot.next
+
+    if not next_nodes and _pending_travel_verdict(state) is not None:
+        # These flight/hotel options did not pass verification; picking one
+        # must not move the plan on. Regenerate or retry instead.
+        raise ValueError("The travel options are waiting on review; regenerate or retry the check instead.")
 
     if "travel_dept" in next_nodes:
         plan = _find_option(state.get("medical_plan_options") or [], selected_id, "id", "clinic_name")
