@@ -250,6 +250,8 @@ HOLD = _Hold()
 HOLD_NOTE = ("Your message wasn't taken as a choice. Pick one of the options shown, "
              "or use Regenerate to change them.")
 REVIEW_PENDING = "The travel options are waiting on review; regenerate or retry the check instead."
+SESSION_NOT_FOUND = ("This planning session was not found on the server, so it can't be redone. "
+                     "Please start a new plan.")
 
 
 def _pending_step(state: Dict[str, Any], next_nodes: Tuple[str, ...]) -> Optional[str]:
@@ -392,6 +394,11 @@ async def _redo(server: GraphServer, config: dict, target: Optional[str], extra:
     if not isinstance(target, str) or target not in REDO_FROM:
         raise InvalidDecision("That step can't be redone.")
     snapshot = await server.graph.aget_state(config)
+    if snapshot.created_at is None:
+        # No checkpoint: the server has no record of this session (e.g. it was
+        # lost in a restart). Writing the redo would create a session that never
+        # existed and send back an empty paused step.
+        raise InvalidDecision(SESSION_NOT_FOUND)
     verdict = snapshot.values.get("travel_verification")
 
     if (target == "travel_dept" and not extra and verdict is not None
