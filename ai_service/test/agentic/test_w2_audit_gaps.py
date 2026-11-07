@@ -100,7 +100,6 @@ async def test_unusable_verifier_output_is_incomplete_not_pass(app, agents):
 # R3: free text while a choice is pending must not approve it (audit E2)
 # ---------------------------------------------------------------------------
 
-@gap("R3", "free text while paused is written to state and the graph resumes past the approval")
 @pytest.mark.asyncio
 async def test_free_text_while_paused_does_not_resume(app, agents):
     from types import SimpleNamespace
@@ -120,7 +119,6 @@ async def test_free_text_while_paused_does_not_resume(app, agents):
     assert agents.travel.calls == 0
 
 
-@gap("R3", "three chat messages walk through all three approvals to a finalized plan")
 def test_api_free_text_never_finalizes_a_plan(monkeypatch, agents):
     from ai_service.main import app as api
     monkeypatch.setenv("GOCARE_RUN_REPORTS", "0")

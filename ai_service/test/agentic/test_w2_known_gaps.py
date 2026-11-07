@@ -107,7 +107,6 @@ async def test_verifier_crash_does_not_count_as_a_pass(app, agents):
 # Human approval (W2-7)
 # ---------------------------------------------------------------------------
 
-@gap("W2-7", "an unknown option id silently falls back to the first option")
 @pytest.mark.asyncio
 async def test_unknown_option_id_is_rejected(app, agents):
     await run(app, start())
@@ -120,7 +119,6 @@ async def test_unknown_option_id_is_rejected(app, agents):
     assert after == before
 
 
-@gap("W2-7", "a repeated medical choice is applied to the flight step and moves the plan on")
 @pytest.mark.asyncio
 async def test_resubmitting_an_old_choice_does_not_advance(app, agents):
     server = SimpleNamespace(graph=app)
@@ -138,7 +136,6 @@ async def test_resubmitting_an_old_choice_does_not_advance(app, agents):
     assert snapshot.values["final_selected_flight"].id == "fl-1"
 
 
-@gap("W2-7", "the API answers an unknown id by moving on instead of returning an error")
 def test_api_reports_unknown_option_as_error(monkeypatch, agents):
     from fastapi.testclient import TestClient
     from ai_service.main import app as api
