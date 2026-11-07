@@ -17,23 +17,23 @@ const BAD_TEXT = /undefined|\[object Object\]|NaN|>null</;
 // 1. Malformed price values ----------------------------------------------------
 // fd5434a coerces only items that validate as MedicalPlanOption; the rest are sent raw
 // (e.g. {"name":"SIM card","estimated_cost":true}), so P0 is reachable on Windows today.
-gap('P0-1', 'R3A-01a fd5434a payload (today) with malformed prices renders', () => {
+test('R3A-01a fd5434a payload (today) with malformed prices renders', () => {
   assert.doesNotThrow(() => renderCards(WIN.malformed_price.payload));
 });
-gap('P0-1', 'R3A-01b O-1 payload with malformed prices renders every card', () => {
+test('R3A-01b O-1 payload with malformed prices renders every card', () => {
   const html = renderCards(O2.malformed_price.payload);
   for (const item of O2.malformed_price.payload.output) assert.ok(html.includes(item.name), item.name);
 });
 for (const i of [1, 2, 3, 6]) {
   const item = O2.malformed_price.payload.output[i];
-  gap('P0-1', `R3A-01c one malformed price (${JSON.stringify(item)}) does not hide the good card`, () => {
+  test(`R3A-01c one malformed price (${JSON.stringify(item)}) does not hide the good card`, () => {
     const html = renderCards(only(O2.malformed_price.payload, 0, i));
     assert.ok(html.includes('Good taxi'));
   });
 }
 for (const i of [4, 5]) {
   const item = O2.malformed_price.payload.output[i];
-  gap('P0-1', `R3A-01d invalid price ${JSON.stringify(item)} shows N/A, not a made-up value`, () => {
+  test(`R3A-01d invalid price ${JSON.stringify(item)} shows N/A, not a made-up value`, () => {
     assert.equal(card('malformed_price', i).price, 'N/A');
   });
 }
@@ -45,7 +45,7 @@ test('R3A-01e a valid price keeps its formatting', () => {
 // 2. accessibility_features with unexpected types --------------------------------
 const ACC = O2.accessibility.payload.output;
 for (const [i, why] of [[0, 'a string'], [1, 'an object'], [2, 'a number']]) {
-  gap('P0-2', `R3A-02a accessibility_features as ${why} renders`, () => {
+  test(`R3A-02a accessibility_features as ${why} renders`, () => {
     const html = renderCards(only(O2.accessibility.payload, i));
     assert.ok(html.includes(ACC[i].name));
   });
@@ -64,7 +64,7 @@ test('R3A-02d fd5434a payload with the same items renders (coerced today)', () =
 // 3. Object-valued fields ------------------------------------------------------------
 const OBJ = O2.object_valued.payload.output;
 for (const [i, field] of [[0, 'hotel name'], [1, 'clinic_location'], [3, 'airline_names'], [4, 'segments_summary']]) {
-  gap('P0-2', `R3A-03a object-valued ${field} (${JSON.stringify(OBJ[i])}) renders`, () => {
+  test(`R3A-03a object-valued ${field} (${JSON.stringify(OBJ[i])}) renders`, () => {
     assert.doesNotThrow(() => renderCards(only(O2.object_valued.payload, i)));
   });
 }
@@ -72,7 +72,7 @@ gap('P2', 'R3A-03b object-valued clinic_name does not show "[object Object]"', (
   const html = renderCards(only(O2.object_valued.payload, 2));
   assert.doesNotMatch(html, /\[object Object\]/);
 });
-gap('P0-2', 'R3A-03d fd5434a payload (today) with an object-valued clinic_location renders', () => {
+test('R3A-03d fd5434a payload (today) with an object-valued clinic_location renders', () => {
   assert.doesNotThrow(() => renderCards(WIN.object_valued.payload));
 });
 test('R3A-03c object-valued description in a generic item is skipped, not rendered', () => {
@@ -92,7 +92,7 @@ for (const i of [1, 2]) {
   });
 }
 for (const i of [3, 4]) {
-  gap('P2-3', `R3A-04c hotel without a name (${JSON.stringify(MISS[i])}): "Hotel name not provided"`, () => {
+  test(`R3A-04c hotel without a name (${JSON.stringify(MISS[i])}): "Hotel name not provided"`, () => {
     assert.equal(card('missing_optional', i).title, 'Hotel name not provided');
   });
 }

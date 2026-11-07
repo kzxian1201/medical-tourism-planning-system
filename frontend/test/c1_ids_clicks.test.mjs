@@ -18,7 +18,7 @@ test('C1-P00 recorded vectors: toOptionCard ids equal the frozen oracle', () => 
     });
   }
 });
-gap('C2 (new API)', 'C1-P05 optionCardId(x, i) equals toOptionCard(x, i).id for every vector item', () => {
+test('C1-P05 optionCardId(x, i) equals toOptionCard(x, i).id for every vector item', () => {
   assert.equal(typeof planView.optionCardId, 'function');
   for (const name of RENDERABLE) O2[name].payload.output.forEach((item, i) =>
     assert.deepEqual(planView.optionCardId(item, i), toOptionCard(item, i).id));

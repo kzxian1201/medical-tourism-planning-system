@@ -10,20 +10,20 @@ const fmt = (n) => n.toLocaleString(undefined, { maximumFractionDigits: 0 });
 const safe = (item) => { const c = toOptionCard(item, 0); for (const k of ['title', 'price', 'location', 'description']) assert.equal(typeof c[k], 'string', k); return c; };
 
 for (const v of ['ramp', { ramp: true }, 5]) {
-  gap('P0-2', `C1-C01 hotel card with accessibility_features ${JSON.stringify(v)}: no throw, string fields`, () => {
+  test(`C1-C01 hotel card with accessibility_features ${JSON.stringify(v)}: no throw, string fields`, () => {
     safe({ cost_per_night: null, name: 'Inn', notes: '', accessibility_features: v });
   });
 }
-gap('P0-2', 'C1-C02 hotel card with name {en:"Inn"}: title "Hotel name not provided"', () => {
+test('C1-C02 hotel card with name {en:"Inn"}: title "Hotel name not provided"', () => {
   assert.equal(safe({ cost_per_night: null, name: { en: 'Inn' } }).title, 'Hotel name not provided');
 });
-gap('P0-2', 'C1-C03 medical card with clinic_location {city:"KL"}: location ""', () => {
+test('C1-C03 medical card with clinic_location {city:"KL"}: location ""', () => {
   assert.equal(safe({ clinic_name: 'K', clinic_location: { city: 'KL' } }).location, '');
 });
-gap('P0-2', 'C1-C04 medical card with estimated_cost true: price "N/A"', () => {
+test('C1-C04 medical card with estimated_cost true: price "N/A"', () => {
   assert.equal(safe({ clinic_name: 'K', estimated_cost: true }).price, 'N/A');
 });
-gap('P0-2', 'C1-C05 flight card with object airline_names / segments_summary: "Flight" / ""', () => {
+test('C1-C05 flight card with object airline_names / segments_summary: "Flight" / ""', () => {
   const c = safe({ segments: [], airline_names: { code: 'MH' }, segments_summary: { legs: 2 } });
   assert.deepEqual([c.title, c.location], ['Flight', '']);
 });

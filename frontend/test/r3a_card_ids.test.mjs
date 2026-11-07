@@ -11,15 +11,11 @@ const NAMES = Object.keys(O2);
 const { toOptionCard } = planView;
 const ids = (payload) => payload.output.map((o, i) => toOptionCard(o, i).id);
 
-// Sets in which toOptionCard() throws for at least one item (P0): no card, id, key or click
-// exists for that list at all, so these checks are expected to fail until P0 is fixed.
-const CRASH_SETS = ['malformed_price', 'accessibility'];
 // Sets whose ids collide as React keys (equal strings, or objects/arrays that stringify alike).
 const DUP_SETS = ['ids', 'object_valued', 'audited', 'M1 id vs clinic_name, second plan has no id',
   'M3 two plans without ids, same clinic', "T1 hotel id vs other hotel's name, second hotel id empty",
   'T3 flight id equals a hotel id'];
-const declare = (gapId, name, title, body) => CRASH_SETS.includes(name) ? gap('P0', title, body)
-  : gapId ? gap(gapId, title, body) : test(title, body);
+const declare = (gapId, name, title, body) => (gapId ? gap(gapId, title, body) : test(title, body));
 
 /** Backend verdict for card i: accepted position, or null when a click on it is rejected. */
 function verdict(entry, i) {

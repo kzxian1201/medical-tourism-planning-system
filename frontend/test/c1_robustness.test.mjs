@@ -12,7 +12,7 @@ const ITEMS = jsonOptionItems(2000, 20261105);
 const DOCS = jsonPlanDocs(1000, 20261106);
 const tryCard = (item, i) => { try { return toOptionCard(item, i); } catch { return undefined; } };
 
-gap('P0-3', 'C1-R04a 2,000 JSON items: toOptionCard never throws and every display field is a string', () => {
+test('C1-R04a 2,000 JSON items: toOptionCard never throws and every display field is a string', () => {
   ITEMS.forEach((item, i) => {
     const c = toOptionCard(item, i);
     for (const k of ['title', 'price', 'location', 'description']) assert.equal(typeof c[k], 'string', `item ${i} ${k}`);

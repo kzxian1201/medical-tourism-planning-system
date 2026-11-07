@@ -18,16 +18,29 @@ const isObject = (v: unknown): v is Loose => typeof v === 'object' && v !== null
 
 const fmt = (n: number) => n.toLocaleString(undefined, { maximumFractionDigits: 0 });
 
-export function formatMoney(value: Money | MoneyRange | number | string | null | undefined): string {
-  if (value === null || value === undefined || value === '') return 'N/A';
-  if (typeof value === 'number') return `USD ${fmt(value)}`;
-  if (typeof value === 'string') return value;
-  if ('amount' in value) return `${value.currency ?? 'USD'} ${fmt(value.amount)}`;
+const isFiniteNumber = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const isNonBlankText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '';
+
+// Display text for a value that should be a label. Payload fields can hold any JSON
+// value (logistics suggestions are free-form), and React cannot render an object.
+const text = (v: unknown): string => (typeof v === 'string' ? v : isFiniteNumber(v) ? String(v) : '');
+
+export const FALLBACK_MONEY = 'N/A';
+
+// Strict on purpose: anything that is not a usable amount shows "N/A" rather than a
+// made-up price (a text amount, NaN, a reversed range, a boolean ...).
+export function formatMoney(value: Money | MoneyRange | number | string | null | undefined | unknown): string {
+  if (typeof value === 'string') return value.trim() ? value : FALLBACK_MONEY;
+  if (typeof value === 'number') return Number.isFinite(value) ? `USD ${fmt(value)}` : FALLBACK_MONEY;
+  if (!isObject(value) || Array.isArray(value)) return FALLBACK_MONEY;
+  const cur = isNonBlankText(value.currency) ? value.currency : 'USD';
+  if ('amount' in value) return isFiniteNumber(value.amount) ? `${cur} ${fmt(value.amount)}` : FALLBACK_MONEY;
   if ('min' in value && 'max' in value) {
-    const cur = value.currency ?? 'USD';
-    return value.min === value.max ? `${cur} ${fmt(value.min)}` : `${cur} ${fmt(value.min)} – ${fmt(value.max)}`;
+    const { min, max } = value;
+    if (!isFiniteNumber(min) || !isFiniteNumber(max) || min > max) return FALLBACK_MONEY;
+    return min === max ? `${cur} ${fmt(min)}` : `${cur} ${fmt(min)} – ${fmt(max)}`;
   }
-  return 'N/A';
+  return FALLBACK_MONEY;
 }
 
 // ---------------------------------------------------------------------------
@@ -50,39 +63,51 @@ const isHotel = (o: Loose): o is AccommodationOption => 'total_cost_estimate' in
 const firstText = (o: Loose, keys: string[]) =>
   keys.map((k) => o[k]).find((v) => typeof v === 'string' && v.trim()) as string | undefined;
 
-export function toOptionCard(option: unknown, index: number): OptionCardView {
+// The id a card's click sends as `selected_id`. The backend matches it with the same
+// rule (main.py _frontend_card_id), so these expressions must not change: the C1 tests
+// compare them with a frozen copy (test/support/oracle.mjs).
+export function optionCardId(option: unknown, index: number): OptionCardView['id'] {
   const o: Loose = isObject(option) ? option : {};
   const fallbackId = `option-${index + 1}`;
+  if (isMedical(o)) return o.id || o.clinic_name || fallbackId;
+  if (isFlight(o)) return o.id || fallbackId;
+  if (isHotel(o)) return o.id || o.name || fallbackId;
+  return firstText(o, ['id', 'name', 'title', 'service_name']) || fallbackId;
+}
+
+export function toOptionCard(option: unknown, index: number): OptionCardView {
+  const o: Loose = isObject(option) ? option : {};
+  const id = optionCardId(option, index);
 
   if (isMedical(o)) {
     return {
-      id: o.id || o.clinic_name || fallbackId,
+      id,
       title: `${o.clinic_name}${o.treatment_name && o.treatment_name !== 'Unknown' ? ` · ${o.treatment_name}` : ''}`,
       price: formatMoney(o.estimated_cost),
-      location: o.clinic_location,
-      description: o.brief_description || `About ${o.required_recovery_days} days of recovery.`,
+      location: text(o.clinic_location),
+      description: text(o.brief_description) || `About ${o.required_recovery_days} days of recovery.`,
     };
   }
   if (isFlight(o)) {
     return {
-      id: o.id || fallbackId,
-      title: o.airline_names || 'Flight',
+      id,
+      title: text(o.airline_names) || 'Flight',
       price: formatMoney(o.total_cost),
-      location: o.segments_summary || '',
+      location: text(o.segments_summary),
       description: [o.duration, o.layovers_description].filter(Boolean).join(' · '),
     };
   }
   if (isHotel(o)) {
     return {
-      id: o.id || o.name || fallbackId,
-      title: o.name,
+      id,
+      title: isNonBlankText(o.name) ? o.name : 'Hotel name not provided',
       price: o.total_cost_estimate ? formatMoney(o.total_cost_estimate) : `${formatMoney(o.cost_per_night)} / night`,
       location: [o.location, o.city].filter(Boolean).join(', '),
-      description: o.notes || o.accessibility_features?.join(', ') || '',
+      description: text(o.notes) || (Array.isArray(o.accessibility_features) ? o.accessibility_features.join(', ') : ''),
     };
   }
   return {
-    id: firstText(o, ['id', 'name', 'title', 'service_name']) || fallbackId,
+    id,
     title: firstText(o, ['name', 'title', 'service_name', 'activity', 'restaurant_name']) || `Option ${index + 1}`,
     price: formatMoney(o.estimated_cost ?? o.cost ?? o.price ?? null),
     location: firstText(o, ['location', 'address', 'city']) || '',
