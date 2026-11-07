@@ -1,0 +1,1110 @@
+{
+ "malformed_price": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "name": "SIM card",
+     "estimated_cost": true
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    }
+   ],
+   "message": null
+  }
+ },
+ "accessibility": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    }
+   ],
+   "message": null
+  }
+ },
+ "object_valued": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "clinic_name": "KL Physio",
+     "clinic_location": {
+      "city": "KL"
+     }
+    },
+    {
+     "clinic_name": {
+      "en": "KL Physio"
+     }
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    }
+   ],
+   "message": null
+  }
+ },
+ "missing_optional": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "KL Physio",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "clinic_name": null
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {},
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    }
+   ],
+   "message": null
+  }
+ },
+ "ids": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {
+     "id": 5,
+     "name": "Num id generic"
+    },
+    {
+     "clinic_name": "Clinic five",
+     "id": 5
+    },
+    {
+     "clinic_name": "Clinic true",
+     "id": true
+    },
+    {
+     "segments": [],
+     "id": [
+      "x"
+     ]
+    },
+    {
+     "cost_per_night": null,
+     "name": "Inn arr",
+     "id": []
+    },
+    {
+     "id": "",
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": "dup",
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": "dup",
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "5",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    }
+   ],
+   "message": null
+  }
+ },
+ "audited": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {
+     "id": "svc-1",
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": 7,
+     "name": "N"
+    },
+    {
+     "id": "",
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "KL Ortho",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "KL Ortho",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "clinic_name": null,
+     "name": "Physio"
+    },
+    {
+     "clinic_name": "X",
+     "id": 5
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    }
+   ],
+   "message": null
+  }
+ },
+ "edge": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {},
+    {
+     "id": "",
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": 0,
+     "name": "zero"
+    },
+    {
+     "id": "a",
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": "",
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Unknown",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": true,
+     "clinic_name": "C"
+    },
+    {
+     "clinic_name": [
+      "x"
+     ]
+    },
+    {
+     "id": [],
+     "airline_names": "x"
+    },
+    {
+     "id": "0",
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "Z",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Unknown",
+     "estimated_cost": null,
+     "clinic_name": "",
+     "clinic_location": "Unknown",
+     "required_recovery_days": 0,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    }
+   ],
+   "message": null
+  }
+ }
+}

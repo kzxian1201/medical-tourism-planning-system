@@ -1,0 +1,1313 @@
+{
+ "malformed_price": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {
+     "name": "Good taxi",
+     "price": 25
+    },
+    {
+     "name": "Taxi",
+     "price": {
+      "amount": null
+     }
+    },
+    {
+     "name": "SIM card",
+     "estimated_cost": true
+    },
+    {
+     "name": "City tour",
+     "cost": {
+      "min": null,
+      "max": null
+     }
+    },
+    {
+     "name": "Bus pass",
+     "price": {
+      "amount": "12"
+     }
+    },
+    {
+     "name": "Train",
+     "price": {
+      "min": 5,
+      "max": 1
+     }
+    },
+    {
+     "name": "Ferry",
+     "price": false
+    },
+    {
+     "name": "Museum",
+     "cost": []
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "Good taxi",
+   "Taxi",
+   "SIM card",
+   "City tour",
+   "Bus pass",
+   "Train",
+   "Ferry",
+   "Museum"
+  ],
+  "backend_acceptance": [
+   {
+    "accept": 0
+   },
+   {
+    "accept": 1
+   },
+   {
+    "accept": 2
+   },
+   {
+    "accept": 3
+   },
+   {
+    "accept": 4
+   },
+   {
+    "accept": 5
+   },
+   {
+    "accept": 6
+   },
+   {
+    "accept": 7
+   }
+  ]
+ },
+ "accessibility": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {
+     "cost_per_night": null,
+     "name": "Inn A",
+     "accessibility_features": "ramp"
+    },
+    {
+     "cost_per_night": null,
+     "name": "Inn B",
+     "accessibility_features": {
+      "ramp": true
+     }
+    },
+    {
+     "cost_per_night": null,
+     "name": "Inn C",
+     "accessibility_features": 5
+    },
+    {
+     "cost_per_night": null,
+     "name": "Inn D",
+     "accessibility_features": [
+      "ramp",
+      3,
+      null
+     ]
+    },
+    {
+     "cost_per_night": null,
+     "name": "Inn E",
+     "accessibility_features": null
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "Inn A",
+   "Inn B",
+   "Inn C",
+   "Inn D",
+   "Inn E"
+  ],
+  "backend_acceptance": [
+   {
+    "accept": 0
+   },
+   {
+    "accept": 1
+   },
+   {
+    "accept": 2
+   },
+   {
+    "accept": 3
+   },
+   {
+    "accept": 4
+   }
+  ]
+ },
+ "object_valued": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {
+     "cost_per_night": null,
+     "name": {
+      "en": "Hotel Mutiara"
+     }
+    },
+    {
+     "clinic_name": "KL Physio",
+     "clinic_location": {
+      "city": "KL"
+     }
+    },
+    {
+     "clinic_name": {
+      "en": "KL Physio"
+     }
+    },
+    {
+     "segments": [],
+     "airline_names": {
+      "code": "MH"
+     }
+    },
+    {
+     "segments": [],
+     "segments_summary": {
+      "legs": 2
+     }
+    },
+    {
+     "name": "Guide",
+     "description": {
+      "text": "x"
+     }
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   {
+    "en": "Hotel Mutiara"
+   },
+   "KL Physio",
+   {
+    "en": "KL Physio"
+   },
+   "option-4",
+   "option-5",
+   "Guide"
+  ],
+  "backend_acceptance": [
+   {
+    "reject": "No option was chosen. Pick one of the options shown."
+   },
+   {
+    "accept": 1
+   },
+   {
+    "reject": "No option was chosen. Pick one of the options shown."
+   },
+   {
+    "accept": 3
+   },
+   {
+    "accept": 4
+   },
+   {
+    "accept": 5
+   }
+  ]
+ },
+ "missing_optional": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {
+     "clinic_name": "KL Physio"
+    },
+    {
+     "clinic_name": null
+    },
+    {
+     "clinic_name": ""
+    },
+    {
+     "cost_per_night": null
+    },
+    {
+     "total_cost_estimate": null,
+     "name": ""
+    },
+    {
+     "segments": []
+    },
+    {},
+    {
+     "description": "Walk to the clinic"
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "KL Physio",
+   "option-2",
+   "option-3",
+   "option-4",
+   "option-5",
+   "option-6",
+   "option-7",
+   "option-8"
+  ],
+  "backend_acceptance": [
+   {
+    "accept": 0
+   },
+   {
+    "accept": 1
+   },
+   {
+    "accept": 2
+   },
+   {
+    "accept": 3
+   },
+   {
+    "accept": 4
+   },
+   {
+    "accept": 5
+   },
+   {
+    "accept": 6
+   },
+   {
+    "accept": 7
+   }
+  ]
+ },
+ "ids": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {
+     "id": 5,
+     "name": "Num id generic"
+    },
+    {
+     "clinic_name": "Clinic five",
+     "id": 5
+    },
+    {
+     "clinic_name": "Clinic true",
+     "id": true
+    },
+    {
+     "segments": [],
+     "id": [
+      "x"
+     ]
+    },
+    {
+     "cost_per_night": null,
+     "name": "Inn arr",
+     "id": []
+    },
+    {
+     "id": "",
+     "name": "Empty id"
+    },
+    {
+     "id": "dup",
+     "name": "Dup one"
+    },
+    {
+     "id": "dup",
+     "name": "Dup two"
+    },
+    {
+     "clinic_name": "5"
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "Num id generic",
+   5,
+   true,
+   [
+    "x"
+   ],
+   [],
+   "Empty id",
+   "dup",
+   "dup",
+   "5"
+  ],
+  "backend_acceptance": [
+   {
+    "accept": 0
+   },
+   {
+    "reject": "No option was chosen. Pick one of the options shown."
+   },
+   {
+    "reject": "No option was chosen. Pick one of the options shown."
+   },
+   {
+    "reject": "No option was chosen. Pick one of the options shown."
+   },
+   {
+    "reject": "No option was chosen. Pick one of the options shown."
+   },
+   {
+    "accept": 5
+   },
+   {
+    "reject": "That choice matches more than one option; pick it from the list again."
+   },
+   {
+    "reject": "That choice matches more than one option; pick it from the list again."
+   },
+   {
+    "accept": 8
+   }
+  ]
+ },
+ "audited": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {
+     "id": "svc-1",
+     "name": "SIM"
+    },
+    {
+     "name": "Halal meals"
+    },
+    {
+     "title": "Food court"
+    },
+    {
+     "service_name": "Airport pickup"
+    },
+    {
+     "description": "walk"
+    },
+    {
+     "name": "   ",
+     "title": "T"
+    },
+    {
+     "name": " Halal "
+    },
+    {
+     "id": 7,
+     "name": "N"
+    },
+    {
+     "id": "",
+     "name": "N"
+    },
+    {
+     "clinic_name": "KL Ortho",
+     "name": "Physio session"
+    },
+    {
+     "clinic_name": "KL Ortho"
+    },
+    {
+     "clinic_name": null,
+     "name": "Physio"
+    },
+    {
+     "clinic_name": "X",
+     "id": 5
+    },
+    {
+     "segments": [],
+     "name": "Shuttle bus"
+    },
+    {
+     "airline_names": "AirAsia",
+     "title": "Transfer"
+    },
+    {
+     "cost_per_night": 50,
+     "title": "Homestay"
+    },
+    {
+     "total_cost_estimate": 100,
+     "name": "Serviced apt"
+    },
+    {
+     "cost_per_night": 50,
+     "service_name": "Night nurse"
+    },
+    {
+     "estimate": {
+      "amount": 40
+     },
+     "coverage_summary": "basic",
+     "provider_status": "ESTIMATE_ONLY"
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "svc-1",
+   "Halal meals",
+   "Food court",
+   "Airport pickup",
+   "option-5",
+   "T",
+   " Halal ",
+   "N",
+   "N",
+   "KL Ortho",
+   "KL Ortho",
+   "option-12",
+   5,
+   "option-14",
+   "option-15",
+   "option-16",
+   "Serviced apt",
+   "option-18",
+   "option-19"
+  ],
+  "backend_acceptance": [
+   {
+    "accept": 0
+   },
+   {
+    "accept": 1
+   },
+   {
+    "accept": 2
+   },
+   {
+    "accept": 3
+   },
+   {
+    "accept": 4
+   },
+   {
+    "accept": 5
+   },
+   {
+    "accept": 6
+   },
+   {
+    "reject": "That choice matches more than one option; pick it from the list again."
+   },
+   {
+    "reject": "That choice matches more than one option; pick it from the list again."
+   },
+   {
+    "reject": "That choice matches more than one option; pick it from the list again."
+   },
+   {
+    "reject": "That choice matches more than one option; pick it from the list again."
+   },
+   {
+    "accept": 11
+   },
+   {
+    "reject": "No option was chosen. Pick one of the options shown."
+   },
+   {
+    "accept": 13
+   },
+   {
+    "accept": 14
+   },
+   {
+    "accept": 15
+   },
+   {
+    "accept": 16
+   },
+   {
+    "accept": 17
+   },
+   {
+    "accept": 18
+   }
+  ],
+  "recorded_frontend_ids": [
+   "svc-1",
+   "Halal meals",
+   "Food court",
+   "Airport pickup",
+   "option-5",
+   "T",
+   " Halal ",
+   "N",
+   "N",
+   "KL Ortho",
+   "KL Ortho",
+   "option-12",
+   5,
+   "option-14",
+   "option-15",
+   "option-16",
+   "Serviced apt",
+   "option-18",
+   "option-19"
+  ]
+ },
+ "edge": {
+  "payload": {
+   "planning_type": "travel_logistics",
+   "output": [
+    {},
+    {
+     "id": "",
+     "clinic_name": ""
+    },
+    {
+     "id": 0,
+     "name": "zero"
+    },
+    {
+     "id": "a",
+     "segments": null
+    },
+    {
+     "segments": [],
+     "id": ""
+    },
+    {
+     "cost_per_night": null,
+     "name": ""
+    },
+    {
+     "name": 5,
+     "title": "t"
+    },
+    {
+     "id": true,
+     "clinic_name": "C"
+    },
+    {
+     "clinic_name": [
+      "x"
+     ]
+    },
+    {
+     "id": [],
+     "airline_names": "x"
+    },
+    {
+     "id": "0",
+     "clinic_name": "Z"
+    },
+    {
+     "clinic_name": "",
+     "name": "N2"
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "option-1",
+   "option-2",
+   "zero",
+   "a",
+   "option-5",
+   "option-6",
+   "t",
+   true,
+   [
+    "x"
+   ],
+   [],
+   "0",
+   "option-12"
+  ],
+  "backend_acceptance": [
+   {
+    "accept": 0
+   },
+   {
+    "accept": 1
+   },
+   {
+    "accept": 2
+   },
+   {
+    "accept": 3
+   },
+   {
+    "accept": 4
+   },
+   {
+    "accept": 5
+   },
+   {
+    "accept": 6
+   },
+   {
+    "reject": "No option was chosen. Pick one of the options shown."
+   },
+   {
+    "reject": "No option was chosen. Pick one of the options shown."
+   },
+   {
+    "reject": "No option was chosen. Pick one of the options shown."
+   },
+   {
+    "accept": 10
+   },
+   {
+    "accept": 11
+   }
+  ],
+  "recorded_frontend_ids": [
+   "option-1",
+   "option-2",
+   "zero",
+   "a",
+   "option-5",
+   "option-6",
+   "t",
+   true,
+   [
+    "x"
+   ],
+   [],
+   "0",
+   "option-12"
+  ]
+ },
+ "M1 id vs clinic_name, second plan has no id": {
+  "payload": {
+   "planning_type": "medical_plans",
+   "output": [
+    {
+     "id": "KL Ortho",
+     "treatment_name": "Knee",
+     "estimated_cost": {
+      "min": 3000.0,
+      "max": 3000.0,
+      "currency": "USD"
+     },
+     "clinic_name": "Alpha Clinic",
+     "clinic_location": "KL",
+     "required_recovery_days": 7,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Knee",
+     "estimated_cost": {
+      "min": 3100.0,
+      "max": 3100.0,
+      "currency": "USD"
+     },
+     "clinic_name": "KL Ortho",
+     "clinic_location": "KL",
+     "required_recovery_days": 7,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "KL Ortho",
+   "KL Ortho"
+  ],
+  "recorded_frontend_ids": [
+   "KL Ortho",
+   "KL Ortho"
+  ],
+  "recorded_expect": {
+   "1": "reject",
+   "2": "reject"
+  }
+ },
+ "M2 id vs clinic_name, both have ids": {
+  "payload": {
+   "planning_type": "medical_plans",
+   "output": [
+    {
+     "id": "KL Ortho",
+     "treatment_name": "Knee",
+     "estimated_cost": {
+      "min": 3000.0,
+      "max": 3000.0,
+      "currency": "USD"
+     },
+     "clinic_name": "Alpha Clinic",
+     "clinic_location": "KL",
+     "required_recovery_days": 7,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": "kl-2",
+     "treatment_name": "Knee",
+     "estimated_cost": {
+      "min": 3100.0,
+      "max": 3100.0,
+      "currency": "USD"
+     },
+     "clinic_name": "KL Ortho",
+     "clinic_location": "KL",
+     "required_recovery_days": 7,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "KL Ortho",
+   "kl-2"
+  ],
+  "recorded_frontend_ids": [
+   "KL Ortho",
+   "kl-2"
+  ],
+  "recorded_expect": {
+   "1": 1,
+   "2": 2
+  }
+ },
+ "M3 two plans without ids, same clinic": {
+  "payload": {
+   "planning_type": "medical_plans",
+   "output": [
+    {
+     "id": null,
+     "treatment_name": "Knee",
+     "estimated_cost": {
+      "min": 3000.0,
+      "max": 3000.0,
+      "currency": "USD"
+     },
+     "clinic_name": "KL Ortho",
+     "clinic_location": "KL",
+     "required_recovery_days": 7,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": null,
+     "treatment_name": "Knee",
+     "estimated_cost": {
+      "min": 3100.0,
+      "max": 3100.0,
+      "currency": "USD"
+     },
+     "clinic_name": "KL Ortho",
+     "clinic_location": "KL",
+     "required_recovery_days": 7,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "KL Ortho",
+   "KL Ortho"
+  ],
+  "recorded_frontend_ids": [
+   "KL Ortho",
+   "KL Ortho"
+  ],
+  "recorded_expect": {
+   "1": "reject",
+   "2": "reject"
+  }
+ },
+ "M4 empty id falls back to clinic_name": {
+  "payload": {
+   "planning_type": "medical_plans",
+   "output": [
+    {
+     "id": "",
+     "treatment_name": "Knee",
+     "estimated_cost": {
+      "min": 3000.0,
+      "max": 3000.0,
+      "currency": "USD"
+     },
+     "clinic_name": "KL Ortho",
+     "clinic_location": "KL",
+     "required_recovery_days": 7,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    },
+    {
+     "id": "kl-2",
+     "treatment_name": "Knee",
+     "estimated_cost": {
+      "min": 3000.0,
+      "max": 3000.0,
+      "currency": "USD"
+     },
+     "clinic_name": "Other",
+     "clinic_location": "KL",
+     "required_recovery_days": 7,
+     "visa_notes": null,
+     "brief_description": null,
+     "full_hospital_details": {
+      "hospital_type": "Unknown",
+      "certifications": [],
+      "key_specializations": [],
+      "international_services": []
+     },
+     "full_treatment_details": {},
+     "image_url": null,
+     "provenance": null,
+     "supporting_evidence_ids": []
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "KL Ortho",
+   "kl-2"
+  ],
+  "recorded_frontend_ids": [
+   "KL Ortho",
+   "kl-2"
+  ],
+  "recorded_expect": {
+   "1": 1,
+   "2": 2
+  }
+ },
+ "T1 hotel id vs other hotel's name, second hotel id empty": {
+  "payload": {
+   "planning_type": "travel_arrangements",
+   "output": [
+    {
+     "id": "fl-1",
+     "total_cost": {
+      "amount": 250.0,
+      "currency": "USD"
+     },
+     "duration": "3h",
+     "layovers_description": null,
+     "segments": [
+      {
+       "departure_iata": "CGK",
+       "arrival_iata": "KUL",
+       "departure_time": "2026-12-01T08:00",
+       "arrival_time": "2026-12-01T11:00",
+       "duration": "3h",
+       "carrier_code": "AK",
+       "number": "381",
+       "number_of_stops": 0
+      }
+     ],
+     "airline_names": "AirAsia",
+     "segments_summary": "",
+     "notes": null,
+     "provenance": null
+    },
+    {
+     "id": "hotel-1",
+     "name": "Inn A",
+     "location": "KL",
+     "country": "Malaysia",
+     "city": "KL",
+     "cost_per_night": {
+      "amount": 60.0,
+      "currency": "USD"
+     },
+     "total_cost_estimate": null,
+     "accessibility_features": [],
+     "availability": "Unknown",
+     "contact_info": null,
+     "booking_link": null,
+     "notes": "",
+     "nearby_landmarks": [],
+     "image_url": null,
+     "star_rating": null,
+     "accommodation_type": null,
+     "with_kitchen": false,
+     "pet_friendly": false,
+     "provenance": null
+    },
+    {
+     "id": "",
+     "name": "hotel-1",
+     "location": "KL",
+     "country": "Malaysia",
+     "city": "KL",
+     "cost_per_night": {
+      "amount": 60.0,
+      "currency": "USD"
+     },
+     "total_cost_estimate": null,
+     "accessibility_features": [],
+     "availability": "Unknown",
+     "contact_info": null,
+     "booking_link": null,
+     "notes": "",
+     "nearby_landmarks": [],
+     "image_url": null,
+     "star_rating": null,
+     "accommodation_type": null,
+     "with_kitchen": false,
+     "pet_friendly": false,
+     "provenance": null
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "fl-1",
+   "hotel-1",
+   "hotel-1"
+  ],
+  "recorded_frontend_ids": [
+   "fl-1",
+   "hotel-1",
+   "hotel-1"
+  ],
+  "recorded_expect": {
+   "2": "reject",
+   "3": "reject"
+  }
+ },
+ "T2 flight id equals a hotel's name, hotel has its own id": {
+  "payload": {
+   "planning_type": "travel_arrangements",
+   "output": [
+    {
+     "id": "x",
+     "total_cost": {
+      "amount": 250.0,
+      "currency": "USD"
+     },
+     "duration": "3h",
+     "layovers_description": null,
+     "segments": [
+      {
+       "departure_iata": "CGK",
+       "arrival_iata": "KUL",
+       "departure_time": "2026-12-01T08:00",
+       "arrival_time": "2026-12-01T11:00",
+       "duration": "3h",
+       "carrier_code": "AK",
+       "number": "381",
+       "number_of_stops": 0
+      }
+     ],
+     "airline_names": "AirAsia",
+     "segments_summary": "",
+     "notes": null,
+     "provenance": null
+    },
+    {
+     "id": "h-1",
+     "name": "Inn",
+     "location": "KL",
+     "country": "Malaysia",
+     "city": "KL",
+     "cost_per_night": {
+      "amount": 60.0,
+      "currency": "USD"
+     },
+     "total_cost_estimate": null,
+     "accessibility_features": [],
+     "availability": "Unknown",
+     "contact_info": null,
+     "booking_link": null,
+     "notes": "",
+     "nearby_landmarks": [],
+     "image_url": null,
+     "star_rating": null,
+     "accommodation_type": null,
+     "with_kitchen": false,
+     "pet_friendly": false,
+     "provenance": null
+    },
+    {
+     "id": "h-9",
+     "name": "x",
+     "location": "KL",
+     "country": "Malaysia",
+     "city": "KL",
+     "cost_per_night": {
+      "amount": 60.0,
+      "currency": "USD"
+     },
+     "total_cost_estimate": null,
+     "accessibility_features": [],
+     "availability": "Unknown",
+     "contact_info": null,
+     "booking_link": null,
+     "notes": "",
+     "nearby_landmarks": [],
+     "image_url": null,
+     "star_rating": null,
+     "accommodation_type": null,
+     "with_kitchen": false,
+     "pet_friendly": false,
+     "provenance": null
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "x",
+   "h-1",
+   "h-9"
+  ],
+  "recorded_frontend_ids": [
+   "x",
+   "h-1",
+   "h-9"
+  ],
+  "recorded_expect": {
+   "1": 1,
+   "3": 3
+  }
+ },
+ "T3 flight id equals a hotel id": {
+  "payload": {
+   "planning_type": "travel_arrangements",
+   "output": [
+    {
+     "id": "dup",
+     "total_cost": {
+      "amount": 250.0,
+      "currency": "USD"
+     },
+     "duration": "3h",
+     "layovers_description": null,
+     "segments": [
+      {
+       "departure_iata": "CGK",
+       "arrival_iata": "KUL",
+       "departure_time": "2026-12-01T08:00",
+       "arrival_time": "2026-12-01T11:00",
+       "duration": "3h",
+       "carrier_code": "AK",
+       "number": "381",
+       "number_of_stops": 0
+      }
+     ],
+     "airline_names": "AirAsia",
+     "segments_summary": "",
+     "notes": null,
+     "provenance": null
+    },
+    {
+     "id": "dup",
+     "name": "Inn",
+     "location": "KL",
+     "country": "Malaysia",
+     "city": "KL",
+     "cost_per_night": {
+      "amount": 60.0,
+      "currency": "USD"
+     },
+     "total_cost_estimate": null,
+     "accessibility_features": [],
+     "availability": "Unknown",
+     "contact_info": null,
+     "booking_link": null,
+     "notes": "",
+     "nearby_landmarks": [],
+     "image_url": null,
+     "star_rating": null,
+     "accommodation_type": null,
+     "with_kitchen": false,
+     "pet_friendly": false,
+     "provenance": null
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "dup",
+   "dup"
+  ],
+  "recorded_frontend_ids": [
+   "dup",
+   "dup"
+  ],
+  "recorded_expect": {
+   "1": "reject",
+   "2": "reject"
+  }
+ },
+ "T4 two hotels with the same name, distinct ids": {
+  "payload": {
+   "planning_type": "travel_arrangements",
+   "output": [
+    {
+     "id": "fl-1",
+     "total_cost": {
+      "amount": 250.0,
+      "currency": "USD"
+     },
+     "duration": "3h",
+     "layovers_description": null,
+     "segments": [
+      {
+       "departure_iata": "CGK",
+       "arrival_iata": "KUL",
+       "departure_time": "2026-12-01T08:00",
+       "arrival_time": "2026-12-01T11:00",
+       "duration": "3h",
+       "carrier_code": "AK",
+       "number": "381",
+       "number_of_stops": 0
+      }
+     ],
+     "airline_names": "AirAsia",
+     "segments_summary": "",
+     "notes": null,
+     "provenance": null
+    },
+    {
+     "id": "h-1",
+     "name": "Inn",
+     "location": "KL",
+     "country": "Malaysia",
+     "city": "KL",
+     "cost_per_night": {
+      "amount": 60.0,
+      "currency": "USD"
+     },
+     "total_cost_estimate": null,
+     "accessibility_features": [],
+     "availability": "Unknown",
+     "contact_info": null,
+     "booking_link": null,
+     "notes": "",
+     "nearby_landmarks": [],
+     "image_url": null,
+     "star_rating": null,
+     "accommodation_type": null,
+     "with_kitchen": false,
+     "pet_friendly": false,
+     "provenance": null
+    },
+    {
+     "id": "h-2",
+     "name": "Inn",
+     "location": "KL",
+     "country": "Malaysia",
+     "city": "KL",
+     "cost_per_night": {
+      "amount": 60.0,
+      "currency": "USD"
+     },
+     "total_cost_estimate": null,
+     "accessibility_features": [],
+     "availability": "Unknown",
+     "contact_info": null,
+     "booking_link": null,
+     "notes": "",
+     "nearby_landmarks": [],
+     "image_url": null,
+     "star_rating": null,
+     "accommodation_type": null,
+     "with_kitchen": false,
+     "pet_friendly": false,
+     "provenance": null
+    }
+   ],
+   "message": null
+  },
+  "backend_card_ids": [
+   "fl-1",
+   "h-1",
+   "h-2"
+  ],
+  "recorded_frontend_ids": [
+   "fl-1",
+   "h-1",
+   "h-2"
+  ],
+  "recorded_expect": {
+   "2": 2,
+   "3": 3
+  }
+ }
+}
