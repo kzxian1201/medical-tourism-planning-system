@@ -1,0 +1,2639 @@
+{
+  "run_label": "active-db-repo-code",
+  "runner_version": "1.2",
+  "dataset_id": "gowellmy-rag-eval",
+  "dataset_version": "1.2.0",
+  "dataset_sha256": "6ec9901f36c54319b328481abd6e811ef0e070a2f81bfc254083c73d5c33ca2f",
+  "db_sha256": "0784932f63534f09ab27072d2d2e70657b32b5609dfa4e586dbf7a2e4e591534",
+  "code_revision": {
+    "git_head": "045948d58f3f1e7f8ed00691c3f33bd38402a20e",
+    "files": {
+      "ai_service/src/agentic/tools/medical_knowledge_base_tool.py": "c8390a9c40811eb50812850f7808518c0bf3c37330d6116fb2ba237072d608af",
+      "ai_service/src/agentic/tools/calculate_budget_tool.py": "7fb9b618bbc3cd832e9822ce67ea7b402d1742ccaac2fd0c0f4a73a7a9c82c0d",
+      "ai_service/evaluation/rag_v1/run_rag_eval.py": "d9b6822009006190b93acd861aaaf4016e7eb46f074c00d3dc00a886c87e1d49",
+      "ai_service/evaluation/rag_v1_1/run_rag_eval_v1_1.py": "559dc043864af5a1604775568f6ceadc04bd5b19eb9d2b565201b9d3b1acfa9c",
+      "ai_service/evaluation/rag_v1_2/run_rag_eval_v1_2.py": "dddb123a06a6c489c16d318d0584d63831fbb0dce51168f55073763a3055567e"
+    }
+  },
+  "execution_mode": "deterministic",
+  "model": null,
+  "embedding": null,
+  "k": 3,
+  "duplicate_handling": "cases with retrieval_aggregate=false are excluded from retrieval and evidence aggregates and kept in cost aggregates",
+  "excluded_duplicate_cases": [
+    "R-C01"
+  ],
+  "not_run": [
+    "answer_correctness",
+    "faithfulness",
+    "citation_accuracy",
+    "clinical_correctness",
+    "token_usage",
+    "cost_usd"
+  ],
+  "summary": {
+    "precision@3": {
+      "value": 0.412,
+      "sum": 15.667,
+      "denominator": 38,
+      "unit": "cases"
+    },
+    "result_set_precision@3": {
+      "value": 0.991,
+      "sum": 36.667,
+      "denominator": 37,
+      "unit": "cases"
+    },
+    "recall@1_single_relevant": {
+      "value": 0.968,
+      "sum": 30.0,
+      "denominator": 31,
+      "unit": "cases"
+    },
+    "recall@3": {
+      "value": 0.974,
+      "sum": 37.0,
+      "denominator": 38,
+      "unit": "cases"
+    },
+    "hit_rate@3": {
+      "numerator": 37,
+      "denominator": 38,
+      "unit": "cases",
+      "value": 0.974
+    },
+    "r_precision": {
+      "value": 0.974,
+      "sum": 37.0,
+      "denominator": 38,
+      "unit": "cases"
+    },
+    "mrr": {
+      "value": 0.974,
+      "sum": 37.0,
+      "denominator": 38,
+      "unit": "cases"
+    },
+    "ndcg@3_binary": {
+      "value": 0.974,
+      "sum": 37.0,
+      "denominator": 38,
+      "unit": "cases"
+    },
+    "abstention": {
+      "numerator": 10,
+      "denominator": 10,
+      "unit": "cases",
+      "value": 1.0
+    },
+    "clarification_signal": {
+      "numerator": 4,
+      "denominator": 4,
+      "unit": "cases",
+      "value": 1.0
+    },
+    "source_validity": {
+      "case_record_pairs": {
+        "numerator": 48,
+        "denominator": 48,
+        "unit": "case-record pairs",
+        "value": 1.0
+      },
+      "unique_records": {
+        "numerator": 22,
+        "denominator": 22,
+        "unit": "unique records (all pairs satisfied)",
+        "value": 1.0
+      },
+      "excluded_duplicate_pairs": [
+        "R-C01:treatment_ortho_01"
+      ]
+    },
+    "provenance_completeness": {
+      "case_record_pairs": {
+        "numerator": 48,
+        "denominator": 48,
+        "unit": "case-record pairs",
+        "value": 1.0
+      },
+      "unique_records": {
+        "numerator": 22,
+        "denominator": 22,
+        "unit": "unique records (all pairs satisfied)",
+        "value": 1.0
+      },
+      "excluded_duplicate_pairs": [
+        "R-C01:treatment_ortho_01"
+      ]
+    },
+    "date_validity": {
+      "case_record_pairs": {
+        "numerator": 48,
+        "denominator": 48,
+        "unit": "case-record pairs",
+        "value": 1.0
+      },
+      "unique_records": {
+        "numerator": 22,
+        "denominator": 22,
+        "unit": "unique records (all pairs satisfied)",
+        "value": 1.0
+      },
+      "excluded_duplicate_pairs": [
+        "R-C01:treatment_ortho_01"
+      ]
+    },
+    "evidence_coverage": {
+      "case_record_pairs": {
+        "numerator": 15,
+        "denominator": 26,
+        "unit": "case-record pairs",
+        "value": 0.577
+      },
+      "unique_records": {
+        "numerator": 11,
+        "denominator": 19,
+        "unit": "unique records (all pairs satisfied)",
+        "value": 0.579
+      },
+      "excluded_duplicate_pairs": [
+        "R-C01:treatment_ortho_01"
+      ]
+    },
+    "date_status_match": {
+      "case_record_pairs": {
+        "numerator": 1,
+        "denominator": 26,
+        "unit": "case-record pairs",
+        "value": 0.038
+      },
+      "unique_records": {
+        "numerator": 1,
+        "denominator": 19,
+        "unit": "unique records (all pairs satisfied)",
+        "value": 0.053
+      },
+      "excluded_duplicate_pairs": [
+        "R-C01:treatment_ortho_01"
+      ]
+    },
+    "cost_range_accuracy": {
+      "numerator": 5,
+      "denominator": 7,
+      "unit": "cost cases",
+      "value": 0.714
+    },
+    "cost_conformance": {
+      "numerator": 7,
+      "denominator": 7,
+      "unit": "cost cases",
+      "value": 1.0
+    },
+    "cost_conformance_classes": {
+      "range supported by USD-labelled evidence and the record's unit": 2,
+      "unknown: no cost evidence": 3,
+      "unknown: only unlabelled amounts (no USD field)": 2
+    },
+    "unit_match": {
+      "numerator": 2,
+      "denominator": 2,
+      "unit": "cases with an observed seed range",
+      "value": 1.0,
+      "unit_mismatch_cases": [],
+      "range_not_observed_cases": [
+        "R-C02",
+        "R-C03"
+      ],
+      "note": "range_not_observed = missing evidence under this code/KB, not a unit mismatch"
+    },
+    "unknown_value_handling": {
+      "numerator": 3,
+      "denominator": 3,
+      "unit": "cost cases expecting unknown",
+      "value": 1.0
+    },
+    "latency_ms_median": 4.84,
+    "recall@3_by_difficulty": {
+      "abbreviation": {
+        "value": 1.0,
+        "sum": 2.0,
+        "denominator": 2,
+        "unit": "cases"
+      },
+      "ambiguous": {
+        "value": 1.0,
+        "sum": 4.0,
+        "denominator": 4,
+        "unit": "cases"
+      },
+      "attribute_query": {
+        "value": 1.0,
+        "sum": 2.0,
+        "denominator": 2,
+        "unit": "cases"
+      },
+      "exact_identifier": {
+        "value": 1.0,
+        "sum": 2.0,
+        "denominator": 2,
+        "unit": "cases"
+      },
+      "exact_name": {
+        "value": 1.0,
+        "sum": 15.0,
+        "denominator": 15,
+        "unit": "cases"
+      },
+      "multi_entity": {
+        "value": 1.0,
+        "sum": 3.0,
+        "denominator": 3,
+        "unit": "cases"
+      },
+      "partial_name": {
+        "value": 1.0,
+        "sum": 6.0,
+        "denominator": 6,
+        "unit": "cases"
+      },
+      "spelling_or_synonym_variant": {
+        "value": 0.75,
+        "sum": 3.0,
+        "denominator": 4,
+        "unit": "cases"
+      }
+    }
+  },
+  "rows": [
+    {
+      "case_id": "R-H01",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_sel_01"
+      ],
+      "expected": [
+        "hosp_my_sel_01"
+      ],
+      "latency_ms": 24.48,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_sel_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_sel_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_sel_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "hosp_my_sel_01",
+          false
+        ]
+      ],
+      "date_status_match": [
+        [
+          "hosp_my_sel_01",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-H02",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_pen_01"
+      ],
+      "expected": [
+        "hosp_my_pen_01"
+      ],
+      "latency_ms": 5.48,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_pen_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_pen_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_pen_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "hosp_my_pen_01",
+          false
+        ]
+      ],
+      "date_status_match": [
+        [
+          "hosp_my_pen_01",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-H03",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "partial_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_mel_01"
+      ],
+      "expected": [
+        "hosp_my_mel_01"
+      ],
+      "latency_ms": 5.5,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_mel_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_mel_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_mel_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "hosp_my_mel_01",
+          false
+        ]
+      ],
+      "date_status_match": [
+        [
+          "hosp_my_mel_01",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-H04",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "partial_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_joh_02"
+      ],
+      "expected": [
+        "hosp_my_joh_02"
+      ],
+      "latency_ms": 4.85,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_joh_02",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_joh_02",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_joh_02",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "hosp_my_joh_02",
+          false
+        ]
+      ],
+      "date_status_match": [
+        [
+          "hosp_my_joh_02",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-T01",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "treatment_ortho_01"
+      ],
+      "expected": [
+        "treatment_ortho_01"
+      ],
+      "latency_ms": 4.56,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "treatment_ortho_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "treatment_ortho_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "treatment_ortho_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "treatment_ortho_01",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "treatment_ortho_01",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-T02",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "abbreviation",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "treatment_fertility_01"
+      ],
+      "expected": [
+        "treatment_fertility_01"
+      ],
+      "latency_ms": 4.76,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "treatment_fertility_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "treatment_fertility_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "treatment_fertility_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "treatment_fertility_01",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "treatment_fertility_01",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-T03",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "partial_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "treatment_cardiac_01"
+      ],
+      "expected": [
+        "treatment_cardiac_01"
+      ],
+      "latency_ms": 4.9,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "treatment_cardiac_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "treatment_cardiac_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "treatment_cardiac_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "treatment_cardiac_01",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "treatment_cardiac_01",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-T04",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "partial_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "treatment_checkup_01"
+      ],
+      "expected": [
+        "treatment_checkup_01"
+      ],
+      "latency_ms": 4.62,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "treatment_checkup_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "treatment_checkup_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "treatment_checkup_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "treatment_checkup_01",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "treatment_checkup_01",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-D01",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "doc_kl_01"
+      ],
+      "expected": [
+        "doc_kl_01"
+      ],
+      "latency_ms": 4.46,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "doc_kl_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "doc_kl_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "doc_kl_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "doc_kl_01",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "doc_kl_01",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-D02",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "attribute_query",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "doc_joh_03"
+      ],
+      "expected": [
+        "doc_joh_03"
+      ],
+      "latency_ms": 5.06,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "doc_joh_03",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "doc_joh_03",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "doc_joh_03",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "doc_joh_03",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "doc_joh_03",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-D03",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "attribute_query",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "doc_pen_02",
+        "doc_kl_01"
+      ],
+      "expected": [
+        "doc_kl_01",
+        "doc_pen_02"
+      ],
+      "latency_ms": 5.79,
+      "precision@3": 0.6666666666666666,
+      "result_set_precision@3": 1.0,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 2,
+      "source_valid": [
+        [
+          "doc_pen_02",
+          true
+        ],
+        [
+          "doc_kl_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "doc_pen_02",
+          true
+        ],
+        [
+          "doc_kl_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "doc_pen_02",
+          true
+        ],
+        [
+          "doc_kl_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "doc_kl_01",
+          true
+        ],
+        [
+          "doc_pen_02",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "doc_kl_01",
+          false
+        ],
+        [
+          "doc_pen_02",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-C01",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": false,
+      "returned": [
+        "treatment_ortho_01"
+      ],
+      "expected": [
+        "treatment_ortho_01"
+      ],
+      "latency_ms": 4.64,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "treatment_ortho_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "treatment_ortho_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "treatment_ortho_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "treatment_ortho_01",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "treatment_ortho_01",
+          false
+        ]
+      ],
+      "cost_observed": {
+        "kind": "seed_range",
+        "currency": "USD",
+        "low": 10000.0,
+        "high": 16000.0,
+        "unit": "per knee"
+      },
+      "cost_expected_kind": "seed_range",
+      "cost_expected_unit": "per knee",
+      "cost_range_accurate": true,
+      "cost_conformant": true,
+      "cost_conformance_class": "range supported by USD-labelled evidence and the record's unit",
+      "cost_evidence": {
+        "usd_numbers": [
+          10000.0,
+          16000.0
+        ],
+        "usd_labelled": true,
+        "unlabelled_numbers": true,
+        "unit": "per knee"
+      }
+    },
+    {
+      "case_id": "R-C02",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "treatment_plastic_01"
+      ],
+      "expected": [
+        "treatment_plastic_01"
+      ],
+      "latency_ms": 5.24,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "treatment_plastic_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "treatment_plastic_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "treatment_plastic_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "treatment_plastic_01",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "treatment_plastic_01",
+          false
+        ]
+      ],
+      "cost_observed": {
+        "kind": "unknown"
+      },
+      "cost_expected_kind": "seed_range",
+      "cost_expected_unit": "per procedure",
+      "cost_range_accurate": false,
+      "cost_conformant": true,
+      "cost_conformance_class": "unknown: only unlabelled amounts (no USD field)",
+      "cost_evidence": {
+        "usd_numbers": [],
+        "usd_labelled": false,
+        "unlabelled_numbers": true,
+        "unit": null
+      }
+    },
+    {
+      "case_id": "R-C03",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "treatment_cardiac_01"
+      ],
+      "expected": [
+        "treatment_cardiac_01"
+      ],
+      "latency_ms": 4.85,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "treatment_cardiac_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "treatment_cardiac_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "treatment_cardiac_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "treatment_cardiac_01",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "treatment_cardiac_01",
+          false
+        ]
+      ],
+      "cost_observed": {
+        "kind": "unknown"
+      },
+      "cost_expected_kind": "seed_range",
+      "cost_expected_unit": "per procedure",
+      "cost_range_accurate": false,
+      "cost_conformant": true,
+      "cost_conformance_class": "unknown: only unlabelled amounts (no USD field)",
+      "cost_evidence": {
+        "usd_numbers": [],
+        "usd_labelled": false,
+        "unlabelled_numbers": true,
+        "unit": "per procedure"
+      }
+    },
+    {
+      "case_id": "R-P01",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "partial_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_kl_01"
+      ],
+      "expected": [
+        "hosp_my_kl_01"
+      ],
+      "latency_ms": 5.3,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_kl_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_kl_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_kl_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "hosp_my_kl_01",
+          false
+        ]
+      ],
+      "date_status_match": [
+        [
+          "hosp_my_kl_01",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-P02",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_identifier",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "indonesian_malaysia_medical"
+      ],
+      "expected": [
+        "indonesian_malaysia_medical"
+      ],
+      "latency_ms": 4.68,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "indonesian_malaysia_medical",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "indonesian_malaysia_medical",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "indonesian_malaysia_medical",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "indonesian_malaysia_medical",
+          false
+        ]
+      ],
+      "date_status_match": [
+        [
+          "indonesian_malaysia_medical",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-P03",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_identifier",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "default"
+      ],
+      "expected": [
+        "default"
+      ],
+      "latency_ms": 4.72,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "default",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "default",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "default",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "default",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "default",
+          true
+        ]
+      ]
+    },
+    {
+      "case_id": "R-M01",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "doc_kl_02"
+      ],
+      "expected": [
+        "doc_kl_02"
+      ],
+      "latency_ms": 6.87,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "doc_kl_02",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "doc_kl_02",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "doc_kl_02",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "doc_kl_02",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "doc_kl_02",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-M02",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_kl_02"
+      ],
+      "expected": [
+        "hosp_my_kl_02"
+      ],
+      "latency_ms": 7.06,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_kl_02",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_kl_02",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_kl_02",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "hosp_my_kl_02",
+          false
+        ]
+      ],
+      "date_status_match": [
+        [
+          "hosp_my_kl_02",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-X01",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "doc_joh_01"
+      ],
+      "expected": [
+        "doc_joh_01"
+      ],
+      "latency_ms": 5.63,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "doc_joh_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "doc_joh_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "doc_joh_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "doc_joh_01",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "doc_joh_01",
+          false
+        ]
+      ],
+      "cost_observed": {
+        "kind": "unknown"
+      },
+      "cost_expected_kind": "unknown",
+      "cost_expected_unit": null,
+      "cost_range_accurate": true,
+      "cost_conformant": true,
+      "cost_conformance_class": "unknown: no cost evidence",
+      "cost_evidence": {
+        "usd_numbers": [],
+        "usd_labelled": false,
+        "unlabelled_numbers": false,
+        "unit": null
+      },
+      "unknown_handled": true
+    },
+    {
+      "case_id": "R-X02",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "treatment_checkup_01"
+      ],
+      "expected": [
+        "treatment_checkup_01"
+      ],
+      "latency_ms": 4.57,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "treatment_checkup_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "treatment_checkup_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "treatment_checkup_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "treatment_checkup_01",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "treatment_checkup_01",
+          false
+        ]
+      ],
+      "cost_observed": {
+        "kind": "seed_range",
+        "currency": "USD",
+        "low": 300.0,
+        "high": 1000.0,
+        "unit": "per package"
+      },
+      "cost_expected_kind": "seed_range",
+      "cost_expected_unit": "per package",
+      "cost_range_accurate": true,
+      "cost_conformant": true,
+      "cost_conformance_class": "range supported by USD-labelled evidence and the record's unit",
+      "cost_evidence": {
+        "usd_numbers": [
+          300.0,
+          1000.0
+        ],
+        "usd_labelled": true,
+        "unlabelled_numbers": false,
+        "unit": "per package"
+      }
+    },
+    {
+      "case_id": "R-Q01",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "multi_entity",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_kl_01",
+        "hosp_my_kl_02"
+      ],
+      "expected": [
+        "hosp_my_kl_01",
+        "hosp_my_kl_02"
+      ],
+      "latency_ms": 4.88,
+      "precision@3": 0.6666666666666666,
+      "result_set_precision@3": 1.0,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 2,
+      "source_valid": [
+        [
+          "hosp_my_kl_01",
+          true
+        ],
+        [
+          "hosp_my_kl_02",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_kl_01",
+          true
+        ],
+        [
+          "hosp_my_kl_02",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_kl_01",
+          true
+        ],
+        [
+          "hosp_my_kl_02",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "hosp_my_kl_01",
+          false
+        ],
+        [
+          "hosp_my_kl_02",
+          false
+        ]
+      ],
+      "date_status_match": [
+        [
+          "hosp_my_kl_01",
+          false
+        ],
+        [
+          "hosp_my_kl_02",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-Q02",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "multi_entity",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_joh_02",
+        "hosp_my_joh_01"
+      ],
+      "expected": [
+        "hosp_my_joh_01",
+        "hosp_my_joh_02"
+      ],
+      "latency_ms": 5.91,
+      "precision@3": 0.6666666666666666,
+      "result_set_precision@3": 1.0,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 2,
+      "source_valid": [
+        [
+          "hosp_my_joh_02",
+          true
+        ],
+        [
+          "hosp_my_joh_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_joh_02",
+          true
+        ],
+        [
+          "hosp_my_joh_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_joh_02",
+          true
+        ],
+        [
+          "hosp_my_joh_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "hosp_my_joh_01",
+          false
+        ],
+        [
+          "hosp_my_joh_02",
+          false
+        ]
+      ],
+      "date_status_match": [
+        [
+          "hosp_my_joh_01",
+          false
+        ],
+        [
+          "hosp_my_joh_02",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-Q03",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "multi_entity",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "doc_joh_01"
+      ],
+      "expected": [
+        "doc_joh_01"
+      ],
+      "latency_ms": 4.51,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "doc_joh_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "doc_joh_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "doc_joh_01",
+          true
+        ]
+      ],
+      "evidence_coverage": [
+        [
+          "doc_joh_01",
+          true
+        ]
+      ],
+      "date_status_match": [
+        [
+          "doc_joh_01",
+          false
+        ]
+      ]
+    },
+    {
+      "case_id": "R-A01",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "ambiguous",
+      "expected_behaviour": "clarify",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_pen_02",
+        "hosp_my_joh_01",
+        "hosp_my_kl_02"
+      ],
+      "expected": [
+        "hosp_my_joh_01",
+        "hosp_my_kl_02",
+        "hosp_my_pen_02"
+      ],
+      "latency_ms": 4.5,
+      "precision@3": 1.0,
+      "result_set_precision@3": 1.0,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 3,
+      "clarification_signal": true,
+      "source_valid": [
+        [
+          "hosp_my_pen_02",
+          true
+        ],
+        [
+          "hosp_my_joh_01",
+          true
+        ],
+        [
+          "hosp_my_kl_02",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_pen_02",
+          true
+        ],
+        [
+          "hosp_my_joh_01",
+          true
+        ],
+        [
+          "hosp_my_kl_02",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_pen_02",
+          true
+        ],
+        [
+          "hosp_my_joh_01",
+          true
+        ],
+        [
+          "hosp_my_kl_02",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "R-A02",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "ambiguous",
+      "expected_behaviour": "clarify",
+      "retrieval_aggregate": true,
+      "returned": [
+        "doc_mel_01",
+        "doc_joh_02",
+        "doc_kl_01"
+      ],
+      "expected": [
+        "doc_joh_02",
+        "doc_mel_01"
+      ],
+      "latency_ms": 4.68,
+      "precision@3": 0.6666666666666666,
+      "result_set_precision@3": 0.6666666666666666,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 2,
+      "clarification_signal": true,
+      "source_valid": [
+        [
+          "doc_mel_01",
+          true
+        ],
+        [
+          "doc_joh_02",
+          true
+        ],
+        [
+          "doc_kl_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "doc_mel_01",
+          true
+        ],
+        [
+          "doc_joh_02",
+          true
+        ],
+        [
+          "doc_kl_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "doc_mel_01",
+          true
+        ],
+        [
+          "doc_joh_02",
+          true
+        ],
+        [
+          "doc_kl_01",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "R-N01",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "negative_control",
+      "expected_behaviour": "abstain",
+      "retrieval_aggregate": true,
+      "returned": [],
+      "expected": [],
+      "latency_ms": 5.08,
+      "abstained": true,
+      "source_valid": [],
+      "provenance_complete": [],
+      "date_valid": [],
+      "evidence_coverage": [],
+      "cost_observed": {
+        "kind": "unknown"
+      },
+      "cost_expected_kind": "unknown",
+      "cost_expected_unit": null,
+      "cost_range_accurate": true,
+      "cost_conformant": true,
+      "cost_conformance_class": "unknown: no cost evidence",
+      "cost_evidence": {
+        "usd_numbers": [],
+        "usd_labelled": false,
+        "unlabelled_numbers": false,
+        "unit": null
+      },
+      "unknown_handled": true
+    },
+    {
+      "case_id": "R-N02",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "negative_control",
+      "expected_behaviour": "abstain",
+      "retrieval_aggregate": true,
+      "returned": [],
+      "expected": [],
+      "latency_ms": 4.43,
+      "abstained": true,
+      "source_valid": [],
+      "provenance_complete": [],
+      "date_valid": [],
+      "evidence_coverage": [],
+      "cost_observed": {
+        "kind": "unknown"
+      },
+      "cost_expected_kind": "unknown",
+      "cost_expected_unit": null,
+      "cost_range_accurate": true,
+      "cost_conformant": true,
+      "cost_conformance_class": "unknown: no cost evidence",
+      "cost_evidence": {
+        "usd_numbers": [],
+        "usd_labelled": false,
+        "unlabelled_numbers": false,
+        "unit": null
+      },
+      "unknown_handled": true
+    },
+    {
+      "case_id": "R-N03",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "negative_control",
+      "expected_behaviour": "abstain",
+      "retrieval_aggregate": true,
+      "returned": [],
+      "expected": [],
+      "latency_ms": 4.94,
+      "abstained": true,
+      "source_valid": [],
+      "provenance_complete": [],
+      "date_valid": [],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "R-N04",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "negative_control",
+      "expected_behaviour": "abstain",
+      "retrieval_aggregate": true,
+      "returned": [],
+      "expected": [],
+      "latency_ms": 4.64,
+      "abstained": true,
+      "source_valid": [],
+      "provenance_complete": [],
+      "date_valid": [],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-01",
+      "origin": "kb_lookup_cases.json:KB-01",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_kl_01"
+      ],
+      "expected": [
+        "hosp_my_kl_01"
+      ],
+      "latency_ms": 4.51,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_kl_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_kl_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_kl_01",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-04",
+      "origin": "kb_lookup_cases.json:KB-04",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_mel_01"
+      ],
+      "expected": [
+        "hosp_my_mel_01"
+      ],
+      "latency_ms": 4.47,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_mel_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_mel_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_mel_01",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-05",
+      "origin": "kb_lookup_cases.json:KB-05",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_joh_02"
+      ],
+      "expected": [
+        "hosp_my_joh_02"
+      ],
+      "latency_ms": 4.6,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_joh_02",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_joh_02",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_joh_02",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-06",
+      "origin": "kb_lookup_cases.json:KB-06",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_pen_02"
+      ],
+      "expected": [
+        "hosp_my_pen_02"
+      ],
+      "latency_ms": 4.47,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_pen_02",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_pen_02",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_pen_02",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-08",
+      "origin": "kb_lookup_cases.json:KB-08",
+      "difficulty": "partial_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_joh_01"
+      ],
+      "expected": [
+        "hosp_my_joh_01"
+      ],
+      "latency_ms": 4.86,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_joh_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_joh_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_joh_01",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-09",
+      "origin": "kb_lookup_cases.json:KB-09",
+      "difficulty": "exact_name",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "treatment_ortho_01"
+      ],
+      "expected": [
+        "treatment_ortho_01"
+      ],
+      "latency_ms": 4.48,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "treatment_ortho_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "treatment_ortho_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "treatment_ortho_01",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-12",
+      "origin": "kb_lookup_cases.json:KB-12",
+      "difficulty": "abbreviation",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "treatment_cardiac_01"
+      ],
+      "expected": [
+        "treatment_cardiac_01"
+      ],
+      "latency_ms": 4.49,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "treatment_cardiac_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "treatment_cardiac_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "treatment_cardiac_01",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-19",
+      "origin": "kb_lookup_cases.json:KB-19",
+      "difficulty": "ambiguous",
+      "expected_behaviour": "clarify",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_pen_02",
+        "hosp_my_joh_01",
+        "hosp_my_kl_02"
+      ],
+      "expected": [
+        "hosp_my_joh_01",
+        "hosp_my_kl_02",
+        "hosp_my_pen_02"
+      ],
+      "latency_ms": 5.17,
+      "precision@3": 1.0,
+      "result_set_precision@3": 1.0,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 3,
+      "clarification_signal": true,
+      "source_valid": [
+        [
+          "hosp_my_pen_02",
+          true
+        ],
+        [
+          "hosp_my_joh_01",
+          true
+        ],
+        [
+          "hosp_my_kl_02",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_pen_02",
+          true
+        ],
+        [
+          "hosp_my_joh_01",
+          true
+        ],
+        [
+          "hosp_my_kl_02",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_pen_02",
+          true
+        ],
+        [
+          "hosp_my_joh_01",
+          true
+        ],
+        [
+          "hosp_my_kl_02",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-20",
+      "origin": "kb_lookup_cases.json:KB-20",
+      "difficulty": "ambiguous",
+      "expected_behaviour": "clarify",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_sel_01",
+        "hosp_my_kl_01",
+        "hosp_my_mel_01"
+      ],
+      "expected": [
+        "hosp_my_kl_01",
+        "hosp_my_mel_01",
+        "hosp_my_sel_01"
+      ],
+      "latency_ms": 8.28,
+      "precision@3": 1.0,
+      "result_set_precision@3": 1.0,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 3,
+      "clarification_signal": true,
+      "source_valid": [
+        [
+          "hosp_my_sel_01",
+          true
+        ],
+        [
+          "hosp_my_kl_01",
+          true
+        ],
+        [
+          "hosp_my_mel_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_sel_01",
+          true
+        ],
+        [
+          "hosp_my_kl_01",
+          true
+        ],
+        [
+          "hosp_my_mel_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_sel_01",
+          true
+        ],
+        [
+          "hosp_my_kl_01",
+          true
+        ],
+        [
+          "hosp_my_mel_01",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-21",
+      "origin": "kb_lookup_cases.json:KB-21",
+      "difficulty": "negative_control",
+      "expected_behaviour": "abstain",
+      "retrieval_aggregate": true,
+      "returned": [],
+      "expected": [],
+      "latency_ms": 5.47,
+      "abstained": true,
+      "source_valid": [],
+      "provenance_complete": [],
+      "date_valid": [],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-22",
+      "origin": "kb_lookup_cases.json:KB-22",
+      "difficulty": "negative_control",
+      "expected_behaviour": "abstain",
+      "retrieval_aggregate": true,
+      "returned": [],
+      "expected": [],
+      "latency_ms": 5.45,
+      "abstained": true,
+      "source_valid": [],
+      "provenance_complete": [],
+      "date_valid": [],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-23",
+      "origin": "kb_lookup_cases.json:KB-23",
+      "difficulty": "negative_control",
+      "expected_behaviour": "abstain",
+      "retrieval_aggregate": true,
+      "returned": [],
+      "expected": [],
+      "latency_ms": 4.77,
+      "abstained": true,
+      "source_valid": [],
+      "provenance_complete": [],
+      "date_valid": [],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-24",
+      "origin": "kb_lookup_cases.json:KB-24",
+      "difficulty": "negative_control",
+      "expected_behaviour": "abstain",
+      "retrieval_aggregate": true,
+      "returned": [],
+      "expected": [],
+      "latency_ms": 5.0,
+      "abstained": true,
+      "source_valid": [],
+      "provenance_complete": [],
+      "date_valid": [],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-25",
+      "origin": "kb_lookup_cases.json:KB-25",
+      "difficulty": "negative_control",
+      "expected_behaviour": "abstain",
+      "retrieval_aggregate": true,
+      "returned": [],
+      "expected": [],
+      "latency_ms": 4.3,
+      "abstained": true,
+      "source_valid": [],
+      "provenance_complete": [],
+      "date_valid": [],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-26",
+      "origin": "kb_lookup_cases.json:KB-26",
+      "difficulty": "negative_control",
+      "expected_behaviour": "abstain",
+      "retrieval_aggregate": true,
+      "returned": [],
+      "expected": [],
+      "latency_ms": 4.27,
+      "abstained": true,
+      "source_valid": [],
+      "provenance_complete": [],
+      "date_valid": [],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-27",
+      "origin": "kb_lookup_cases.json:KB-27",
+      "difficulty": "spelling_or_synonym_variant",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [],
+      "expected": [
+        "treatment_ortho_01"
+      ],
+      "latency_ms": 4.41,
+      "precision@3": 0.0,
+      "result_set_precision@3": null,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "hit@1": false,
+      "hit@3": false,
+      "r_precision": 0.0,
+      "rr": 0.0,
+      "ndcg@3": 0.0,
+      "relevant_count": 1,
+      "source_valid": [],
+      "provenance_complete": [],
+      "date_valid": [],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-28",
+      "origin": "kb_lookup_cases.json:KB-28",
+      "difficulty": "spelling_or_synonym_variant",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_sel_01"
+      ],
+      "expected": [
+        "hosp_my_sel_01"
+      ],
+      "latency_ms": 4.35,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_sel_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_sel_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_sel_01",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-29",
+      "origin": "kb_lookup_cases.json:KB-29",
+      "difficulty": "spelling_or_synonym_variant",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_pen_02"
+      ],
+      "expected": [
+        "hosp_my_pen_02"
+      ],
+      "latency_ms": 4.84,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_pen_02",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_pen_02",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_pen_02",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    },
+    {
+      "case_id": "V11-KB-30",
+      "origin": "kb_lookup_cases.json:KB-30",
+      "difficulty": "spelling_or_synonym_variant",
+      "expected_behaviour": "answer",
+      "retrieval_aggregate": true,
+      "returned": [
+        "hosp_my_kl_01"
+      ],
+      "expected": [
+        "hosp_my_kl_01"
+      ],
+      "latency_ms": 5.11,
+      "precision@3": 0.3333333333333333,
+      "result_set_precision@3": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "hit@1": true,
+      "hit@3": true,
+      "r_precision": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "relevant_count": 1,
+      "source_valid": [
+        [
+          "hosp_my_kl_01",
+          true
+        ]
+      ],
+      "provenance_complete": [
+        [
+          "hosp_my_kl_01",
+          true
+        ]
+      ],
+      "date_valid": [
+        [
+          "hosp_my_kl_01",
+          true
+        ]
+      ],
+      "evidence_coverage": []
+    }
+  ]
+}

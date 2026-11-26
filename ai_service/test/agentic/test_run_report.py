@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_run_report.py
 import json
 
 import pytest
@@ -21,7 +22,9 @@ async def test_report_records_nodes_and_outcome(app, tmp_path):
     report = json.loads(handler.path.read_text())
     assert report["status"] == "completed"
     assert report["outcome"] == "interrupt:medical_plans"
-    assert [n["name"] for n in report["nodes"]] == ["input_guard", "medical_dept", "medical_dept/planner"]
+    # medical_dept/reserve counts the attempt before the planner runs (OD-4 retry budget, 2026-11-14).
+    assert [n["name"] for n in report["nodes"]] == ["input_guard", "medical_dept", "medical_dept/reserve",
+                                                   "medical_dept/planner"]
     assert all(n["ms"] is not None for n in report["nodes"])
     assert "langgraph" in report["versions"]
     assert handler.path.name.endswith("-thread_1.json")

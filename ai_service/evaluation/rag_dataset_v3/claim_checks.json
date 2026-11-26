@@ -1,0 +1,490 @@
+[
+ {
+  "evidence_id": null,
+  "source_id": "SRC-H-PC-01",
+  "entity_id": "hosp_my_kl_01",
+  "claim": "International patient services / visa extension / airport transfer / interpreter / MSQH / MHTC / orthopaedics / name / address",
+  "result": "NOT_CHECKED",
+  "limitation": "page HTTP 404"
+ },
+ {
+  "evidence_id": "EV-GKL-NAME",
+  "source_id": "SRC-H-GKL-01",
+  "entity_id": "hosp_my_kl_02",
+  "claim": "Hospital name is Gleneagles Hospital Kuala Lumpur",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-GKL-ADDR",
+  "source_id": "SRC-H-GKL-03",
+  "entity_id": "hosp_my_kl_02",
+  "claim": "Located on Jalan Ampang, 50450 Kuala Lumpur",
+  "result": "SUPPORTED",
+  "limitation": "exact seed string '282 Jalan Ampang' not present"
+ },
+ {
+  "evidence_id": "EV-GKL-INTL",
+  "source_id": "SRC-H-GKL-02",
+  "entity_id": "hosp_my_kl_02",
+  "claim": "Serves international patients",
+  "result": "WEAK",
+  "limitation": "general statement; dedicated page is off-domain"
+ },
+ {
+  "evidence_id": "EV-GKL-JCI",
+  "source_id": "SRC-H-GKL-02",
+  "entity_id": "hosp_my_kl_02",
+  "claim": "Accredited by Joint Commission International (JCI)",
+  "result": "SUPPORTED",
+  "limitation": "current validity not stated"
+ },
+ {
+  "evidence_id": "EV-GKL-MSQH",
+  "source_id": "SRC-H-GKL-02",
+  "entity_id": "hosp_my_kl_02",
+  "claim": "MSQH accredited",
+  "result": "SUPPORTED",
+  "limitation": "current validity not stated"
+ },
+ {
+  "evidence_id": "EV-GKL-ORTHO",
+  "source_id": "SRC-H-GKL-01",
+  "entity_id": "hosp_my_kl_02",
+  "claim": "Offers orthopaedic & trauma surgery",
+  "result": "SUPPORTED",
+  "limitation": "knee/hip procedures not named"
+ },
+ {
+  "evidence_id": "EV-IH-NAME-ADDR",
+  "source_id": "SRC-H-IH-01",
+  "entity_id": "hosp_my_pen_01",
+  "claim": "Island Hospital at 308 Macalister Road, George Town, Penang",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-IH-INTL",
+  "source_id": "SRC-H-IH-03",
+  "entity_id": "hosp_my_pen_01",
+  "claim": "End-to-end services for international patients",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-IH-AIRPORT",
+  "source_id": "SRC-H-IH-03",
+  "entity_id": "hosp_my_pen_01",
+  "claim": "Offers airport transfer to the hospital",
+  "result": "SUPPORTED",
+  "limitation": "terms and prices not stated"
+ },
+ {
+  "evidence_id": "EV-IH-VISA",
+  "source_id": "SRC-H-IH-03",
+  "entity_id": "hosp_my_pen_01",
+  "claim": "Offers visa extension arrangements",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-IH-ACHS",
+  "source_id": "SRC-H-IH-02",
+  "entity_id": "hosp_my_pen_01",
+  "claim": "Recognised by ACHS",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-IH-MSQH",
+  "source_id": "SRC-H-IH-02",
+  "entity_id": "hosp_my_pen_01",
+  "claim": "MSQH accreditation",
+  "result": "SUPPORTED",
+  "limitation": "the site's expansion of 'MSQH' differs from MSQH's own name"
+ },
+ {
+  "evidence_id": null,
+  "source_id": "SRC-H-IH-01",
+  "entity_id": "hosp_my_pen_01",
+  "claim": "MHTC Elite Partner (seed claim)",
+  "result": "NOT_FOUND",
+  "limitation": "site states an MHTC award ('Winner of MHTC's Flagship Medical Tourism Hospital Award'), not partner status"
+ },
+ {
+  "evidence_id": "EV-IH-ORTHO",
+  "source_id": "SRC-H-IH-01",
+  "entity_id": "hosp_my_pen_01",
+  "claim": "Orthopaedic surgery available",
+  "result": "WEAK",
+  "limitation": "a doctor-listing label only; no department page read"
+ },
+ {
+  "evidence_id": "EV-GP-NAME",
+  "source_id": "SRC-H-GP-02",
+  "entity_id": "hosp_my_pen_02",
+  "claim": "Hospital name is Gleneagles Hospital Penang",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-GP-JCI",
+  "source_id": "SRC-H-GP-02",
+  "entity_id": "hosp_my_pen_02",
+  "claim": "JCI accredited (2016)",
+  "result": "SUPPORTED",
+  "limitation": "dated 2016; current status not stated"
+ },
+ {
+  "evidence_id": "EV-GP-CARDIO",
+  "source_id": "SRC-H-GP-01",
+  "entity_id": "hosp_my_pen_02",
+  "claim": "Offers cardiology",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-GP-INTL",
+  "source_id": "SRC-H-GP-01",
+  "entity_id": "hosp_my_pen_02",
+  "claim": "International patient services",
+  "result": "WEAK",
+  "limitation": "target redirects off-domain (not read)"
+ },
+ {
+  "evidence_id": null,
+  "source_id": "SRC-H-GP-01",
+  "entity_id": "hosp_my_pen_02",
+  "claim": "Address 1 Jalan Pangkor (seed claim)",
+  "result": "NOT_FOUND",
+  "limitation": "contact page not read; not a confirmed absence"
+ },
+ {
+  "evidence_id": null,
+  "source_id": "SRC-H-GP-01",
+  "entity_id": "hosp_my_pen_02",
+  "claim": "Airport transfer (seed claim)",
+  "result": "NOT_FOUND",
+  "limitation": "international page off-domain"
+ },
+ {
+  "evidence_id": "EV-SMC-ACHS",
+  "source_id": "SRC-H-SMC-01",
+  "entity_id": "hosp_my_sel_01",
+  "claim": "ACHS International accreditation",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-SMC-INTL",
+  "source_id": "SRC-H-SMC-01",
+  "entity_id": "hosp_my_sel_01",
+  "claim": "Welcomes international patients",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-SMC-ROBOTIC",
+  "source_id": "SRC-H-SMC-01",
+  "entity_id": "hosp_my_sel_01",
+  "claim": "Robotic surgery available",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-SMC-CANCER",
+  "source_id": "SRC-H-SMC-01",
+  "entity_id": "hosp_my_sel_01",
+  "claim": "Has a cancer centre",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-SMC-LOC",
+  "source_id": "SRC-H-SMC-01",
+  "entity_id": "hosp_my_sel_01",
+  "claim": "Located in Sunway City",
+  "result": "WEAK",
+  "limitation": "'Bandar Sunway'/'Selangor' not stated"
+ },
+ {
+  "evidence_id": null,
+  "source_id": "SRC-H-SMC-01",
+  "entity_id": "hosp_my_sel_01",
+  "claim": "MHTC Elite Partner (seed claim)",
+  "result": "NOT_FOUND",
+  "limitation": "not on this domain"
+ },
+ {
+  "evidence_id": "EV-MMC-LOC",
+  "source_id": "SRC-H-MMC-01",
+  "entity_id": "hosp_my_mel_01",
+  "claim": "Located in Melaka town centre",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-MMC-INTL",
+  "source_id": "SRC-H-MMC-02",
+  "entity_id": "hosp_my_mel_01",
+  "claim": "Services for foreign patients",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-MMC-FERRY",
+  "source_id": "SRC-H-MMC-02",
+  "entity_id": "hosp_my_mel_01",
+  "claim": "Helps arrange travel from airport or ferry terminal",
+  "result": "SUPPORTED",
+  "limitation": "generic; the seed's Dumai/Bengkalis route is NOT supported"
+ },
+ {
+  "evidence_id": "EV-MMC-MHTC",
+  "source_id": "SRC-H-MMC-02",
+  "entity_id": "hosp_my_mel_01",
+  "claim": "MHTC Elite Partner",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-MMC-MSQH",
+  "source_id": "SRC-H-MMC-01",
+  "entity_id": "hosp_my_mel_01",
+  "claim": "MSQH accreditation",
+  "result": "WEAK",
+  "limitation": "logo text only; no date"
+ },
+ {
+  "evidence_id": "EV-MMC-ORTHO",
+  "source_id": "SRC-H-MMC-03",
+  "entity_id": "hosp_my_mel_01",
+  "claim": "Bone & joint replacement / orthopaedics",
+  "result": "SUPPORTED",
+  "limitation": "knee not named specifically"
+ },
+ {
+  "evidence_id": "EV-GJ-NAME",
+  "source_id": "SRC-H-GJ-01",
+  "entity_id": "hosp_my_joh_01",
+  "claim": "Site name is Gleneagles Hospital Johor",
+  "result": "SUPPORTED",
+  "limitation": "conflicts with seed name 'Gleneagles Hospital Medini Johor'"
+ },
+ {
+  "evidence_id": "EV-GJ-MEDINI",
+  "source_id": "SRC-H-GJ-02",
+  "entity_id": "hosp_my_joh_01",
+  "claim": "In Medini's Lifestyle precinct",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-GJ-CHECKPOINT",
+  "source_id": "SRC-H-GJ-01",
+  "entity_id": "hosp_my_joh_01",
+  "claim": "About 20 minutes from the Singapore-Tuas checkpoint",
+  "result": "SUPPORTED",
+  "limitation": "travel time is the hospital's own statement"
+ },
+ {
+  "evidence_id": "EV-GJ-ORTHO",
+  "source_id": "SRC-H-GJ-01",
+  "entity_id": "hosp_my_joh_01",
+  "claim": "Offers orthopaedic & trauma surgery",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": null,
+  "source_id": "SRC-H-GJ-01",
+  "entity_id": "hosp_my_joh_01",
+  "claim": "JCI accredited (seed claim)",
+  "result": "NOT_FOUND",
+  "limitation": "not on either page read"
+ },
+ {
+  "evidence_id": null,
+  "source_id": "SRC-H-GJ-01",
+  "entity_id": "hosp_my_joh_01",
+  "claim": "Located in Iskandar Puteri (seed claim)",
+  "result": "NOT_FOUND",
+  "limitation": "site says 'Johor Bahru' and 'Medini'"
+ },
+ {
+  "evidence_id": null,
+  "source_id": "SRC-H-GJ-01",
+  "entity_id": "hosp_my_joh_01",
+  "claim": "Singapore transfer service (seed claim)",
+  "result": "NOT_FOUND",
+  "limitation": "only proximity is stated"
+ },
+ {
+  "evidence_id": "EV-KPJ-ADDR",
+  "source_id": "SRC-H-KPJ-01",
+  "entity_id": "hosp_my_joh_02",
+  "claim": "Puteri Specialist Hospital address in Johor Bahru",
+  "result": "SUPPORTED",
+  "limitation": "site name lacks 'KPJ'"
+ },
+ {
+  "evidence_id": "EV-KPJ-ORTHO",
+  "source_id": "SRC-H-KPJ-01",
+  "entity_id": "hosp_my_joh_02",
+  "claim": "Orthopaedic and trauma surgery offered",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-KPJ-INTL",
+  "source_id": "SRC-H-KPJ-02",
+  "entity_id": "hosp_my_joh_02",
+  "claim": "International patient services (group level)",
+  "result": "SUPPORTED",
+  "limitation": "KPJ group page, not Puteri-specific"
+ },
+ {
+  "evidence_id": null,
+  "source_id": "SRC-H-KPJ-01",
+  "entity_id": "hosp_my_joh_02",
+  "claim": "MSQH accredited (seed claim)",
+  "result": "NOT_FOUND",
+  "limitation": "not on either page read"
+ },
+ {
+  "evidence_id": "EV-IMI-OWNER",
+  "source_id": "SRC-V-IMI-01",
+  "entity_id": "visa_my_requirements",
+  "claim": "The portal is the official Immigration Department of Malaysia site",
+  "result": "SUPPORTED",
+  "limitation": null
+ },
+ {
+  "evidence_id": "EV-IMI-VISALIST",
+  "source_id": "SRC-V-IMI-03",
+  "entity_id": "visa_my_requirements",
+  "claim": "A by-country list of visa requirements is published",
+  "result": "SUPPORTED",
+  "limitation": "page only partly read verbatim; per-country entries not recorded"
+ },
+ {
+  "evidence_id": null,
+  "source_id": "SRC-V-IMI-03",
+  "entity_id": "visa_my_requirements",
+  "claim": "Citizens of China need/do not need a visa",
+  "result": "NOT_FOUND",
+  "limitation": "China not on the verbatim visa-required list; exemption FAQ body not read; absence is not proof of exemption"
+ },
+ {
+  "evidence_id": null,
+  "source_id": "SRC-V-IMI-03",
+  "entity_id": "visa_my_requirements",
+  "claim": "A medical treatment visa / medical visit rule exists",
+  "result": "NOT_FOUND",
+  "limitation": "not in any verbatim portion read"
+ },
+ {
+  "evidence_id": "EV-KLN-EVISA",
+  "source_id": "SRC-V-KLN-01",
+  "entity_id": "visa_my_requirements",
+  "claim": "MOFA points visitors to the electronic visa application",
+  "result": "SUPPORTED",
+  "limitation": "pointer only; links to the Immigration site"
+ },
+ {
+  "evidence_id": null,
+  "source_id": "SRC-V-TH-01",
+  "entity_id": "visa_th_requirements",
+  "claim": "Thai e-visa medical treatment category",
+  "result": "NOT_FOUND",
+  "limitation": "page nearly empty in the fetch"
+ },
+ {
+  "evidence_id": "EV-MHTC-ROLE",
+  "source_id": "SRC-R-MHTC-01",
+  "entity_id": "org_mhtc",
+  "claim": "MHTC guides patients to hospitals and processes",
+  "result": "SUPPORTED",
+  "limitation": "self-description"
+ },
+ {
+  "evidence_id": "EV-MHTC-MOH",
+  "source_id": "SRC-R-MHTC-01",
+  "entity_id": "org_mhtc",
+  "claim": "MHTC cost benchmarks are guided by the Ministry of Health",
+  "result": "WEAK",
+  "limitation": "fragment; government-agency status not stated"
+ },
+ {
+  "evidence_id": "EV-MSQH-DEF",
+  "source_id": "SRC-R-MSQH-02",
+  "entity_id": "org_msqh",
+  "claim": "What MSQH hospital accreditation is",
+  "result": "SUPPORTED",
+  "limitation": "excerpt truncated in the fetch"
+ },
+ {
+  "evidence_id": "EV-MSQH-LIST",
+  "source_id": "SRC-R-MSQH-03",
+  "entity_id": "org_msqh",
+  "claim": "MSQH publishes a public list of accredited hospitals with date ranges",
+  "result": "SUPPORTED",
+  "limitation": "list shows ranges; some already ended"
+ },
+ {
+  "evidence_id": "EV-MSQH-EXPIRED",
+  "source_id": "SRC-R-MSQH-03",
+  "entity_id": "org_msqh",
+  "claim": "Some listed accreditation ranges had ended before the access date",
+  "result": "SUPPORTED",
+  "limitation": "shows the list mixes current and lapsed ranges"
+ },
+ {
+  "evidence_id": "EV-NHS-OVERALL",
+  "source_id": "SRC-C-NHS-01",
+  "entity_id": "treatment_ortho_01",
+  "claim": "Full recovery from knee replacement may take months",
+  "result": "SUPPORTED",
+  "limitation": "UK general guidance; not individual"
+ },
+ {
+  "evidence_id": "EV-NHS-DRIVE",
+  "source_id": "SRC-C-NHS-01",
+  "entity_id": "treatment_ortho_01",
+  "claim": "Driving: at least 6 weeks (total) / 3 weeks (partial knee replacement)",
+  "result": "SUPPORTED",
+  "limitation": "UK general guidance"
+ },
+ {
+  "evidence_id": "EV-NHS-WORK",
+  "source_id": "SRC-C-NHS-01",
+  "entity_id": "treatment_ortho_01",
+  "claim": "Return to work usually after about 6 to 12 weeks",
+  "result": "SUPPORTED",
+  "limitation": "UK general guidance"
+ },
+ {
+  "evidence_id": "EV-NHS-STAY",
+  "source_id": "SRC-C-NHS-01",
+  "entity_id": "treatment_ortho_01",
+  "claim": "Usually leave hospital 1 to 4 days after the operation",
+  "result": "SUPPORTED",
+  "limitation": "UK general guidance"
+ },
+ {
+  "evidence_id": null,
+  "source_id": "SRC-C-NHS-01",
+  "entity_id": "treatment_ortho_01",
+  "claim": "When it is safe to fly after knee replacement",
+  "result": "NOT_FOUND",
+  "limitation": "flying not covered; no fitness-to-fly claim may be made"
+ },
+ {
+  "evidence_id": null,
+  "source_id": null,
+  "entity_id": "treatment_hip",
+  "claim": "Hip replacement recovery period",
+  "result": "NOT_CHECKED",
+  "limitation": "no source read for hip replacement; knee evidence must never be reused"
+ }
+]

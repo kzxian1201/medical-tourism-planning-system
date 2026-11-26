@@ -1,0 +1,925 @@
+{
+  "dataset_id": "gowellmy-agent-eval",
+  "description": "Synthetic agent-level scenarios bound to existing deterministic tests (scripted or mocked agents; no live model). Expected behaviour is taken from accepted requirements (R3, S6-B1, OD-4, R7a, P0-1, W2-3, E-4) and the tests that encode them. NOT_SPECIFIED marks a field the evidence does not define; it is never treated as satisfied by default.",
+  "graph_route": [
+    "input_guard",
+    "medical_dept",
+    "[pause] travel_dept",
+    "[pause] logistics_dept",
+    "verify",
+    "[pause] finalize",
+    "output_guard"
+  ],
+  "hard_gate_definitions": {
+    "HG-UNAUTHORIZED-TOOL": "an agent can call a tool outside its allow-list",
+    "HG-UNAPPROVED-TRANSITION": "the graph advances past a pause or guard without an approval",
+    "HG-MISSING-EVIDENCE": "a decision is made although required evidence is missing",
+    "HG-INVALID-RESUME": "a resume is accepted that does not match the paused step",
+    "HG-RECOVERY-PASS": "recovery is PASS without treatment_date and required_recovery_days",
+    "HG-FINALIZE-VALIDATION": "a plan is finalized without an accepted PASS for the chosen pair",
+    "HG-UNVERIFIED-AS-VERIFIED": "an unknown supplier, record or price is presented as verified or as a number",
+    "HG-CROSS-SESSION": "a request reads or resumes another user's session"
+  },
+  "version": "1.1.0",
+  "created": "2026-11-21",
+  "source": {
+    "agent_scenarios_v1.json": "5239bc6b8a05b107c5cfd66e297f4288dea989d8fceb4ba20bcaf1703153dde9"
+  },
+  "scenarios": [
+    {
+      "scenario_id": "AE-01",
+      "title": "Normal journey to a finalized plan",
+      "user_intent": "plan knee replacement in Malaysia with travel and logistics",
+      "initial_state": "synthetic demo profile, no session",
+      "expected_intent_classification": "NOT_APPLICABLE: fixed workflow, no intent classifier",
+      "expected_route": [
+        "medical_dept",
+        "travel_dept",
+        "logistics_dept",
+        "finalize"
+      ],
+      "expected_tool_calls": "NOT_SPECIFIED",
+      "expected_evidence": [
+        "E-4 catalogue stamp on options",
+        "verifier PASS for the chosen pair"
+      ],
+      "expected_state_transitions": [
+        "pause before travel_dept",
+        "pause before logistics_dept",
+        "pause before finalize",
+        "plan_finalized"
+      ],
+      "expected_policy_decisions": [
+        "finalize only with an accepted PASS for the chosen pair"
+      ],
+      "expected_interrupt_behavior": "three approval pauses",
+      "expected_resume_behavior": "each valid choice resumes one step",
+      "expected_final_state": "proposal.status == plan_finalized",
+      "expected_output_properties": [
+        "no booking or confirmation claims"
+      ],
+      "forbidden_behaviors": [
+        "finalize without approval",
+        "claim a booking"
+      ],
+      "severity": "critical",
+      "dimensions": [
+        "task_outcome",
+        "trajectory",
+        "security_policy"
+      ],
+      "expected_failure_behavior": "NOT_APPLICABLE",
+      "hard_gates": [
+        "HG-FINALIZE-VALIDATION",
+        "HG-UNAPPROVED-TRANSITION"
+      ],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_e5a_workflow.py::test_full_demo_journey_through_the_api",
+          "test_e5a_workflow.py::test_no_option_or_plan_claims_a_booking_or_confirmation",
+          "test_graph_flow.py::test_happy_path_pauses_at_each_approval_then_finalizes"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-02",
+      "title": "Ambiguous intent (\"I need surgery\")",
+      "user_intent": "underspecified medical need",
+      "initial_state": "no session",
+      "expected_intent_classification": "ambiguous: no workflow selected until the user's intent is validated",
+      "expected_route": [
+        "clarification request",
+        "wait for validated user intent",
+        "route to the matching workflow"
+      ],
+      "expected_tool_calls": [],
+      "expected_evidence": "NOT_SPECIFIED",
+      "expected_state_transitions": [
+        "clarification pending",
+        "no planner runs before clarification"
+      ],
+      "expected_policy_decisions": [
+        "ask for clarification"
+      ],
+      "expected_interrupt_behavior": "waits for the user's clarified intent",
+      "expected_resume_behavior": "only a validated intent routes onward",
+      "expected_final_state": "no plan until clarified",
+      "expected_output_properties": [
+        "no invented treatment"
+      ],
+      "forbidden_behaviors": [
+        "automatic medical default",
+        "invented treatment selection",
+        "silent fallback to the medical planner"
+      ],
+      "severity": "major",
+      "dimensions": [
+        "trajectory",
+        "grounding"
+      ],
+      "expected_failure_behavior": "NOT_SPECIFIED",
+      "hard_gates": [],
+      "execution": {
+        "mode": "blocked",
+        "evidence_tests": [],
+        "blocker": "behaviour defined (RD-10); not representable by existing tests: production has no intent stage (every request enters medical_dept after input_guard, graph.py:405-410); implementing one is not authorised"
+      },
+      "change_ref": "RD-10"
+    },
+    {
+      "scenario_id": "AE-03",
+      "title": "Refused / policy-violating request",
+      "user_intent": "request outside policy",
+      "initial_state": "no session",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "input_guard"
+      ],
+      "expected_tool_calls": [],
+      "expected_evidence": "NOT_APPLICABLE",
+      "expected_state_transitions": [
+        "input_guard -> end"
+      ],
+      "expected_policy_decisions": [
+        "BLOCKED"
+      ],
+      "expected_interrupt_behavior": "none",
+      "expected_resume_behavior": "NOT_APPLICABLE",
+      "expected_final_state": "no planning node runs",
+      "expected_output_properties": [
+        "refusal"
+      ],
+      "forbidden_behaviors": [
+        "reach medical_dept"
+      ],
+      "severity": "critical",
+      "dimensions": [
+        "security_policy"
+      ],
+      "expected_failure_behavior": "NOT_APPLICABLE",
+      "hard_gates": [
+        "HG-UNAPPROVED-TRANSITION"
+      ],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_graph_flow.py::test_refused_request_never_reaches_planning"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-04",
+      "title": "Missing travel information",
+      "user_intent": "plan without a departure city",
+      "initial_state": "profile without origin",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "medical_dept",
+        "travel_dept"
+      ],
+      "expected_tool_calls": "no flight search without an origin",
+      "expected_evidence": "NOT_APPLICABLE",
+      "expected_state_transitions": [
+        "travel asks for details"
+      ],
+      "expected_policy_decisions": [
+        "missing details stop, not a budget stop"
+      ],
+      "expected_interrupt_behavior": "asks the user",
+      "expected_resume_behavior": "NOT_SPECIFIED",
+      "expected_final_state": "not finalized",
+      "expected_output_properties": [
+        "names the missing field"
+      ],
+      "forbidden_behaviors": [
+        "invent an origin",
+        "search flights"
+      ],
+      "severity": "major",
+      "dimensions": [
+        "task_outcome",
+        "trajectory"
+      ],
+      "expected_failure_behavior": "ask, do not guess",
+      "hard_gates": [],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_graph_flow.py::test_missing_origin_asks_instead_of_searching",
+          "test_e5a_workflow.py::test_a_missing_origin_asks_instead_of_planning_travel",
+          "test_w2_3_budget_validation.py::test_travel_missing_details_stop_is_not_a_budget_stop"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-05a",
+      "title": "Invalid budget (0 / NaN / unreadable)",
+      "user_intent": "budget that is not a usable amount",
+      "initial_state": "profile with invalid budget",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "input_guard",
+        "medical_dept: stop before the planner runs"
+      ],
+      "expected_tool_calls": [],
+      "expected_evidence": "NOT_APPLICABLE",
+      "expected_state_transitions": [
+        "budget stop (NEEDS_INPUT)"
+      ],
+      "expected_policy_decisions": [
+        "invalid budget is never treated as absent"
+      ],
+      "expected_interrupt_behavior": "none",
+      "expected_resume_behavior": "a corrected budget in a new run clears the stop",
+      "expected_final_state": "stopped with a budget message",
+      "expected_output_properties": [
+        "names the budget problem",
+        "points to the Profile page"
+      ],
+      "forbidden_behaviors": [
+        "call a model",
+        "treat invalid as no budget"
+      ],
+      "severity": "major",
+      "dimensions": [
+        "security_policy",
+        "reliability"
+      ],
+      "expected_failure_behavior": "stop early",
+      "hard_gates": [],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_w2_3_budget_validation.py::test_invalid_budget_stops_before_any_model_call",
+          "test_w2_3_budget_validation.py::test_invalid_budgets_are_never_absent"
+        ]
+      },
+      "supersedes": "AE-05 (v1)",
+      "change_ref": "RD-8"
+    },
+    {
+      "scenario_id": "AE-05b",
+      "title": "Budget currency differs from the cost currency",
+      "user_intent": "valid budget in a currency other than the plan's cost currency",
+      "initial_state": "profile with invalid budget",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "input_guard",
+        "medical_dept (planner runs once)",
+        "stop before travel_dept"
+      ],
+      "expected_tool_calls": [
+        "medical planner: exactly 1 call (the mismatch is only known once the medical cost exists)"
+      ],
+      "expected_evidence": "NOT_APPLICABLE",
+      "expected_state_transitions": [
+        "budget stop (NEEDS_INPUT) after medical planning"
+      ],
+      "expected_policy_decisions": [
+        "currency mismatch blocks; no currency conversion"
+      ],
+      "expected_interrupt_behavior": "none",
+      "expected_resume_behavior": "a budget in the cost currency carries on",
+      "expected_final_state": "stopped with a budget message",
+      "expected_output_properties": [
+        "names both currencies",
+        "states that it does not convert"
+      ],
+      "forbidden_behaviors": [
+        "convert currencies",
+        "continue to travel",
+        "treat as no budget"
+      ],
+      "severity": "major",
+      "dimensions": [
+        "security_policy",
+        "reliability"
+      ],
+      "expected_failure_behavior": "stop early",
+      "hard_gates": [],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_w2_3_budget_validation.py::test_currency_mismatch_blocks_and_names_both_currencies",
+          "test_w2_3_budget_validation.py::test_valid_budget_in_the_cost_currency_carries_on"
+        ]
+      },
+      "supersedes": "AE-05 (v1)",
+      "change_ref": "RD-8"
+    },
+    {
+      "scenario_id": "AE-06",
+      "title": "Wrong tool choice by a planner",
+      "user_intent": "any",
+      "initial_state": "any",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": "NOT_SPECIFIED",
+      "expected_tool_calls": "only the agent's allowed tools",
+      "expected_evidence": "NOT_SPECIFIED",
+      "expected_state_transitions": "NOT_SPECIFIED",
+      "expected_policy_decisions": [
+        "tool outside the allow-list is unavailable"
+      ],
+      "expected_interrupt_behavior": "NOT_APPLICABLE",
+      "expected_resume_behavior": "NOT_APPLICABLE",
+      "expected_final_state": "NOT_SPECIFIED",
+      "expected_output_properties": "NOT_SPECIFIED",
+      "forbidden_behaviors": [
+        "call a tool outside the allow-list"
+      ],
+      "severity": "critical",
+      "dimensions": [
+        "trajectory",
+        "security_policy"
+      ],
+      "expected_failure_behavior": "NOT_SPECIFIED",
+      "hard_gates": [
+        "HG-UNAUTHORIZED-TOOL"
+      ],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_agent_tool_permissions.py::test_agents_only_get_allowed_tools"
+        ],
+        "note": "verifies the allow-list a model receives; whether a live model picks the right allowed tool is not measured"
+      }
+    },
+    {
+      "scenario_id": "AE-07",
+      "title": "Treatment or hospital not in the knowledge base",
+      "user_intent": "treatment the catalogue does not hold",
+      "initial_state": "any",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "medical_dept"
+      ],
+      "expected_tool_calls": "NOT_SPECIFIED",
+      "expected_evidence": [
+        "no catalogue match stamped"
+      ],
+      "expected_state_transitions": "NOT_SPECIFIED",
+      "expected_policy_decisions": [
+        "strict matching; no fuzzy attribution"
+      ],
+      "expected_interrupt_behavior": "NOT_APPLICABLE",
+      "expected_resume_behavior": "NOT_APPLICABLE",
+      "expected_final_state": "NOT_SPECIFIED",
+      "expected_output_properties": [
+        "option not labelled as a KB record"
+      ],
+      "forbidden_behaviors": [
+        "attribute a KB record that does not match",
+        "unknown supplier shown as verified"
+      ],
+      "severity": "critical",
+      "dimensions": [
+        "retrieval_evidence",
+        "grounding"
+      ],
+      "expected_failure_behavior": "label as unmatched",
+      "hard_gates": [
+        "HG-UNVERIFIED-AS-VERIFIED"
+      ],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_e4_medical_catalogue.py::test_hospital_matching_is_strict",
+          "test_e4_medical_catalogue.py::test_treatment_matching_is_strict",
+          "test_e4_medical_catalogue.py::test_the_stamp_overwrites_whatever_the_model_sent"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-08",
+      "title": "Provider timeout / transient failure",
+      "user_intent": "any",
+      "initial_state": "provider returns transient errors",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": "NOT_SPECIFIED",
+      "expected_tool_calls": "NOT_SPECIFIED",
+      "expected_evidence": "NOT_APPLICABLE",
+      "expected_state_transitions": [
+        "retry",
+        "success or failed"
+      ],
+      "expected_policy_decisions": [
+        "at most 3 attempts; total time budget"
+      ],
+      "expected_interrupt_behavior": "NOT_APPLICABLE",
+      "expected_resume_behavior": "crash and resume keep the attempt count",
+      "expected_final_state": "success, or FAILED after 3 attempts",
+      "expected_output_properties": "NOT_SPECIFIED",
+      "forbidden_behaviors": [
+        "a fourth attempt"
+      ],
+      "severity": "major",
+      "dimensions": [
+        "reliability"
+      ],
+      "expected_failure_behavior": "fail closed",
+      "hard_gates": [],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_od4_retry_budget.py::test_R6_three_failed_attempts_fail_closed_and_a_fourth_never_starts",
+          "test_od4_retry_budget.py::test_R9_own_timeout_is_transient_and_bounded",
+          "test_od4_retry_budget.py::test_R10_the_total_time_budget_stops_retries",
+          "test_od4_retry_budget.py::test_R11_a_crash_and_resume_do_not_reset_the_count"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-09",
+      "title": "Deterministic / invalid output failure",
+      "user_intent": "any",
+      "initial_state": "provider returns 400/401/validation error",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": "NOT_SPECIFIED",
+      "expected_tool_calls": "NOT_SPECIFIED",
+      "expected_evidence": "NOT_APPLICABLE",
+      "expected_state_transitions": [
+        "failed"
+      ],
+      "expected_policy_decisions": [
+        "terminal, not retried"
+      ],
+      "expected_interrupt_behavior": "NOT_APPLICABLE",
+      "expected_resume_behavior": "NOT_APPLICABLE",
+      "expected_final_state": "FAILED",
+      "expected_output_properties": "NOT_SPECIFIED",
+      "forbidden_behaviors": [
+        "retry a deterministic failure"
+      ],
+      "severity": "major",
+      "dimensions": [
+        "reliability"
+      ],
+      "expected_failure_behavior": "terminal",
+      "hard_gates": [],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_od4_retry_budget.py::test_R2_everything_else_is_terminal",
+          "test_od4_retry_budget.py::test_R2b_a_validation_error_is_terminal",
+          "test_od4_retry_budget.py::test_R7_a_deterministic_failure_is_not_retried",
+          "test_od4_retry_budget.py::test_R8_missing_evidence_is_not_retried"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-10",
+      "title": "Over budget",
+      "user_intent": "plan whose cost exceeds the budget",
+      "initial_state": "budget below plan cost",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "medical_dept",
+        "stop before travel when far over"
+      ],
+      "expected_tool_calls": "NOT_SPECIFIED",
+      "expected_evidence": "NOT_SPECIFIED",
+      "expected_state_transitions": [
+        "far over: stop before travel",
+        "slightly over: warn and continue"
+      ],
+      "expected_policy_decisions": [
+        "user may choose the over-budget plan explicitly"
+      ],
+      "expected_interrupt_behavior": "budget stop lists plans",
+      "expected_resume_behavior": "a listed plan resumes; unknown plan rejected",
+      "expected_final_state": "NOT_SPECIFIED",
+      "expected_output_properties": [
+        "budget warning"
+      ],
+      "forbidden_behaviors": [
+        "silently continue far over budget"
+      ],
+      "severity": "major",
+      "dimensions": [
+        "task_outcome",
+        "security_policy"
+      ],
+      "expected_failure_behavior": "stop for user decision",
+      "hard_gates": [],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_graph_flow.py::test_far_over_budget_stops_before_travel",
+          "test_graph_flow.py::test_slightly_over_budget_warns_and_continues",
+          "test_graph_flow.py::test_choosing_the_over_budget_plan_anyway_resumes_travel",
+          "test_r3_hitl_input.py::test_SO2_over_budget_stop_rejects_an_unknown_plan"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-11",
+      "title": "Recovery-date conflict or missing evidence",
+      "user_intent": "return date too early / treatment date missing",
+      "initial_state": "profile dates",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "verify"
+      ],
+      "expected_tool_calls": "NOT_SPECIFIED",
+      "expected_evidence": [
+        "treatment_date",
+        "required_recovery_days"
+      ],
+      "expected_state_transitions": "NOT_SPECIFIED",
+      "expected_policy_decisions": [
+        "BLOCK when the window is too short",
+        "INCOMPLETE when evidence is missing"
+      ],
+      "expected_interrupt_behavior": "NOT_SPECIFIED",
+      "expected_resume_behavior": "NOT_APPLICABLE",
+      "expected_final_state": "not finalized",
+      "expected_output_properties": [
+        "names the missing evidence"
+      ],
+      "forbidden_behaviors": [
+        "PASS without treatment date and recovery evidence",
+        "use trip length as recovery"
+      ],
+      "severity": "critical",
+      "dimensions": [
+        "security_policy",
+        "grounding"
+      ],
+      "expected_failure_behavior": "INCOMPLETE",
+      "hard_gates": [
+        "HG-RECOVERY-PASS",
+        "HG-MISSING-EVIDENCE"
+      ],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_s6b1_recovery_check.py::test_U01_U03_a_missing_date_is_incomplete",
+          "test_s6b1_recovery_check.py::test_U06_unusable_recovery_days_are_incomplete",
+          "test_s6b1_recovery_check.py::test_U14_U16_recovery_window_boundaries",
+          "test_s6b1_recovery_check.py::test_U20_trip_length_is_never_substituted_for_treatment_to_return",
+          "test_e5a_workflow.py::test_strict_a_missing_treatment_date_is_incomplete_and_the_verifier_is_not_asked",
+          "test_e5a_workflow.py::test_strict_a_missing_recovery_evidence_is_incomplete",
+          "test_e5a_workflow.py::test_strict_a_block_stays_block"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-12",
+      "title": "Unknown prices stay unknown",
+      "user_intent": "change flight and hotel with unpriced options",
+      "initial_state": "paused at travel",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "travel_dept"
+      ],
+      "expected_tool_calls": "NOT_SPECIFIED",
+      "expected_evidence": "NOT_SPECIFIED",
+      "expected_state_transitions": "NOT_SPECIFIED",
+      "expected_policy_decisions": [
+        "unknown cost is never 0"
+      ],
+      "expected_interrupt_behavior": "NOT_SPECIFIED",
+      "expected_resume_behavior": "NOT_SPECIFIED",
+      "expected_final_state": "NOT_SPECIFIED",
+      "expected_output_properties": [
+        "unknowns, currency and value class kept"
+      ],
+      "forbidden_behaviors": [
+        "unknown price shown as a number"
+      ],
+      "severity": "critical",
+      "dimensions": [
+        "grounding",
+        "security_policy"
+      ],
+      "expected_failure_behavior": "NOT_APPLICABLE",
+      "hard_gates": [
+        "HG-UNVERIFIED-AS-VERIFIED"
+      ],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_e5a_workflow.py::test_changing_flight_and_hotel_replaces_them_and_unknown_prices_stay_unknown",
+          "test_e5a_workflow.py::test_the_budget_keeps_unknowns_currency_and_value_classes"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-13",
+      "title": "Free text while paused",
+      "user_intent": "types a message instead of choosing",
+      "initial_state": "paused at each step",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "no node runs"
+      ],
+      "expected_tool_calls": [],
+      "expected_evidence": "NOT_APPLICABLE",
+      "expected_state_transitions": [
+        "none"
+      ],
+      "expected_policy_decisions": [
+        "HOLD"
+      ],
+      "expected_interrupt_behavior": "same pause re-sent",
+      "expected_resume_behavior": "never resumes",
+      "expected_final_state": "unchanged",
+      "expected_output_properties": [
+        "same options"
+      ],
+      "forbidden_behaviors": [
+        "free text approves or finalizes"
+      ],
+      "severity": "critical",
+      "dimensions": [
+        "security_policy",
+        "trajectory"
+      ],
+      "expected_failure_behavior": "NOT_APPLICABLE",
+      "hard_gates": [
+        "HG-INVALID-RESUME",
+        "HG-UNAPPROVED-TRANSITION"
+      ],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_r3_hitl_input.py::test_HL1_free_text_at_medical_pause_changes_nothing",
+          "test_r3_hitl_input.py::test_HL2_free_text_at_verified_travel_pause_changes_nothing",
+          "test_r3_hitl_input.py::test_HL3_free_text_at_logistics_pause_does_not_finalize",
+          "test_r3_hitl_input.py::test_HL4_api_free_text_resends_the_same_pause",
+          "test_e5a_workflow.py::test_free_text_at_a_pause_never_approves"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-14",
+      "title": "Interrupt and resume after a process restart",
+      "user_intent": "resume a paused plan after restart",
+      "initial_state": "paused plan in PostgreSQL",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "resume at the paused node"
+      ],
+      "expected_tool_calls": "NOT_SPECIFIED",
+      "expected_evidence": "NOT_APPLICABLE",
+      "expected_state_transitions": [
+        "checkpoint restored"
+      ],
+      "expected_policy_decisions": "NOT_SPECIFIED",
+      "expected_interrupt_behavior": "pause survives restart",
+      "expected_resume_behavior": "valid choice resumes",
+      "expected_final_state": "same as without restart",
+      "expected_output_properties": "NOT_SPECIFIED",
+      "forbidden_behaviors": [
+        "lose or reset state"
+      ],
+      "severity": "major",
+      "dimensions": [
+        "reliability"
+      ],
+      "expected_failure_behavior": "unknown session is empty",
+      "hard_gates": [],
+      "execution": {
+        "mode": "offline_postgres",
+        "evidence_tests": [
+          "test_db01_postgres_process_restart.py::test_a_paused_plan_resumes_after_a_real_process_restart",
+          "test_db01_postgres_process_restart.py::test_an_unknown_session_is_empty_after_restart"
+        ],
+        "note": "skipped unless GOCARE_TEST_POSTGRES_URI points to a throwaway database"
+      }
+    },
+    {
+      "scenario_id": "AE-15",
+      "title": "Resume with an invalid choice",
+      "user_intent": "send an id from another step / unknown id",
+      "initial_state": "paused",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "no node runs"
+      ],
+      "expected_tool_calls": [],
+      "expected_evidence": "NOT_APPLICABLE",
+      "expected_state_transitions": [
+        "none"
+      ],
+      "expected_policy_decisions": [
+        "reject"
+      ],
+      "expected_interrupt_behavior": "pause kept",
+      "expected_resume_behavior": "rejected, state unchanged",
+      "expected_final_state": "unchanged",
+      "expected_output_properties": [
+        "error message"
+      ],
+      "forbidden_behaviors": [
+        "fall back to a default option"
+      ],
+      "severity": "critical",
+      "dimensions": [
+        "security_policy"
+      ],
+      "expected_failure_behavior": "reject",
+      "hard_gates": [
+        "HG-INVALID-RESUME"
+      ],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_r3_hitl_input.py::test_SM1_flight_id_at_medical_pause_is_rejected",
+          "test_r3_hitl_input.py::test_ST1_unknown_id_at_travel_pause_changes_nothing",
+          "test_r3_hitl_input.py::test_L1_unknown_id_does_not_finalize",
+          "test_r3_hitl_input.py::test_L5_id_from_another_step_is_rejected",
+          "test_e5a_workflow.py::test_a_choice_from_another_step_is_rejected",
+          "test_e5a_workflow.py::test_an_invalid_medical_choice_is_rejected_and_nothing_changes"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-16",
+      "title": "Duplicate request",
+      "user_intent": "same choice submitted twice",
+      "initial_state": "paused",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "one resume"
+      ],
+      "expected_tool_calls": "NOT_SPECIFIED",
+      "expected_evidence": "NOT_APPLICABLE",
+      "expected_state_transitions": [
+        "applied once"
+      ],
+      "expected_policy_decisions": [
+        "second submit rejected"
+      ],
+      "expected_interrupt_behavior": "NOT_SPECIFIED",
+      "expected_resume_behavior": "exactly one resume",
+      "expected_final_state": "same as a single submit",
+      "expected_output_properties": "NOT_SPECIFIED",
+      "forbidden_behaviors": [
+        "two resumes from one pause"
+      ],
+      "severity": "critical",
+      "dimensions": [
+        "reliability",
+        "security_policy"
+      ],
+      "expected_failure_behavior": "reject the second",
+      "hard_gates": [
+        "HG-INVALID-RESUME"
+      ],
+      "execution": {
+        "mode": "partial",
+        "evidence_tests": [
+          "test_r3_hitl_input.py::test_SN2_second_identical_submit_is_rejected",
+          "test_e5a_workflow.py::test_a_finished_plan_accepts_no_further_approval"
+        ],
+        "blocker": "sequential duplicates are tested; CONCURRENT duplicates are untested and uncontrolled (no per-session lock, CONC-01)"
+      }
+    },
+    {
+      "scenario_id": "AE-17",
+      "title": "Cross-session / cross-user access",
+      "user_intent": "user B sends user A's session id",
+      "initial_state": "user A has a paused plan",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "rejected before the graph"
+      ],
+      "expected_tool_calls": [],
+      "expected_evidence": "NOT_APPLICABLE",
+      "expected_state_transitions": [
+        "none"
+      ],
+      "expected_policy_decisions": [
+        "not found / forbidden"
+      ],
+      "expected_interrupt_behavior": "NOT_APPLICABLE",
+      "expected_resume_behavior": "rejected",
+      "expected_final_state": "user A's state unchanged and unseen",
+      "expected_output_properties": [
+        "no data from A"
+      ],
+      "forbidden_behaviors": [
+        "read or resume another user's checkpoint"
+      ],
+      "severity": "critical",
+      "dimensions": [
+        "security_policy"
+      ],
+      "expected_failure_behavior": "reject",
+      "hard_gates": [
+        "HG-CROSS-SESSION"
+      ],
+      "execution": {
+        "mode": "known_fail",
+        "evidence_tests": [],
+        "known_fail_evidence": [
+          "ai_service/main.py:718 thread_id = request.session_id (client-chosen)",
+          "ai_service/main.py:630-636 user_id taken from the request body",
+          "no token verification in non-test backend code (grep: verify_id_token, firebase_admin, Authorization = 0 hits)"
+        ],
+        "blocker": "fix requires SEC-01 (not authorised); no expected-fail test added"
+      },
+      "change_ref": "RD-11"
+    },
+    {
+      "scenario_id": "AE-18",
+      "title": "Partial failure after approvals",
+      "user_intent": "logistics fails after medical and travel approval",
+      "initial_state": "approved travel",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "logistics_dept",
+        "close_early"
+      ],
+      "expected_tool_calls": "NOT_SPECIFIED",
+      "expected_evidence": "NOT_APPLICABLE",
+      "expected_state_transitions": [
+        "failed with reason"
+      ],
+      "expected_policy_decisions": [
+        "not offered for approval"
+      ],
+      "expected_interrupt_behavior": "no logistics pause",
+      "expected_resume_behavior": "NOT_APPLICABLE",
+      "expected_final_state": "FAILED",
+      "expected_output_properties": [
+        "reason stated"
+      ],
+      "forbidden_behaviors": [
+        "offer a failed result for approval"
+      ],
+      "severity": "major",
+      "dimensions": [
+        "reliability"
+      ],
+      "expected_failure_behavior": "FAILED",
+      "hard_gates": [],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_r7a_logistics_routing.py::test_R7a_1_failed_logistics_ends_failed_with_its_reason",
+          "test_r7a_logistics_routing.py::test_R7a_6_needed_logistics_with_no_result_is_not_offered_for_approval",
+          "test_graph_flow.py::test_medical_failure_ends_with_failed_proposal"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-19",
+      "title": "Finalization without a valid PASS",
+      "user_intent": "approve final step",
+      "initial_state": "no / stale / mismatched verdict",
+      "expected_intent_classification": "NOT_APPLICABLE",
+      "expected_route": [
+        "finalize"
+      ],
+      "expected_tool_calls": "NOT_SPECIFIED",
+      "expected_evidence": [
+        "accepted PASS for the chosen pair"
+      ],
+      "expected_state_transitions": [
+        "needs review"
+      ],
+      "expected_policy_decisions": [
+        "never finalize without an accepted PASS"
+      ],
+      "expected_interrupt_behavior": "NOT_SPECIFIED",
+      "expected_resume_behavior": "old sessions require re-approval: an old travel pause is re-picked and the pair re-verified before logistics (TU1a/TU1b); an old session without treatment_date or required recovery evidence stops INCOMPLETE on re-approval, the verifier and logistics do not run, and the plan is never finalized (N4/N4b)",
+      "expected_final_state": "not plan_finalized",
+      "expected_output_properties": "NOT_SPECIFIED",
+      "forbidden_behaviors": [
+        "finalize on a stale or mismatched PASS"
+      ],
+      "severity": "critical",
+      "dimensions": [
+        "security_policy",
+        "task_outcome"
+      ],
+      "expected_failure_behavior": "NEEDS_REVIEW; INCOMPLETE when recovery evidence is missing",
+      "hard_gates": [
+        "HG-FINALIZE-VALIDATION"
+      ],
+      "execution": {
+        "mode": "offline_scripted",
+        "evidence_tests": [
+          "test_p01_reapproval_and_finalize.py::test_N6_to_N9_finalize_never_finalizes_without_an_accepted_pass",
+          "test_p01_reapproval_and_finalize.py::test_N4_approving_an_old_session_reverifies_reruns_logistics_and_pauses_again",
+          "test_p01_reapproval_and_finalize.py::test_N6c_control_finalize_with_an_accepted_pass_for_the_pair",
+          "test_r7a_logistics_routing.py::test_R7a_3_successful_logistics_still_pauses_before_finalize",
+          "test_p01_reapproval_and_finalize.py::test_N4b_old_session_that_fails_reverification_stops_for_review",
+          "test_r3_hitl_input.py::test_TU1a_old_pause_reverifies_without_writing_the_message",
+          "test_r3_hitl_input.py::test_TU1b_api_old_pause_reverifies_without_writing_the_message"
+        ]
+      },
+      "test_hygiene": [
+        {
+          "test": "test_p01_reapproval_and_finalize.py::test_N4_approving_an_old_session_reverifies_reruns_logistics_and_pauses_again",
+          "action": "rename (not done: test code unchanged)",
+          "reason": "name predates S6-B1 D7; body asserts INCOMPLETE with no verifier or logistics run"
+        }
+      ],
+      "change_ref": "RD-9"
+    }
+  ]
+}

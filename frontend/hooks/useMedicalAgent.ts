@@ -1,7 +1,8 @@
 // frontend/hooks/useMedicalAgent.ts
-import { useState, useRef, useCallback, useContext } from 'react';
+import { useState, useRef, useCallback, useContext, useEffect } from 'react';
 import { ChatMessage, InterruptData, NextStepRequest, StreamEvent } from '../types/agent';
 import { SessionContext } from '../contexts/SessionContext';
+import { BackendError, messageForError, messageForStatus, postAsUser } from '../lib/backendClient';
 
 const extractTokenChunk = (content: any): string => {
   if (!content) return '';
@@ -16,7 +17,7 @@ const extractTokenChunk = (content: any): string => {
 };
 
 export const useMedicalAgent = (backendUrl: string) => {
-  const { updateSessionState } = useContext(SessionContext) as any;
+  const { updateSessionState, getIdTokenFor, userId } = useContext(SessionContext) as any;
   
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -24,7 +25,26 @@ export const useMedicalAgent = (backendUrl: string) => {
   const [agentStatus, setAgentStatus] = useState<string>('');
   const [interruptData, setInterruptData] = useState<InterruptData | null>(null);
   
+  // The server no longer has this session (or it is another account's).
+  const [needsNewPlan, setNeedsNewPlan] = useState<boolean>(false);
+  const [interruptedStep, setInterruptedStep] = useState<'medical_dept' | null>(null);
+
   const abortControllerRef = useRef<AbortController | null>(null);
+  const previousUserRef = useRef<string | null>(userId ?? null);
+
+  // Sign-out or account switch: stop reading the running answer and drop what is shown.
+  useEffect(() => {
+    const previous = previousUserRef.current;
+    previousUserRef.current = userId ?? null;
+    if (!previous || previous === userId) return;
+    abortControllerRef.current?.abort();
+    setMessages([]);
+    setInterruptData(null);
+    setStreamingContent('');
+    setAgentStatus('');
+    setNeedsNewPlan(false);
+    setInterruptedStep(null);
+  }, [userId]);
 
   // Handle User Action Messages
   const handleUserMessage = useCallback((userInput: string, isResume: boolean) => {
@@ -89,6 +109,12 @@ export const useMedicalAgent = (backendUrl: string) => {
         return currentText || 'Here are the options I found. Please review them and pick one below:';
       }
 
+      case 'interrupted':
+        // The run stopped inside a step (NF-25): nothing to choose, only to run again.
+        setInterruptedStep(parsed.step);
+        setAgentStatus('');
+        return currentText || parsed.content;
+
       case 'result':
         updateSessionState({ final_report: parsed.data });
         setAgentStatus('');
@@ -122,7 +148,7 @@ export const useMedicalAgent = (backendUrl: string) => {
   }, [handleStreamEvent]);
 
   // Handle stream reading logic
-  const readResponseStream = useCallback(async (response: Response) => {
+  const readResponseStream = useCallback(async (response: Response, signal: AbortSignal) => {
     if (!response.body) throw new Error("No readable stream available");
 
     const reader = response.body.getReader();
@@ -132,7 +158,8 @@ export const useMedicalAgent = (backendUrl: string) => {
 
     while (true) {
       const { done, value } = await reader.read();
-      if (done) break;
+      // Aborted by a sign-out or account switch: what still arrives is not for this user.
+      if (done || signal.aborted) break;
 
       buffer += decoder.decode(value, { stream: true });
       const lines = buffer.split(/\r?\n/);
@@ -155,21 +182,27 @@ export const useMedicalAgent = (backendUrl: string) => {
       console.error('sendMessage called before a planning session was created');
       return;
     }
+    if (currentSessionState.userId && currentSessionState.userId !== userId) {
+      // A plan of the previous account; never sent with the new account's token.
+      setNeedsNewPlan(true);
+      setMessages(prev => [...prev, { id: Date.now(), sender: 'agent', content: messageForStatus(403) }]);
+      return;
+    }
     setIsLoading(true);
+    setNeedsNewPlan(false);
+    setInterruptedStep(null);
     setStreamingContent('');
     setAgentStatus(isResume ? 'Processing your choice...' : 'Thinking...');
     setInterruptData(null);
     
     handleUserMessage(userInput, isResume);
 
-    abortControllerRef.current = new AbortController();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
 
     try {
-      const cleanBaseUrl = backendUrl.replace(/\/$/, '');
-
       const payload: NextStepRequest = {
         session_id: sessionId,
-        user_id: currentSessionState?.userId ?? null,
         user_input: userInput || '',
         status: isResume ? 'resume' : 'active',
         session_state: {
@@ -177,18 +210,13 @@ export const useMedicalAgent = (backendUrl: string) => {
         }
       };
 
-      const response = await fetch(`${cleanBaseUrl}/chat/stream`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        signal: abortControllerRef.current.signal,
-      });
+      // Who is asking comes from the token, so the body carries no user id.
+      const response = await postAsUser(
+        backendUrl, '/chat/stream', payload, getIdTokenFor(userId ?? null), controller.signal);
 
-      if (!response.ok) throw new Error(`Backend rejected request: ${response.status}`);
+      const finalResponseText = await readResponseStream(response, controller.signal);
 
-      const finalResponseText = await readResponseStream(response);
-
-      if (finalResponseText) {
+      if (finalResponseText && !controller.signal.aborted) {
         setMessages(prev => [
           ...prev,
           { id: Date.now() + 1, sender: 'agent', content: finalResponseText, is_streaming: false }
@@ -196,16 +224,20 @@ export const useMedicalAgent = (backendUrl: string) => {
       }
 
     } catch (error: any) {
-      if (error.name !== 'AbortError') {
-        console.error('Stream error:', error);
-        setMessages(prev => [...prev, { id: Date.now(), sender: 'agent', content: `Connection error. Please check if backend is running at ${backendUrl}` }]);
+      if (error.name !== 'AbortError' && !controller.signal.aborted) {
+        console.error('Stream error:', error.name, error.status ?? '');
+        if (error instanceof BackendError && (error.status === 403 || error.status === 404)) setNeedsNewPlan(true);
+        setMessages(prev => [...prev, { id: Date.now(), sender: 'agent', content: messageForError(error) }]);
       }
     } finally {
       setIsLoading(false);
       setAgentStatus(prev => prev === 'Waiting for your approval...' ? prev : '');
       setStreamingContent('');
     }
-  }, [backendUrl, handleUserMessage, readResponseStream]);
+  }, [backendUrl, handleUserMessage, readResponseStream, getIdTokenFor, userId]);
 
-  return { messages, sendMessage, isLoading, streamingContent, agentStatus, interruptData, setInterruptData };
+  return {
+    messages, sendMessage, isLoading, streamingContent, agentStatus, interruptData, setInterruptData,
+    needsNewPlan, setNeedsNewPlan, interruptedStep
+  };
 };

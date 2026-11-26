@@ -44,6 +44,9 @@ const ProfilePage: React.FC = () => {
     isPersonalizationEnabled: true,
     nationality: '',
     originCity: '',
+    departureDate: '',
+    returnDate: '',
+    treatmentDate: '',
     estimatedBudget: '',
     medicalPurpose: '',
     medicalHistory: '',
@@ -86,6 +89,10 @@ const ProfilePage: React.FC = () => {
             isPersonalizationEnabled: profile.isPersonalizationEnabled ?? true,
             nationality: profile.nationality || '',
             originCity: profile.originCity || profile.departureCity || '',
+            // Only the dates the user entered; never filled in from one another.
+            departureDate: profile.departureDate || '',
+            returnDate: profile.returnDate || '',
+            treatmentDate: profile.treatmentDate || '',
             estimatedBudget: profile.estimatedBudget || '',
             medicalPurpose: profile.medicalPurpose || '',
             medicalHistory: profile.medicalHistory || '',
@@ -97,6 +104,9 @@ const ProfilePage: React.FC = () => {
             isPersonalizationEnabled: true,
             nationality: '',
             originCity: '',
+            departureDate: '',
+            returnDate: '',
+            treatmentDate: '',
             estimatedBudget: '',
             medicalPurpose: '',
             medicalHistory: '',
@@ -148,8 +158,13 @@ const ProfilePage: React.FC = () => {
     setLoading(true);
     try {
       const url = await uploadProfilePhoto(userId, file);
-      if (url) setProfileData((prev: any) => ({ ...prev, profilePhotoUrl: url }));
-      setMessage('Profile photo updated.');
+      // B2: only a usable URL is a successful upload (Storage is disabled in the demo).
+      if (url) {
+        setProfileData((prev: any) => ({ ...prev, profilePhotoUrl: url }));
+        setMessage('Profile photo updated.');
+      } else {
+        setMessage('Profile photo upload is not available in this demo.');
+      }
     } catch (err: any) {
       console.error("Image upload failed:", err);
       setMessage('Error uploading photo: ' + err.message);
@@ -266,8 +281,11 @@ const ProfilePage: React.FC = () => {
           <div className={`transition-all duration-500 ${profileData.isPersonalizationEnabled ? 'opacity-100' : 'opacity-40 grayscale-[50%] pointer-events-none'}`}>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-black/20 p-6 rounded-2xl border border-white/5">
-              <InputField label="Nationality (For Visa Checks)" name="nationality" value={profileData.nationality} onChange={handleChange} placeholder="e.g., Malaysian" />
+              <InputField label="Nationality (this planner does not check visa rules; confirm them yourself)" name="nationality" value={profileData.nationality} onChange={handleChange} placeholder="e.g., Malaysian" />
               <InputField label="Departure City (For Flights)" name="originCity" value={profileData.originCity} onChange={handleChange} placeholder="e.g., Kuala Lumpur" />
+              <InputField label="Departure Date (Optional)" type="date" name="departureDate" value={profileData.departureDate || ''} onChange={handleChange} />
+              <InputField label="Return Date (Optional)" type="date" name="returnDate" value={profileData.returnDate || ''} onChange={handleChange} />
+              <InputField label="Treatment Date (Optional, as confirmed by your hospital)" type="date" name="treatmentDate" value={profileData.treatmentDate || ''} onChange={handleChange} />
               <InputField label="Target Budget (USD) (Optional)" type="number" name="estimatedBudget" value={profileData.estimatedBudget.toString()} onChange={handleChange} placeholder="e.g., 5000" />
               <InputField label="General Medical History" name="medicalHistory" value={profileData.medicalHistory || ''} onChange={handleChange} placeholder="e.g., Asthma, Hypertension" />
             </div>
@@ -365,7 +383,7 @@ const ProfilePage: React.FC = () => {
               const success = await deleteUserProfile(userId);
               if (success) {
                 setProfileData({
-                  profilePhotoUrl: '', isPersonalizationEnabled: true, nationality: '', originCity: '',
+                  profilePhotoUrl: '', isPersonalizationEnabled: true, nationality: '', originCity: '', departureDate: '', returnDate: '', treatmentDate: '',
                   estimatedBudget: '', medicalPurpose: '', medicalHistory: '', dietaryNeeds: [], accessibilityNeeds: [], medicalAllergies: []
                 });
                 setOriginalProfileData({});
@@ -379,7 +397,7 @@ const ProfilePage: React.FC = () => {
             } finally { setModalOpen(false); }
           }}
           title="Wipe System Memory"
-          message="This will erase all your permanent preferences. The AI will treat you as a completely new patient. This cannot be undone."
+          message="This deletes your saved profile. New plans start without it; plans already started keep the details they were given. This cannot be undone."
           variant="danger"
           confirmLabel="Wipe"
         />
@@ -398,7 +416,7 @@ const ProfilePage: React.FC = () => {
             } finally { setModalOpen(false); }
           }}
           title="Terminate Account"
-          message="Are you absolutely sure you want to terminate your account? All medical plans and data will be destroyed."
+          message="This deletes your sign-in account, your saved profile and the plan-session records stored for your account, and discards any plan open in this browser tab. Planning data held by the planning service is not deleted by this action; it is kept in memory until the service restarts. This cannot be undone."
           variant="danger"
           confirmLabel="Terminate"
         />

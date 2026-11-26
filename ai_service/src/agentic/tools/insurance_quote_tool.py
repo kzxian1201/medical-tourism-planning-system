@@ -81,7 +81,7 @@ def create_insurance_quote_tool(config: AppConfig):
         total = (duration_days* base_rate_usd_per_day* risk_multiplier)
 
         provenance = DataProvenance(
-            source="GoCare internal planning estimate",
+            source="GoWell MY internal planning estimate",
             confidence_score=0.6,
             authority_score=0.4,
             is_mock_data=False,

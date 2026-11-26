@@ -1,4 +1,5 @@
 # ai_service/src/agentic/graph/subgraphs/travel_subgraph.py
+import asyncio
 import logging
 import json
 import re
@@ -7,34 +8,50 @@ from langgraph.graph import StateGraph, START, END
 from langgraph.types import Command
 from langchain_core.messages import HumanMessage
 from ai_service.src.agentic.graph.state import AgentState
-from ai_service.src.agentic.config import AppConfig
+from ai_service.src.agentic.config import DEFAULT_VERIFIER_TIMEOUT_SECONDS, AppConfig
 from ai_service.src.agentic.agents.travel_arrangement_agent import create_travel_agent
 from ai_service.src.agentic.agents.verification_agent import VerificationAgent
 from ai_service.src.agentic.graph.subgraphs.tool_outputs import collect_knowledge_events, collect_profile_patch
-from ai_service.src.agentic.graph.workflow_state import update_workflow
+from ai_service.src.agentic.graph.workflow_state import INTERNAL_FAILURE, update_workflow
 from ai_service.src.agentic.models.common import WorkflowStatus
+from ai_service.src.agentic.models.currency_evidence import TRAVEL, travel_currency_record
 from ai_service.src.agentic.models.verification import (
+    ModelVerdict,
+    ReasonCategory,
     VerificationDecision,
     VerificationOutput,
     VerificationVerdict,
+    accept_verdict,
     option_id,
+    system_incomplete,
+    system_recovery_verdict,
 )
+from ai_service.src.agentic.models.medical_recovery import MedicalRecoveryCheck, RecoveryOutcome, check_medical_recovery
 from ai_service.src.agentic.models.workflow import WorkflowStage
 
-def _safe_serialize(obj: Any) -> str:
-    """JSON for a model, dict or None."""
+# Identifiers have no planning use, so they stay out of the prompt.
+IDENTITY_FIELDS = frozenset({"user_id", "session_id"})
+
+def _safe_serialize(obj: Any, exclude: frozenset = frozenset()) -> str:
+    """JSON for a model, dict or None, without the excluded top-level fields."""
     if obj is None:
         return "None"
     if hasattr(obj, "model_dump_json"):
-        return obj.model_dump_json()
+        return obj.model_dump_json(exclude=set(exclude)) if exclude else obj.model_dump_json()
     if isinstance(obj, dict):
-        return json.dumps(obj, default=str)
+        return json.dumps({k: v for k, v in obj.items() if k not in exclude}, default=str)
     return str(obj)
 
 def _safe_dump(obj: Any) -> Union[dict, Any]:
-    """Plain dict from a model or dict."""
+    """JSON-compatible data from a model (JSON mode: datetimes become ISO 8601
+    strings, nested models plain dicts); anything else is returned unchanged.
+
+    Used only for the travel verifier's input, which is JSON-encoded next
+    (VerificationAgent.verify_plan). A value that is not JSON-compatible is not
+    converted or dropped here, so that encoding fails explicitly (S6-B2-B).
+    """
     if hasattr(obj, "model_dump"):
-        return obj.model_dump()
+        return obj.model_dump(mode="json")
     return obj
 
 def _build_travel_prompt(state: AgentState) -> dict:
@@ -67,7 +84,7 @@ def _build_travel_prompt(state: AgentState) -> dict:
     ====================================================
     
     [USER PROFILE]
-    {_safe_serialize(user_profile)}
+    {_safe_serialize(user_profile, exclude=IDENTITY_FIELDS)}
     
     [MEDICAL PLAN TO SUPPORT]
     {_safe_serialize(medical_plan)}
@@ -91,24 +108,69 @@ def _extract_travel_success_data(response: Any) -> Optional[dict]:
 
     return {
         "travel_options": travel_output,
+        # Right after parsing (E-2.1): which prices stated their currency.
+        "currency_evidence": {TRAVEL: travel_currency_record(travel_output)},
         "final_selected_flight": flight,
         "final_selected_accommodation": hotel,
         "weather_info": getattr(travel_output, "weather_info", None),
     }
 
+# What the travel verifier gets from the user profile (S6-B2-B): only the fields
+# its checks use (verification_prompt.txt, CHECKS). Everything else in the
+# profile stays out: identity, nationality, age, medical history, free text,
+# past trips, and the dates and plan data owned by the medical recovery check
+# (treatment_date, return_date, recovery days and attestation). Preferences
+# with a non-empty default (travel class "Economy", hotel tier "Standard") are
+# left out too, so a default is never shown as something the user asked for.
+# A missing value is passed as null, never filled in.
+# destination_country and medical_destination_city are left out as well (owner
+# decision 2026-11-12): neither has a validated, user-confirmed provenance. The
+# current profile UI never collects them, nothing validates them, and they reach
+# the profile only from legacy stored data or an agent TripPatch, so they are not
+# trusted destination evidence. With no trusted destination the verifier's
+# location check stays an evidence gap.
+_VERIFIER_TRIP_FIELDS = ("origin_city", "departure_date", "estimated_budget")
+_VERIFIER_PREFERENCE_FIELDS = ("accessibility_needs", "preferred_airlines")
+
+
+def _part(obj: Any, name: str) -> Any:
+    """A sub-object of a profile that may be a model or its dict form (restored state)."""
+    if obj is None:
+        return None
+    return obj.get(name) if isinstance(obj, dict) else getattr(obj, name, None)
+
+
+def _verifier_profile(profile: Any) -> dict:
+    """The allowlisted profile fields for the verifier, JSON-compatible."""
+    trip = _safe_dump(_part(profile, "current_trip"))
+    preferences = _safe_dump(_part(profile, "preferences"))
+    trip = trip if isinstance(trip, dict) else {}
+    preferences = preferences if isinstance(preferences, dict) else {}
+    return {
+        "current_trip": {name: trip.get(name) for name in _VERIFIER_TRIP_FIELDS},
+        "preferences": {name: preferences.get(name) for name in _VERIFIER_PREFERENCE_FIELDS},
+    }
+
+
 def _prepare_verification_data(state: AgentState) -> tuple[dict, dict] | None:
-    """(plan snapshot, profile) for the verifier, or None if there's nothing to check."""
+    """(plan snapshot, minimal profile) for the verifier, or None if there's nothing to check.
+
+    The selected flight and hotel are passed whole, in JSON mode. No medical
+    plan data is passed: its clinic fields are planner output (default
+    "Unknown"), not validated evidence, and the medical recovery check is the
+    system's own, never the model's.
+    """
     flight = state.get("final_selected_flight")
     hotel = state.get("final_selected_accommodation")
-    
+
     if not flight and not hotel:
         return None
-        
+
     plan_snapshot = {
         "flight": _safe_dump(flight),
         "hotel": _safe_dump(hotel)
     }
-    profile_dict = _safe_dump(state.get("user_profile"))
+    profile_dict = _verifier_profile(state.get("user_profile"))
     return plan_snapshot, profile_dict
 
 async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
@@ -153,7 +215,9 @@ async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
         response = await travel_agent.ainvoke(agent_input)
     except Exception as e:
         logging.exception("Travel agent failed")
-        return update_workflow(state, stage=WorkflowStage.TRAVEL_PLANNING, error=f"Travel planning failed: {e}", recoverable=True)
+        # WS-F: the exception text goes to the log only, never to the user.
+        return update_workflow(state, stage=WorkflowStage.TRAVEL_PLANNING,
+                               error=f"Travel planning failed: {INTERNAL_FAILURE}", recoverable=True)
 
     result_payload = _extract_travel_success_data(response)
     if result_payload is None:
@@ -180,25 +244,30 @@ def _has_planned_options(state: AgentState) -> bool:
 def _usable_verdict(result: Any) -> VerificationVerdict:
     """The verdict from a verifier result, or raise if it can't be trusted.
 
-    Only a real VerificationOutput carrying a real VerificationVerdict with a
-    known decision counts. Anything else (None, dicts, objects built without
+    Only a real VerificationOutput carrying a real ModelVerdict with a known
+    decision counts. Anything else (None, dicts, objects built without
     validation) raises, and the caller turns that into INCOMPLETE.
+
+    The stored verdict is rebuilt from the model-owned fields only, so the
+    system-owned fields (proposed/accepted decision, reason, rules, pair ids)
+    never come from the verifier, even when it hands back a VerificationVerdict.
     """
     if not isinstance(result, VerificationOutput):
         raise TypeError(f"verifier returned {type(result).__name__}, not VerificationOutput")
     verdict = result.verdict
-    if not isinstance(verdict, VerificationVerdict):
-        raise TypeError(f"verifier verdict is {type(verdict).__name__}, not VerificationVerdict")
+    if not isinstance(verdict, ModelVerdict):
+        raise TypeError(f"verifier verdict is {type(verdict).__name__}, not ModelVerdict")
     if not isinstance(verdict.decision, VerificationDecision):
         raise ValueError(f"unknown verification decision {verdict.decision!r}")
-    return verdict
+    return VerificationVerdict.from_model_verdict(verdict)
 
 
-def _incomplete(reason: str) -> VerificationVerdict:
-    return VerificationVerdict(decision=VerificationDecision.INCOMPLETE, feedback=reason)
+def _incomplete(category: ReasonCategory, reason: str) -> VerificationVerdict:
+    return system_incomplete(category, reason)
 
 
-async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> Command[Literal["__end__"]]:
+async def _run_verify_travel(state: AgentState, verifier: VerificationAgent,
+                             timeout_seconds: float = DEFAULT_VERIFIER_TIMEOUT_SECONDS) -> Command[Literal["__end__"]]:
     """Have the verifier check the selected flight and hotel against the profile.
 
     Every verdict is stored in `travel_verification` and acted on:
@@ -218,24 +287,24 @@ async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> 
             logging.info("Nothing to verify: travel planning produced no complete options.")
             return Command(goto=END)
         # Options exist but the flight/hotel pair to check is incomplete.
-        verdict = _incomplete("no complete flight and hotel selection to verify")
+        verdict = _incomplete(ReasonCategory.MISSING_SELECTION, "no complete flight and hotel selection to verify")
     else:
-        plan_snapshot, profile_dict = _prepare_verification_data(state)
-        try:
-            result = await verifier.verify_plan(
-                user_profile=profile_dict,
-                plan_data=plan_snapshot,
-                scope="travel"
-            )
-            verdict = _usable_verdict(result)
-        except Exception as e:
-            logging.exception("Travel verification could not be completed")
-            verdict = _incomplete(f"the check did not finish ({type(e).__name__})")
+        # Deterministic medical recovery check first (S6-B1 D5): if the trip
+        # dates do not fit the selected plan, or the evidence is missing, the
+        # LLM verifier is not asked at all and cannot change that outcome.
+        recovery = _recovery_check(state)
+        if recovery.outcome is not RecoveryOutcome.PASS:
+            logging.warning("Medical recovery check %s (%s); travel verifier not called",
+                            recovery.outcome.value, recovery.rule.value)
+            verdict = system_recovery_verdict(recovery)
+        else:
+            verdict = await _llm_verdict(state, verifier, timeout_seconds)
         # Record exactly which pair was checked, so a later change of flight
-        # or hotel can't inherit this verdict.
+        # or hotel can't inherit this verdict, and the recovery check behind it.
         verdict = verdict.model_copy(update={
             "verified_flight_id": option_id(flight),
             "verified_accommodation_id": option_id(hotel),
+            "medical_recovery": recovery,
         })
 
     update: dict = {"travel_verification": verdict}
@@ -246,14 +315,14 @@ async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> 
         return Command(update=update, goto=END)
 
     if verdict.decision == VerificationDecision.BLOCK:
-        logging.warning("Travel plan blocked by verification: %s", reason)
+        logging.warning("Travel plan blocked by verification")
         update.update(update_workflow(
             state, stage=WorkflowStage.TRAVEL_VERIFICATION,
             error=f"Travel plan failed verification: {reason}",
         ))
         return Command(update=update, goto=END)
 
-    logging.warning("Travel plan needs review (%s): %s", verdict.decision.value, reason)
+    logging.warning("Travel plan needs review (%s)", verdict.decision.value)
     update.update(update_workflow(
         state, stage=WorkflowStage.TRAVEL_VERIFICATION,
         status=WorkflowStatus.NEEDS_REVIEW,
@@ -261,6 +330,56 @@ async def _run_verify_travel(state: AgentState, verifier: VerificationAgent) -> 
         recoverable=True,
     ))
     return Command(update=update, goto=END)
+
+
+def _recovery_check(state: AgentState) -> MedicalRecoveryCheck:
+    """The medical recovery check for the profile's trip and the selected plan."""
+    profile = state.get("user_profile")
+    trip = profile.get("current_trip") if isinstance(profile, dict) else getattr(profile, "current_trip", None)
+    return check_medical_recovery(trip, state.get("final_selected_medical_plan"))
+
+
+async def _llm_verdict(state: AgentState, verifier: VerificationAgent, timeout_seconds: float) -> VerificationVerdict:
+    """The LLM verifier's accepted verdict, or a system INCOMPLETE if it can't be had.
+
+    Only reached after a passing medical recovery check. Unchanged P0-1/S4
+    behaviour: one overall deadline, unusable output and errors are INCOMPLETE,
+    and accept_verdict decides what the system accepts.
+    """
+    plan_snapshot, profile_dict = _prepare_verification_data(state)
+    deadline = None
+    try:
+        # One overall deadline for the whole verifier call: any SDK-level
+        # retries (429/5xx backoff) happen inside verify_plan, so they are
+        # cancelled with it when the deadline passes (P0-1 Q2/Q6).
+        async with asyncio.timeout(timeout_seconds) as deadline:
+            result = await verifier.verify_plan(
+                user_profile=profile_dict,
+                plan_data=plan_snapshot,
+                scope="travel"
+            )
+    except Exception as e:
+        if isinstance(e, TimeoutError) and deadline is not None and deadline.expired():
+            # Only our own deadline is a timeout. A TimeoutError raised by
+            # the verifier itself (e.g. an SDK request timeout) is an exception.
+            logging.warning("Travel verification timed out after %g s", timeout_seconds)
+            return _incomplete(ReasonCategory.VERIFIER_TIMEOUT,
+                               f"the check did not finish within {timeout_seconds:g} s")
+        logging.exception("Travel verification could not be completed")
+        return _incomplete(ReasonCategory.VERIFIER_EXCEPTION,
+                           f"the check did not finish ({type(e).__name__})")
+    try:
+        proposal = _usable_verdict(result)
+    except Exception as e:
+        logging.exception("Travel verifier returned unusable output")
+        return _incomplete(ReasonCategory.INVALID_OUTPUT, f"the check did not finish ({type(e).__name__})")
+    try:
+        # Looked up through this module on purpose (see test N12).
+        return accept_verdict(proposal)
+    except Exception as e:
+        logging.exception("Travel verdict could not be accepted")
+        return _incomplete(ReasonCategory.VERIFIER_EXCEPTION,
+                           f"the check did not finish ({type(e).__name__})")
 
 def create_travel_subgraph(config: AppConfig):
     """Travel department: plan flights and hotel, then verify them."""
@@ -270,8 +389,10 @@ def create_travel_subgraph(config: AppConfig):
     async def node_travel_plan(state: AgentState):
         return await _run_travel_plan(state, travel_agent)
 
+    timeout_seconds = config.models.verifier_timeout_seconds
+
     async def node_verify_travel(state: AgentState) -> Command[Literal["__end__"]]:
-        return await _run_verify_travel(state, verifier)
+        return await _run_verify_travel(state, verifier, timeout_seconds=timeout_seconds)
 
     workflow = StateGraph(AgentState)
     workflow.add_node("planner", node_travel_plan)

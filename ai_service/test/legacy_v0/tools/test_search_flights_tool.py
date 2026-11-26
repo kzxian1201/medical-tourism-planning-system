@@ -1,4 +1,4 @@
-# ai_service/test/tools/test_search_flights_tool.py
+# ai_service/test/legacy_v0/tools/test_search_flights_tool.py
 import os
 import pytest
 import nest_asyncio

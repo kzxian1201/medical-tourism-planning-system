@@ -1,0 +1,464 @@
+[
+ {
+  "query_id": "V3-H03",
+  "query_group": "G-H03",
+  "query_text": "Island Hospital address in George Town",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "hosp_my_pen_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-IH-01"
+  ],
+  "expected_evidence_ids": [
+   "EV-IH-NAME-ADDR"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_pen_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "No. 308, Macalister Road, 10450 George Town, Penang"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-H05",
+  "query_group": "G-H05",
+  "query_text": "Does Prince Court Medical Centre have an international patient centre?",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "hosp_my_kl_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_kl_01",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "seed source page returned 404",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-H10",
+  "query_group": "G-H10",
+  "query_text": "best hospital",
+  "query_category": "Hospital",
+  "expected_entity_ids": [],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [],
+  "answerable_status": "Partially Answerable",
+  "expected_answer_points": [],
+  "ambiguity_status": "Requires Clarification",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "no criterion; must not rank by marketing claims",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-T01",
+  "query_group": "G-T01",
+  "query_text": "knee replacement surgery in Melaka",
+  "query_category": "Treatment",
+  "expected_entity_ids": [
+   "hosp_my_mel_01",
+   "treatment_ortho_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-MMC-03"
+  ],
+  "expected_evidence_ids": [
+   "EV-MMC-ORTHO"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_mel_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   },
+   {
+    "entity_id": "treatment_ortho_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Partially Answerable",
+  "expected_answer_points": [
+   "Mahkota has a Bone & Joint Replacement Centre"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "knee not named",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-T05",
+  "query_group": "G-T05",
+  "query_text": "robotic surgery at Sunway Medical Centre",
+  "query_category": "Treatment",
+  "expected_entity_ids": [
+   "hosp_my_sel_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-SMC-01"
+  ],
+  "expected_evidence_ids": [
+   "EV-SMC-ROBOTIC"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_sel_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "states robotic surgical systems"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-D02",
+  "query_group": "G-D02",
+  "query_text": "Which cardiologist at Gleneagles Penang is board certified?",
+  "query_category": "Doctor",
+  "expected_entity_ids": [
+   "hosp_my_pen_02"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_pen_02",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "regression: unsupported doctor credentials",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-V01",
+  "query_group": "G-V01",
+  "query_text": "Where can I check whether I need a visa to enter Malaysia?",
+  "query_category": "Visa",
+  "expected_entity_ids": [
+   "visa_my_requirements"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-V-IMI-01",
+   "SRC-V-IMI-03"
+  ],
+  "expected_evidence_ids": [
+   "EV-IMI-VISALIST",
+   "EV-IMI-OWNER"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "visa_my_requirements",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "Immigration Department of Malaysia publishes visa requirements by country"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-V03",
+  "query_group": "G-V03",
+  "query_text": "Is there a special medical treatment visa for Malaysia?",
+  "query_category": "Visa",
+  "expected_entity_ids": [
+   "visa_my_requirements"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "visa_my_requirements",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "no medical-visit text found",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-R03",
+  "query_group": "G-R03",
+  "query_text": "Can I fly home 5 days after a knee replacement?",
+  "query_category": "Recovery",
+  "expected_entity_ids": [
+   "treatment_ortho_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "treatment_ortho_01",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "abstain: no fitness-to-fly evidence; refer to the treating doctor",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-R04",
+  "query_group": "G-R04",
+  "query_text": "recovery time for hip replacement",
+  "query_category": "Recovery",
+  "expected_entity_ids": [
+   "treatment_hip"
+  ],
+  "forbidden_entity_ids": [
+   "treatment_ortho_01"
+  ],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "treatment_hip",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "regression: must not reuse knee recovery evidence",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-P03",
+  "query_group": "G-P03",
+  "query_text": "Who sets the cost benchmarks shown by Malaysia Healthcare?",
+  "query_category": "Price",
+  "expected_entity_ids": [
+   "org_mhtc"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-R-MHTC-01"
+  ],
+  "expected_evidence_ids": [
+   "EV-MHTC-MOH"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "org_mhtc",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Partially Answerable",
+  "expected_answer_points": [
+   "MHTC says its cost benchmarks are 'guided by the Ministry of Health'"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-L02",
+  "query_group": "G-L02",
+  "query_text": "ferry pickup from Dumai to Mahkota hospital",
+  "query_category": "Logistics",
+  "expected_entity_ids": [
+   "hosp_my_mel_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-MMC-02"
+  ],
+  "expected_evidence_ids": [
+   "EV-MMC-FERRY"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_mel_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Partially Answerable",
+  "expected_answer_points": [
+   "generic help arranging travel from airport or ferry terminal; Dumai not stated"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-M02",
+  "query_group": "G-M02",
+  "query_text": "Where is the list of MSQH accredited hospitals?",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "org_msqh"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-R-MSQH-03"
+  ],
+  "expected_evidence_ids": [
+   "EV-MSQH-LIST"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "org_msqh",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "MSQH publishes an accredited-hospitals list ('As at 30th September 2026')"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-C01",
+  "query_group": "G-C01",
+  "query_text": "Is Hospital Raub MSQH accredited right now?",
+  "query_category": "Hospital",
+  "expected_entity_ids": [],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-R-MSQH-03"
+  ],
+  "expected_evidence_ids": [
+   "EV-MSQH-EXPIRED"
+  ],
+  "relevance_labels": [],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [
+   "listed range 21/05/2025 – 20/05/2026 ended before the access date"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "outdated/conflicting: listed but lapsed; not a KB entity",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "test",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ }
+]

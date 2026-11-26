@@ -1,3 +1,4 @@
+// frontend/test/c1_ids_clicks.test.mjs
 // C1 - card ids, click spy, unusable / duplicate ids (design v2 P2-5, P2-6; G1). Matrix rows P05, P06,
 // K01, K03b, K08 and the explicit click-spy check. P01-P04, K02-K07 are in r3a_card_ids.test.mjs.
 import { test } from 'node:test';

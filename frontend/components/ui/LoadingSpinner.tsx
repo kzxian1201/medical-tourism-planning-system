@@ -6,30 +6,20 @@ interface LoadingSpinnerProps {
   messageType?: string;
 }
 
+// Plain status text only (WS-07 S-1..S-11): no encryption, vault, accreditation,
+// clinical-safety or accuracy claims. The former per-department lists had
+// no caller and were removed; unknown message types use the default list.
 const STREAMING_STEPS: Record<string, string[]> = {
-  medical_dept: [
-    "Querying certified hospital databases...",
-    "Verifying JCI accreditations and procedures...",
-    "Cross-referencing recovery durations with clinical safety norms..."
-  ],
-  travel_dept: [
-    "Connecting to global aviation networks...",
-    "Calculating timezone offsets and post-op 24h rest windows...",
-    "Scanning handicap-accessible accommodation options..."
-  ],
-  logistics_dept: [
-    "Analyzing local weather probability and rain safety...",
-    "Calculating optimal ground transport (GrabAssist)...",
-    "Compiling final master medical travel itinerary..."
-  ],
   auth: [
-    "Establishing secure session encryption...",
-    "Verifying credentials against decentralized vault..."
+    "Signing you in...",
+    "Checking your account..."
+  ],
+  'profile-load': [
+    "Loading your details..."
   ],
   default: [
-    "Initializing secure agent pipeline...",
-    "Synthesizing zero-hallucination constraints...",
-    "Awaiting response stream..."
+    "Loading...",
+    "Please wait..."
   ]
 };
 
@@ -62,9 +52,6 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
         <p className="text-gray-200 text-sm font-mono tracking-wide flex items-center justify-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
           {activeText}
-        </p>
-        <p className="text-[10px] text-gray-500 uppercase tracking-widest font-mono">
-          Stage: {messageType}
         </p>
       </div>
     </div>

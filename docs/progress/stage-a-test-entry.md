@@ -1,7 +1,8 @@
 # Stage A — Backend test entry and isolation
 
-Part of the C2–R5 phase (branch `overhaul/2026-11`). Base: `7bb965f` (R3 + S1). Not committed yet:
-the changes are in the working tree on top of `7bb965f`.
+Part of the C2–R5 phase (branch `overhaul/2026-11`). Base: `7bb965f` (R3 + S1). Committed as `045948d`
+("test: establish isolated agentic pytest entry point", 2026-11-08); this record is part of that commit.
+(Corrected 2026-11-14: it previously said "Not committed yet".)
 
 ## Problem
 `python -m pytest ai_service/test -q`, and plain `python -m pytest` from the repository root, stopped

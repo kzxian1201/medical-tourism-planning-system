@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_graph_flow.py
 """End-to-end graph behaviour with scripted department agents.
 
 No model or network calls: each department agent is replaced by a fake that
@@ -75,7 +76,7 @@ def medical_option(cost=3000.0, plan_id="kl-1"):
         treatment_name="Knee replacement",
         clinic_name="KL Ortho Centre",
         clinic_location="Kuala Lumpur",
-        estimated_cost=MoneyRange(min=cost, max=cost),
+        estimated_cost=MoneyRange(min=cost, max=cost, currency="USD"),
         required_recovery_days=7,
     )
 
@@ -84,7 +85,7 @@ def travel_output():
     return TravelArrangementOutput(
         flight_suggestions=[FlightOptionSummary(
             id="fl-1",
-            total_cost=Money(amount=250),
+            total_cost=Money(amount=250, currency="USD"),
             duration="3h",
             airline_names="AirAsia",
             segments=[FlightSegmentSummary(
@@ -94,9 +95,15 @@ def travel_output():
         )],
         accommodation_suggestions=[AccommodationOption(
             id="h-1", name="Bukit Bintang Suites", location="Bukit Bintang", country="Malaysia",
-            city="Kuala Lumpur", cost_per_night=Money(amount=60),
+            city="Kuala Lumpur", cost_per_night=Money(amount=60, currency="USD"),
         )],
     )
+
+
+def usable_logistics():
+    # A logistics plan with content. An empty TravelLogisticsOutput() is not a
+    # successful logistics step (owner decision OD-3, 2026-11-14).
+    return TravelLogisticsOutput(dietary_recommendations=[{"name": "Halal food court near the clinic"}])
 
 
 @pytest.fixture
@@ -104,7 +111,7 @@ def agents(monkeypatch):
     fakes = SimpleNamespace(
         medical=FakeAgent(MedicalPlanningOutput(medical_plan_options=[medical_option()])),
         travel=FakeAgent(travel_output()),
-        logistics=FakeAgent(TravelLogisticsOutput()),
+        logistics=FakeAgent(usable_logistics()),
         verifier=FakeVerifier(),
     )
     monkeypatch.setattr(medical_subgraph, "create_medical_agent", lambda config: fakes.medical)
@@ -119,7 +126,7 @@ def app(agents):
     return graph_module.create_main_graph(AppConfig.from_env(), checkpointer=memory_checkpointer(), enable_interrupts=True)
 
 
-def profile(budget=5000, origin="Jakarta", departure="2026-12-01"):
+def profile(budget=5000, origin="Jakarta", departure="2026-12-01", **extra):
     return UserProfile.from_legacy({
         "user_id": "u1",
         "session_id": "s1",
@@ -127,7 +134,19 @@ def profile(budget=5000, origin="Jakarta", departure="2026-12-01"):
         "originCity": origin,
         "departureDate": departure,
         "estimatedBudget": budget,
+        **extra,
     })
+
+
+# S6-B1: synthetic trip dates for flows that must get past the medical recovery
+# check. With departure 2026-12-01 they leave 17 days after treatment, covering
+# medical_option()'s 7. profile() itself stays undated (missing-date and legacy
+# tests rely on that).
+DATED_TRIP = {"returnDate": "2026-12-20", "treatmentDate": "2026-12-03"}
+
+
+def dated_profile(**kw):
+    return profile(**{**DATED_TRIP, **kw})
 
 
 CONFIG = {"configurable": {"thread_id": "t1", "max_retries": 1}}
@@ -147,9 +166,14 @@ def start(text="I need a knee replacement in Malaysia", **profile_kw):
     return {"messages": [HumanMessage(content=text)], "user_input": text, "user_profile": profile(**profile_kw)}
 
 
+def start_dated(text="I need a knee replacement in Malaysia", **profile_kw):
+    """start() with trip dates that pass the medical recovery check (S6-B1)."""
+    return start(text, **{**DATED_TRIP, **profile_kw})
+
+
 @pytest.mark.asyncio
 async def test_happy_path_pauses_at_each_approval_then_finalizes(app, agents):
-    written = await run(app, start())
+    written = await run(app, start_dated())
     assert (await app.aget_state(CONFIG)).next == ("travel_dept",)
 
     written += await run(app, None)
@@ -235,13 +259,15 @@ async def test_medical_failure_ends_with_failed_proposal(app, agents):
 
     assert snapshot.next == ()
     assert snapshot.values["final_proposal"].status == ProposalStatus.FAILED
-    assert "provider timeout" in snapshot.values["workflow"].errors[-1].message
+    # WS-F: the provider error is logged, never shown to the user.
+    message = snapshot.values["workflow"].errors[-1].message
+    assert "provider timeout" not in message and message.startswith("Medical planning failed")
 
 
 @pytest.mark.asyncio
 async def test_rejected_travel_plan_is_not_finalized(app, agents):
     agents.verifier.decision = VerificationDecision.BLOCK
-    await run(app, start())
+    await run(app, start_dated())
     nodes = [node for node, _ in await run(app, None)]
     snapshot = await app.aget_state(CONFIG)
 

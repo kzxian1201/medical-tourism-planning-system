@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_r3_hitl_input.py
 """R3: approval input guard.
 
 While the plan waits for the user's choice, only a valid choice for that step
@@ -19,7 +20,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import TypeAdapter
 
-from ai_service.main import _prepare_stream_input, _select
+from ai_service.main import HOLD, HOLD_NOTE, _closing_event, _prepare_stream_input, _select
 from ai_service.src.agentic.graph.subgraphs import travel_subgraph
 from ai_service.src.agentic.graph.workflow_state import status_of
 from ai_service.src.agentic.models import NextStepRequest
@@ -30,7 +31,7 @@ from ai_service.src.agentic.models.medical import MedicalPlanningOutput
 from ai_service.src.agentic.models.travel import AccommodationOption
 from ai_service.src.agentic.models.common import Money
 from ai_service.src.agentic.models.verification import VerificationDecision
-from test_graph_flow import CONFIG, agents, app, medical_option, run, start  # noqa: F401  (fixtures)
+from test_graph_flow import CONFIG, DATED_TRIP, agents, app, medical_option, run, start, start_dated  # noqa: F401  (fixtures)
 from test_r2b_persistence_and_api import (  # noqa: F401  (fixture)
     api,
     pause_old_session,
@@ -51,6 +52,9 @@ GENERIC_ERROR = "Something went wrong"
 EVENTS = TypeAdapter(StreamEvent)
 API_PROFILE = {"originCity": "Jakarta", "departureDate": "2026-12-01", "estimatedBudget": 5000,
                "dietaryNeeds": ["Halal"]}   # so the logistics department really runs
+# S6-B1: API_PROFILE plus synthetic trip dates that pass the medical recovery check;
+# every API flow in this module goes past travel verification.
+DATED_API_PROFILE = {**API_PROFILE, **DATED_TRIP}
 
 # Offered at the logistics step. Derived card IDs, frontend rule
 # id || name || title || service_name || "option-<position>":
@@ -97,12 +101,12 @@ async def decide(app, decision):
 
 
 async def at_medical(app):
-    await run(app, start(REQUEST))
+    await run(app, start_dated(REQUEST))
     assert (await app.aget_state(CONFIG)).next == ("travel_dept",)
 
 
 async def at_travel(app, graph_input=None):
-    await run(app, graph_input or start(REQUEST))
+    await run(app, graph_input or start_dated(REQUEST))
     await run(app, None)
     assert (await app.aget_state(CONFIG)).next == ("logistics_dept",)
 
@@ -120,7 +124,7 @@ async def at_logistics(app, agents, items=LOGISTICS_ITEMS):
 
 
 async def finished(app):
-    await run(app, start(REQUEST))
+    await run(app, start_dated(REQUEST))
     for _ in range(3):
         await run(app, None)
     snapshot = await app.aget_state(CONFIG)
@@ -147,7 +151,7 @@ async def assert_rejected_without_change(app, agents, coro):
 
 
 def api_send(client, session, text):
-    body = {"session_id": session, "user_input": text, "session_state": {"user_profile": API_PROFILE}}
+    body = {"session_id": session, "user_input": text, "session_state": {"user_profile": DATED_API_PROFILE}}
     with client.stream("POST", "/chat/stream", json=body) as response:
         assert response.status_code == 200
         lines = [l[6:] for l in response.iter_lines() if l.startswith("data: ") and l != "data: [DONE]"]
@@ -264,10 +268,37 @@ async def test_HL6_free_text_does_not_replace_the_request_in_later_prompts(app, 
 
 # ---------------------------------------------------------------------------
 # C. U1: an old/unbound travel pause is re-verified, without writing the
-#    message and without approving anything
+#    message and without approving anything.
+#    P0-1 Q1 (2026-11-11): free text never re-verifies; it holds (R1). The
+#    re-check is reached through a structured choice (re-picking the hotel shown).
 # ---------------------------------------------------------------------------
 
 CHAT = "looks good, please continue"
+REPICK = {"type": "select", "selected_id": "h-1"}     # the hotel already selected
+
+
+@pytest.mark.asyncio
+async def test_R1_free_text_on_a_legacy_pause_without_pair_ids_holds(monkeypatch, agents, verified_pairs):
+    # A session saved before verdicts recorded their flight/hotel pair: its PASS
+    # covers no pair, and free text still re-checks nothing. No verifier or
+    # logistics call, no checkpoint written, and the user is shown HOLD_NOTE.
+    restored = await paused_old_session(monkeypatch, memory_checkpointer(), LEGACY_IDS["no ids recorded"])
+    server = SimpleNamespace(graph=restored)
+    paused = await restored.aget_state(CONFIG)
+    verdict = paused.values["travel_verification"]
+    assert (verdict.verified_flight_id, verdict.verified_accommodation_id) == (None, None)   # really unbound
+    before, counts, checks = await checkpoint(restored), calls(agents), len(verified_pairs)
+
+    graph_input = await _prepare_stream_input(server, CONFIG, NextStepRequest(session_id="t1", user_input=CHAT))
+    closing = await _closing_event(server, CONFIG, note=HOLD_NOTE)
+    after = await restored.aget_state(CONFIG)
+
+    assert graph_input is HOLD, "free text re-verified or resumed a legacy pause"
+    assert verified_pairs[checks:] == [] and calls(agents) == counts
+    assert after.config["configurable"]["checkpoint_id"] == before
+    assert after.next == ("logistics_dept",)
+    assert closing.type == "interrupt" and closing.data.planning_type == "travel_arrangements"
+    assert closing.data.message == HOLD_NOTE
 
 
 @pytest.mark.asyncio
@@ -276,7 +307,9 @@ async def test_TU1a_old_pause_reverifies_without_writing_the_message(monkeypatch
     original = (await restored.aget_state(CONFIG)).values["user_input"]
     checks = len(verified_pairs)
 
-    await say(restored, CHAT)
+    assert await say(restored, CHAT) is HOLD                  # the message alone re-checks nothing
+    assert verified_pairs[checks:] == []
+    await decide(restored, REPICK)
     snapshot = await restored.aget_state(CONFIG)
 
     assert verified_pairs[checks:] == [("fl-1", "h-1")]       # the same pair checked again
@@ -295,9 +328,13 @@ def test_TU1b_api_old_pause_reverifies_without_writing_the_message(api, monkeypa
         original = state_of(client, session).values["user_input"]
         checks = len(verified_pairs)
 
-        closing = send_r2b(client, session, CHAT)[-1]
+        held = send_r2b(client, session, CHAT)[-1]            # free text: held, nothing re-checked
+        checks_after_chat = len(verified_pairs)
+        closing = send_r2b(client, session, select_json(REPICK["selected_id"]))[-1]
         snapshot = state_of(client, session)
 
+    assert held.type == "interrupt" and held.data.message == HOLD_NOTE
+    assert checks_after_chat == checks
     assert closing.type == "interrupt" and closing.data.planning_type == "travel_arrangements"
     assert verified_pairs[checks:] == [("fl-1", "h-1")]
     assert agents.logistics.calls == 0
@@ -311,7 +348,8 @@ async def test_TU1c_control_old_pause_recheck_failing_is_not_an_approval(monkeyp
     restored = await paused_old_session(monkeypatch, memory_checkpointer(), LEGACY_IDS["no ids recorded"])
     agents.verifier.decision = VerificationDecision.REVISE
 
-    await say(restored, CHAT)
+    assert await say(restored, CHAT) is HOLD                  # free text: no re-check at all
+    await decide(restored, REPICK)                            # the re-check, which fails
     snapshot = await restored.aget_state(CONFIG)
 
     assert snapshot.next == ()
@@ -421,7 +459,7 @@ async def test_SN2_second_identical_submit_is_rejected(app, agents):
 @pytest.mark.asyncio
 async def test_SN3_control_select_after_a_review_stop_is_rejected(app, agents):
     agents.verifier.decision = VerificationDecision.REVISE
-    await run(app, start(REQUEST))
+    await run(app, start_dated(REQUEST))
     await run(app, None)
     assert (await app.aget_state(CONFIG)).next == ()
 
@@ -431,7 +469,7 @@ async def test_SN3_control_select_after_a_review_stop_is_rejected(app, agents):
 
 @pytest.mark.asyncio
 async def test_SO1_control_over_budget_stop_accepts_a_listed_plan(app, agents):
-    await run(app, start(REQUEST, budget=2000))
+    await run(app, start_dated(REQUEST, budget=2000))
     await decide(app, {"type": "select", "selected_id": "kl-1"})
 
     assert agents.travel.calls == 1
@@ -440,7 +478,7 @@ async def test_SO1_control_over_budget_stop_accepts_a_listed_plan(app, agents):
 
 @pytest.mark.asyncio
 async def test_SO2_over_budget_stop_rejects_an_unknown_plan(app, agents):
-    await run(app, start(REQUEST, budget=2000))
+    await run(app, start_dated(REQUEST, budget=2000))
     assert (await app.aget_state(CONFIG)).next == ()
     await assert_rejected_without_change(app, agents, _select(SimpleNamespace(graph=app), CONFIG, "no-such-plan"))
 
@@ -605,7 +643,7 @@ ID_VECTORS = {
 }
 
 
-def raw_send(client, session, text, profile=API_PROFILE):
+def raw_send(client, session, text, profile=DATED_API_PROFILE):
     """POST /chat/stream and return the SSE events as plain JSON (no model re-validation)."""
     body = {"session_id": session, "user_input": text, "session_state": {"user_profile": profile}}
     with client.stream("POST", "/chat/stream", json=body) as response:
@@ -680,7 +718,9 @@ def test_O1_clicking_each_card_over_sse(api, agents, position):
 async def test_O1_empty_logistics_list_has_nothing_to_approve(app, agents):
     graph_input = start_with_needs()
     graph_input["user_input"] = REQUEST
-    agents.logistics.response = TravelLogisticsOutput()
+    # A usable plan (OD-3, 2026-11-14: an empty TravelLogisticsOutput() is now a
+    # failed logistics step) that still has no selectable logistics option.
+    agents.logistics.response = TravelLogisticsOutput(dietary_recommendations=[{"name": "Halal food court"}])
     await at_travel(app, graph_input)
     await run(app, None)
     assert (await app.aget_state(CONFIG)).next == ("finalize",)
@@ -786,7 +826,10 @@ def test_O2_travel_card_ids_equal_the_frontend_ids(name):
 async def test_O2_medical_click(app, agents, name, card):
     options, frontend_ids, expect = MEDICAL_VECTORS[name]
     agents.medical.response = MedicalPlanningOutput(medical_plan_options=options)
-    await run(app, start(REQUEST, budget=10000))
+    # P7-RM-24 (N-1): these plans state no cost currency and some have no id, so
+    # against a budget the gate would rightly stop them as "currency unknown".
+    # Card-id matching is under test here, not the budget: no budget is given.
+    await run(app, start_dated(REQUEST, budget=None))
     assert (await app.aget_state(CONFIG)).next == ("travel_dept",)
     sent = frontend_ids[card - 1]
 
@@ -836,7 +879,12 @@ API_CLICKS = [("M1 id vs clinic_name, second plan has no id", 2), ("M2 id vs cli
 @pytest.mark.parametrize("name, card", API_CLICKS)
 def test_O2_api_click_with_the_real_frontend_id(api, agents, name, card):
     session = f"r3-o2-{uuid.uuid4().hex[:8]}"
-    profile = {**API_PROFILE, "estimatedBudget": 10000}
+    profile = {**DATED_API_PROFILE, "estimatedBudget": 10000}
+    if name in MEDICAL_VECTORS:
+        # P7-RM-24 (N-1): these plans state no cost currency (and some have no
+        # id), so against a budget they would rightly stop as "currency unknown".
+        # Card-id matching is under test here, not the budget: no budget is given.
+        profile["estimatedBudget"] = None
     with TestClient(api) as client:
         if name in MEDICAL_VECTORS:
             options, frontend_ids, expect = MEDICAL_VECTORS[name]

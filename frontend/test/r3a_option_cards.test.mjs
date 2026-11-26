@@ -1,3 +1,4 @@
+// frontend/test/r3a_option_cards.test.mjs
 // R3-A frontend compatibility audit: option-card rendering with real backend payloads.
 // Fixtures: payloads_fd5434a.json = what the Windows backend (fd5434a) sends today;
 //           payloads_r3_o2.json  = what the R3 O-1/O-2 backend (sandbox, not applied) sends.

@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// GoWell MY demo (Firebase project gowell-my-demo, web app gowellmy-demo-web).
+// Source of truth for the deployed Cloud Firestore Security Rules (E-5B B2).
+//
+// A signed-in user may read and write only their own data, and only under the
+// pinned web app id: artifacts/{appId}/users/{userId}/... where userId is the
+// requester's Firebase Auth uid. This covers every Firestore operation of the
+// frontend (frontend/contexts/SessionContext.tsx): profile/public and
+// sessions/{sessionId} get, set, merge (including deleteField), delete, the
+// ordered history query, transactions and live listeners.
+//
+// Everything else is denied: no other match statement exists.
+//
+// Frontend data ownership only. This does not authenticate backend requests or
+// protect LangGraph sessions (separate production readiness gap).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /artifacts/{appId}/users/{userId}/{document=**} {
+      allow read, write: if appId == "1:343780397006:web:c9d9ced287b5033081e59f"
+                         && request.auth != null
+                         && request.auth.uid == userId;
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# ai_service/test/agents/test_planning_agent.py
+# ai_service/test/legacy_v0/agents/test_planning_agent.py
 import json
 import pytest
 from unittest.mock import AsyncMock, MagicMock

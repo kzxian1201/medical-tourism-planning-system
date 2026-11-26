@@ -29,6 +29,7 @@ aiosqlite==0.22.1
 # Google SDK pieces imported directly
 google-genai==1.59.0
 proto-plus==1.26.1
+firebase-admin==7.4.0
 
 # Utilities
 requests==2.32.5

@@ -1,3 +1,4 @@
+# ai_service/src/agentic/graph/subgraphs/tool_outputs.py
 """Read structured tool results back out of an agent run.
 
 Tools never touch graph state directly. They return typed objects (profile

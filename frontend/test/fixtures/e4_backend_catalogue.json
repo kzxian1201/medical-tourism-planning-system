@@ -1,0 +1,549 @@
+{
+ "medical_cards_payload": {
+  "message": null,
+  "output": [
+   {
+    "brief_description": null,
+    "catalogue_match": {
+     "hospital": {
+      "entity_id": "h3",
+      "last_updated": "2024-07-24",
+      "name": "Sunway Medical Centre",
+      "source": "GoCare Curated Seed Data"
+     },
+     "treatment": {
+      "entity_id": "t0",
+      "last_updated": "2024-07-24",
+      "name": "Knee Replacement Surgery",
+      "source": "GoCare Curated Seed Data"
+     }
+    },
+    "clinic_location": "Kuala Lumpur",
+    "clinic_name": "Sunway Medical Centre",
+    "estimated_cost": {
+     "currency": "USD",
+     "max": 3000.0,
+     "min": 3000.0
+    },
+    "full_hospital_details": {
+     "certifications": [],
+     "hospital_type": "Unknown",
+     "international_services": [],
+     "key_specializations": []
+    },
+    "full_treatment_details": {},
+    "id": "kb-1",
+    "image_url": null,
+    "provenance": {
+     "authority_score": 1.0,
+     "confidence_score": 1.0,
+     "is_mock_data": false,
+     "source": "model claims verified registry",
+     "source_url": null,
+     "timestamp": "2026-11-16T11:52:54.996256Z"
+    },
+    "recovery_days_attested": true,
+    "required_recovery_days": 7,
+    "supporting_evidence_ids": [],
+    "treatment_name": "Knee replacement",
+    "visa_notes": null
+   },
+   {
+    "brief_description": null,
+    "catalogue_match": {
+     "hospital": null,
+     "treatment": {
+      "entity_id": "t0",
+      "last_updated": "2024-07-24",
+      "name": "Knee Replacement Surgery",
+      "source": "GoCare Curated Seed Data"
+     }
+    },
+    "clinic_location": "Kuala Lumpur",
+    "clinic_name": "KL Ortho Centre",
+    "estimated_cost": null,
+    "full_hospital_details": {
+     "certifications": [],
+     "hospital_type": "Unknown",
+     "international_services": [],
+     "key_specializations": []
+    },
+    "full_treatment_details": {},
+    "id": "ai-1",
+    "image_url": null,
+    "provenance": null,
+    "recovery_days_attested": false,
+    "required_recovery_days": null,
+    "supporting_evidence_ids": [],
+    "treatment_name": "Knee replacement",
+    "visa_notes": null
+   },
+   {
+    "brief_description": null,
+    "catalogue_match": {
+     "hospital": {
+      "entity_id": "h3",
+      "last_updated": "2024-07-24",
+      "name": "Sunway Medical Centre",
+      "source": "GoCare Curated Seed Data"
+     },
+     "treatment": {
+      "entity_id": "t0",
+      "last_updated": "2024-07-24",
+      "name": "Knee Replacement Surgery",
+      "source": "GoCare Curated Seed Data"
+     }
+    },
+    "clinic_location": "Kuala Lumpur",
+    "clinic_name": "Sunway Medical Centre",
+    "estimated_cost": {
+     "currency": "USD",
+     "max": 3000.0,
+     "min": 3000.0
+    },
+    "full_hospital_details": {
+     "certifications": [],
+     "hospital_type": "Unknown",
+     "international_services": [],
+     "key_specializations": []
+    },
+    "full_treatment_details": {},
+    "id": "syn-1",
+    "image_url": null,
+    "provenance": {
+     "authority_score": 1.0,
+     "confidence_score": 1.0,
+     "is_mock_data": true,
+     "source": "GoCare demo scenario",
+     "source_url": null,
+     "timestamp": "2026-11-16T11:52:54.997764Z"
+    },
+    "recovery_days_attested": true,
+    "required_recovery_days": 7,
+    "supporting_evidence_ids": [],
+    "treatment_name": "Knee replacement",
+    "visa_notes": null
+   }
+  ],
+  "planning_type": "medical_plans",
+  "recovery_stop": null
+ },
+ "proposal": {
+  "accommodation": {
+   "alternatives": [
+    {
+     "accessibility_features": [],
+     "accommodation_type": null,
+     "availability": "Unknown",
+     "booking_link": null,
+     "city": "Kuala Lumpur",
+     "contact_info": null,
+     "cost_per_night": {
+      "amount": 60.0,
+      "currency": "USD"
+     },
+     "country": "Malaysia",
+     "id": "h-1",
+     "image_url": null,
+     "location": "Bukit Bintang",
+     "name": "Bukit Bintang Suites",
+     "nearby_landmarks": [],
+     "notes": "",
+     "pet_friendly": false,
+     "provenance": null,
+     "star_rating": null,
+     "total_cost_estimate": null,
+     "with_kitchen": false
+    }
+   ],
+   "selected_accommodation": {
+    "accessibility_features": [],
+    "accommodation_type": null,
+    "availability": "Unknown",
+    "booking_link": null,
+    "city": "Kuala Lumpur",
+    "contact_info": null,
+    "cost_per_night": {
+     "amount": 60.0,
+     "currency": "USD"
+    },
+    "country": "Malaysia",
+    "id": "h-1",
+    "image_url": null,
+    "location": "Bukit Bintang",
+    "name": "Bukit Bintang Suites",
+    "nearby_landmarks": [],
+    "notes": "",
+    "pet_friendly": false,
+    "provenance": null,
+    "star_rating": null,
+    "total_cost_estimate": null,
+    "with_kitchen": false
+   }
+  },
+  "disclaimer": "This is an AI-generated itinerary. Please consult medical professionals before proceeding.",
+  "document_title": "GoCare Itinerary",
+  "evidence_ids": [],
+  "financial_summary": {
+   "budget_range": {
+    "currency": "USD",
+    "max": 5000.0,
+    "min": 5000.0
+   },
+   "budget_status": "incomplete",
+   "components": [
+    {
+     "category": "medical",
+     "cost_range": {
+      "currency": "USD",
+      "max": 3000.0,
+      "min": 3000.0
+     },
+     "counted_in_total": true,
+     "currency_established": true,
+     "estimated_cost": {
+      "amount": 3000.0,
+      "currency": "USD"
+     },
+     "notes": null,
+     "reported_amount": null,
+     "required": true,
+     "source": "medical plan",
+     "source_date": null,
+     "value_class": "ai_reported_unverified"
+    },
+    {
+     "category": "flight",
+     "cost_range": null,
+     "counted_in_total": true,
+     "currency_established": true,
+     "estimated_cost": {
+      "amount": 250.0,
+      "currency": "USD"
+     },
+     "notes": "Outbound flight only.",
+     "reported_amount": null,
+     "required": true,
+     "source": "flight selection (outbound, one-way)",
+     "source_date": null,
+     "value_class": "ai_reported_unverified"
+    },
+    {
+     "category": "accommodation",
+     "cost_range": null,
+     "counted_in_total": true,
+     "currency_established": true,
+     "estimated_cost": {
+      "amount": 1140.0,
+      "currency": "USD"
+     },
+     "notes": "Worked out from the 19 nights x nightly rate.",
+     "reported_amount": null,
+     "required": true,
+     "source": "accommodation selection",
+     "source_date": null,
+     "value_class": "ai_reported_unverified"
+    },
+    {
+     "category": "logistics",
+     "cost_range": null,
+     "counted_in_total": false,
+     "currency_established": null,
+     "estimated_cost": null,
+     "notes": "No logistics plan.",
+     "reported_amount": null,
+     "required": false,
+     "source": "logistics plan",
+     "source_date": null,
+     "value_class": "unknown"
+    },
+    {
+     "category": "insurance",
+     "cost_range": null,
+     "counted_in_total": false,
+     "currency_established": null,
+     "estimated_cost": null,
+     "notes": "No insurance price.",
+     "reported_amount": null,
+     "required": false,
+     "source": "logistics insurance suggestion",
+     "source_date": null,
+     "value_class": "unknown"
+    }
+   ],
+   "currency": "USD",
+   "estimated_total": {
+    "amount": 4390.0,
+    "currency": "USD"
+   },
+   "missing_components": [
+    "return flight"
+   ],
+   "notes": [
+    "Stay length: 19 nights, from your departure and return dates.",
+    "Reference: GoCare knowledge-base seed range for Knee Replacement Surgery: USD 10,000-16,000 per knee (seed data, 2024-05-22). A general estimate, not a hospital quote.",
+    "Return flight not priced: the flight search covers the outbound flight only.",
+    "Indicative estimate: prices reported by the planning assistant are not verified quotes and may change.",
+    "Budget estimate is incomplete: not counted - return flight. Known costs so far: 4,390.00 USD.",
+    "Not yet comparable with your budget: the estimate is incomplete."
+   ],
+   "within_budget": null
+  },
+  "flights": {
+   "alternatives": [
+    {
+     "airline_names": "AirAsia",
+     "duration": "3h",
+     "id": "fl-1",
+     "layovers_description": null,
+     "notes": null,
+     "provenance": null,
+     "segments": [
+      {
+       "arrival_iata": "KUL",
+       "arrival_time": "2026-12-01T11:00",
+       "carrier_code": "AK",
+       "departure_iata": "CGK",
+       "departure_time": "2026-12-01T08:00",
+       "duration": "3h",
+       "number": "381",
+       "number_of_stops": 0
+      }
+     ],
+     "segments_summary": "",
+     "total_cost": {
+      "amount": 250.0,
+      "currency": "USD"
+     }
+    }
+   ],
+   "selected_flight": {
+    "airline_names": "AirAsia",
+    "duration": "3h",
+    "id": "fl-1",
+    "layovers_description": null,
+    "notes": null,
+    "provenance": null,
+    "segments": [
+     {
+      "arrival_iata": "KUL",
+      "arrival_time": "2026-12-01T11:00",
+      "carrier_code": "AK",
+      "departure_iata": "CGK",
+      "departure_time": "2026-12-01T08:00",
+      "duration": "3h",
+      "number": "381",
+      "number_of_stops": 0
+     }
+    ],
+    "segments_summary": "",
+    "total_cost": {
+     "amount": 250.0,
+     "currency": "USD"
+    }
+   }
+  },
+  "human_approval_granted": false,
+  "human_approval_required": false,
+  "logistics": {
+   "plan": null
+  },
+  "medical_plan": {
+   "alternatives": [
+    {
+     "brief_description": null,
+     "catalogue_match": {
+      "hospital": {
+       "entity_id": "h3",
+       "last_updated": "2024-07-24",
+       "name": "Sunway Medical Centre",
+       "source": "GoCare Curated Seed Data"
+      },
+      "treatment": {
+       "entity_id": "t0",
+       "last_updated": "2024-07-24",
+       "name": "Knee Replacement Surgery",
+       "source": "GoCare Curated Seed Data"
+      }
+     },
+     "clinic_location": "Kuala Lumpur",
+     "clinic_name": "Sunway Medical Centre",
+     "estimated_cost": {
+      "currency": "USD",
+      "max": 3000.0,
+      "min": 3000.0
+     },
+     "full_hospital_details": {
+      "certifications": [],
+      "hospital_type": "Unknown",
+      "international_services": [],
+      "key_specializations": []
+     },
+     "full_treatment_details": {},
+     "id": "kb-1",
+     "image_url": null,
+     "provenance": {
+      "authority_score": 1.0,
+      "confidence_score": 1.0,
+      "is_mock_data": false,
+      "source": "model claims verified registry",
+      "source_url": null,
+      "timestamp": "2026-11-16T11:52:54.996256Z"
+     },
+     "recovery_days_attested": true,
+     "required_recovery_days": 7,
+     "supporting_evidence_ids": [],
+     "treatment_name": "Knee replacement",
+     "visa_notes": null
+    },
+    {
+     "brief_description": null,
+     "catalogue_match": {
+      "hospital": null,
+      "treatment": {
+       "entity_id": "t0",
+       "last_updated": "2024-07-24",
+       "name": "Knee Replacement Surgery",
+       "source": "GoCare Curated Seed Data"
+      }
+     },
+     "clinic_location": "Kuala Lumpur",
+     "clinic_name": "KL Ortho Centre",
+     "estimated_cost": null,
+     "full_hospital_details": {
+      "certifications": [],
+      "hospital_type": "Unknown",
+      "international_services": [],
+      "key_specializations": []
+     },
+     "full_treatment_details": {},
+     "id": "ai-1",
+     "image_url": null,
+     "provenance": null,
+     "recovery_days_attested": false,
+     "required_recovery_days": null,
+     "supporting_evidence_ids": [],
+     "treatment_name": "Knee replacement",
+     "visa_notes": null
+    },
+    {
+     "brief_description": null,
+     "catalogue_match": {
+      "hospital": {
+       "entity_id": "h3",
+       "last_updated": "2024-07-24",
+       "name": "Sunway Medical Centre",
+       "source": "GoCare Curated Seed Data"
+      },
+      "treatment": {
+       "entity_id": "t0",
+       "last_updated": "2024-07-24",
+       "name": "Knee Replacement Surgery",
+       "source": "GoCare Curated Seed Data"
+      }
+     },
+     "clinic_location": "Kuala Lumpur",
+     "clinic_name": "Sunway Medical Centre",
+     "estimated_cost": {
+      "currency": "USD",
+      "max": 3000.0,
+      "min": 3000.0
+     },
+     "full_hospital_details": {
+      "certifications": [],
+      "hospital_type": "Unknown",
+      "international_services": [],
+      "key_specializations": []
+     },
+     "full_treatment_details": {},
+     "id": "syn-1",
+     "image_url": null,
+     "provenance": {
+      "authority_score": 1.0,
+      "confidence_score": 1.0,
+      "is_mock_data": true,
+      "source": "GoCare demo scenario",
+      "source_url": null,
+      "timestamp": "2026-11-16T11:52:54.997764Z"
+     },
+     "recovery_days_attested": true,
+     "required_recovery_days": 7,
+     "supporting_evidence_ids": [],
+     "treatment_name": "Knee replacement",
+     "visa_notes": null
+    }
+   ],
+   "selected_plan": {
+    "brief_description": null,
+    "catalogue_match": {
+     "hospital": {
+      "entity_id": "h3",
+      "last_updated": "2024-07-24",
+      "name": "Sunway Medical Centre",
+      "source": "GoCare Curated Seed Data"
+     },
+     "treatment": {
+      "entity_id": "t0",
+      "last_updated": "2024-07-24",
+      "name": "Knee Replacement Surgery",
+      "source": "GoCare Curated Seed Data"
+     }
+    },
+    "clinic_location": "Kuala Lumpur",
+    "clinic_name": "Sunway Medical Centre",
+    "estimated_cost": {
+     "currency": "USD",
+     "max": 3000.0,
+     "min": 3000.0
+    },
+    "full_hospital_details": {
+     "certifications": [],
+     "hospital_type": "Unknown",
+     "international_services": [],
+     "key_specializations": []
+    },
+    "full_treatment_details": {},
+    "id": "kb-1",
+    "image_url": null,
+    "provenance": {
+     "authority_score": 1.0,
+     "confidence_score": 1.0,
+     "is_mock_data": false,
+     "source": "model claims verified registry",
+     "source_url": null,
+     "timestamp": "2026-11-16T11:52:54.996256Z"
+    },
+    "recovery_days_attested": true,
+    "required_recovery_days": 7,
+    "supporting_evidence_ids": [],
+    "treatment_name": "Knee replacement",
+    "visa_notes": null
+   }
+  },
+  "medical_recovery": {
+   "available_days": 17,
+   "departure_date": "2026-12-01",
+   "field": null,
+   "gap_rules": [],
+   "gaps": [],
+   "medical_plan_id": "kb-1",
+   "message": "The return date leaves 17 day(s) after the treatment date, which covers the 7 day(s) the selected plan allows for recovery. This is a scheduling check only.",
+   "outcome": "pass",
+   "required_days": 7,
+   "return_date": "2026-12-20",
+   "rule": "recovery_window_ok",
+   "treatment_date": "2026-12-03"
+  },
+  "next_steps": [
+   "Confirm the treatment plan and date with the hospital",
+   "Check visa requirements",
+   "Book flights and accommodation"
+  ],
+  "status": "plan_finalized",
+  "total_estimated_budget": {
+   "amount": 4390.0,
+   "currency": "USD"
+  },
+  "verification_passed": false
+ }
+}

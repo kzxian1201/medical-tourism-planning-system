@@ -1,6 +1,50 @@
 /* Generated from the backend pydantic models (scripts/gen_frontend_types.py). Do not edit by hand. */
 
 /**
+ * Whether the estimate covers the whole trip (E-2, owner decision D-14).
+ *
+ * COMPLETE: every required cost (treatment, outbound and return flight,
+ * accommodation) is counted, in one currency. INCOMPLETE: at least one is not.
+ * A summary without a status (older data) must be read as INCOMPLETE.
+ *
+ * This interface was referenced by `FrontendContract`'s JSON-Schema
+ * via the `definition` "BudgetStatus".
+ */
+export type BudgetStatus = "complete" | "incomplete";
+/**
+ * Where an amount comes from (E-2, owner decisions D-3 and D-4).
+ *
+ * There is deliberately no "verified" class: no price in GoCare is checked
+ * against a provider quote yet.
+ *
+ * This interface was referenced by `FrontendContract`'s JSON-Schema
+ * via the `definition` "BudgetValueClass".
+ */
+export type BudgetValueClass = "ai_reported_unverified" | "seed_range" | "system_estimate" | "unknown" | "invalid";
+/**
+ * This interface was referenced by `FrontendContract`'s JSON-Schema
+ * via the `definition` "RecoveryRule".
+ */
+export type RecoveryRule =
+  | "recovery_window_ok"
+  | "medical_plan_missing"
+  | "treatment_date_missing"
+  | "treatment_date_invalid"
+  | "departure_date_missing"
+  | "departure_date_invalid"
+  | "return_date_missing"
+  | "return_date_invalid"
+  | "recovery_days_unavailable"
+  | "recovery_evidence_unavailable"
+  | "trip_date_range_invalid"
+  | "treatment_outside_trip"
+  | "recovery_window_short";
+/**
+ * This interface was referenced by `FrontendContract`'s JSON-Schema
+ * via the `definition` "RecoveryOutcome".
+ */
+export type RecoveryOutcome = "pass" | "block" | "incomplete";
+/**
  * This interface was referenced by `FrontendContract`'s JSON-Schema
  * via the `definition` "ProposalStatus".
  */
@@ -9,7 +53,7 @@ export type ProposalStatus = "draft" | "plan_finalized" | "needs_review" | "bloc
  * This interface was referenced by `FrontendContract`'s JSON-Schema
  * via the `definition` "StreamEvent".
  */
-export type StreamEvent = StatusEvent | TokenEvent | InterruptEvent | ResultEvent | ErrorEvent;
+export type StreamEvent = StatusEvent | TokenEvent | InterruptEvent | InterruptedEvent | ResultEvent | ErrorEvent;
 /**
  * This interface was referenced by `FrontendContract`'s JSON-Schema
  * via the `definition` "OperationStatus".
@@ -47,6 +91,7 @@ export interface InterruptPayload {
       }
   )[];
   planning_type: "medical_plans" | "travel_arrangements" | "travel_logistics";
+  recovery_stop: ("incomplete" | "block") | null;
 }
 /**
  * A candidate medical treatment plan.
@@ -66,7 +111,7 @@ export interface MedicalPlanOption {
   id: string | null;
   image_url: string | null;
   provenance: DataProvenance | null;
-  required_recovery_days: number;
+  required_recovery_days: number | null;
   supporting_evidence_ids: string[];
   treatment_name: string;
   visa_notes: string | null;
@@ -216,9 +261,10 @@ export interface FinalProposal {
   human_approval_required: boolean;
   logistics: LogisticsSection;
   medical_plan: MedicalPlanSection;
+  medical_recovery: MedicalRecoveryCheck | null;
   next_steps: string[];
   status: ProposalStatus;
-  total_estimated_budget: Money;
+  total_estimated_budget: Money | null;
   verification_passed: boolean;
 }
 /**
@@ -235,9 +281,11 @@ export interface AccommodationSection {
  */
 export interface FinancialSummary {
   budget_range: MoneyRange | null;
+  budget_status: BudgetStatus | null;
   components: BudgetComponent[];
   currency: string;
-  estimated_total: Money;
+  estimated_total: Money | null;
+  missing_components: string[];
   notes: string[];
   within_budget: boolean | null;
 }
@@ -247,9 +295,16 @@ export interface FinancialSummary {
  */
 export interface BudgetComponent {
   category: string;
+  cost_range: MoneyRange | null;
+  counted_in_total: boolean | null;
+  currency_established: boolean | null;
   estimated_cost: Money | null;
   notes: string | null;
+  reported_amount: number | null;
+  required: boolean | null;
   source: string | null;
+  source_date: string | null;
+  value_class: BudgetValueClass | null;
 }
 /**
  * This interface was referenced by `FrontendContract`'s JSON-Schema
@@ -315,6 +370,31 @@ export interface MedicalPlanSection {
   selected_plan: MedicalPlanOption | null;
 }
 /**
+ * The result of check_medical_recovery(). System-owned; never model output.
+ *
+ * This interface was referenced by `FrontendContract`'s JSON-Schema
+ * via the `definition` "MedicalRecoveryCheck".
+ */
+export interface MedicalRecoveryCheck {
+  available_days: number | null;
+  departure_date: string | null;
+  evidence_id: string | null;
+  evidence_source: string | null;
+  evidence_synthetic: boolean;
+  field: string | null;
+  gap_rules: RecoveryRule[];
+  gaps: string[];
+  medical_plan_id: string | null;
+  message: string;
+  outcome: RecoveryOutcome;
+  planner_estimate_days: number | null;
+  required_days: number | null;
+  return_date: string | null;
+  rule: RecoveryRule;
+  treatment_date: string | null;
+  treatment_entity_id: string | null;
+}
+/**
  * This interface was referenced by `FrontendContract`'s JSON-Schema
  * via the `definition` "NextStepRequest".
  */
@@ -352,6 +432,19 @@ export interface TokenEvent {
 export interface InterruptEvent {
   data: InterruptPayload;
   type: "interrupt";
+}
+/**
+ * The last run stopped inside this step, so there is nothing to choose yet (NF-25).
+ *
+ * The step is run again with an ordinary redo; nothing was approved or skipped.
+ *
+ * This interface was referenced by `FrontendContract`'s JSON-Schema
+ * via the `definition` "InterruptedEvent".
+ */
+export interface InterruptedEvent {
+  content: string;
+  step: "medical_dept";
+  type: "interrupted";
 }
 /**
  * This interface was referenced by `FrontendContract`'s JSON-Schema
@@ -409,6 +502,7 @@ export interface TripContext {
   return_date: string | null;
   sim_card_needed: boolean;
   travel_date_flexibility: string | null;
+  treatment_date: string | null;
   treatment_urgency: string | null;
   visa_assistance_required: boolean;
 }

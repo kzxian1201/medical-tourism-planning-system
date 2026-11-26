@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_calculate_budget_tool.py
 import pytest
 
 from ai_service.src.agentic.models.budget import BudgetResult
@@ -16,8 +17,9 @@ from test_tools_common import make_config
 def test_parse_cost_handles_numbers_ranges_and_empty_values():
     assert _parse_cost(1000) == 1000.0
     assert _parse_cost("$1,000 - $2,000") == 1500.0
-    assert _parse_cost("N/A") == 0.0
-    assert _parse_cost(True) == 0.0
+    # E-2 / D-13: unknown or invalid input is UNKNOWN (None), never 0.
+    assert _parse_cost("N/A") is None
+    assert _parse_cost(True) is None
 
 
 def test_trip_days_uses_canonical_profile_dates():
@@ -33,11 +35,12 @@ def test_trip_days_uses_canonical_profile_dates():
 
 
 def test_trip_days_falls_back_for_invalid_dates():
-    assert _get_trip_days({}, 7) == 7
+    # E-2 / D-13: missing or invalid dates give no stay length; the default is not used.
+    assert _get_trip_days({}, 7) is None
     assert _get_trip_days({"user_profile": {"current_trip": {
         "departure_date": "bad",
         "return_date": "2026-09-11",
-    }}}, 7) == 7
+    }}}, 7) is None
 
 
 def test_canonical_accommodation_prefers_total_cost_estimate():
@@ -91,13 +94,19 @@ async def test_budget_tool_returns_canonical_budget_result(tmp_path):
         }},
         "requirements": {"budget": {"min": 5000, "max": 10000, "currency": "USD"}},
         "final_selected_medical_plan": {
-            "estimated_cost": {"min": 3000, "max": 4000, "currency": "USD"}
+            "id": "m-1", "estimated_cost": {"min": 3000, "max": 4000, "currency": "USD"}
         },
         "final_selected_flight": {
-            "total_cost": {"amount": 500, "currency": "USD"}
+            "id": "f-1", "total_cost": {"amount": 500, "currency": "USD"}
         },
         "final_selected_accommodation": {
-            "total_cost_estimate": {"amount": 1000, "currency": "USD"}
+            "id": "h-1", "total_cost_estimate": {"amount": 1000, "currency": "USD"}
+        },
+        # E-2.1: what the parsed outputs stated (written at parse time in the graph).
+        "currency_evidence": {
+            "medical": {"medical:m-1": {"estimated_cost": "USD"}},
+            "travel": {"flight:f-1": {"total_cost": "USD"}, "hotel:h-1": {"total_cost_estimate": "USD"}},
+            "logistics": {"plan": {"estimated_cost_per_transfer": "USD"}},
         },
         "logistics_plan": {
             "airport_pick_up_details": {
@@ -110,9 +119,11 @@ async def test_budget_tool_returns_canonical_budget_result(tmp_path):
     }
     result = await tool.ainvoke({"session_state": state})
     assert isinstance(result, BudgetResult)
-    assert result.status == OperationStatus.SUCCESS
+    # E-2 / D-14: the flight search is one-way, so the return flight is unknown:
+    # the estimate is incomplete and cannot be called within budget yet.
+    assert result.status == OperationStatus.PARTIAL
     assert result.financial_summary.estimated_total.amount == 5400
-    assert result.financial_summary.within_budget is True
+    assert result.financial_summary.within_budget is None
     assert len(result.financial_summary.components) == 5
 
 
@@ -121,7 +132,8 @@ async def test_budget_tool_uses_partial_when_core_costs_are_missing(tmp_path):
     tool = create_calculate_budget_tool(make_config(tmp_path))
     result = await tool.ainvoke({"session_state": {}})
     assert result.status == OperationStatus.PARTIAL
-    assert result.financial_summary.estimated_total.amount == 0
+    # E-2 / D-13: nothing could be counted, so there is no total (not 0).
+    assert result.financial_summary.estimated_total is None
     assert any("Medical cost pending" in note for note in result.financial_summary.notes)
 
 
@@ -129,9 +141,12 @@ async def test_budget_tool_uses_partial_when_core_costs_are_missing(tmp_path):
 async def test_budget_tool_blocks_mixed_currency_sum(tmp_path):
     tool = create_calculate_budget_tool(make_config(tmp_path))
     result = await tool.ainvoke({"session_state": {
-        "final_selected_medical_plan": {"estimated_cost": MoneyRange(min=1000, max=2000, currency="EUR")},
-        "final_selected_flight": {"total_cost": Money(amount=500, currency="USD")},
+        "final_selected_medical_plan": {"id": "m-1", "estimated_cost": MoneyRange(min=1000, max=2000, currency="EUR")},
+        "final_selected_flight": {"id": "f-1", "total_cost": Money(amount=500, currency="USD")},
+        "currency_evidence": {"medical": {"medical:m-1": {"estimated_cost": "EUR"}},
+                              "travel": {"flight:f-1": {"total_cost": "USD"}}},
     }})
     assert result.status == OperationStatus.PARTIAL
-    assert result.financial_summary.estimated_total.amount == 0
+    # E-2 / D-13: the USD part is kept; the EUR part is not added (nor zeroed).
+    assert result.financial_summary.estimated_total.amount == 500
     assert "EUR" in (result.error or "")

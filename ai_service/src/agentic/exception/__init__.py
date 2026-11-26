@@ -1,3 +1,4 @@
+# ai_service/src/agentic/exception/__init__.py
 import sys
 from typing import Any, Optional # Add Optional import here
 

@@ -1,3 +1,4 @@
+// frontend/test/r3a_card_ids.test.mjs
 // R3-A: card ids, approval clicks and React keys against the backend O-2 behaviour.
 // payloads_r3_o2.json carries, per payload, the ids from backend _card_ids() and, per card,
 // what the backend does with a click on it (_require_id + _pick_card + _check_logistics_approval).

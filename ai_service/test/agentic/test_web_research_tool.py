@@ -1,9 +1,11 @@
+# ai_service/test/agentic/test_web_research_tool.py
+import httpx
 import pytest
-import requests
 
 from ai_service.src.agentic.models.common import OperationStatus
 from ai_service.src.agentic.tools import web_research_tool as mod
 from ai_service.src.agentic.tools.web_research_tool import create_web_research_tool
+from http_mock_support import use_http
 from test_tools_common import make_config
 
 
@@ -34,10 +36,7 @@ async def test_web_research_missing_key(tmp_path):
 
 @pytest.mark.asyncio
 async def test_web_research_success(tmp_path, monkeypatch):
-    class Response:
-        def raise_for_status(self): pass
-        def json(self): return {"organic": [{"title": "A"}], "news": [{"title": "N"}]}
-    monkeypatch.setattr(mod.requests, "post", lambda *a, **k: Response())
+    use_http(monkeypatch, lambda request: httpx.Response(200, json={"organic": [{"title": "A"}], "news": [{"title": "N"}]}))
     result = await create_web_research_tool(make_config(tmp_path, serper_api_key="key")).ainvoke({
         "query": "Malaysia medical tourism",
         "num_results": 5,
@@ -55,13 +54,10 @@ async def test_web_research_success(tmp_path, monkeypatch):
 @pytest.mark.asyncio
 async def test_web_research_news_endpoint(tmp_path, monkeypatch):
     calls = []
-    class Response:
-        def raise_for_status(self): pass
-        def json(self): return {"news": [{"title": "N"}]}
-    def fake_post(url, **kwargs):
-        calls.append(url)
-        return Response()
-    monkeypatch.setattr(mod.requests, "post", fake_post)
+    def fake_post(request):
+        calls.append(str(request.url))
+        return httpx.Response(200, json={"news": [{"title": "N"}]})
+    use_http(monkeypatch, fake_post)
     result = await create_web_research_tool(make_config(tmp_path, serper_api_key="key")).ainvoke({
         "query": "medical tourism", "search_type": "news"
     })
@@ -73,8 +69,8 @@ async def test_web_research_news_endpoint(tmp_path, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_web_research_handles_provider_failure(tmp_path, monkeypatch):
-    def fail(*args, **kwargs): raise requests.RequestException("down")
-    monkeypatch.setattr(mod.requests, "post", fail)
+    def fail(request): raise httpx.ConnectError("down")
+    use_http(monkeypatch, fail)
     result = await create_web_research_tool(make_config(tmp_path, serper_api_key="key")).ainvoke({
         "query": "medical tourism"
     })

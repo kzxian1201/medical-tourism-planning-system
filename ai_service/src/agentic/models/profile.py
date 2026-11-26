@@ -1,8 +1,34 @@
 # ai_service/src/agentic/models/profile.py
 from __future__ import annotations
+import re
+from datetime import date
 from typing import Any, Dict, List, Optional
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 from .common import AgenticBaseModel
+
+_ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def parse_treatment_date(value: Any) -> Optional[str]:
+    """A user-entered treatment date as "YYYY-MM-DD", or None when not given.
+
+    None, "" and whitespace mean the user did not give one. Anything else must
+    be a real calendar date written as YYYY-MM-DD; otherwise ValueError. No
+    date is ever invented or derived from other dates.
+    """
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise ValueError("Treatment date must be a date written as YYYY-MM-DD.")
+    text = value.strip()
+    if not text:
+        return None
+    if not _ISO_DATE.fullmatch(text):
+        raise ValueError(f"Treatment date '{text}' must be written as YYYY-MM-DD.")
+    try:
+        return date.fromisoformat(text).isoformat()
+    except ValueError:
+        raise ValueError(f"Treatment date '{text}' is not a real calendar date.") from None
 
 def _as_list(value: Any) -> List[str]:
     """The profile form stores free text ("Asthma, Hypertension"); the model wants a list."""
@@ -85,6 +111,10 @@ class TripContext(AgenticBaseModel):
     medical_destination_city: Optional[str] = None
     departure_date: Optional[str] = None
     return_date: Optional[str] = None
+    # Entered and confirmed by the user on the profile form (YYYY-MM-DD).
+    # None means not given; it is never defaulted or inferred. Deliberately
+    # absent from TripPatch, so agent output cannot set or change it.
+    treatment_date: Optional[str] = None
     travel_date_flexibility: Optional[str] = None
     estimated_budget: Optional[Any] = None
     # Everyone travelling, patient included. Older payloads send the number of
@@ -95,6 +125,11 @@ class TripContext(AgenticBaseModel):
     airport_pick_up_required: bool = False
     sim_card_needed: bool = False
     visa_assistance_required: bool = False
+
+    @field_validator("treatment_date", mode="before")
+    @classmethod
+    def _validate_treatment_date(cls, value: Any) -> Optional[str]:
+        return parse_treatment_date(value)
 
 def travellers_from_companions(companions: Any) -> int:
     """Party size from a companion count ("2", 2, None -> 3, 3, 1)."""
@@ -121,12 +156,18 @@ _PREFERENCE_ALIASES = {
 class TripPatch(AgenticBaseModel):
     """
     Explicit update contract for trip state.
+
+    departure_date, return_date and treatment_date are deliberately absent:
+    they are the user's recovery evidence (S6-B1), so agent output cannot set,
+    change or clear them. origin_city is absent for the same reason: it is
+    user-entered on the profile page and is the verifier's departure evidence,
+    so agents may read it but never change it (owner decision 2026-11-13).
+    destination_country and medical_destination_city are absent too (owner
+    principle "User Intent Sovereignty", 2026-11-14): an agent may suggest
+    another destination in its answer, but it cannot set, change or clear the
+    user's destination.
+    Extra fields are ignored, so a patch carrying any of them simply drops them.
     """
-    origin_city: Optional[str] = None
-    destination_country: Optional[str] = None
-    medical_destination_city: Optional[str] = None
-    departure_date: Optional[str] = None
-    return_date: Optional[str] = None
     travel_date_flexibility: Optional[str] = None
     estimated_budget: Optional[Any] = None
     num_guests: Optional[int] = Field(default=None,ge=1)
@@ -205,6 +246,7 @@ class UserProfile(AgenticBaseModel):
                 "medical_purpose": ["medicalPurpose","medical_purpose"],
                 "departure_date": ["departureDate","departure_date"],
                 "return_date": ["returnDate","return_date"],
+                "treatment_date": ["treatmentDate","treatment_date"],
                 "travel_date_flexibility": ["travelDateFlexibility","travel_date_flexibility"],
                 "estimated_budget": ["estimatedBudget","estimated_budget","estimated_budget_usd"],
                 "treatment_urgency": ["treatmentUrgency","treatment_urgency"],

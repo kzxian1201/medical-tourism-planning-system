@@ -1,4 +1,4 @@
-#ai_service/test/tools/test_update_session_state_tool.py
+# ai_service/test/legacy_v0/tools/test_update_session_state_tool.py
 import pytest
 from pydantic import ValidationError
 from ai_service.src.agentic.tools.update_session_state_tool import UpdateSessionStateTool, UpdateSessionStateInput

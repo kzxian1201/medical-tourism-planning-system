@@ -1,3 +1,4 @@
+// frontend/test/support/ui.mjs
 // Helpers to render the real components and read their element trees.
 import React from 'react';
 import { readFileSync } from 'node:fs';

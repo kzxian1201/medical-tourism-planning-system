@@ -1,9 +1,11 @@
 # ai_service/src/agentic/agents/medical_planning_agent.py
 from __future__ import annotations
 from langchain.agents import create_agent
-from langchain.agents.middleware import (ModelCallLimitMiddleware,SummarizationMiddleware,)
+from langchain.agents.middleware import (ModelCallLimitMiddleware,ToolCallLimitMiddleware,)
+from .summarization import summarization_middleware
 from langchain.agents.structured_output import ProviderStrategy
 from ..config import AppConfig
+from ..demo.scripted_agents import scripted_agent
 from ..models import MedicalPlanningOutput
 from ..tools.medical_knowledge_base_tool import create_medical_knowledge_base_tool
 from ..tools.update_profile_tool import create_update_profile_tool
@@ -23,6 +25,13 @@ def load_prompt_content(config: AppConfig,agent_name: str) -> str:
     return path.read_text(encoding="utf-8")
 
 
+# Tool calls per agent run, i.e. per attempt (owner decision C7, Wave 1B). Counted
+# when the model requests them, so failed calls count too. "error" raises
+# ToolCallLimitExceededError, which ends the attempt as a terminal failure;
+# "end" is not used because it raises NotImplementedError on parallel tool calls.
+TOOL_CALL_LIMIT = 6
+
+
 def create_medical_agent(config: AppConfig):
     """
     Create the Medical Planning Agent.
@@ -30,6 +39,9 @@ def create_medical_agent(config: AppConfig):
     The agent is responsible for medical destination,
     hospital, treatment, and medical-service planning.
     """
+    if config.demo_mode:
+        # E-5.0: scripted synthetic agent; never a model, never a fallback to one.
+        return scripted_agent("medical")
 
     llm = get_model("planner", config)
 
@@ -62,21 +74,12 @@ def create_medical_agent(config: AppConfig):
         system_prompt=system_prompt,
         response_format=ProviderStrategy(schema=MedicalPlanningOutput),
         middleware=[
+            ToolCallLimitMiddleware(run_limit=TOOL_CALL_LIMIT, exit_behavior="error"),
             ModelCallLimitMiddleware(
                 run_limit=config.models.planner_run_limit,
                 thread_limit=config.models.planner_thread_limit,
                 exit_behavior="end",
             ),
-            SummarizationMiddleware(
-                model=llm,
-                trigger=(
-                    "tokens",
-                    config.models.planner_summary_trigger_tokens,
-                ),
-                keep=(
-                    "messages",
-                    config.models.planner_summary_keep_messages,
-                ),
-            ),
+            *summarization_middleware(config, llm),        # D-1: only when enabled
         ],
     )

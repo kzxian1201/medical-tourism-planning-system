@@ -1,0 +1,1151 @@
+{
+ "corpus_id": "gowellmy-rag-method-corpus",
+ "version": "2.0.0",
+ "created": "2026-11-23",
+ "synthetic": true,
+ "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy",
+ "statement": "Author-written fictional records for a controlled retrieval comparison. Contains no prices, ratings, doctors, accreditations or medical durations. Never present as real Malaysian healthcare data.",
+ "record_count": 52,
+ "records_sha256": "cb426eb4ca4f7e2d97388c6055995d139851c755f037c7a3139863ec1d8d434f",
+ "records": [
+  {
+   "entity_id": "syn-hosp-01",
+   "category": "hospital",
+   "name": "Seri Harapan Heart Institute (synthetic)",
+   "data": {
+    "state": "W.P. Kuala Lumpur",
+    "city": "Kuala Lumpur",
+    "specialties": [
+     "cardiology",
+     "cardiothoracic surgery"
+    ],
+    "patient_services": [
+     "international patient desk",
+     "interpreter"
+    ],
+    "languages": [
+     "English",
+     "Malay",
+     "Mandarin"
+    ],
+    "description": "Referral centre for heart disease, angiography and bypass surgery."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-02",
+   "category": "hospital",
+   "name": "Seri Harapan Women's Centre (synthetic)",
+   "data": {
+    "state": "W.P. Kuala Lumpur",
+    "city": "Kuala Lumpur",
+    "specialties": [
+     "obstetrics",
+     "gynaecology",
+     "fertility"
+    ],
+    "patient_services": [
+     "family lounge"
+    ],
+    "languages": [
+     "English",
+     "Malay"
+    ],
+    "description": "Maternity, gynaecology and assisted reproduction services."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-03",
+   "category": "hospital",
+   "name": "Bukit Damai Orthopaedic Hospital (synthetic)",
+   "data": {
+    "state": "W.P. Kuala Lumpur",
+    "city": "Kuala Lumpur",
+    "specialties": [
+     "orthopaedics",
+     "sports medicine",
+     "physiotherapy"
+    ],
+    "patient_services": [
+     "wheelchair loan",
+     "airport pickup"
+    ],
+    "languages": [
+     "English",
+     "Malay",
+     "Tamil"
+    ],
+    "description": "Joint replacement, spine and sports injury care with an inpatient rehabilitation ward."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-04",
+   "category": "hospital",
+   "name": "Taman Sentosa Medical Centre (synthetic)",
+   "data": {
+    "state": "Selangor",
+    "city": "Shah Alam",
+    "specialties": [
+     "general surgery",
+     "gastroenterology",
+     "endoscopy"
+    ],
+    "patient_services": [
+     "day surgery unit"
+    ],
+    "languages": [
+     "English",
+     "Malay"
+    ],
+    "description": "Community hospital offering day surgery, colonoscopy and gastroscopy."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-05",
+   "category": "hospital",
+   "name": "Lembah Klang Eye Specialist Clinic (synthetic)",
+   "data": {
+    "state": "Selangor",
+    "city": "Petaling Jaya",
+    "specialties": [
+     "ophthalmology"
+    ],
+    "patient_services": [
+     "same-day assessment"
+    ],
+    "languages": [
+     "English",
+     "Malay",
+     "Cantonese"
+    ],
+    "description": "Cataract, glaucoma and retina clinic with laser vision correction."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-06",
+   "category": "hospital",
+   "name": "Pulau Mutiara General Hospital (synthetic)",
+   "data": {
+    "state": "Pulau Pinang",
+    "city": "George Town",
+    "specialties": [
+     "cardiology",
+     "oncology",
+     "orthopaedics"
+    ],
+    "patient_services": [
+     "international patient desk",
+     "ferry terminal pickup"
+    ],
+    "languages": [
+     "English",
+     "Malay",
+     "Mandarin",
+     "Hokkien",
+     "Bahasa Indonesia"
+    ],
+    "description": "Tertiary hospital with cancer, heart and bone services for local and visiting patients."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-07",
+   "category": "hospital",
+   "name": "Gurney Bay Wellness Clinic (synthetic)",
+   "data": {
+    "state": "Pulau Pinang",
+    "city": "George Town",
+    "specialties": [
+     "health screening",
+     "preventive medicine"
+    ],
+    "patient_services": [
+     "screening packages"
+    ],
+    "languages": [
+     "English",
+     "Malay",
+     "Mandarin"
+    ],
+    "description": "Executive health screening and preventive check-ups; no inpatient beds."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-08",
+   "category": "hospital",
+   "name": "Selat Tebrau Specialist Hospital (synthetic)",
+   "data": {
+    "state": "Johor",
+    "city": "Johor Bahru",
+    "specialties": [
+     "cardiology",
+     "orthopaedics",
+     "paediatrics"
+    ],
+    "patient_services": [
+     "cross-border patient desk"
+    ],
+    "languages": [
+     "English",
+     "Malay",
+     "Mandarin"
+    ],
+    "description": "Specialist hospital near the border serving patients from the southern region."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-09",
+   "category": "hospital",
+   "name": "Iskandar Fertility and Women's Clinic (synthetic)",
+   "data": {
+    "state": "Johor",
+    "city": "Iskandar Puteri",
+    "specialties": [
+     "fertility",
+     "gynaecology"
+    ],
+    "patient_services": [
+     "counselling"
+    ],
+    "languages": [
+     "English",
+     "Malay",
+     "Mandarin"
+    ],
+    "description": "IVF, egg freezing and gynaecology consultations."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-10",
+   "category": "hospital",
+   "name": "Bandar Hilir Heritage Hospital (synthetic)",
+   "data": {
+    "state": "Melaka",
+    "city": "Melaka City",
+    "specialties": [
+     "orthopaedics",
+     "urology",
+     "cardiology"
+    ],
+    "patient_services": [
+     "ferry terminal pickup",
+     "interpreter"
+    ],
+    "languages": [
+     "English",
+     "Malay",
+     "Bahasa Indonesia"
+    ],
+    "description": "Hospital in the historic city centre with urology and joint care."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-11",
+   "category": "hospital",
+   "name": "Sungai Sarawak Medical Centre (synthetic)",
+   "data": {
+    "state": "Sarawak",
+    "city": "Kuching",
+    "specialties": [
+     "oncology",
+     "radiotherapy",
+     "general medicine"
+    ],
+    "patient_services": [
+     "patient hostel referral"
+    ],
+    "languages": [
+     "English",
+     "Malay",
+     "Iban",
+     "Mandarin"
+    ],
+    "description": "Cancer treatment centre with radiotherapy and chemotherapy day wards."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-12",
+   "category": "hospital",
+   "name": "Miri Coastal Hospital (synthetic)",
+   "data": {
+    "state": "Sarawak",
+    "city": "Miri",
+    "specialties": [
+     "general surgery",
+     "orthopaedics"
+    ],
+    "patient_services": [
+     "airport pickup"
+    ],
+    "languages": [
+     "English",
+     "Malay"
+    ],
+    "description": "District specialist hospital for surgery and fracture care."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-13",
+   "category": "hospital",
+   "name": "Kinabalu Highlands Rehabilitation Centre (synthetic)",
+   "data": {
+    "state": "Sabah",
+    "city": "Kota Kinabalu",
+    "specialties": [
+     "rehabilitation",
+     "physiotherapy",
+     "stroke care"
+    ],
+    "patient_services": [
+     "wheelchair loan",
+     "caregiver training"
+    ],
+    "languages": [
+     "English",
+     "Malay",
+     "Kadazandusun"
+    ],
+    "description": "Post-operative and stroke rehabilitation with hydrotherapy."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-14",
+   "category": "hospital",
+   "name": "Kinta Valley Dental Centre (synthetic)",
+   "data": {
+    "state": "Perak",
+    "city": "Ipoh",
+    "specialties": [
+     "dentistry",
+     "oral surgery"
+    ],
+    "patient_services": [
+     "same-day appointments"
+    ],
+    "languages": [
+     "English",
+     "Malay",
+     "Cantonese"
+    ],
+    "description": "Dental implants, root canal treatment and wisdom tooth surgery."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-15",
+   "category": "hospital",
+   "name": "Alor Setar Skin and Hair Clinic (synthetic)",
+   "data": {
+    "state": "Kedah",
+    "city": "Alor Setar",
+    "specialties": [
+     "dermatology"
+    ],
+    "patient_services": [
+     "teledermatology follow-up"
+    ],
+    "languages": [
+     "English",
+     "Malay",
+     "Thai"
+    ],
+    "description": "Eczema, psoriasis, acne and hair loss treatment."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-hosp-16",
+   "category": "hospital",
+   "name": "Kota Bharu Kidney Care Centre (synthetic)",
+   "data": {
+    "state": "Kelantan",
+    "city": "Kota Bharu",
+    "specialties": [
+     "nephrology",
+     "dialysis"
+    ],
+    "patient_services": [
+     "holiday dialysis booking"
+    ],
+    "languages": [
+     "English",
+     "Malay"
+    ],
+    "description": "Haemodialysis sessions for residents and visiting dialysis patients."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trt-01",
+   "category": "treatment",
+   "name": "Knee Replacement Surgery (synthetic)",
+   "data": {
+    "specialty": "orthopaedics",
+    "description": "Replaces a worn knee joint with an implant to relieve arthritis pain.",
+    "care_setting": "inpatient"
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trt-02",
+   "category": "treatment",
+   "name": "Hip Replacement Surgery (synthetic)",
+   "data": {
+    "specialty": "orthopaedics",
+    "description": "Replaces a damaged hip joint; usually followed by physiotherapy.",
+    "care_setting": "inpatient"
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trt-03",
+   "category": "treatment",
+   "name": "Coronary Artery Bypass Grafting (synthetic)",
+   "data": {
+    "specialty": "cardiothoracic surgery",
+    "description": "Open-heart operation that reroutes blood around blocked heart arteries.",
+    "care_setting": "inpatient"
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trt-04",
+   "category": "treatment",
+   "name": "Coronary Angioplasty and Stenting (synthetic)",
+   "data": {
+    "specialty": "cardiology",
+    "description": "A catheter opens a narrowed heart artery and places a stent.",
+    "care_setting": "inpatient"
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trt-05",
+   "category": "treatment",
+   "name": "Cataract Surgery (synthetic)",
+   "data": {
+    "specialty": "ophthalmology",
+    "description": "Removes a cloudy lens and inserts an artificial intraocular lens.",
+    "care_setting": "day case"
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trt-06",
+   "category": "treatment",
+   "name": "In Vitro Fertilisation Cycle (synthetic)",
+   "data": {
+    "specialty": "fertility",
+    "description": "Eggs are fertilised in a laboratory and an embryo is transferred to the womb.",
+    "care_setting": "outpatient"
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trt-07",
+   "category": "treatment",
+   "name": "Executive Health Screening Package (synthetic)",
+   "data": {
+    "specialty": "preventive medicine",
+    "description": "Blood tests, imaging and a doctor review; known locally as pemeriksaan kesihatan.",
+    "care_setting": "outpatient"
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trt-08",
+   "category": "treatment",
+   "name": "Dental Implant Placement (synthetic)",
+   "data": {
+    "specialty": "dentistry",
+    "description": "A titanium post is placed in the jaw to support a replacement tooth.",
+    "care_setting": "outpatient"
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trt-09",
+   "category": "treatment",
+   "name": "Colonoscopy (synthetic)",
+   "data": {
+    "specialty": "gastroenterology",
+    "description": "Camera examination of the large bowel, often with sedation.",
+    "care_setting": "day case"
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trt-10",
+   "category": "treatment",
+   "name": "Haemodialysis Session (synthetic)",
+   "data": {
+    "specialty": "nephrology",
+    "description": "Filters the blood of patients with kidney failure, usually three times a week.",
+    "care_setting": "outpatient"
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trt-11",
+   "category": "treatment",
+   "name": "Radiotherapy Course (synthetic)",
+   "data": {
+    "specialty": "oncology",
+    "description": "High-energy radiation directed at a tumour over several sessions.",
+    "care_setting": "outpatient"
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trt-12",
+   "category": "treatment",
+   "name": "Stroke Rehabilitation Programme (synthetic)",
+   "data": {
+    "specialty": "rehabilitation",
+    "description": "Physiotherapy, speech and occupational therapy after a stroke.",
+    "care_setting": "inpatient or outpatient"
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-acc-01",
+   "category": "accommodation",
+   "name": "Jalan Ampang Serviced Suites (synthetic)",
+   "data": {
+    "state": "W.P. Kuala Lumpur",
+    "city": "Kuala Lumpur",
+    "near": "Seri Harapan Heart Institute",
+    "accessibility_features": [
+     "step-free entrance",
+     "roll-in shower",
+     "lift"
+    ],
+    "description": "Serviced apartments with a kitchenette, suited to long stays."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-acc-02",
+   "category": "accommodation",
+   "name": "Bukit Damai Recovery Residence (synthetic)",
+   "data": {
+    "state": "W.P. Kuala Lumpur",
+    "city": "Kuala Lumpur",
+    "near": "Bukit Damai Orthopaedic Hospital",
+    "accessibility_features": [
+     "wheelchair-accessible rooms",
+     "grab bars",
+     "lift"
+    ],
+    "description": "Rooms for patients recovering from joint surgery."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-acc-03",
+   "category": "accommodation",
+   "name": "Shah Alam Lakeside Inn (synthetic)",
+   "data": {
+    "state": "Selangor",
+    "city": "Shah Alam",
+    "near": "Taman Sentosa Medical Centre",
+    "accessibility_features": [
+     "ground-floor rooms"
+    ],
+    "description": "Budget inn beside the lake gardens."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-acc-04",
+   "category": "accommodation",
+   "name": "Gurney Seafront Apartments (synthetic)",
+   "data": {
+    "state": "Pulau Pinang",
+    "city": "George Town",
+    "near": "Pulau Mutiara General Hospital",
+    "accessibility_features": [
+     "lift",
+     "accessible bathroom"
+    ],
+    "description": "Sea-view apartments with a kitchen; family rooms available."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-acc-05",
+   "category": "accommodation",
+   "name": "Lebuh Chulia Heritage Guesthouse (synthetic)",
+   "data": {
+    "state": "Pulau Pinang",
+    "city": "George Town",
+    "near": "Gurney Bay Wellness Clinic",
+    "accessibility_features": [],
+    "description": "Shophouse guesthouse with steep stairs; no lift."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-acc-06",
+   "category": "accommodation",
+   "name": "Tebrau Business Hotel (synthetic)",
+   "data": {
+    "state": "Johor",
+    "city": "Johor Bahru",
+    "near": "Selat Tebrau Specialist Hospital",
+    "accessibility_features": [
+     "wheelchair-accessible rooms",
+     "lift"
+    ],
+    "description": "City hotel near the border checkpoint."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-acc-07",
+   "category": "accommodation",
+   "name": "Melaka Riverside Lodge (synthetic)",
+   "data": {
+    "state": "Melaka",
+    "city": "Melaka City",
+    "near": "Bandar Hilir Heritage Hospital",
+    "accessibility_features": [
+     "step-free entrance"
+    ],
+    "description": "Lodge on the river walk, a short ride from the old town."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-acc-08",
+   "category": "accommodation",
+   "name": "Kuching Waterfront Stay (synthetic)",
+   "data": {
+    "state": "Sarawak",
+    "city": "Kuching",
+    "near": "Sungai Sarawak Medical Centre",
+    "accessibility_features": [
+     "lift",
+     "accessible bathroom"
+    ],
+    "description": "Hotel on the waterfront with halal breakfast."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-acc-09",
+   "category": "accommodation",
+   "name": "Tanjung Aru Care Home Stay (synthetic)",
+   "data": {
+    "state": "Sabah",
+    "city": "Kota Kinabalu",
+    "near": "Kinabalu Highlands Rehabilitation Centre",
+    "accessibility_features": [
+     "wheelchair-accessible rooms",
+     "caregiver room"
+    ],
+    "description": "Stay with a room for a family caregiver."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-acc-10",
+   "category": "accommodation",
+   "name": "Ipoh Old Town Rooms (synthetic)",
+   "data": {
+    "state": "Perak",
+    "city": "Ipoh",
+    "near": "Kinta Valley Dental Centre",
+    "accessibility_features": [
+     "ground-floor rooms"
+    ],
+    "description": "Small rooms in the old town near cafes."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trn-01",
+   "category": "transport",
+   "name": "KL Accessible Van Service (synthetic)",
+   "data": {
+    "state": "W.P. Kuala Lumpur",
+    "mode": "van",
+    "accessibility_features": [
+     "wheelchair ramp",
+     "space for one wheelchair"
+    ],
+    "description": "Pre-booked van between hotels, hospitals and the airport."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trn-02",
+   "category": "transport",
+   "name": "Klang Valley Patient Shuttle (synthetic)",
+   "data": {
+    "state": "Selangor",
+    "mode": "shuttle bus",
+    "accessibility_features": [
+     "low floor"
+    ],
+    "description": "Scheduled shuttle linking Shah Alam and Petaling Jaya clinics."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trn-03",
+   "category": "transport",
+   "name": "Penang Ferry Transfer Desk (synthetic)",
+   "data": {
+    "state": "Pulau Pinang",
+    "mode": "ferry and car",
+    "accessibility_features": [
+     "assistance at the jetty"
+    ],
+    "description": "Meets patients at the ferry terminal and drives them to hospital."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trn-04",
+   "category": "transport",
+   "name": "Johor Border Car Transfer (synthetic)",
+   "data": {
+    "state": "Johor",
+    "mode": "car",
+    "accessibility_features": [],
+    "description": "Private car from the checkpoint to hospitals in Johor Bahru."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trn-05",
+   "category": "transport",
+   "name": "Melaka Trishaw Tour (synthetic)",
+   "data": {
+    "state": "Melaka",
+    "mode": "trishaw",
+    "accessibility_features": [],
+    "description": "Sightseeing ride in the old town; not suitable for wheelchairs."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trn-06",
+   "category": "transport",
+   "name": "Kuching Airport Taxi Counter (synthetic)",
+   "data": {
+    "state": "Sarawak",
+    "mode": "taxi",
+    "accessibility_features": [
+     "boot space for a folding wheelchair"
+    ],
+    "description": "Fixed-route taxis from the airport to the city."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trn-07",
+   "category": "transport",
+   "name": "Kota Kinabalu Rehab Transport (synthetic)",
+   "data": {
+    "state": "Sabah",
+    "mode": "van",
+    "accessibility_features": [
+     "wheelchair lift"
+    ],
+    "description": "Daily trips between home stays and the rehabilitation centre."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-trn-08",
+   "category": "transport",
+   "name": "Ipoh Railway Station Shuttle (synthetic)",
+   "data": {
+    "state": "Perak",
+    "mode": "shuttle bus",
+    "accessibility_features": [],
+    "description": "Connects the railway station to the old town."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-note-01",
+   "category": "travel_note",
+   "name": "Planning note: bring your medical records (synthetic)",
+   "data": {
+    "description": "Carry recent test results, imaging and a list of medicines to your first appointment."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-note-02",
+   "category": "travel_note",
+   "name": "Planning note: travelling with a companion (synthetic)",
+   "data": {
+    "description": "A companion can help after surgery; book a room with space for a caregiver."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-note-03",
+   "category": "travel_note",
+   "name": "Planning note: dialysis while travelling (synthetic)",
+   "data": {
+    "description": "Book dialysis sessions before you travel and bring your latest blood results."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-note-04",
+   "category": "travel_note",
+   "name": "Planning note: flying after surgery (synthetic)",
+   "data": {
+    "description": "Ask your surgeon when it is safe to fly; this note gives no time limit."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-note-05",
+   "category": "travel_note",
+   "name": "Planning note: halal and vegetarian food (synthetic)",
+   "data": {
+    "description": "Hospitals and hotels may offer halal or vegetarian meals; ask when booking."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  },
+  {
+   "entity_id": "syn-note-06",
+   "category": "travel_note",
+   "name": "Planning note: travelling between states (synthetic)",
+   "data": {
+    "description": "Check road travel time between states and plan rest stops for patients after treatment."
+   },
+   "provenance": {
+    "source": "GoWell MY synthetic evaluation corpus v2 (author-written)",
+    "source_url": null,
+    "is_mock_data": true,
+    "verification_status": "synthetic",
+    "label": "SYNTHETIC EVALUATION RECORD - fictional; not a real provider, service, price or policy"
+   }
+  }
+ ]
+}

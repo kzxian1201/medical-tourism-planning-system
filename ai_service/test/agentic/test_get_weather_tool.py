@@ -1,9 +1,11 @@
+# ai_service/test/agentic/test_get_weather_tool.py
+import httpx
 import pytest
-import requests
 
 from ai_service.src.agentic.models.common import OperationStatus
 from ai_service.src.agentic.tools import get_weather_data_tool as mod
 from ai_service.src.agentic.tools.get_weather_data_tool import create_get_weather_data_tool
+from http_mock_support import raises, returns
 from test_tools_common import make_config
 
 
@@ -22,10 +24,10 @@ def test_invalid_date_is_rejected():
 
 @pytest.mark.asyncio
 async def test_weather_success(tmp_path, monkeypatch):
-    monkeypatch.setattr(mod, "_geocode_sync", lambda destination: {
+    monkeypatch.setattr(mod, "_geocode", returns({
         "latitude": 3.14, "longitude": 101.69, "name": "Kuala Lumpur", "country": "Malaysia"
-    })
-    monkeypatch.setattr(mod, "_weather_sync", lambda *args: {
+    }))
+    monkeypatch.setattr(mod, "_fetch_weather", returns({
         "daily": {
             "time": ["2026-09-01"],
             "temperature_2m_max": [32],
@@ -34,7 +36,7 @@ async def test_weather_success(tmp_path, monkeypatch):
             "rain_sum": [5.2],
             "weather_code": [61],
         }
-    })
+    }))
     result = await create_get_weather_data_tool(make_config(tmp_path)).ainvoke({
         "destination": "Kuala Lumpur", "date": "2026-09-01"
     })
@@ -46,8 +48,8 @@ async def test_weather_success(tmp_path, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_weather_returns_partial_when_date_missing(tmp_path, monkeypatch):
-    monkeypatch.setattr(mod, "_geocode_sync", lambda _: {"latitude": 3.1, "longitude": 101.7, "name": "KL"})
-    monkeypatch.setattr(mod, "_weather_sync", lambda *args: {"daily": {"time": ["2026-09-02"]}})
+    monkeypatch.setattr(mod, "_geocode", returns({"latitude": 3.1, "longitude": 101.7, "name": "KL"}))
+    monkeypatch.setattr(mod, "_fetch_weather", returns({"daily": {"time": ["2026-09-02"]}}))
     result = await create_get_weather_data_tool(make_config(tmp_path)).ainvoke({
         "destination": "KL", "date": "2026-09-01"
     })
@@ -56,7 +58,7 @@ async def test_weather_returns_partial_when_date_missing(tmp_path, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_weather_handles_geocoding_failure(tmp_path, monkeypatch):
-    monkeypatch.setattr(mod, "_geocode_sync", lambda _: (_ for _ in ()).throw(ValueError("not found")))
+    monkeypatch.setattr(mod, "_geocode", raises(ValueError("not found")))
     result = await create_get_weather_data_tool(make_config(tmp_path)).ainvoke({
         "destination": "Nowhere", "date": "2026-09-01"
     })
@@ -66,8 +68,8 @@ async def test_weather_handles_geocoding_failure(tmp_path, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_weather_handles_provider_failure(tmp_path, monkeypatch):
-    monkeypatch.setattr(mod, "_geocode_sync", lambda _: {"latitude": 3.1, "longitude": 101.7, "name": "KL"})
-    monkeypatch.setattr(mod, "_weather_sync", lambda *args: (_ for _ in ()).throw(requests.RequestException("down")))
+    monkeypatch.setattr(mod, "_geocode", returns({"latitude": 3.1, "longitude": 101.7, "name": "KL"}))
+    monkeypatch.setattr(mod, "_fetch_weather", raises(httpx.ConnectError("down")))
     result = await create_get_weather_data_tool(make_config(tmp_path)).ainvoke({
         "destination": "KL", "date": "2026-09-01"
     })

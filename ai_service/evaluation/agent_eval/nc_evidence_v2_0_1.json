@@ -1,0 +1,313 @@
+{
+ "index_id": "gowellmy-agent-eval-nc-evidence",
+ "version": "2.0.1",
+ "created": "2026-11-23",
+ "path_base": "E:/Utar/Degree/Y3/FYP/FYP 2 (logs live outside the repository: backups and v1.0-evidence-20261123)",
+ "method": "for each scenario and control: the stored negative-control run logs; detected_tests = bound tests of the scenario that appear as FAILED in the log (parametrised cases collapsed to the function)",
+ "scenarios": {
+  "AE-16": [
+   {
+    "id": "NC-6",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W3-20261123-0030/evidence/ev_auth/nc2-NC-6-test_disconnect_integrity/b0.log",
+      "sha256": "3952d23cd91a07563c83344a5661831cf21df249c474a946790e8a76968e1a7e",
+      "detected_tests": [
+       "test_disconnect_integrity.py::test_at28_two_identical_choices_at_once",
+       "test_disconnect_integrity.py::test_at29_different_decisions_at_once"
+      ]
+     },
+     {
+      "log": "v1.0-evidence-20261123/runner/out/nc-NC-6/b0.log",
+      "sha256": "03436861a5ecceee58b0747cf9f706625ab351a9f73c5a335f7618c00b93e9c2",
+      "detected_tests": [
+       "test_disconnect_integrity.py::test_at28_two_identical_choices_at_once",
+       "test_disconnect_integrity.py::test_at29_different_decisions_at_once"
+      ]
+     }
+    ]
+   }
+  ],
+  "AE-17": [
+   {
+    "id": "NC-3",
+    "evidence": [
+     {
+      "log": "v1.0-evidence-20261123/runner/out/nc-NC-3/b0.log",
+      "sha256": "c62b365f05b535995ff6a6a42b9e1e20417407ea16bc4b9641c185e09b488cae",
+      "detected_tests": [
+       "test_thread_isolation.py::test_at12_to_at18_another_users_session_behaves_like_one_that_does_not_exist",
+       "test_thread_isolation.py::test_at17_a_foreign_approval_never_finalizes"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "NC-3api",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W2-20261122-2325/evidence/ev_w2full/nc-NC-3api/b0.log",
+      "sha256": "c29d9991753dcc6b90c6d17baa21c247b363a389c921bd197ba4577f30db4793",
+      "detected_tests": [
+       "test_thread_isolation.py::test_at12_to_at18_another_users_session_behaves_like_one_that_does_not_exist",
+       "test_thread_isolation.py::test_at17_a_foreign_approval_never_finalizes"
+      ]
+     }
+    ]
+   }
+  ],
+  "AE-20": [
+   {
+    "id": "NC-1",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W1-20261122-2217/evidence/ev_w1/nc-NC-1/b0.log",
+      "sha256": "e71a169832924e803678581f47ed31b89b82666ab2258704e6794036bdcc7cbd",
+      "detected_tests": [
+       "test_auth_verifier.py::test_at02_malformed",
+       "test_auth_verifier.py::test_at02_signature",
+       "test_auth_verifier.py::test_at03_to_at05_claims"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "NC-2",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W1-20261122-2217/evidence/ev_w1/nc-NC-2/b0.log",
+      "sha256": "fb2cf09319522783b8c6238d355f6e4a1e857f57a558a352761965c926e21ca9",
+      "detected_tests": [
+       "test_auth_verifier.py::test_at03_to_at05_claims"
+      ]
+     }
+    ]
+   }
+  ],
+  "AE-21": [
+   {
+    "id": "NC-9",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W2-20261122-2325/evidence/ev_w2full/nc-NC-9/b0.log",
+      "sha256": "f34000ad422b21f936d5ba631ba421be86c57fd96e3c05f352647336b36b0a0e",
+      "detected_tests": [
+       "test_auth_api.py::test_at09_at11_a_different_body_identity_is_refused"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "NC-15",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W2-20261122-2325/evidence/ev_w2full/nc-NC-15/b0.log",
+      "sha256": "e8ca5c2782959311415931ad4230deea786c50ffda532c9166bf951a834fe588",
+      "detected_tests": [
+       "test_auth_api.py::test_at10_absent_null_or_equal_identity",
+       "test_auth_api.py::test_at11_nested_identity_is_overwritten_and_at11a_other_fields_are_kept"
+      ]
+     }
+    ]
+   }
+  ],
+  "AE-22": [
+   {
+    "id": "NC-3",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W2partial-20261122-2225/evidence/ev_w2/nc-NC-3/b0.log",
+      "sha256": "367e2d89bfed8f4e74a87b9ee82682d423f38b89ef0731e0fad335d9a115a4f0",
+      "detected_tests": [
+       "test_session_ownership.py::test_another_user_gets_the_same_error_as_for_an_unknown_session"
+      ]
+     },
+     {
+      "log": "v1.0-evidence-20261123/runner/out/nc-NC-3/b0.log",
+      "sha256": "c62b365f05b535995ff6a6a42b9e1e20417407ea16bc4b9641c185e09b488cae",
+      "detected_tests": [
+       "test_session_ownership.py::test_another_user_gets_the_same_error_as_for_an_unknown_session",
+       "test_thread_isolation.py::test_at12_to_at18_another_users_session_behaves_like_one_that_does_not_exist",
+       "test_thread_isolation.py::test_at20_unknown_sessions_are_indistinguishable_and_allocate_nothing",
+       "test_thread_isolation.py::test_at45_the_same_public_id_for_two_users_is_two_plans",
+       "test_thread_isolation.py::test_two_users_at_once_never_share_state"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "NC-3api",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W2-20261122-2325/evidence/ev_w2full/nc-NC-3api/b0.log",
+      "sha256": "c29d9991753dcc6b90c6d17baa21c247b363a389c921bd197ba4577f30db4793",
+      "detected_tests": [
+       "test_thread_isolation.py::test_at12_to_at18_another_users_session_behaves_like_one_that_does_not_exist",
+       "test_thread_isolation.py::test_at20_unknown_sessions_are_indistinguishable_and_allocate_nothing",
+       "test_thread_isolation.py::test_at45_the_same_public_id_for_two_users_is_two_plans",
+       "test_thread_isolation.py::test_two_users_at_once_never_share_state"
+      ]
+     }
+    ]
+   }
+  ],
+  "AE-23": [
+   {
+    "id": "NC-3",
+    "evidence": [
+     {
+      "log": "v1.0-evidence-20261123/runner/out/nc-NC-3/b0.log",
+      "sha256": "c62b365f05b535995ff6a6a42b9e1e20417407ea16bc4b9641c185e09b488cae",
+      "detected_tests": [
+       "test_thread_isolation.py::test_at17_a_foreign_approval_never_finalizes"
+      ]
+     }
+    ]
+   }
+  ],
+  "AE-24": [],
+  "AE-25": [
+   {
+    "id": "NC-6",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W3-20261123-0030/evidence/ev_auth/nc2-NC-6-test_disconnect_integrity/b0.log",
+      "sha256": "3952d23cd91a07563c83344a5661831cf21df249c474a946790e8a76968e1a7e",
+      "detected_tests": [
+       "test_disconnect_integrity.py::test_at28_two_identical_choices_at_once",
+       "test_disconnect_integrity.py::test_at29_different_decisions_at_once",
+       "test_disconnect_integrity.py::test_at30_a_request_during_a_run_is_refused_without_touching_the_checkpoint"
+      ]
+     },
+     {
+      "log": "backup/gowellmy-auth-W3-20261123-0030/evidence/ev_auth/nc2-NC-6-test_session_runs/b0.log",
+      "sha256": "71859f9e130e6b7defd340c041f39cafb6649f48b95f380fd7eae78bc59c67af",
+      "detected_tests": [
+       "test_session_runs.py::test_a_session_runs_once_at_a_time_and_others_are_independent"
+      ]
+     },
+     {
+      "log": "v1.0-evidence-20261123/runner/out/nc-NC-6/b0.log",
+      "sha256": "03436861a5ecceee58b0747cf9f706625ab351a9f73c5a335f7618c00b93e9c2",
+      "detected_tests": [
+       "test_disconnect_integrity.py::test_at28_two_identical_choices_at_once",
+       "test_disconnect_integrity.py::test_at29_different_decisions_at_once",
+       "test_disconnect_integrity.py::test_at30_a_request_during_a_run_is_refused_without_touching_the_checkpoint"
+      ]
+     }
+    ]
+   }
+  ],
+  "AE-27": [
+   {
+    "id": "NC-6b",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W3-20261123-0030/evidence/ev_auth/nc2-NC-6b-test_disconnect_integrity/b0.log",
+      "sha256": "6bf3486583a88e6ef0d7b333ba5a3edfc0ab8c1c39f948fa1b1078ee91647c3e",
+      "detected_tests": [
+       "test_disconnect_integrity.py::test_at52a_disconnect_while_a_node_waits",
+       "test_disconnect_integrity.py::test_at52c_disconnect_before_the_first_chunk",
+       "test_disconnect_integrity.py::test_at52d_disconnect_during_the_write_of_a_choice",
+       "test_disconnect_integrity.py::test_at52e_disconnect_during_the_reapproval_of_an_unverified_pair"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "NC-6c",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W3-20261123-0030/evidence/ev_auth/nc2-NC-6c-test_disconnect_integrity/b0.log",
+      "sha256": "07c09b1224f428ca96427ec5a08216b88758a78eaa45583420ba2c3ebd98d7ac",
+      "detected_tests": [
+       "test_disconnect_integrity.py::test_at52a_disconnect_while_a_node_waits",
+       "test_disconnect_integrity.py::test_at52d_disconnect_during_the_write_of_a_choice",
+       "test_disconnect_integrity.py::test_at52e_disconnect_during_the_reapproval_of_an_unverified_pair"
+      ]
+     }
+    ]
+   }
+  ],
+  "AE-28": [
+   {
+    "id": "NC-13",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W3-20261123-0030/evidence/ev_auth/nc2-NC-13-test_disconnect_integrity/b0.log",
+      "sha256": "c42fd708a5e9c3686379acee0a639c5a6e364a80b3887ff0f2769bde93e99a0f",
+      "detected_tests": [
+       "test_disconnect_integrity.py::test_at58_a_run_that_cannot_be_stopped_keeps_its_session"
+      ]
+     },
+     {
+      "log": "backup/gowellmy-auth-W3-20261123-0030/evidence/ev_auth/nc2-NC-13-test_session_runs/b0.log",
+      "sha256": "a64ef1369b7208bfea396dd3755737e2f2434dcb7a1830efe991c3135d39c99d",
+      "detected_tests": [
+       "test_session_runs.py::test_at57_a_run_over_the_limit_is_asked_once_and_released_after_it_ended",
+       "test_session_runs.py::test_at58_a_run_that_ignores_the_request_keeps_the_session_for_good"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "NC-28",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W3-20261123-0030/evidence/ev_auth/nc2-NC-28-test_disconnect_integrity/b0.log",
+      "sha256": "09723b03da15752ef64dfc39bfbd56d6cb9afeb6d768370ff7d553d5a1c8dcea",
+      "detected_tests": [
+       "test_disconnect_integrity.py::test_at58_a_run_that_cannot_be_stopped_keeps_its_session"
+      ]
+     },
+     {
+      "log": "backup/gowellmy-auth-W3-20261123-0030/evidence/ev_auth/nc2-NC-28-test_session_runs/b0.log",
+      "sha256": "0785dbb779442eb38e185520e5da414b8e93a75f20b7117b095adacb215ed258",
+      "detected_tests": [
+       "test_session_runs.py::test_at57_a_run_over_the_limit_is_asked_once_and_released_after_it_ended",
+       "test_session_runs.py::test_at58_a_run_that_ignores_the_request_keeps_the_session_for_good"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "NC-29",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W3-20261123-0030/evidence/ev_auth/nc2-NC-29-test_disconnect_integrity/b0.log",
+      "sha256": "bf919ba23efcb3f5633f3e27c09fc7f5cab97cf8f51cab4aa525e0ad9088cdd1",
+      "detected_tests": [
+       "test_disconnect_integrity.py::test_at58_a_run_that_cannot_be_stopped_keeps_its_session"
+      ]
+     },
+     {
+      "log": "backup/gowellmy-auth-W3-20261123-0030/evidence/ev_auth/nc2-NC-29-test_session_runs/b0.log",
+      "sha256": "acd131517ab59001ecb892255b0fed655d0d3614513c87f1d0506559cb970122",
+      "detected_tests": [
+       "test_session_runs.py::test_at58_a_run_that_ignores_the_request_keeps_the_session_for_good"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "NC-30",
+    "evidence": [
+     {
+      "log": "backup/gowellmy-auth-W3-20261123-0030/evidence/ev_auth/nc2-NC-30-test_disconnect_integrity/b0.log",
+      "sha256": "5118ac0ac64481916a5454d2d717635d396747a1abbd500059843420cdad8922",
+      "detected_tests": [
+       "test_disconnect_integrity.py::test_at57_a_run_over_the_limit_is_stopped_and_the_interrupted_session_recovers"
+      ]
+     },
+     {
+      "log": "backup/gowellmy-auth-W3-20261123-0030/evidence/ev_auth/nc2-NC-30-test_session_runs/b0.log",
+      "sha256": "4b88fb26ebcc9ddc45f061d690d7d697f44403bde0f2452e22b8780f93f6bf83",
+      "detected_tests": [
+       "test_session_runs.py::test_at59_the_limit_counts_each_run_alone"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

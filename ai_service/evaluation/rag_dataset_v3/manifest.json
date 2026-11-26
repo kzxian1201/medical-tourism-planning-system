@@ -1,0 +1,47 @@
+{
+ "dataset_version": "RAG_DATASET_V3",
+ "created_at": "2026-11-25T13:00:00Z",
+ "access_window": "2026-11-25T12:54:29Z/2026-11-25T12:57:00Z",
+ "partition_method": "group-preserving, category-stratified, sha256-seeded (see assign_partitions)",
+ "partition_seed": "gowell-rag-v3-20261125",
+ "synthetic_records": 0,
+ "builder": "build_rag_dataset_v3.py",
+ "entities": [
+  "hosp_my_joh_01",
+  "hosp_my_joh_02",
+  "hosp_my_kl_01",
+  "hosp_my_kl_02",
+  "hosp_my_mel_01",
+  "hosp_my_pen_01",
+  "hosp_my_pen_02",
+  "hosp_my_sel_01",
+  "org_mhtc",
+  "org_msqh",
+  "treatment_hip",
+  "treatment_ortho_01",
+  "visa_my_requirements",
+  "visa_th_requirements"
+ ],
+ "active_kb_entities_referenced": [
+  "hosp_my_joh_01",
+  "hosp_my_joh_02",
+  "hosp_my_kl_01",
+  "hosp_my_kl_02",
+  "hosp_my_mel_01",
+  "hosp_my_pen_01",
+  "hosp_my_pen_02",
+  "hosp_my_sel_01",
+  "treatment_ortho_01"
+ ],
+ "builder_sha256": "12aae34994e8a6e2c8c65147d4120c76c5326bea7b52a1cd09112b0013afdc78",
+ "files": {
+  "SOURCE_REGISTRY.csv": "ed74ed02e14301c8446e28b727c38fc8fb0648db58f56d9ba5cb8fe88314f92b",
+  "claim_checks.json": "dfb871d95ecfed6122745cd7a1fb01a81209e3f5217a238c409e7a39268ff385",
+  "evidence_records.json": "f212e53e4ffdc204448f728a4134e69c920aa375465e396480d7f71a0376f381",
+  "queries_dev.json": "b019ba0997308804af3254bc10b53c82c7a56cfa6a68553ddfd52a7abdc60725",
+  "queries_test.json": "b8f550c852cdac867f6275cd37445b2bf488dcf849f99dd7d930109c7bc3c902",
+  "queries_validation.json": "f5ac7fd42070d456b83a90151ff4176457dd0a262a7af6de63546fe0f002312c",
+  "source_registry.json": "d9a571d5c1a749d464a8c0bb4c3390ca4d09a9c9416ef2c3e7cf41e2d52dd579"
+ },
+ "status": "CANDIDATE - not activated, not ground truth, pending independent review"
+}

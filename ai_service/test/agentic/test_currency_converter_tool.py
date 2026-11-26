@@ -1,10 +1,12 @@
+# ai_service/test/agentic/test_currency_converter_tool.py
 import json
 
+import httpx
 import pytest
-import requests
 
 from ai_service.src.agentic.tools import currency_converter_tool as mod
 from ai_service.src.agentic.tools.currency_converter_tool import create_currency_converter_tool
+from http_mock_support import use_http
 from test_tools_common import make_config
 
 
@@ -14,9 +16,9 @@ def payload(raw):
 
 @pytest.mark.asyncio
 async def test_same_currency_does_not_call_network(tmp_path, monkeypatch):
-    def fail(*args, **kwargs):
+    def fail(request):
         raise AssertionError("network should not be called")
-    monkeypatch.setattr(mod.requests, "get", fail)
+    use_http(monkeypatch, fail)
     result = payload(await create_currency_converter_tool(make_config(tmp_path)).ainvoke({
         "amount": 100,
         "base_currency": "usd",
@@ -47,10 +49,7 @@ async def test_invalid_currency_is_rejected(tmp_path):
 
 @pytest.mark.asyncio
 async def test_live_rate_success(tmp_path, monkeypatch):
-    class Response:
-        def raise_for_status(self): pass
-        def json(self): return {"rates": {"MYR": 4.7}}
-    monkeypatch.setattr(mod.requests, "get", lambda *a, **k: Response())
+    use_http(monkeypatch, lambda request: httpx.Response(200, json={"rates": {"MYR": 4.7}}))
     result = payload(await create_currency_converter_tool(make_config(tmp_path)).ainvoke({
         "amount": 100, "base_currency": "USD", "target_currency": "MYR"
     }))
@@ -60,8 +59,8 @@ async def test_live_rate_success(tmp_path, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_timeout_is_handled(tmp_path, monkeypatch):
-    def timeout(*a, **k): raise requests.Timeout("timeout")
-    monkeypatch.setattr(mod.requests, "get", timeout)
+    def timeout(request): raise httpx.ReadTimeout("timeout")
+    use_http(monkeypatch, timeout)
     result = payload(await create_currency_converter_tool(make_config(tmp_path)).ainvoke({
         "amount": 100, "base_currency": "USD", "target_currency": "MYR"
     }))
@@ -71,10 +70,7 @@ async def test_timeout_is_handled(tmp_path, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_invalid_json_is_handled(tmp_path, monkeypatch):
-    class Response:
-        def raise_for_status(self): pass
-        def json(self): raise ValueError("bad json")
-    monkeypatch.setattr(mod.requests, "get", lambda *a, **k: Response())
+    use_http(monkeypatch, lambda request: httpx.Response(200, content=b"not json"))   # .json() raises ValueError
     result = payload(await create_currency_converter_tool(make_config(tmp_path)).ainvoke({
         "amount": 100, "base_currency": "USD", "target_currency": "MYR"
     }))
@@ -84,10 +80,7 @@ async def test_invalid_json_is_handled(tmp_path, monkeypatch):
 
 @pytest.mark.asyncio
 async def test_missing_target_rate_is_handled(tmp_path, monkeypatch):
-    class Response:
-        def raise_for_status(self): pass
-        def json(self): return {"rates": {"EUR": 0.9}}
-    monkeypatch.setattr(mod.requests, "get", lambda *a, **k: Response())
+    use_http(monkeypatch, lambda request: httpx.Response(200, json={"rates": {"EUR": 0.9}}))
     result = payload(await create_currency_converter_tool(make_config(tmp_path)).ainvoke({
         "amount": 100, "base_currency": "USD", "target_currency": "MYR"
     }))

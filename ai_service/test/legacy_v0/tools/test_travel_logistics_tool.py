@@ -1,4 +1,4 @@
-#ai_service/test/tools/test_travel_logistics_tool.py
+# ai_service/test/legacy_v0/tools/test_travel_logistics_tool.py
 import pytest
 import json
 from unittest.mock import patch, AsyncMock, MagicMock

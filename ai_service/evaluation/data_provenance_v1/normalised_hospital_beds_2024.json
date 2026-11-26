@@ -1,0 +1,622 @@
+{
+ "dataset": "gowellmy-real-data-slice-moh-hospital-beds-2024",
+ "version": "1.0.0",
+ "synthetic": false,
+ "record_count": 68,
+ "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+ "use_restriction": "aggregate capacity context only; not a provider list; not loaded into the runtime knowledge base",
+ "records": [
+  {
+   "record_id": "moh-beds-2024-malaysia-all",
+   "date": "2024-01-01",
+   "state": "Malaysia",
+   "level": "national",
+   "hospital_type": "all",
+   "beds": 52048,
+   "claim": "Malaysia: 52048 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-malaysia-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Malaysia",
+   "level": "national",
+   "hospital_type": "hospital_moh",
+   "beds": 41209,
+   "claim": "Malaysia: 41209 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-malaysia-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Malaysia",
+   "level": "national",
+   "hospital_type": "hospital_non_moh",
+   "beds": 5193,
+   "claim": "Malaysia: 5193 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-malaysia-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Malaysia",
+   "level": "national",
+   "hospital_type": "special_medical_institution",
+   "beds": 5646,
+   "claim": "Malaysia: 5646 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-johor-all",
+   "date": "2024-01-01",
+   "state": "Johor",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 5448,
+   "claim": "Johor: 5448 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-johor-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Johor",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 4316,
+   "claim": "Johor: 4316 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-johor-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Johor",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "Johor: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-johor-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Johor",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 1132,
+   "claim": "Johor: 1132 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-kedah-all",
+   "date": "2024-01-01",
+   "state": "Kedah",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 2919,
+   "claim": "Kedah: 2919 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-kedah-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Kedah",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 2919,
+   "claim": "Kedah: 2919 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-kedah-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Kedah",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "Kedah: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-kedah-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Kedah",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Kedah: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-kelantan-all",
+   "date": "2024-01-01",
+   "state": "Kelantan",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 2987,
+   "claim": "Kelantan: 2987 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-kelantan-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Kelantan",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 2158,
+   "claim": "Kelantan: 2158 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-kelantan-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Kelantan",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 829,
+   "claim": "Kelantan: 829 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-kelantan-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Kelantan",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Kelantan: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-melaka-all",
+   "date": "2024-01-01",
+   "state": "Melaka",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 1349,
+   "claim": "Melaka: 1349 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-melaka-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Melaka",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 1349,
+   "claim": "Melaka: 1349 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-melaka-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Melaka",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "Melaka: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-melaka-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Melaka",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Melaka: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-negeri-sembilan-all",
+   "date": "2024-01-01",
+   "state": "Negeri Sembilan",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 1977,
+   "claim": "Negeri Sembilan: 1977 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-negeri-sembilan-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Negeri Sembilan",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 1941,
+   "claim": "Negeri Sembilan: 1941 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-negeri-sembilan-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Negeri Sembilan",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 36,
+   "claim": "Negeri Sembilan: 36 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-negeri-sembilan-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Negeri Sembilan",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Negeri Sembilan: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-pahang-all",
+   "date": "2024-01-01",
+   "state": "Pahang",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 2646,
+   "claim": "Pahang: 2646 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-pahang-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Pahang",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 2356,
+   "claim": "Pahang: 2356 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-pahang-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Pahang",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 290,
+   "claim": "Pahang: 290 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-pahang-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Pahang",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Pahang: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-perak-all",
+   "date": "2024-01-01",
+   "state": "Perak",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 6021,
+   "claim": "Perak: 6021 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-perak-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Perak",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 4071,
+   "claim": "Perak: 4071 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-perak-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Perak",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 150,
+   "claim": "Perak: 150 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-perak-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Perak",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 1800,
+   "claim": "Perak: 1800 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-perlis-all",
+   "date": "2024-01-01",
+   "state": "Perlis",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 517,
+   "claim": "Perlis: 517 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-perlis-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Perlis",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 517,
+   "claim": "Perlis: 517 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-perlis-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Perlis",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "Perlis: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-perlis-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Perlis",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Perlis: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-pulau-pinang-all",
+   "date": "2024-01-01",
+   "state": "Pulau Pinang",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 2129,
+   "claim": "Pulau Pinang: 2129 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-pulau-pinang-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Pulau Pinang",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 2129,
+   "claim": "Pulau Pinang: 2129 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-pulau-pinang-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Pulau Pinang",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "Pulau Pinang: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-pulau-pinang-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Pulau Pinang",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Pulau Pinang: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-sabah-all",
+   "date": "2024-01-01",
+   "state": "Sabah",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 5097,
+   "claim": "Sabah: 5097 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-sabah-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Sabah",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 4077,
+   "claim": "Sabah: 4077 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-sabah-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Sabah",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 40,
+   "claim": "Sabah: 40 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-sabah-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Sabah",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 980,
+   "claim": "Sabah: 980 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-sarawak-all",
+   "date": "2024-01-01",
+   "state": "Sarawak",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 4189,
+   "claim": "Sarawak: 4189 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-sarawak-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Sarawak",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 3709,
+   "claim": "Sarawak: 3709 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-sarawak-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Sarawak",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "Sarawak: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-sarawak-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Sarawak",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 480,
+   "claim": "Sarawak: 480 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-selangor-all",
+   "date": "2024-01-01",
+   "state": "Selangor",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 8334,
+   "claim": "Selangor: 8334 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-selangor-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Selangor",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 7376,
+   "claim": "Selangor: 7376 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-selangor-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Selangor",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 866,
+   "claim": "Selangor: 866 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-selangor-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Selangor",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 92,
+   "claim": "Selangor: 92 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-terengganu-all",
+   "date": "2024-01-01",
+   "state": "Terengganu",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 1971,
+   "claim": "Terengganu: 1971 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-terengganu-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Terengganu",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 1871,
+   "claim": "Terengganu: 1871 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-terengganu-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Terengganu",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 100,
+   "claim": "Terengganu: 100 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-terengganu-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Terengganu",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Terengganu: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-wp-kuala-lumpur-all",
+   "date": "2024-01-01",
+   "state": "W.P. Kuala Lumpur",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 5498,
+   "claim": "W.P. Kuala Lumpur: 5498 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-wp-kuala-lumpur-hospital_moh",
+   "date": "2024-01-01",
+   "state": "W.P. Kuala Lumpur",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 1706,
+   "claim": "W.P. Kuala Lumpur: 1706 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-wp-kuala-lumpur-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "W.P. Kuala Lumpur",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 2882,
+   "claim": "W.P. Kuala Lumpur: 2882 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-wp-kuala-lumpur-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "W.P. Kuala Lumpur",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 910,
+   "claim": "W.P. Kuala Lumpur: 910 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-wp-labuan-all",
+   "date": "2024-01-01",
+   "state": "W.P. Labuan",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 122,
+   "claim": "W.P. Labuan: 122 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-wp-labuan-hospital_moh",
+   "date": "2024-01-01",
+   "state": "W.P. Labuan",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 122,
+   "claim": "W.P. Labuan: 122 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-wp-labuan-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "W.P. Labuan",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "W.P. Labuan: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-wp-labuan-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "W.P. Labuan",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "W.P. Labuan: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-wp-putrajaya-all",
+   "date": "2024-01-01",
+   "state": "W.P. Putrajaya",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 844,
+   "claim": "W.P. Putrajaya: 844 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-wp-putrajaya-hospital_moh",
+   "date": "2024-01-01",
+   "state": "W.P. Putrajaya",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 592,
+   "claim": "W.P. Putrajaya: 592 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-wp-putrajaya-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "W.P. Putrajaya",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "W.P. Putrajaya: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)"
+  },
+  {
+   "record_id": "moh-beds-2024-wp-putrajaya-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "W.P. Putrajaya",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 252,
+   "claim": "W.P. Putrajaya: 252 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)"
+  }
+ ]
+}

@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_w2_audit_gaps.py
 """Gaps found by the 2026-11-04 audit (R1), written before the fixes.
 
 Same convention as test_w2_known_gaps.py: xfail(strict=True) while the gap
@@ -20,7 +21,8 @@ from ai_service.src.agentic.models.api import StreamEvent
 from ai_service.src.agentic.models.common import Money, ProposalStatus, WorkflowStatus
 from ai_service.src.agentic.models.profile import UserProfile
 from ai_service.src.agentic.models.verification import VerificationDecision
-from test_graph_flow import CONFIG, agents, app, run, start, travel_output  # noqa: F401  (fixtures)
+from p01_support import RECOVERY_PASS
+from test_graph_flow import CONFIG, DATED_TRIP, agents, app, run, start, start_dated, travel_output  # noqa: F401  (fixtures)
 
 
 def gap(task, why):
@@ -29,7 +31,7 @@ def gap(task, why):
 
 async def to_travel_check(app):
     """Run up to the point where travel and its verifier have finished."""
-    await run(app, start())
+    await run(app, start_dated())
     await run(app, None)  # user approves the medical plan
     return await app.aget_state(CONFIG)
 
@@ -151,24 +153,24 @@ async def run_to_proposal(app, graph_input):
     return (await app.aget_state(CONFIG)).values["final_proposal"]
 
 
-@gap("R5", "only the medical cost is compared with the budget; a 45% overrun on the trip total goes unreported")
+# R5 closed by E-2 (Budget Lite): marker removed.
 @pytest.mark.asyncio
 async def test_trip_total_over_budget_is_reported(app, agents):
     # Medical 3,000 fits a 3,100 budget, the whole trip (about 4,510) does not.
-    proposal = await run_to_proposal(app, start(budget=3100))
+    proposal = await run_to_proposal(app, start_dated(budget=3100))
 
     assert proposal.total_estimated_budget.amount > 3100   # precondition
     assert proposal.financial_summary.within_budget is False
 
 
-@gap("R5", "one non-USD price turns the trip total into 0")
+# R5 closed by E-2 (Budget Lite): marker removed.
 @pytest.mark.asyncio
 async def test_unconvertible_currency_does_not_zero_the_total(app, agents):
     out = travel_output()
     out.accommodation_suggestions[0].cost_per_night = Money(amount=250, currency="MYR")
     agents.travel.response = out
 
-    proposal = await run_to_proposal(app, start(budget=5000))
+    proposal = await run_to_proposal(app, start_dated(budget=5000))
 
     assert proposal.total_estimated_budget.amount > 0
     assert proposal.financial_summary.within_budget is None
@@ -179,13 +181,13 @@ async def test_unconvertible_currency_does_not_zero_the_total(app, agents):
 # R7: a failed logistics step must not be sent for approval (audit E7)
 # ---------------------------------------------------------------------------
 
-@gap("R7", "logistics_dept -> finalize is unconditional, so a failed logistics step still asks for approval")
 @pytest.mark.asyncio
 async def test_failed_logistics_is_not_offered_for_approval(app, agents):
     agents.logistics.error = RuntimeError("logistics provider down")
     profile = UserProfile.from_legacy({
         "user_id": "u1", "originCity": "Jakarta", "departureDate": "2026-12-01",
         "estimatedBudget": 9000, "dietaryNeeds": ["Halal"],   # so logistics actually runs
+        **DATED_TRIP,                                           # and travel verification passes (S6-B1)
     })
     await run(app, {"messages": [HumanMessage(content="knee replacement")], "user_input": "x",
                     "user_profile": profile})
@@ -210,7 +212,7 @@ def _api_after_travel(agents, monkeypatch, session):
 
     def send(client, text):
         body = {"session_id": session, "user_input": text,
-                "session_state": {"user_profile": {"originCity": "Jakarta", "departureDate": "2026-12-01"}}}
+                "session_state": {"user_profile": {"originCity": "Jakarta", "departureDate": "2026-12-01", **DATED_TRIP}}}
         with client.stream("POST", "/chat/stream", json=body) as r:
             lines = [l[6:] for l in r.iter_lines() if l.startswith("data: ") and l != "data: [DONE]"]
         return events.validate_python(json.loads(lines[-1]))
@@ -363,7 +365,7 @@ async def test_malformed_verifier_output_is_incomplete_and_stops(app, agents, ca
         return bad
     agents.verifier.verify_plan = returns_bad
 
-    await run(app, start())
+    await run(app, start_dated())
     nodes = [node for node, _ in await run(app, None)]   # approve medical; must not raise
     snapshot = await app.aget_state(CONFIG)
     state = snapshot.values
@@ -426,7 +428,9 @@ def test_travel_without_a_passing_verdict_never_routes_to_logistics():
     assert route_after_travel({**base, "travel_verification": "pass"}) == "close_early"
     for decision in VerificationDecision:
         expected = "logistics_dept" if decision == VerificationDecision.PASS else "close_early"
-        verdict = VerificationVerdict(decision=decision, **pair)
+        # As stored by the system since P0-1: decision equals accepted_decision, and
+        # since S6-B1 with the medical recovery check that ran before the verifier.
+        verdict = VerificationVerdict(decision=decision, accepted_decision=decision, medical_recovery=RECOVERY_PASS, **pair)
         assert route_after_travel({**base, "travel_verification": verdict}) == expected, decision
 
 

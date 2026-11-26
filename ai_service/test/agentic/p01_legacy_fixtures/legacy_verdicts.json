@@ -1,0 +1,67 @@
+{
+ "meta": {
+  "baseline_ai_service_tree": "5389b3a931f7c85139fd061190df6a077e9421fa",
+  "baseline_commit": "045948d58f3f1e7f8ed00691c3f33bd38402a20e",
+  "generated_at": "2026-11-08T01:41:48+00:00",
+  "generated_from_head": "e11df689d58ad7d9e5bf6b7b74e5c402c9294b46",
+  "langgraph": "1.2.10",
+  "langgraph_checkpoint": "4.1.1",
+  "pydantic": "2.12.4",
+  "python": "3.11.15",
+  "serializer": "ai_service.src.agentic.graph.checkpointing.make_serializer() (langgraph JsonPlusSerializer, msgpack, domain models allow-listed)"
+ },
+ "verdicts": {
+  "block": {
+   "data_b64": "yAE7BZTZKmFpX3NlcnZpY2Uuc3JjLmFnZW50aWMubW9kZWxzLnZlcmlmaWNhdGlvbrNWZXJpZmljYXRpb25WZXJkaWN0h6hkZWNpc2lvbsdIAJPZKmFpX3NlcnZpY2Uuc3JjLmFnZW50aWMubW9kZWxzLnZlcmlmaWNhdGlvbrRWZXJpZmljYXRpb25EZWNpc2lvbqVibG9ja6p2aW9sYXRpb25zkK1ldmlkZW5jZV9nYXBzkKpjb25maWRlbmNlyz/wAAAAAAAAqGZlZWRiYWNr2SFubyBmbGlnaHQgcmVhY2hlcyB0aGUgY2xpbmljIGNpdHmydmVyaWZpZWRfZmxpZ2h0X2lkpGZsLTG5dmVyaWZpZWRfYWNjb21tb2RhdGlvbl9pZKNoLTGzbW9kZWxfdmFsaWRhdGVfanNvbg==",
+   "summary": {
+    "confidence": 1.0,
+    "decision": "block",
+    "evidence_gaps": [],
+    "feedback": "no flight reaches the clinic city",
+    "verified_accommodation_id": "h-1",
+    "verified_flight_id": "fl-1",
+    "violations": []
+   },
+   "type": "msgpack"
+  },
+  "incomplete": {
+   "data_b64": "yAFGBZTZKmFpX3NlcnZpY2Uuc3JjLmFnZW50aWMubW9kZWxzLnZlcmlmaWNhdGlvbrNWZXJpZmljYXRpb25WZXJkaWN0h6hkZWNpc2lvbsdNAJPZKmFpX3NlcnZpY2Uuc3JjLmFnZW50aWMubW9kZWxzLnZlcmlmaWNhdGlvbrRWZXJpZmljYXRpb25EZWNpc2lvbqppbmNvbXBsZXRlqnZpb2xhdGlvbnOQrWV2aWRlbmNlX2dhcHOQqmNvbmZpZGVuY2XLP/AAAAAAAACoZmVlZGJhY2vZJ3RoZSBjaGVjayBkaWQgbm90IGZpbmlzaCAoUnVudGltZUVycm9yKbJ2ZXJpZmllZF9mbGlnaHRfaWSkZmwtMbl2ZXJpZmllZF9hY2NvbW1vZGF0aW9uX2lko2gtMbNtb2RlbF92YWxpZGF0ZV9qc29u",
+   "summary": {
+    "confidence": 1.0,
+    "decision": "incomplete",
+    "evidence_gaps": [],
+    "feedback": "the check did not finish (RuntimeError)",
+    "verified_accommodation_id": "h-1",
+    "verified_flight_id": "fl-1",
+    "violations": []
+   },
+   "type": "msgpack"
+  },
+  "pass_with_pair": {
+   "data_b64": "yAEaBZTZKmFpX3NlcnZpY2Uuc3JjLmFnZW50aWMubW9kZWxzLnZlcmlmaWNhdGlvbrNWZXJpZmljYXRpb25WZXJkaWN0h6hkZWNpc2lvbsdHAJPZKmFpX3NlcnZpY2Uuc3JjLmFnZW50aWMubW9kZWxzLnZlcmlmaWNhdGlvbrRWZXJpZmljYXRpb25EZWNpc2lvbqRwYXNzqnZpb2xhdGlvbnOQrWV2aWRlbmNlX2dhcHOQqmNvbmZpZGVuY2XLP/AAAAAAAACoZmVlZGJhY2uib2uydmVyaWZpZWRfZmxpZ2h0X2lkpGZsLTG5dmVyaWZpZWRfYWNjb21tb2RhdGlvbl9pZKNoLTGzbW9kZWxfdmFsaWRhdGVfanNvbg==",
+   "summary": {
+    "confidence": 1.0,
+    "decision": "pass",
+    "evidence_gaps": [],
+    "feedback": "ok",
+    "verified_accommodation_id": "h-1",
+    "verified_flight_id": "fl-1",
+    "violations": []
+   },
+   "type": "msgpack"
+  },
+  "revise": {
+   "data_b64": "yAEtBZTZKmFpX3NlcnZpY2Uuc3JjLmFnZW50aWMubW9kZWxzLnZlcmlmaWNhdGlvbrNWZXJpZmljYXRpb25WZXJkaWN0h6hkZWNpc2lvbsdJAJPZKmFpX3NlcnZpY2Uuc3JjLmFnZW50aWMubW9kZWxzLnZlcmlmaWNhdGlvbrRWZXJpZmljYXRpb25EZWNpc2lvbqZyZXZpc2WqdmlvbGF0aW9uc5CtZXZpZGVuY2VfZ2Fwc5CqY29uZmlkZW5jZcs/8AAAAAAAAKhmZWVkYmFja7Nob3RlbCBpcyA0MCBrbSBhd2F5snZlcmlmaWVkX2ZsaWdodF9pZKRmbC0xuXZlcmlmaWVkX2FjY29tbW9kYXRpb25faWSjaC0xs21vZGVsX3ZhbGlkYXRlX2pzb24=",
+   "summary": {
+    "confidence": 1.0,
+    "decision": "revise",
+    "evidence_gaps": [],
+    "feedback": "hotel is 40 km away",
+    "verified_accommodation_id": "h-1",
+    "verified_flight_id": "fl-1",
+    "violations": []
+   },
+   "type": "msgpack"
+  }
+ }
+}

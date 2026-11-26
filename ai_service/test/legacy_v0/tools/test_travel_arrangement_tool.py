@@ -1,4 +1,4 @@
-#ai_service/test/tools/test_travel_arrangement_tool.py
+# ai_service/test/legacy_v0/tools/test_travel_arrangement_tool.py
 import logging
 import pytest
 from unittest.mock import patch, AsyncMock

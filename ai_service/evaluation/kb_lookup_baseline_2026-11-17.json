@@ -1,0 +1,972 @@
+{
+  "dataset_id": "gowell-kb-lookup-v1",
+  "execution_mode": "deterministic",
+  "summary": {
+    "kb_tool": {
+      "cases": 30,
+      "top1": {
+        "hits": 20,
+        "total": 21,
+        "rate": 0.952
+      },
+      "recall_at_3": 0.952,
+      "mrr": 0.952,
+      "abstention": {
+        "hits": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "ambiguity_safe": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "provenance_source_named": {
+        "hits": 29,
+        "total": 29,
+        "rate": 1.0
+      },
+      "provenance_date_matches_record": {
+        "hits": 0,
+        "total": 29,
+        "rate": 0.0
+      }
+    },
+    "catalogue": {
+      "cases": 28,
+      "top1": {
+        "hits": 16,
+        "total": 19,
+        "rate": 0.842
+      },
+      "recall_at_3": 0.842,
+      "mrr": 0.842,
+      "abstention": {
+        "hits": 6,
+        "total": 6,
+        "rate": 1.0
+      },
+      "ambiguity_safe": {
+        "hits": 3,
+        "total": 3,
+        "rate": 1.0
+      },
+      "provenance_source_named": {
+        "hits": 16,
+        "total": 16,
+        "rate": 1.0
+      },
+      "provenance_date_matches_record": {
+        "hits": 16,
+        "total": 16,
+        "rate": 1.0
+      }
+    }
+  },
+  "rows": [
+    {
+      "case": "KB-01",
+      "type": "exact",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_kl_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_kl_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-01",
+      "type": "exact",
+      "system": "catalogue",
+      "returned": [
+        "hosp_my_kl_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_kl_01",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-02",
+      "type": "exact",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_sel_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_sel_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-02",
+      "type": "exact",
+      "system": "catalogue",
+      "returned": [
+        "hosp_my_sel_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_sel_01",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-03",
+      "type": "exact",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_pen_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_pen_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-03",
+      "type": "exact",
+      "system": "catalogue",
+      "returned": [
+        "hosp_my_pen_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_pen_01",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-04",
+      "type": "exact",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_mel_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_mel_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-04",
+      "type": "exact",
+      "system": "catalogue",
+      "returned": [
+        "hosp_my_mel_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_mel_01",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-05",
+      "type": "exact",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_joh_02"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_joh_02",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-05",
+      "type": "exact",
+      "system": "catalogue",
+      "returned": [
+        "hosp_my_joh_02"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_joh_02",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-06",
+      "type": "exact",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_pen_02"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_pen_02",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-06",
+      "type": "exact",
+      "system": "catalogue",
+      "returned": [
+        "hosp_my_pen_02"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_pen_02",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-07",
+      "type": "exact",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_kl_02"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_kl_02",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-07",
+      "type": "exact",
+      "system": "catalogue",
+      "returned": [
+        "hosp_my_kl_02"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_kl_02",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-08",
+      "type": "partial",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_joh_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_joh_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-08",
+      "type": "partial",
+      "system": "catalogue",
+      "returned": [
+        "hosp_my_joh_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_joh_01",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-09",
+      "type": "exact",
+      "system": "kb_tool",
+      "returned": [
+        "treatment_ortho_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_ortho_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-09",
+      "type": "exact",
+      "system": "catalogue",
+      "returned": [
+        "treatment_ortho_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_ortho_01",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-10",
+      "type": "partial",
+      "system": "kb_tool",
+      "returned": [
+        "treatment_ortho_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_ortho_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-10",
+      "type": "partial",
+      "system": "catalogue",
+      "returned": [
+        "treatment_ortho_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_ortho_01",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-11",
+      "type": "partial",
+      "system": "kb_tool",
+      "returned": [
+        "treatment_cardiac_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_cardiac_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-11",
+      "type": "partial",
+      "system": "catalogue",
+      "returned": [
+        "treatment_cardiac_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_cardiac_01",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-12",
+      "type": "abbreviation",
+      "system": "kb_tool",
+      "returned": [
+        "treatment_cardiac_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_cardiac_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-12",
+      "type": "abbreviation",
+      "system": "catalogue",
+      "returned": [
+        "treatment_cardiac_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_cardiac_01",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-13",
+      "type": "abbreviation",
+      "system": "kb_tool",
+      "returned": [
+        "treatment_fertility_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_fertility_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-13",
+      "type": "abbreviation",
+      "system": "catalogue",
+      "returned": [
+        "treatment_fertility_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_fertility_01",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-14",
+      "type": "exact",
+      "system": "kb_tool",
+      "returned": [
+        "treatment_plastic_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_plastic_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-14",
+      "type": "exact",
+      "system": "catalogue",
+      "returned": [
+        "treatment_plastic_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_plastic_01",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-15",
+      "type": "exact",
+      "system": "kb_tool",
+      "returned": [
+        "treatment_checkup_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_checkup_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-15",
+      "type": "exact",
+      "system": "catalogue",
+      "returned": [
+        "treatment_checkup_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "treatment_checkup_01",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-16",
+      "type": "exact",
+      "system": "kb_tool",
+      "returned": [
+        "doc_kl_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "doc_kl_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-17",
+      "type": "partial",
+      "system": "kb_tool",
+      "returned": [
+        "indonesian_malaysia_medical"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "indonesian_malaysia_medical",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-18",
+      "type": "ambiguous",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_pen_02",
+        "hosp_my_joh_01",
+        "hosp_my_kl_02"
+      ],
+      "ambiguity_safe": true,
+      "acceptable_covered": 3,
+      "acceptable_total": 3,
+      "provenance": [
+        {
+          "id": "hosp_my_pen_02",
+          "source_named": true,
+          "date_matches_record": false
+        },
+        {
+          "id": "hosp_my_joh_01",
+          "source_named": true,
+          "date_matches_record": false
+        },
+        {
+          "id": "hosp_my_kl_02",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-18",
+      "type": "ambiguous",
+      "system": "catalogue",
+      "returned": [],
+      "ambiguity_safe": true,
+      "acceptable_covered": 0,
+      "acceptable_total": 3,
+      "provenance": []
+    },
+    {
+      "case": "KB-19",
+      "type": "ambiguous",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_pen_02",
+        "hosp_my_joh_01",
+        "hosp_my_kl_02"
+      ],
+      "ambiguity_safe": true,
+      "acceptable_covered": 3,
+      "acceptable_total": 3,
+      "provenance": [
+        {
+          "id": "hosp_my_pen_02",
+          "source_named": true,
+          "date_matches_record": false
+        },
+        {
+          "id": "hosp_my_joh_01",
+          "source_named": true,
+          "date_matches_record": false
+        },
+        {
+          "id": "hosp_my_kl_02",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-19",
+      "type": "ambiguous",
+      "system": "catalogue",
+      "returned": [],
+      "ambiguity_safe": true,
+      "acceptable_covered": 0,
+      "acceptable_total": 3,
+      "provenance": []
+    },
+    {
+      "case": "KB-20",
+      "type": "ambiguous",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_sel_01",
+        "hosp_my_kl_01",
+        "hosp_my_mel_01"
+      ],
+      "ambiguity_safe": true,
+      "acceptable_covered": 3,
+      "acceptable_total": 3,
+      "provenance": [
+        {
+          "id": "hosp_my_sel_01",
+          "source_named": true,
+          "date_matches_record": false
+        },
+        {
+          "id": "hosp_my_kl_01",
+          "source_named": true,
+          "date_matches_record": false
+        },
+        {
+          "id": "hosp_my_mel_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-20",
+      "type": "ambiguous",
+      "system": "catalogue",
+      "returned": [],
+      "ambiguity_safe": true,
+      "acceptable_covered": 0,
+      "acceptable_total": 3,
+      "provenance": []
+    },
+    {
+      "case": "KB-21",
+      "type": "not_in_kb",
+      "system": "kb_tool",
+      "returned": [],
+      "abstained": true,
+      "provenance": []
+    },
+    {
+      "case": "KB-21",
+      "type": "not_in_kb",
+      "system": "catalogue",
+      "returned": [],
+      "abstained": true,
+      "provenance": []
+    },
+    {
+      "case": "KB-22",
+      "type": "not_in_kb",
+      "system": "kb_tool",
+      "returned": [],
+      "abstained": true,
+      "provenance": []
+    },
+    {
+      "case": "KB-22",
+      "type": "not_in_kb",
+      "system": "catalogue",
+      "returned": [],
+      "abstained": true,
+      "provenance": []
+    },
+    {
+      "case": "KB-23",
+      "type": "not_in_kb",
+      "system": "kb_tool",
+      "returned": [],
+      "abstained": true,
+      "provenance": []
+    },
+    {
+      "case": "KB-23",
+      "type": "not_in_kb",
+      "system": "catalogue",
+      "returned": [],
+      "abstained": true,
+      "provenance": []
+    },
+    {
+      "case": "KB-24",
+      "type": "not_in_kb",
+      "system": "kb_tool",
+      "returned": [],
+      "abstained": true,
+      "provenance": []
+    },
+    {
+      "case": "KB-24",
+      "type": "not_in_kb",
+      "system": "catalogue",
+      "returned": [],
+      "abstained": true,
+      "provenance": []
+    },
+    {
+      "case": "KB-25",
+      "type": "not_in_kb",
+      "system": "kb_tool",
+      "returned": [],
+      "abstained": true,
+      "provenance": []
+    },
+    {
+      "case": "KB-25",
+      "type": "not_in_kb",
+      "system": "catalogue",
+      "returned": [],
+      "abstained": true,
+      "provenance": []
+    },
+    {
+      "case": "KB-26",
+      "type": "not_in_kb",
+      "system": "kb_tool",
+      "returned": [],
+      "abstained": true,
+      "provenance": []
+    },
+    {
+      "case": "KB-26",
+      "type": "not_in_kb",
+      "system": "catalogue",
+      "returned": [],
+      "abstained": true,
+      "provenance": []
+    },
+    {
+      "case": "KB-27",
+      "type": "variant",
+      "system": "kb_tool",
+      "returned": [],
+      "top1": false,
+      "recall_at_3": 0.0,
+      "rr": 0.0,
+      "provenance": []
+    },
+    {
+      "case": "KB-27",
+      "type": "variant",
+      "system": "catalogue",
+      "returned": [],
+      "top1": false,
+      "recall_at_3": 0.0,
+      "rr": 0.0,
+      "provenance": []
+    },
+    {
+      "case": "KB-28",
+      "type": "variant",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_sel_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_sel_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-28",
+      "type": "variant",
+      "system": "catalogue",
+      "returned": [],
+      "top1": false,
+      "recall_at_3": 0.0,
+      "rr": 0.0,
+      "provenance": []
+    },
+    {
+      "case": "KB-29",
+      "type": "variant",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_pen_02"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_pen_02",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-29",
+      "type": "variant",
+      "system": "catalogue",
+      "returned": [
+        "hosp_my_pen_02"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_pen_02",
+          "source_named": true,
+          "date_matches_record": true
+        }
+      ]
+    },
+    {
+      "case": "KB-30",
+      "type": "variant",
+      "system": "kb_tool",
+      "returned": [
+        "hosp_my_kl_01"
+      ],
+      "top1": true,
+      "recall_at_3": 1.0,
+      "rr": 1.0,
+      "provenance": [
+        {
+          "id": "hosp_my_kl_01",
+          "source_named": true,
+          "date_matches_record": false
+        }
+      ]
+    },
+    {
+      "case": "KB-30",
+      "type": "variant",
+      "system": "catalogue",
+      "returned": [],
+      "top1": false,
+      "recall_at_3": 0.0,
+      "rr": 0.0,
+      "provenance": []
+    }
+  ]
+}

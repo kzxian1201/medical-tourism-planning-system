@@ -1,0 +1,50 @@
+{
+  "dataset_id": "gowell-kb-lookup-v1",
+  "created": "2026-11-17",
+  "knowledge_base": "ai_service/src/db/medical_knowledge.db (2024 seed data; sha256 0784932f...)",
+  "description": "Query / expected-entity pairs for the deterministic knowledge-base lookup. This is a keyword lookup evaluation, not a RAG evaluation: there are no embeddings, no vector search and no reranking in the system.",
+  "systems": {
+    "kb_tool": "medical_knowledge_base tool (tools/medical_knowledge_base_tool.py): every query word must occur as a substring of name + data + id within the category; up to 3 results.",
+    "catalogue": "E-4 catalogue matcher (tools/medical_catalogue.py Catalogue.match): every 3+ letter word of the name must be a word of exactly one hospital or treatment entry; otherwise no match. Hospitals and treatments only."
+  },
+  "case_types": {
+    "exact": "the full catalogue name",
+    "partial": "a shorter or differently cased name of one entity",
+    "abbreviation": "a common abbreviation that is part of the stored name",
+    "variant": "the way a user or a model may write a known entity: a synonym, a different spelling or a dropped or changed word",
+    "ambiguous": "a name that fits several entities; the lookup must not pick one as if it were certain",
+    "not_in_kb": "an entity that is not in the knowledge base; the lookup must return nothing (abstain)"
+  },
+  "cases": [
+    {"id": "KB-01", "type": "exact", "category": "hospital", "query": "Prince Court Medical Centre", "expected": ["hosp_my_kl_01"]},
+    {"id": "KB-02", "type": "exact", "category": "hospital", "query": "Sunway Medical Centre", "expected": ["hosp_my_sel_01"]},
+    {"id": "KB-03", "type": "exact", "category": "hospital", "query": "Island Hospital", "expected": ["hosp_my_pen_01"]},
+    {"id": "KB-04", "type": "exact", "category": "hospital", "query": "Mahkota Medical Centre", "expected": ["hosp_my_mel_01"]},
+    {"id": "KB-05", "type": "exact", "category": "hospital", "query": "KPJ Puteri Specialist Hospital", "expected": ["hosp_my_joh_02"]},
+    {"id": "KB-06", "type": "exact", "category": "hospital", "query": "Gleneagles Hospital Penang", "expected": ["hosp_my_pen_02"]},
+    {"id": "KB-07", "type": "exact", "category": "hospital", "query": "Gleneagles Hospital Kuala Lumpur", "expected": ["hosp_my_kl_02"]},
+    {"id": "KB-08", "type": "partial", "category": "hospital", "query": "Gleneagles Medini", "expected": ["hosp_my_joh_01"]},
+    {"id": "KB-09", "type": "exact", "category": "treatment", "query": "Knee Replacement Surgery", "expected": ["treatment_ortho_01"]},
+    {"id": "KB-10", "type": "partial", "category": "treatment", "query": "knee replacement", "expected": ["treatment_ortho_01"]},
+    {"id": "KB-11", "type": "partial", "category": "treatment", "query": "Heart Bypass Surgery", "expected": ["treatment_cardiac_01"]},
+    {"id": "KB-12", "type": "abbreviation", "category": "treatment", "query": "CABG", "expected": ["treatment_cardiac_01"]},
+    {"id": "KB-13", "type": "abbreviation", "category": "treatment", "query": "IVF", "expected": ["treatment_fertility_01"]},
+    {"id": "KB-14", "type": "exact", "category": "treatment", "query": "Rhinoplasty", "expected": ["treatment_plastic_01"]},
+    {"id": "KB-15", "type": "exact", "category": "treatment", "query": "Premium Health Screening", "expected": ["treatment_checkup_01"]},
+    {"id": "KB-16", "type": "exact", "category": "doctor", "query": "Ramesh Singh", "expected": ["doc_kl_01"], "systems": ["kb_tool"]},
+    {"id": "KB-17", "type": "partial", "category": "visa", "query": "indonesian_malaysia_medical", "expected": ["indonesian_malaysia_medical"], "systems": ["kb_tool"]},
+    {"id": "KB-18", "type": "ambiguous", "category": "hospital", "query": "Gleneagles", "acceptable": ["hosp_my_kl_02", "hosp_my_joh_01", "hosp_my_pen_02"]},
+    {"id": "KB-19", "type": "ambiguous", "category": "hospital", "query": "Gleneagles Hospital", "acceptable": ["hosp_my_kl_02", "hosp_my_joh_01", "hosp_my_pen_02"]},
+    {"id": "KB-20", "type": "ambiguous", "category": "hospital", "query": "Medical Centre", "acceptable": ["hosp_my_kl_01", "hosp_my_sel_01", "hosp_my_mel_01"]},
+    {"id": "KB-21", "type": "not_in_kb", "category": "hospital", "query": "Mount Elizabeth Hospital"},
+    {"id": "KB-22", "type": "not_in_kb", "category": "hospital", "query": "Bumrungrad International Hospital"},
+    {"id": "KB-23", "type": "not_in_kb", "category": "hospital", "query": "Pantai Hospital Kuala Lumpur"},
+    {"id": "KB-24", "type": "not_in_kb", "category": "treatment", "query": "Hip Replacement"},
+    {"id": "KB-25", "type": "not_in_kb", "category": "treatment", "query": "Cataract Surgery"},
+    {"id": "KB-26", "type": "not_in_kb", "category": "treatment", "query": "Dental Implants"},
+    {"id": "KB-27", "type": "variant", "category": "treatment", "query": "Total Knee Arthroplasty", "expected": ["treatment_ortho_01"]},
+    {"id": "KB-28", "type": "variant", "category": "hospital", "query": "Sunway Medical Center", "expected": ["hosp_my_sel_01"]},
+    {"id": "KB-29", "type": "variant", "category": "hospital", "query": "Gleneagles Penang", "expected": ["hosp_my_pen_02"]},
+    {"id": "KB-30", "type": "variant", "category": "hospital", "query": "Prince Court Hospital", "expected": ["hosp_my_kl_01"]}
+  ]
+}

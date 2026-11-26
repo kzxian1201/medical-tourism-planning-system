@@ -1,3 +1,4 @@
+# ai_service/test/conftest.py
 """Collection rules for the backend tests.
 
 The default entry (pytest.ini) is ai_service/test/agentic, the suite CI runs.
@@ -13,9 +14,75 @@ The default entry (pytest.ini) is ai_service/test/agentic, the suite CI runs.
   below reports both paths instead.
 """
 import os
+import sys
 from pathlib import Path
 
 import pytest
+
+# ---------------------------------------------------------------------------
+# Test database isolation (DB-INC-2)
+# ---------------------------------------------------------------------------
+# Layer 1. Ordinary tests never inherit the developer's .env database. This runs
+# when pytest loads this conftest, which is before any test module imports the
+# package: the package loads .env with override=False, so a key that is already
+# set (even to "") is never replaced. Subprocesses inherit the empty value.
+# PostgreSQL integration tests opt in with GOCARE_TEST_POSTGRES_URI and set
+# POSTGRES_URI to that value themselves (test_r2b_persistence_and_api.postgres_env).
+TEST_POSTGRES_ENV = "GOCARE_TEST_POSTGRES_URI"
+_PACKAGE_LOADED_BEFORE_ISOLATION = "ai_service.src.agentic" in sys.modules
+os.environ["POSTGRES_URI"] = ""
+
+
+class UnisolatedDatabaseAccess(RuntimeError):
+    """A test tried to use a PostgreSQL checkpointer without GOCARE_TEST_POSTGRES_URI opt-in."""
+
+
+_GUARD_MARKER = "__gocare_test_db_guard__"
+
+
+def _install_db_guard():
+    """Layer 2. Wrap GraphServer.initialize, the only app path to a PostgreSQL checkpointer.
+
+    The check runs before the original method, outside its development fallback
+    (which catches Exception and quietly falls back to memory), so a refused
+    URI fails the test instead of being hidden. The URI is never in the message.
+    """
+    from ai_service.src.agentic.graph.server import GraphServer
+
+    original = GraphServer.initialize
+    if getattr(original, _GUARD_MARKER, None):
+        return
+
+    async def guarded_initialize(self):
+        uri = self.config.storage.postgres_uri
+        opt_in = os.environ.get(TEST_POSTGRES_ENV, "")
+        if uri and not (opt_in and uri == opt_in):
+            raise UnisolatedDatabaseAccess(
+                "A test tried to use a PostgreSQL checkpointer without "
+                f"{TEST_POSTGRES_ENV} opt-in; ordinary tests use in-memory checkpoints.")
+        return await original(self)
+
+    guarded_initialize.__wrapped__ = original
+    setattr(guarded_initialize, _GUARD_MARKER, {
+        "error": UnisolatedDatabaseAccess,
+        "opt_in_env": TEST_POSTGRES_ENV,
+        "package_loaded_before_isolation": _PACKAGE_LOADED_BEFORE_ISOLATION,
+    })
+    GraphServer.initialize = guarded_initialize
+
+
+def pytest_configure(config):
+    _install_db_guard()
+
+
+def pytest_unconfigure(config):
+    from ai_service.src.agentic.graph.server import GraphServer
+
+    current = GraphServer.initialize
+    # Restore only if what is installed is still this conftest's wrapper.
+    if getattr(current, _GUARD_MARKER, None) and hasattr(current, "__wrapped__"):
+        GraphServer.initialize = current.__wrapped__
+
 
 LEGACY_ENV = "GOCARE_LEGACY_TESTS"
 TEST_DIR = Path(__file__).resolve().parent

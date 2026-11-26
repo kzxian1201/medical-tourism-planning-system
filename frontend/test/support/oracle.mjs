@@ -1,3 +1,4 @@
+// frontend/test/support/oracle.mjs
 // FROZEN card-id oracle (design v2, G1). A verbatim copy of the id expressions of the recovered
 // frontend/lib/planView.ts (sha256 4edc8ba5c1f773d98cb97b363246cfc2da5f887f10af8db42a90b288bbb2d259):
 //   L17 isObject, L45-47 type tests, L50-51 firstText, L55 fallbackId, L59, L68, L77, L85 ids.

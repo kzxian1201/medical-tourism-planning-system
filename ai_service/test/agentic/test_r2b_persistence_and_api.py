@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_r2b_persistence_and_api.py
 """R2-b: old paused sessions through the real API, and through real Postgres.
 
 "Old" means the travel PASS was saved before verdicts recorded which flight
@@ -34,6 +35,9 @@ EVENTS = TypeAdapter(StreamEvent)
 PROFILE = {"originCity": "Jakarta", "departureDate": "2026-12-01", "estimatedBudget": 5000,
            # So the logistics department really runs when it is reached.
            "dietaryNeeds": ["Halal"]}
+# S6-B1: PROFILE plus synthetic trip dates that pass the medical recovery check;
+# the send()/_start() flows below all go past travel verification.
+DATED_PROFILE = {**PROFILE, "returnDate": "2026-12-20", "treatmentDate": "2026-12-03"}
 
 
 @contextmanager
@@ -53,7 +57,7 @@ def saved_as_before_r2b(monkeypatch):
 
 
 def send(client, session, text):
-    body = {"session_id": session, "user_input": text, "session_state": {"user_profile": PROFILE}}
+    body = {"session_id": session, "user_input": text, "session_state": {"user_profile": DATED_PROFILE}}
     with client.stream("POST", "/chat/stream", json=body) as response:
         assert response.status_code == 200
         lines = [l[6:] for l in response.iter_lines() if l.startswith("data: ") and l != "data: [DONE]"]
@@ -99,15 +103,17 @@ def bound_pair(snapshot):
 # HTTP / SSE, in-memory checkpoints (runs in CI)
 # ---------------------------------------------------------------------------
 
-def test_http_continue_on_old_session_reverifies_then_proceeds(api, monkeypatch, agents, verified_pairs):
+def test_http_select_on_old_session_reverifies_then_proceeds(api, monkeypatch, agents, verified_pairs):
     session = f"r2b-http-{uuid.uuid4().hex[:8]}"
     with TestClient(api) as client:
         pause_old_session(client, session, monkeypatch)
         assert_old_verdict(state_of(client, session))
         checks_before = len(verified_pairs)
 
-        # The user just says to go on.
-        events = send(client, session, "looks good, continue")
+        # The user picks the hotel shown (a structured choice). Free text at this
+        # pause only holds and re-checks nothing (P0-1 Q1; see
+        # test_r3_hitl_input.py::test_R1_free_text_on_a_legacy_pause_without_pair_ids_holds).
+        events = send(client, session, json.dumps({"type": "select", "selected_id": "h-1"}))
         snapshot = state_of(client, session)
 
         assert agents.logistics.calls == 0                                   # did not enter logistics
@@ -134,7 +140,9 @@ def test_http_old_session_whose_recheck_fails_gets_a_retry_prompt(api, monkeypat
             raise TimeoutError("verifier model timed out")
         agents.verifier.verify_plan = times_out
 
-        events = send(client, session, "continue")
+        # The re-check is reached by picking the hotel shown (a structured choice);
+        # free text would only hold (P0-1 Q1).
+        events = send(client, session, json.dumps({"type": "select", "selected_id": "h-1"}))
         snapshot = state_of(client, session)
 
     assert agents.logistics.calls == 0
@@ -187,7 +195,7 @@ def _start():
     from langchain_core.messages import HumanMessage
     from ai_service.src.agentic.models import UserProfile
     profile = UserProfile.from_legacy({"user_id": "u1", "session_id": "s1", "nationality": "Indonesian",
-                                       **PROFILE})
+                                       **DATED_PROFILE})
     return {"messages": [HumanMessage(content="knee replacement")], "user_input": "knee replacement",
             "user_profile": profile}
 
@@ -264,9 +272,10 @@ async def test_postgres_current_verdict_round_trip_keeps_its_pair(postgres_env, 
 
 
 @needs_postgres
-def test_postgres_http_continue_after_restart_reverifies(postgres_env, monkeypatch, agents, verified_pairs):
+def test_postgres_http_select_after_restart_reverifies(postgres_env, monkeypatch, agents, verified_pairs):
     # Full production path: SSE endpoint, Postgres checkpoints, and an app
     # restart (lifespan shutdown and start) between pausing and continuing.
+    # Continuing is a structured choice; free text would only hold (P0-1 Q1).
     from ai_service.main import app
     session = f"r2b-pg-http-{uuid.uuid4().hex[:8]}"
     with TestClient(app) as client:
@@ -275,7 +284,7 @@ def test_postgres_http_continue_after_restart_reverifies(postgres_env, monkeypat
     with TestClient(app) as client:                      # restarted service
         assert_old_verdict(state_of(client, session))
         checks_before = len(verified_pairs)
-        events = send(client, session, "continue")
+        events = send(client, session, json.dumps({"type": "select", "selected_id": "h-1"}))
         snapshot = state_of(client, session)
 
     assert agents.logistics.calls == 0

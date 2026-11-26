@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_r2b_verified_selection.py
 """R2-b: a travel PASS belongs to the exact flight + hotel it verified.
 
 Before this milestone the verifier checked the automatically selected pair,
@@ -21,7 +22,8 @@ from ai_service.src.agentic.models.common import Money, WorkflowStatus
 from ai_service.src.agentic.models.profile import UserProfile
 from ai_service.src.agentic.models.travel import AccommodationOption, FlightOptionSummary, FlightSegmentSummary
 from ai_service.src.agentic.models.verification import VerificationDecision, VerificationVerdict
-from test_graph_flow import CONFIG, agents, app, run, start, travel_output  # noqa: F401  (fixtures)
+from p01_support import RECOVERY_PASS
+from test_graph_flow import CONFIG, DATED_TRIP, agents, app, run, start, start_dated, travel_output  # noqa: F401  (fixtures)
 
 def two_of_each():
     out = travel_output()   # fl-1 + h-1
@@ -55,7 +57,7 @@ def verified_pairs(agents):
 
 
 async def at_travel_approval(app):
-    await run(app, start())
+    await run(app, start_dated())
     await run(app, None)   # approve medical -> travel planned and verified
     snapshot = await app.aget_state(CONFIG)
     assert snapshot.next == ("logistics_dept",)
@@ -96,8 +98,11 @@ def test_route_only_accepts_a_pass_for_the_current_pair():
             "final_selected_accommodation": out.accommodation_suggestions[0]}
 
     def pass_for(flight_id, hotel_id):
-        return VerificationVerdict(decision=VerificationDecision.PASS,
-                                   verified_flight_id=flight_id, verified_accommodation_id=hotel_id)
+        # A PASS the system accepted (P0-1): a bare decision=PASS is no longer enough.
+        # S6-B1: and, as stored since then, with a passing medical recovery check.
+        return VerificationVerdict(decision=VerificationDecision.PASS, accepted_decision=VerificationDecision.PASS,
+                                   verified_flight_id=flight_id, verified_accommodation_id=hotel_id,
+                                   medical_recovery=RECOVERY_PASS)
 
     assert route_after_travel({**base, "travel_verification": pass_for("fl-1", "h-1")}) == "logistics_dept"
     assert route_after_travel({**base, "travel_verification": pass_for("fl-1", "h-2")}) == "close_early"
@@ -225,10 +230,10 @@ async def test_binding_survives_checkpoint_restore(agents, verified_pairs):
 def start_with_needs():
     # Dietary needs so the logistics department really runs; without them it
     # skips itself and "logistics never ran" would prove nothing.
-    graph_input = start()
+    graph_input = start_dated()
     graph_input["user_profile"] = UserProfile.from_legacy({
         "user_id": "u1", "session_id": "s1", "nationality": "Indonesian", "originCity": "Jakarta",
-        "departureDate": "2026-12-01", "estimatedBudget": 5000, "dietaryNeeds": ["Halal"],
+        "departureDate": "2026-12-01", "estimatedBudget": 5000, "dietaryNeeds": ["Halal"], **DATED_TRIP,
     })
     return graph_input
 
@@ -307,15 +312,17 @@ async def test_old_pass_stopped_at_logistics_can_be_reverified(monkeypatch, agen
 
 
 @pytest.mark.asyncio
-async def test_api_message_on_an_old_pause_reverifies_first(monkeypatch, agents, verified_pairs):
-    # Through the API, any message at the pause updates state before resuming.
-    # On an old session that update must lead to a re-check, not to logistics
-    # and not to a dead end.
+async def test_api_select_on_an_old_pause_reverifies_first(monkeypatch, agents, verified_pairs):
+    # Through the API entry (_prepare_stream_input), a choice at the pause updates
+    # state before resuming. On an old session that must lead to a re-check, not to
+    # logistics and not to a dead end. Only a structured choice does this: free text
+    # holds and re-checks nothing (P0-1 Q1). The test below drives _select directly.
+    import json
     from ai_service.main import _prepare_stream_input
     from ai_service.src.agentic.models import NextStepRequest
     restored = await paused_old_session(monkeypatch, memory_checkpointer(), LEGACY_IDS["no ids recorded"])
 
-    request = NextStepRequest(session_id="s1", user_input="looks good, continue")
+    request = NextStepRequest(session_id="s1", user_input=json.dumps({"type": "select", "selected_id": "h-1"}))
     assert await _prepare_stream_input(SimpleNamespace(graph=restored), CONFIG, request) is None
     nodes = [node for node, _ in await run(restored, None)]
     snapshot = await restored.aget_state(CONFIG)

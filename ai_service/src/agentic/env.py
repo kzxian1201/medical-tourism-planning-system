@@ -1,3 +1,4 @@
+# ai_service/src/agentic/env.py
 """Process environment bootstrap.
 
 Loads the project .env exactly once and applies the defaults the rest of the
@@ -16,6 +17,17 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 _TRUTHY = {"1", "true", "yes", "on"}
 _loaded = False
+# True once the full project .env has been loaded into the process environment.
+dotenv_loaded = False
+
+# WS-10 (2026-11-25): isolated testing mode. Must be set in the process environment
+# BEFORE Python starts (e.g. as a prefix of the live-evaluation command). Then the
+# full .env is never loaded: only the dedicated testing credential line is taken, so
+# the production credential is never parsed into this process. Production processes
+# never set it, and their behaviour is unchanged.
+ISOLATED_ENV_FLAG = "GOWELL_ISOLATED_TEST_ENV"
+ISOLATED_ENV_FILE = "GOWELL_ISOLATED_ENV_FILE"      # optional path override (tests use a fake file)
+TEST_CREDENTIAL_ENV = "GOWELL_TEST_GOOGLE_API_KEY"
 
 
 def _flag(name: str) -> bool:
@@ -27,8 +39,13 @@ def load_environment() -> None:
     if _loaded:
         return
 
-    # Existing process variables win over .env, same as python-dotenv's default.
-    load_dotenv(PROJECT_ROOT / ".env", override=False)
+    global dotenv_loaded
+    if isolated_mode_active():
+        _load_test_credential_only(Path(os.environ.get(ISOLATED_ENV_FILE) or (PROJECT_ROOT / ".env")))
+    else:
+        # Existing process variables win over .env, same as python-dotenv's default.
+        load_dotenv(PROJECT_ROOT / ".env", override=False)
+        dotenv_loaded = True
 
     # LangSmith tracing ships every prompt (including user profiles) to a
     # third party. Keep it off unless someone opts in for an eval run.
@@ -37,6 +54,40 @@ def load_environment() -> None:
         os.environ["LANGSMITH_TRACING"] = "false"
 
     _loaded = True
+
+
+def isolated_mode_active() -> bool:
+    return _flag(ISOLATED_ENV_FLAG)
+
+
+def _load_test_credential_only(path: Path) -> None:
+    """Take only the dedicated testing credential from an env file, line by line.
+
+    Every other line is discarded without being parsed or stored (each is read
+    transiently by the file iterator, nothing more). A process value wins. Values
+    are never logged. A missing file simply sets nothing (the credential resolver
+    then refuses).
+    """
+    if TEST_CREDENTIAL_ENV in os.environ:
+        return
+    prefix = TEST_CREDENTIAL_ENV
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            for line in handle:
+                text = line.strip()
+                if text.startswith("export "):
+                    text = text[len("export "):].lstrip()
+                if not text.startswith(prefix):
+                    continue
+                name, sep, value = text.partition("=")
+                if sep and name.strip() == prefix:
+                    value = value.strip()
+                    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+                        value = value[1:-1]
+                    os.environ[TEST_CREDENTIAL_ENV] = value
+                    return
+    except OSError:
+        return
 
 
 def app_env() -> str:

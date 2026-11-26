@@ -1,3 +1,4 @@
+// frontend/test/support/ts-hooks.mjs
 // Test-only ESM loader: transpiles .ts/.tsx with the project's own `typescript`
 // (no type checking - tsc does that separately) and resolves extensionless imports.
 import ts from 'typescript';

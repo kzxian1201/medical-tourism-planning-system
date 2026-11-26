@@ -1,7 +1,7 @@
 // frontend/components/layouts/MainLayout.tsx
 import React, { useState, useEffect, useRef } from 'react';
-import Header from './header';
-import Footer from './footer';
+import Header from './Header';
+import Footer from './Footer';
 
 const wallpapers = [
   { path: '/wallpapers/wallpaper1.jpg', lightColor: 'rgba(106, 139, 255, 0.25)' },

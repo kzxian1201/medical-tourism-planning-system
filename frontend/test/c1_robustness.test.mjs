@@ -1,3 +1,4 @@
+// frontend/test/c1_robustness.test.mjs
 // C1 - JSON property tests (design v2 G4, P0-3, P2-7, P2-8). Matrix rows R04a, R04b, Z02.
 // Inputs are JSON-compatible only (JSON.parse round trip); no getters, Proxies or class instances.
 import { test } from 'node:test';

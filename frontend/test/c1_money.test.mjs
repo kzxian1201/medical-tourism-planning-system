@@ -1,3 +1,4 @@
+// frontend/test/c1_money.test.mjs
 // C1 - formatMoney (design v2 P0-1, decision D1). Matrix rows M01-M18.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

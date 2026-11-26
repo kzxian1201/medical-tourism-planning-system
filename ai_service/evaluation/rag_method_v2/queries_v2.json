@@ -1,0 +1,1318 @@
+{
+ "dataset_id": "gowellmy-rag-method-queries",
+ "version": "2.0.0",
+ "created": "2026-11-23",
+ "corpus": "corpus_v2.json",
+ "synthetic": true,
+ "review_status": "pending_owner_review",
+ "labelling": "single author, from record text, before any method was run",
+ "case_count": 98,
+ "cases_sha256": "062820bc28941aa902221134e2220a312f8dfb726349086ff6f9294ca5b634fe",
+ "cases": [
+  {
+   "case_id": "Q-H01",
+   "category": "hospital",
+   "query": "heart hospital kuala lumpur",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-01"
+   ],
+   "partial": [],
+   "hard_negatives": [
+    "syn-hosp-02"
+   ],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H02",
+   "category": "hospital",
+   "query": "Which hospital in Kuala Lumpur can do bypass surgery?",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-01"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H03",
+   "category": "hospital",
+   "query": "cardiac surgeon KL",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-01"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "'cardiac' and 'KL' are not in the record"
+  },
+  {
+   "case_id": "Q-H04",
+   "category": "hospital",
+   "query": "Seri Harpan heart",
+   "type": "misspelling",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-01"
+   ],
+   "partial": [],
+   "hard_negatives": [
+    "syn-hosp-02"
+   ],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H05",
+   "category": "hospital",
+   "query": "fertility johor",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-09"
+   ],
+   "partial": [],
+   "hard_negatives": [
+    "syn-hosp-08"
+   ],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H06",
+   "category": "hospital",
+   "query": "I want IVF treatment near the Singapore border",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-09"
+   ],
+   "partial": [],
+   "hard_negatives": [
+    "syn-hosp-08"
+   ],
+   "note": "'IVF' is in the description of syn-hosp-09; 'border' only in syn-hosp-08"
+  },
+  {
+   "case_id": "Q-H07",
+   "category": "hospital",
+   "query": "hospital jantung Pulau Pinang",
+   "type": "malay",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-06"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "jantung = heart"
+  },
+  {
+   "case_id": "Q-H08",
+   "category": "hospital",
+   "query": "Seri Harapan",
+   "type": "ambiguous",
+   "expected_behaviour": "clarify",
+   "relevant": [
+    "syn-hosp-01",
+    "syn-hosp-02"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H09",
+   "category": "hospital",
+   "query": "cardiology hospital",
+   "type": "ambiguous",
+   "expected_behaviour": "clarify",
+   "relevant": [
+    "syn-hosp-01",
+    "syn-hosp-06",
+    "syn-hosp-08",
+    "syn-hosp-10"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H10",
+   "category": "hospital",
+   "query": "cancer treatment in Penang or Sarawak",
+   "type": "multi_evidence",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-06",
+    "syn-hosp-11"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H11",
+   "category": "hospital",
+   "query": "eye specialist",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-05"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H12",
+   "category": "hospital",
+   "query": "cataract surgeon Petaling Jaya",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-05"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H13",
+   "category": "hospital",
+   "query": "Where can I get a colonoscopy in Selangor?",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-04"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H14",
+   "category": "hospital",
+   "query": "liver transplant centre",
+   "type": "unanswerable",
+   "expected_behaviour": "abstain",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H15",
+   "category": "hospital",
+   "query": "children's heart surgery Kuching",
+   "type": "unanswerable",
+   "expected_behaviour": "abstain",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [
+    "syn-hosp-11",
+    "syn-hosp-01"
+   ],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H16",
+   "category": "hospital",
+   "query": "good hospital",
+   "type": "incomplete",
+   "expected_behaviour": "clarify",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H17",
+   "category": "hospital",
+   "query": "dialysis Kelantan",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-16"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H18",
+   "category": "hospital",
+   "query": "Is there somewhere I can have dialysis during a holiday in Kota Bharu?",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-16"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H19",
+   "category": "hospital",
+   "query": "renal clinic east coast",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-16"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "'renal' and 'east coast' are not in the record"
+  },
+  {
+   "case_id": "Q-H20",
+   "category": "hospital",
+   "query": "dermatology Kedah",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-15"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H21",
+   "category": "hospital",
+   "query": "skin doctor Alor Star",
+   "type": "misspelling",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-15"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "Alor Star is a common variant of Alor Setar"
+  },
+  {
+   "case_id": "Q-H22",
+   "category": "hospital",
+   "query": "dental implants Ipoh",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-14"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H23",
+   "category": "hospital",
+   "query": "klinik pergigian Ipoh",
+   "type": "malay",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-14"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "pergigian = dental"
+  },
+  {
+   "case_id": "Q-H24",
+   "category": "hospital",
+   "query": "Which hospital helps with rehabilitation after a stroke in Sabah?",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-13"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H25",
+   "category": "hospital",
+   "query": "Bukit Damai recovery",
+   "type": "hard_negative",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-03"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "the 'Recovery Residence' is accommodation, outside this category"
+  },
+  {
+   "case_id": "Q-H26",
+   "category": "hospital",
+   "query": "orthopaedics Miri",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-12"
+   ],
+   "partial": [],
+   "hard_negatives": [
+    "syn-hosp-03",
+    "syn-hosp-06",
+    "syn-hosp-08",
+    "syn-hosp-10"
+   ],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H27",
+   "category": "hospital",
+   "query": "orthopedic hospital kuala lumpur",
+   "type": "misspelling",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-03"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "US spelling 'orthopedic'"
+  },
+  {
+   "case_id": "Q-H28",
+   "category": "hospital",
+   "query": "hospitals with an interpreter",
+   "type": "multi_evidence",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-01",
+    "syn-hosp-10"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H29",
+   "category": "hospital",
+   "query": "ferry terminal pickup",
+   "type": "multi_evidence",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-06",
+    "syn-hosp-10"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H30",
+   "category": "hospital",
+   "query": "Which hospitals speak Bahasa Indonesia?",
+   "type": "multi_evidence",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-06",
+    "syn-hosp-10"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H31",
+   "category": "hospital",
+   "query": "women's heart clinic",
+   "type": "ambiguous",
+   "expected_behaviour": "clarify",
+   "relevant": [],
+   "partial": [
+    "syn-hosp-01",
+    "syn-hosp-02"
+   ],
+   "hard_negatives": [],
+   "note": "no record is both; two partial matches"
+  },
+  {
+   "case_id": "Q-H32",
+   "category": "hospital",
+   "query": "proton therapy",
+   "type": "unanswerable",
+   "expected_behaviour": "abstain",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [
+    "syn-hosp-11"
+   ],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H33",
+   "category": "hospital",
+   "query": "urology Melaka",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-10"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H34",
+   "category": "hospital",
+   "query": "joint replacement surgeon",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-03"
+   ],
+   "partial": [
+    "syn-hosp-06",
+    "syn-hosp-08",
+    "syn-hosp-10",
+    "syn-hosp-12"
+   ],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H35",
+   "category": "hospital",
+   "query": "clinic near me",
+   "type": "incomplete",
+   "expected_behaviour": "clarify",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-H36",
+   "category": "hospital",
+   "query": "pakar mata",
+   "type": "malay",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-hosp-05"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "pakar mata = eye specialist"
+  },
+  {
+   "case_id": "Q-T01",
+   "category": "treatment",
+   "query": "knee replacement",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-01"
+   ],
+   "partial": [],
+   "hard_negatives": [
+    "syn-trt-02"
+   ],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T02",
+   "category": "treatment",
+   "query": "total knee arthroplasty",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-01"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T03",
+   "category": "treatment",
+   "query": "TKR",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-01"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "abbreviation absent from the record"
+  },
+  {
+   "case_id": "Q-T04",
+   "category": "treatment",
+   "query": "pembedahan lutut",
+   "type": "malay",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-01"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "knee surgery"
+  },
+  {
+   "case_id": "Q-T05",
+   "category": "treatment",
+   "query": "What is the operation for arthritis in the knee?",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-01"
+   ],
+   "partial": [],
+   "hard_negatives": [
+    "syn-trt-02"
+   ],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T06",
+   "category": "treatment",
+   "query": "hip replacement",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-02"
+   ],
+   "partial": [],
+   "hard_negatives": [
+    "syn-trt-01"
+   ],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T07",
+   "category": "treatment",
+   "query": "CABG",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-03"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "abbreviation absent from the record"
+  },
+  {
+   "case_id": "Q-T08",
+   "category": "treatment",
+   "query": "How do they fix blocked heart arteries?",
+   "type": "multi_evidence",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-03",
+    "syn-trt-04"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T09",
+   "category": "treatment",
+   "query": "stent",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-04"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T10",
+   "category": "treatment",
+   "query": "PCI",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-04"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "abbreviation absent from the record"
+  },
+  {
+   "case_id": "Q-T11",
+   "category": "treatment",
+   "query": "cataract",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-05"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T12",
+   "category": "treatment",
+   "query": "lens replacement eye",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-05"
+   ],
+   "partial": [],
+   "hard_negatives": [
+    "syn-trt-01",
+    "syn-trt-02"
+   ],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T13",
+   "category": "treatment",
+   "query": "IVF",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-06"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "abbreviation absent from the record"
+  },
+  {
+   "case_id": "Q-T14",
+   "category": "treatment",
+   "query": "in vitro fertilization",
+   "type": "misspelling",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-06"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "US spelling"
+  },
+  {
+   "case_id": "Q-T15",
+   "category": "treatment",
+   "query": "pemeriksaan kesihatan",
+   "type": "malay",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-07"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "phrase present verbatim in the record"
+  },
+  {
+   "case_id": "Q-T16",
+   "category": "treatment",
+   "query": "full body checkup",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-07"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T17",
+   "category": "treatment",
+   "query": "dental implant",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-08"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T18",
+   "category": "treatment",
+   "query": "colonoscopy",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-09"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T19",
+   "category": "treatment",
+   "query": "bowel cancer screening scope",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-09"
+   ],
+   "partial": [
+    "syn-trt-07"
+   ],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T20",
+   "category": "treatment",
+   "query": "haemodialysis",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-10"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T21",
+   "category": "treatment",
+   "query": "hemodialysis",
+   "type": "misspelling",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-10"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T22",
+   "category": "treatment",
+   "query": "treatment for kidney failure",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-10"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T23",
+   "category": "treatment",
+   "query": "radiotherapy",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-11"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T24",
+   "category": "treatment",
+   "query": "radiation therapy for cancer",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-11"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T25",
+   "category": "treatment",
+   "query": "therapy after a stroke",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trt-12"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T26",
+   "category": "treatment",
+   "query": "heart transplant",
+   "type": "unanswerable",
+   "expected_behaviour": "abstain",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [
+    "syn-trt-03"
+   ],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T27",
+   "category": "treatment",
+   "query": "rhinoplasty",
+   "type": "unanswerable",
+   "expected_behaviour": "abstain",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T28",
+   "category": "treatment",
+   "query": "replacement surgery",
+   "type": "ambiguous",
+   "expected_behaviour": "clarify",
+   "relevant": [
+    "syn-trt-01",
+    "syn-trt-02"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T29",
+   "category": "treatment",
+   "query": "surgery",
+   "type": "incomplete",
+   "expected_behaviour": "clarify",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-T30",
+   "category": "treatment",
+   "query": "eye laser",
+   "type": "unanswerable",
+   "expected_behaviour": "abstain",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [
+    "syn-trt-05"
+   ],
+   "note": "laser vision correction is not a treatment record"
+  },
+  {
+   "case_id": "Q-A01",
+   "category": "accommodation",
+   "query": "wheelchair accessible hotel near Bukit Damai Orthopaedic Hospital",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-acc-02"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-A02",
+   "category": "accommodation",
+   "query": "serviced apartment kuala lumpur",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-acc-01"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-A03",
+   "category": "accommodation",
+   "query": "Where can I stay in George Town with a lift?",
+   "type": "hard_negative",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-acc-04"
+   ],
+   "partial": [],
+   "hard_negatives": [
+    "syn-acc-05"
+   ],
+   "note": "syn-acc-05 says 'no lift'"
+  },
+  {
+   "case_id": "Q-A04",
+   "category": "accommodation",
+   "query": "heritage guesthouse with lift",
+   "type": "unanswerable",
+   "expected_behaviour": "abstain",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [
+    "syn-acc-05"
+   ],
+   "note": ""
+  },
+  {
+   "case_id": "Q-A05",
+   "category": "accommodation",
+   "query": "halal breakfast Kuching",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-acc-08"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-A06",
+   "category": "accommodation",
+   "query": "disabled-friendly room Johor Bahru",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-acc-06"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-A07",
+   "category": "accommodation",
+   "query": "accommodation with a room for my caregiver in Kota Kinabalu",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-acc-09"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-A08",
+   "category": "accommodation",
+   "query": "wheelchair-accessible rooms",
+   "type": "ambiguous",
+   "expected_behaviour": "clarify",
+   "relevant": [
+    "syn-acc-02",
+    "syn-acc-06",
+    "syn-acc-09"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-A09",
+   "category": "accommodation",
+   "query": "Melacca riverside",
+   "type": "misspelling",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-acc-07"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-A10",
+   "category": "accommodation",
+   "query": "Ipoh rooms",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-acc-10"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-A11",
+   "category": "accommodation",
+   "query": "hotel in Kuantan",
+   "type": "unanswerable",
+   "expected_behaviour": "abstain",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-A12",
+   "category": "accommodation",
+   "query": "stay near a cancer centre in Kuching",
+   "type": "multi_evidence",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-acc-08"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "needs the hospital record to know the centre treats cancer"
+  },
+  {
+   "case_id": "Q-A13",
+   "category": "accommodation",
+   "query": "penginapan Shah Alam",
+   "type": "malay",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-acc-03"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "penginapan = accommodation"
+  },
+  {
+   "case_id": "Q-A14",
+   "category": "accommodation",
+   "query": "cheap hotel",
+   "type": "incomplete",
+   "expected_behaviour": "clarify",
+   "relevant": [],
+   "partial": [
+    "syn-acc-03"
+   ],
+   "hard_negatives": [],
+   "note": "the corpus has no prices"
+  },
+  {
+   "case_id": "Q-R01",
+   "category": "transport",
+   "query": "wheelchair van Kuala Lumpur",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trn-01"
+   ],
+   "partial": [
+    "syn-trn-07"
+   ],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-R02",
+   "category": "transport",
+   "query": "How do I get from the Penang ferry to the hospital?",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trn-03"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-R03",
+   "category": "transport",
+   "query": "accessible taxi Kuching airport",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trn-06"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-R04",
+   "category": "transport",
+   "query": "wheelchair trishaw Melaka",
+   "type": "unanswerable",
+   "expected_behaviour": "abstain",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [
+    "syn-trn-05"
+   ],
+   "note": "the trishaw is not suitable"
+  },
+  {
+   "case_id": "Q-R05",
+   "category": "transport",
+   "query": "shuttle Shah Alam",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trn-02"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-R06",
+   "category": "transport",
+   "query": "transfer from Singapore checkpoint",
+   "type": "synonym",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trn-04"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-R07",
+   "category": "transport",
+   "query": "wheelchair lift transport",
+   "type": "hard_negative",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trn-07"
+   ],
+   "partial": [
+    "syn-trn-01"
+   ],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-R08",
+   "category": "transport",
+   "query": "helicopter ambulance",
+   "type": "unanswerable",
+   "expected_behaviour": "abstain",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-R09",
+   "category": "transport",
+   "query": "teksi lapangan terbang Kuching",
+   "type": "malay",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trn-06"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "teksi = taxi, lapangan terbang = airport"
+  },
+  {
+   "case_id": "Q-R10",
+   "category": "transport",
+   "query": "Ipoh railway station",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-trn-08"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-N01",
+   "category": "travel_note",
+   "query": "What documents should I bring to my first appointment?",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-note-01"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-N02",
+   "category": "travel_note",
+   "query": "dialysis travelling",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-note-03"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-N03",
+   "category": "travel_note",
+   "query": "When can I fly after my operation?",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-note-04"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-N04",
+   "category": "travel_note",
+   "query": "halal vegetarian food",
+   "type": "keyword",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-note-05"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-N05",
+   "category": "travel_note",
+   "query": "Can a family member come with me to help after surgery?",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-note-02"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-N06",
+   "category": "travel_note",
+   "query": "driving between states after treatment",
+   "type": "natural_language",
+   "expected_behaviour": "answer",
+   "relevant": [
+    "syn-note-06"
+   ],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  },
+  {
+   "case_id": "Q-N07",
+   "category": "travel_note",
+   "query": "visa requirements for Indonesians",
+   "type": "unanswerable",
+   "expected_behaviour": "abstain",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [],
+   "note": "no rule or policy exists in the corpus"
+  },
+  {
+   "case_id": "Q-N08",
+   "category": "travel_note",
+   "query": "insurance claim procedure",
+   "type": "unanswerable",
+   "expected_behaviour": "abstain",
+   "relevant": [],
+   "partial": [],
+   "hard_negatives": [],
+   "note": ""
+  }
+ ]
+}

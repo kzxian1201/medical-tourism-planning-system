@@ -1,4 +1,4 @@
-# ai_service/test/tools/test_check_visa_requirements_tool.py
+# ai_service/test/legacy_v0/tools/test_check_visa_requirements_tool.py
 import pytest
 import asyncio
 import json

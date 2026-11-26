@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_r3_s1_redo_session.py
 """S1: a redo for a session the server has no record of is rejected.
 
 A browser can still show a paused plan after the server lost the session (an

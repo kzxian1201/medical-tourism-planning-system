@@ -1,0 +1,5 @@
+{
+  "_about": "System-owned recovery evidence registry (strict Q6). A recovery check can PASS only with an entry here whose status is 'approved', bound to the plan's knowledge-base treatment id, with a traceable source (source_url or source_citation), reviewer and review date. Entries are added only after owner/clinician review (P7-OD-02). The medical planner's own recovery estimate is never evidence. No entry has been approved, so every recovery check is INCOMPLETE.",
+  "_entry_fields": ["evidence_id", "treatment_entity_id", "min_recovery_days", "source_title", "source_url|source_citation", "reviewed_by", "reviewed_on (YYYY-MM-DD)", "status (approved|pending|revoked)", "notes"],
+  "entries": []
+}

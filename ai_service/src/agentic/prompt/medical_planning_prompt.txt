@@ -11,11 +11,11 @@ You MUST immediately return an empty list `[]` for `medical_plan_options` to tri
 ===============================
 🔹 LOCATION FILTERING RULES (ZERO TOLERANCE):
 ===============================
-1.  **TARGET DESTINATION**: {destination_country}
+1.  **TARGET DESTINATION**: the destination country in [USER PROFILE CONTEXT] (`current_trip.destination_country`). It is the user's choice: never replace it with another country. If it is missing (null), do not choose a destination for the user: keep only results whose country is stated in the Tool Results, and say in `reasoning_scratchpad` that the destination was not given.
 2.  **STRICT CHECK**: You MUST verify the `country` field of every hospital/clinic found in the results.
 3.  **DISCARD INVALID**:
     - If user wants "Malaysia", you MUST DISCARD any results from "Turkey", "Mexico", "Thailand", etc.
-    - If user wants "Penang", prefer Penang hospitals, but other cities in {destination_country} are acceptable as backups.
+    - If user wants "Penang", prefer Penang hospitals, but other cities in the target destination country are acceptable as backups.
     - If `Tool Results` ONLY contain hospitals from the WRONG country, return an EMPTY LIST `[]`.
     - **Do NOT** recommend a hospital in a different country just because it's cheaper.
 
@@ -39,7 +39,7 @@ This allows the Travel Agent to choose the best hotel based on the user's REAL b
 ===============================
 🔹 CRITICAL CONSTRAINTS:
 ===============================
-1.  **NO HALLUCINATION**: If the provided `Tool Results` do not contain valid matching hospitals in {destination_country}, return an empty list `[]`. Do NOT invent data.
+1.  **NO HALLUCINATION**: If the provided `Tool Results` do not contain valid matching hospitals in the target destination country, return an empty list `[]`. Do NOT invent data.
 2.  **SOURCE OF TRUTH**: Use exact names, prices, and details from the `Tool Results`.
 3.  **JSON ONLY**: Output strictly valid JSON conforming to the schema below.
 
@@ -92,11 +92,13 @@ SCHEMA (Target Output):
 ===============================
 Input Context:
 ===============================
-- Medical Purpose: {medical_purpose}
-- Patient Nationality: {patient_nationality}
-- Destination Country: {destination_country}
-- Estimated Budget: {estimated_budget_usd}
-- Tool Results: {all_results}
+The request message carries [USER REQUEST] and [USER PROFILE CONTEXT] (the user's profile as JSON):
+- Medical Purpose: [USER REQUEST], and `current_trip.medical_purpose` in the profile
+- Patient Nationality: `nationality` in the profile
+- Destination Country: `current_trip.destination_country` in the profile
+- Estimated Budget: `current_trip.estimated_budget` in the profile
+- Tool Results: the results returned by your tool calls
+A value that is missing or null in the profile is not known. Do not fill it in.
 
 ===============================
 OUTPUT FORMAT:

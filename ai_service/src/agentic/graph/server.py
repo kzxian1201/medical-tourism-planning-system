@@ -9,7 +9,7 @@ if sys.platform == "win32":
 current_dir = os.path.dirname(os.path.abspath(__file__))
 project_root = os.path.abspath(os.path.join(current_dir, "../../../../"))
 
-# `langgraph dev` loads this file by path, so the repo root may not be importable yet.
+# Run as a script (run_demo), the repo root may not be importable yet.
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
@@ -23,7 +23,9 @@ from ai_service.src.agentic.graph.graph import create_main_graph
 from ai_service.src.agentic.env import is_production
 from ai_service.src.agentic.logger import logging
 from ai_service.src.agentic.models import UserProfile
+from ai_service.src.agentic.session_registry import MemorySessionRegistry, SessionRegistry
 from langchain_core.messages import HumanMessage
+from langgraph.checkpoint.memory import MemorySaver
 
 # Postgres support is an optional install for local development.
 try:
@@ -81,6 +83,23 @@ class GraphServer:
         )
         logging.info("Graph compiled")
 
+    @property
+    def checkpointer(self):
+        return self._checkpointer
+
+    def create_session_registry(self) -> SessionRegistry:
+        """The session registry for the checkpoint store in use (AUTH-OD-06).
+
+        Only the in-memory pair exists: both are lost together on restart. Plans
+        kept in a database with owners kept in memory could never be reached
+        again, so that combination is refused.
+        """
+        if not isinstance(self._checkpointer, MemorySaver):
+            raise RuntimeError(
+                "Sessions are kept in memory, so checkpoints must be too. "
+                "Start the service with POSTGRES_URI empty.")
+        return MemorySessionRegistry()
+
     async def _close_pool(self):
         if self._pool:
             await self._pool.close()
@@ -121,16 +140,6 @@ async def run_demo():
         await server.shutdown()
 
 
-def get_studio_graph():
-    """Graph factory for LangGraph Studio (`langgraph dev`).
-
-    Referenced from langgraph.json. Building the graph here instead of at import
-    time keeps `import server` cheap and side-effect free.
-    """
-    return create_main_graph(AppConfig.from_env(), checkpointer=memory_checkpointer(), enable_interrupts=True)
-
-
 if __name__ == "__main__":
     asyncio.run(run_demo())
 
-# Studio: langgraph dev --host localhost

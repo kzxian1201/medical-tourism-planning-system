@@ -1,3 +1,4 @@
+// frontend/test/support/seeded.mjs
 // Deterministic JSON-compatible data for property tests (design v2 G4: JSON data only).
 // Every generated value goes through JSON.parse(JSON.stringify(...)), so it is exactly what the
 // frontend can receive from the SSE stream or from Firestore document data.

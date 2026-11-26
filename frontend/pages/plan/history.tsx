@@ -10,6 +10,10 @@ import HistoricalPlanCard from '../../components/displays/HistoricalPlanCard';
 import LiquidGlassModal from "../../components/ui/LiquidGlassModal";
 import { SavedSession } from '../../types/agent';
 
+const HISTORY_NOTICE =
+  'Plan sessions you started on this account. Finished plans are not saved here or to your account, so a ' +
+  'session shows only its first message, and it cannot be continued after the planning service restarts.';
+
 interface MessageProps {
   message: string | null | undefined;
   type: 'error' | 'success' | undefined;
@@ -81,7 +85,12 @@ const HistoryPage: React.FC = () => {
   };
 
   const handleStartNewPlanClick = async () => {
-    await startNewPlan();
+    try {
+      await startNewPlan();
+    } catch {
+      setMessage({ text: "Could not start a new plan. Please try again.", type: 'error' });
+      return;
+    }
     router.push('/plan');
   };
 
@@ -98,8 +107,10 @@ const HistoryPage: React.FC = () => {
   return (
     <MainLayout isAuthPage={false}>
       <LiquidGlassCard className="max-w-7xl mx-auto p-8 space-y-8">
-        <h2 className="text-3xl font-bold text-primary-light text-center">My Past Plans</h2>
-        <p className="text-gray-300 text-center mb-8">Browse and load your previously generated medical travel plans.</p>
+        <h2 className="text-3xl font-bold text-primary-light text-center">My Plan Sessions</h2>
+        {/* WS-D: finished plans live only in the browser tab that made them (no Firestore
+            write; durable persistence awaits Owner decision D-A0 / P7-OD-04). */}
+        <p data-history-notice className="text-gray-300 text-center mb-8">{HISTORY_NOTICE}</p>
 
         <MessageDisplay message={message?.text} type={message?.type} />
 

@@ -1,3 +1,4 @@
+# scripts/gen_frontend_types.py
 """Write the JSON Schema for the frontend contract.
 
     python scripts/gen_frontend_types.py           # rewrite the schema

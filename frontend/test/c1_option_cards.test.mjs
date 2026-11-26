@@ -1,3 +1,4 @@
+// frontend/test/c1_option_cards.test.mjs
 // C1 - option cards (design v2 P0-2, P2-1..P2-3b). Matrix rows C01-C05, R02, N01-N08, N15.
 // Rows already covered by R3-A tests (C06, R01, R03, R03w, N04, N08, N16) live in r3a_option_cards.test.mjs.
 import { test } from 'node:test';

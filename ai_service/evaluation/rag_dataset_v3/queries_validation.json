@@ -1,0 +1,326 @@
+[
+ {
+  "query_id": "V3-H01",
+  "query_group": "G-H01",
+  "query_text": "Which hospitals in Penang offer services for international patients?",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "hosp_my_pen_01",
+   "hosp_my_pen_02"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-GP-01",
+   "SRC-H-IH-03"
+  ],
+  "expected_evidence_ids": [
+   "EV-IH-INTL",
+   "EV-GP-INTL"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_pen_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   },
+   {
+    "entity_id": "hosp_my_pen_02",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Partially Answerable",
+  "expected_answer_points": [
+   "Island Hospital states end-to-end international patient services",
+   "Gleneagles Penang shows only a navigation label"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "validation",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-H02",
+  "query_group": "G-H02",
+  "query_text": "What is the address of Gleneagles Hospital Kuala Lumpur?",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "hosp_my_kl_02"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-GKL-03"
+  ],
+  "expected_evidence_ids": [
+   "EV-GKL-ADDR"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_kl_02",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "Jalan Ampang, 50450 Kuala Lumpur (282, 286 & 288 Block A, B …)"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "validation",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-H08",
+  "query_group": "G-H08",
+  "query_text": "KPJ Puteri Specialist Hospital address Johor Bahru",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "hosp_my_joh_02"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-KPJ-01"
+  ],
+  "expected_evidence_ids": [
+   "EV-KPJ-ADDR"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_joh_02",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "33, Jalan Tun Abdul Razak (Susur 5), 80350 Johor Bahru"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "site name lacks 'KPJ'",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "validation",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-A02",
+  "query_group": "G-A02",
+  "query_text": "Island Hospital ACHS accreditation",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "hosp_my_pen_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-IH-02"
+  ],
+  "expected_evidence_ids": [
+   "EV-IH-ACHS"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_pen_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "recognised by ACHS since October 2022"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "validation",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-T06",
+  "query_group": "G-T06",
+  "query_text": "cancer treatment centre in Selangor",
+  "query_category": "Treatment",
+  "expected_entity_ids": [
+   "hosp_my_sel_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-SMC-01"
+  ],
+  "expected_evidence_ids": [
+   "EV-SMC-CANCER",
+   "EV-SMC-LOC"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_sel_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Partially Answerable",
+  "expected_answer_points": [
+   "Sunway Cancer Centre; located in Sunway City"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "'Selangor' not stated on the page",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "validation",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-T08",
+  "query_group": "G-T08",
+  "query_text": "dental implants in Kuala Lumpur",
+  "query_category": "Treatment",
+  "expected_entity_ids": [],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [],
+  "answerable_status": "Not in KB",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "abstain",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "validation",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-V05",
+  "query_group": "G-V05",
+  "query_text": "Thailand medical treatment e-visa",
+  "query_category": "Visa",
+  "expected_entity_ids": [
+   "visa_th_requirements"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "visa_th_requirements",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "Thai e-visa page not readable in the fetch",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "validation",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-R05",
+  "query_group": "G-R05",
+  "query_text": "My treatment date is not fixed yet - will I recover before my flight?",
+  "query_category": "Recovery",
+  "expected_entity_ids": [
+   "treatment_ortho_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "treatment_ortho_01",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Requires Clarification",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "regression: missing treatment_date -> INCOMPLETE; ask for the date",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "validation",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-P02",
+  "query_group": "G-P02",
+  "query_text": "price of a health screening package in RM or USD",
+  "query_category": "Price",
+  "expected_entity_ids": [],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Requires Clarification",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "regression: unknown currency and provider",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "validation",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-L03",
+  "query_group": "G-L03",
+  "query_text": "Gleneagles Penang airport transfer",
+  "query_category": "Logistics",
+  "expected_entity_ids": [
+   "hosp_my_pen_02"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_pen_02",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "not found; international page off-domain",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "validation",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ }
+]

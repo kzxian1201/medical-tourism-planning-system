@@ -6,13 +6,15 @@ import LiquidGlassButton from '../../components/ui/LiquidGlassButton';
 import FinalizedPlanDisplay from '../../components/displays/FinalizedPlanDisplay';
 import { SessionContext } from '../../contexts/SessionContext';
 import { useMedicalAgent } from '../../hooks/useMedicalAgent';
+import { PLANNING_DISCLAIMER } from '../../lib/planView';
 
 const PlanPage: React.FC = () => {
-  const { sessionState, startNewPlan } = useContext(SessionContext) as any;
+  const { sessionState, startNewPlan, planError } = useContext(SessionContext) as any;
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_BASE_URL || 'http://127.0.0.1:8000';
 
   const {
-    messages, sendMessage, isLoading, streamingContent, agentStatus, interruptData
+    messages, sendMessage, isLoading, streamingContent, agentStatus, interruptData,
+    needsNewPlan, setNeedsNewPlan, interruptedStep
   } = useMedicalAgent(backendUrl);
 
   const [inputVal, setInputVal] = useState<string>('');
@@ -50,7 +52,18 @@ const PlanPage: React.FC = () => {
     await sendMessage(currentInput, sessionState, false);
   };
 
-  const isInputDisabled = isLoading || (!!interruptData && !isMissingInfo);
+  const handleNewPlan = async () => {
+    try {
+      await startNewPlan();
+      setNeedsNewPlan(false);
+    } catch {
+      // Shown through planError.
+    }
+  };
+
+  // interruptedStep: a run that stopped inside a step (NF-25) is run again unchanged.
+  const isInputDisabled = isLoading || needsNewPlan || !!interruptedStep || !sessionState?.sessionId
+    || (!!interruptData && !isMissingInfo);
 
   if (sessionState?.final_report) {
     return (
@@ -58,9 +71,7 @@ const PlanPage: React.FC = () => {
         <div className="w-full max-w-5xl h-[85vh] overflow-y-auto custom-scrollbar pb-10 fade-in zoom-in duration-500">
           <FinalizedPlanDisplay
             plan={sessionState.final_report}
-            onReset={async () => {
-              await startNewPlan();
-            }}
+            onReset={handleNewPlan}
           />
         </div>
       </AgentPlanningPageLayout>
@@ -84,7 +95,27 @@ const PlanPage: React.FC = () => {
           />
         </div>
 
+        {(needsNewPlan || planError) && (
+          <div role="alert" className="px-4 pt-3 flex items-center justify-between gap-4 text-sm text-amber-200">
+            <span>{planError || 'This plan can no longer be continued.'}</span>
+            <LiquidGlassButton type="button" onClick={handleNewPlan} className="px-4">
+              {needsNewPlan ? 'Start a new plan' : 'Try again'}
+            </LiquidGlassButton>
+          </div>
+        )}
+        {interruptedStep && !isLoading && (
+          <div className="px-4 pt-3 flex justify-end">
+            <LiquidGlassButton
+              type="button"
+              onClick={() => handleDecision({ type: 'redo', target_node: interruptedStep })}
+              className="px-4"
+            >
+              Run this step again
+            </LiquidGlassButton>
+          </div>
+        )}
         <div className="p-4 bg-gray-900/80 backdrop-blur-xl border-t border-white/5 rounded-b-3xl mb-4 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+          <p data-plan-disclaimer className="mb-3 text-[11px] text-gray-400">{PLANNING_DISCLAIMER}</p>
           <form onSubmit={handleSubmit} className="flex gap-4">
             <input
               type="text"

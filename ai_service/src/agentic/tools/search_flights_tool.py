@@ -3,12 +3,12 @@ from __future__ import annotations
 import asyncio
 from datetime import datetime, timezone
 from typing import Any, List, Optional
-import requests
 from langchain_core.tools import tool
 from ..config import AppConfig
 from ..logger import logging
 from ..models.common import DataProvenance, Money, OperationStatus
 from ..models.travel import (FlightOptionSummary,FlightSegmentSummary,SearchFlightsInput,SearchFlightsOutput,)
+from . import async_http
 
 SKYSCANNER_HOST = "sky-scanner3.p.rapidapi.com"
 SEARCH_URL = (f"https://{SKYSCANNER_HOST}/web/flights/search-one-way")
@@ -39,13 +39,9 @@ def _build_skyscanner_params(request: SearchFlightsInput,) -> dict[str, Any]:
     return params
 
 async def _fetch_skyscanner_data(params: dict[str, Any],headers: dict[str, str],) -> dict[str, Any]:
-    response = await asyncio.to_thread(
-        requests.get,
-        SEARCH_URL,
-        headers=headers,
-        params=params,
-        timeout=15,
-    )
+    # Async and cancellable, no transport retry (Wave 1B). At most 2 requests:
+    # the search and one poll.
+    response = await async_http.get(SEARCH_URL, headers=headers, params=params, timeout=15)
     response.raise_for_status()
     payload = response.json()
 
@@ -59,13 +55,7 @@ async def _fetch_skyscanner_data(params: dict[str, Any],headers: dict[str, str],
 
         await asyncio.sleep(2)
 
-        poll_response = await asyncio.to_thread(
-            requests.get,
-            POLL_URL,
-            headers=headers,
-            params={"sessionId": session_id},
-            timeout=15,
-        )
+        poll_response = await async_http.get(POLL_URL, headers=headers, params={"sessionId": session_id}, timeout=15)
         poll_response.raise_for_status()
         payload = poll_response.json()
 
@@ -373,7 +363,7 @@ def create_search_flights_tool(config: AppConfig):
                 ),
             )
 
-        except requests.RequestException as exc:
+        except async_http.HTTPError as exc:
             logging.error(
                 "❌ Flight API request failed: %s",
                 exc,

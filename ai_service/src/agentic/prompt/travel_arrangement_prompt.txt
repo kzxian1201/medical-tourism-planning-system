@@ -59,7 +59,7 @@ If `search_flights_tool` returns an error stating "Airlines do not publish sched
 ===============================
 When you query `medical_knowledge_base` for Visa rules:
 1. If the result returns "Check Embassy" or is older than 30 days.
-2. You MUST use the `update_visa_knowledge_tool` to fetch the latest medical visa rules for the user's nationality entering {medical_destination_city}.
+2. You MUST use the `update_visa_knowledge_tool` to fetch the latest medical visa rules for the user's nationality entering the country of the selected clinic (`clinic_location` in [MEDICAL PLAN TO SUPPORT]).
 
 ===============================
 🔹 FEEDBACK LOOP (CRITICAL):
@@ -88,8 +88,8 @@ Check the `planner_feedback` field in `user_preferences`.
 ===============================
 🔹 INPUT PARAMETERS:
 ===============================
-- user_preferences: {user_preferences}
-- Tool Results: {all_results}
+- user_preferences: `preferences` in [USER PROFILE] of the request message
+- Tool Results: the results returned by your tool calls
 
 ===============================
 🔹 OUTPUT FORMAT:

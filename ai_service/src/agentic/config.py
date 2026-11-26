@@ -2,6 +2,7 @@
 from __future__ import annotations
 import hashlib
 import logging
+import math
 import os
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -10,11 +11,56 @@ from typing import Dict, List
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-from .env import app_env
+from .env import app_env, isolated_mode_active
 
 CURRENT_DIR = Path(__file__).parent
 PROJECT_ROOT = CURRENT_DIR.parent.parent.parent
 REQUIRED_MSG = "Must be provided"
+
+# Provisional default for VERIFIER_TIMEOUT_SECONDS (P0-1 Q2).
+DEFAULT_VERIFIER_TIMEOUT_SECONDS = 60.0
+
+
+def _seconds_from_env(name: str, default: float) -> float:
+    """A duration in seconds from the environment, or `default` when unset.
+
+    Anything that is not a finite number greater than zero (text, an empty
+    value, 0, a negative number, NaN, Infinity) raises ValueError, so a bad
+    value stops the service at startup instead of disabling the limit.
+    """
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    try:
+        value = float(raw)
+    except ValueError:
+        raise ValueError(f"{name} must be a number of seconds, got {raw!r}") from None
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError(f"{name} must be a finite number of seconds greater than 0, got {raw!r}")
+    return value
+
+
+DEMO_MODE_ENV = "GOCARE_DEMO_MODE"
+_DEMO_ON = {"1", "true", "yes", "on"}
+_DEMO_OFF = {"", "0", "false", "no", "off"}
+
+
+def demo_mode_from_env() -> bool:
+    """GOCARE_DEMO_MODE as a strict on/off switch (E-5.0).
+
+    Unset or an explicit "off" value is off. Anything that is neither on nor
+    off raises ValueError, so a mistyped value stops the service at startup
+    instead of silently choosing a mode.
+    """
+    raw = os.getenv(DEMO_MODE_ENV)
+    value = (raw or "").strip().lower()
+    if value in _DEMO_ON:
+        return True
+    if value in _DEMO_OFF:
+        return False
+    raise ValueError(f"{DEMO_MODE_ENV} must be one of 1/true/yes/on or 0/false/no/off, got {raw!r}")
+
+
 logger = logging.getLogger(__name__)
 
 # Prompt Configuration
@@ -140,11 +186,12 @@ class APIKeysConfig(BaseSettings):
     construction time so that unit tests and components that
     do not use those tools can still initialize AppConfig.
     """
-    google_api_key: str = Field(default="",alias="GOOGLE_API_KEY")
-    groq_api_key: str = Field(default="",alias="GROQ_API_KEY")
-    serper_api_key: str = Field(default="",alias="SERPER_API_KEY")
-    rapid_api_key: str = Field(default="",alias="RAPID_API_KEY")
-    skyscanner_cookie: str = Field(default="",alias="SKYSCANNER_COOKIE")
+    # repr=False: a repr of the config (debug print, traceback) never shows a credential.
+    google_api_key: str = Field(default="",alias="GOOGLE_API_KEY",repr=False)
+    groq_api_key: str = Field(default="",alias="GROQ_API_KEY",repr=False)
+    serper_api_key: str = Field(default="",alias="SERPER_API_KEY",repr=False)
+    rapid_api_key: str = Field(default="",alias="RAPID_API_KEY",repr=False)
+    skyscanner_cookie: str = Field(default="",alias="SKYSCANNER_COOKIE",repr=False)
     model_config = SettingsConfigDict(env_file=".env",extra="ignore",populate_by_name=True)
 
 # Model Configuration
@@ -189,6 +236,9 @@ class ModelConfig:
     # Timeouts / retry
     request_timeout_seconds: float = 90.0
     max_retries_per_model: int = 1
+    # Overall limit on one verifier call, any SDK-level retries included
+    # (VERIFIER_TIMEOUT_SECONDS, P0-1 Q2). Provisional default.
+    verifier_timeout_seconds: float = DEFAULT_VERIFIER_TIMEOUT_SECONDS
 
     # Agent execution limits
     planner_run_limit: int = 10
@@ -221,6 +271,7 @@ class ModelConfig:
         config.auditor_max_output_tokens = int(os.getenv("AUDITOR_MAX_OUTPUT_TOKENS",config.auditor_max_output_tokens))
         config.request_timeout_seconds = float(os.getenv("MODEL_REQUEST_TIMEOUT",config.request_timeout_seconds))
         config.max_retries_per_model = int(os.getenv("MODEL_MAX_RETRIES",config.max_retries_per_model))
+        config.verifier_timeout_seconds = _seconds_from_env("VERIFIER_TIMEOUT_SECONDS", config.verifier_timeout_seconds)
         config.enable_summarization = (os.getenv("ENABLE_MODEL_SUMMARIZATION",str(config.enable_summarization)).lower()in {"1", "true", "yes", "on"})
 
         return config
@@ -268,6 +319,9 @@ class AppConfig:
     """
 
     environment: str = "dev"
+    # E-5.0: GOCARE_DEMO_MODE replaces all four model calls with scripted
+    # synthetic agents (ai_service/src/agentic/demo). Off unless set explicitly.
+    demo_mode: bool = False
 
     storage: StorageConfig = field(default_factory=StorageConfig)
     api: APIKeysConfig = field(default_factory=APIKeysConfig)
@@ -281,10 +335,14 @@ class AppConfig:
         Build the complete application configuration from
         environment variables.
         """
-        config = cls()
+        # WS-10: in isolated testing mode the .env file is never parsed here either.
+        # The credentials object is passed in, not assigned afterwards: cls() alone would
+        # run the `api` default_factory (APIKeysConfig() with env_file=".env") and parse
+        # the working-directory .env before the isolated choice was applied (test I6).
+        config = cls(api=APIKeysConfig(_env_file=None) if isolated_mode_active() else APIKeysConfig())
 
         config.environment = app_env()
-        config.api = APIKeysConfig()
+        config.demo_mode = demo_mode_from_env()
         config.storage.postgres_uri = os.getenv("POSTGRES_URI","")
         config.prompts.version = os.getenv("PROMPT_VERSION","default")
         config.models = ModelConfig.from_env()
@@ -303,7 +361,9 @@ class AppConfig:
         """
         missing: List[str] = []
 
-        if not self.api.google_api_key:
+        # E-5B B1: demo mode builds no model (all four calls are scripted), so it
+        # needs no Google key. Live mode keeps requiring it.
+        if not self.demo_mode and not self.api.google_api_key:
             missing.append("GOOGLE_API_KEY")
 
         if require_postgres and not self.storage.postgres_uri:

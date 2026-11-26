@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_agent_tool_permissions.py
 """Runtime agents must not be able to write to the knowledge base.
 
 Agents only read data or return patches/events that go through state

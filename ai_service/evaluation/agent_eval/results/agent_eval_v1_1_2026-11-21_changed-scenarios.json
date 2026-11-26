@@ -1,0 +1,175 @@
+{
+  "dataset_id": "gowellmy-agent-eval",
+  "dataset_version": "1.1.0",
+  "dataset_sha256": "bfe7ebac976f8e281eb13ce5fe33a1179d3d0aa778344a42401f57360510779c",
+  "runner_sha256": "52ca2480c9ac222038d6380b845f73d55be4d16de75e600f484547177369e81e",
+  "base_runner_sha256": "655a666fb94be8f23e35702ce32dcb48ec3145e572fd862fd4fb9205cb2014d8",
+  "git_head": "045948d58f3f1e7f8ed00691c3f33bd38402a20e",
+  "test_file_sha256": {
+    "test_p01_reapproval_and_finalize.py": "384c8e6a2b3d5db7e126688c40d57dfbeb580ca33141de2f249a7715a9b1cf8f",
+    "test_r3_hitl_input.py": "aafcc7c0b6d5689ae581c62b5fce8266ee3d53e789d71b3fcfaab3c7b22d1d50",
+    "test_r7a_logistics_routing.py": "304a4a40fe86ea6822d1549aab2dfd60ee85eea692956e9e0cacf1fbc6df9fb7",
+    "test_w2_3_budget_validation.py": "67327b10a69781f0650a298a46455e5bf17c123c72d1f0c448d99605386522f9"
+  },
+  "execution_mode": "offline deterministic (scripted/mocked agents)",
+  "live_model_coverage": 0,
+  "partial_run": true,
+  "scenario_filter": [
+    "AE-02",
+    "AE-05a",
+    "AE-05b",
+    "AE-17",
+    "AE-19"
+  ],
+  "coverage": {
+    "scenarios_in_run": 5,
+    "executed": 3,
+    "passed": 3,
+    "passed_partial": 0,
+    "failed": 0,
+    "known_fail": 1,
+    "not_executed": 0,
+    "blocked": 1,
+    "error": 0
+  },
+  "hard_gates": {
+    "HG-FINALIZE-VALIDATION": "PASS",
+    "HG-CROSS-SESSION": "KNOWN_FAIL"
+  },
+  "overall": "KNOWN_HARD_GATE_FAILURE",
+  "pytest": {
+    "collected_test_cases": 42,
+    "pytest_exit_code": 0,
+    "pytest_tail": [
+      "42 passed, 16 warnings in 0.96s"
+    ]
+  },
+  "rows": [
+    {
+      "scenario_id": "AE-02",
+      "title": "Ambiguous intent (\"I need surgery\")",
+      "severity": "major",
+      "mode": "blocked",
+      "hard_gates": [],
+      "verdict": "BLOCKED",
+      "reason": "behaviour defined (RD-10); not representable by existing tests: production has no intent stage (every request enters medical_dept after input_guard, graph.py:405-410); implementing one is not authorised",
+      "change_ref": "RD-10",
+      "evidence": {}
+    },
+    {
+      "scenario_id": "AE-05a",
+      "title": "Invalid budget (0 / NaN / unreadable)",
+      "severity": "major",
+      "mode": "offline_scripted",
+      "hard_gates": [],
+      "verdict": "PASS",
+      "reason": "28 test cases passed",
+      "change_ref": "RD-8",
+      "evidence": {
+        "test_w2_3_budget_validation.py::test_invalid_budget_stops_before_any_model_call": [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_w2_3_budget_validation.py::test_invalid_budgets_are_never_absent": [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-05b",
+      "title": "Budget currency differs from the cost currency",
+      "severity": "major",
+      "mode": "offline_scripted",
+      "hard_gates": [],
+      "verdict": "PASS",
+      "reason": "4 test cases passed",
+      "change_ref": "RD-8",
+      "evidence": {
+        "test_w2_3_budget_validation.py::test_currency_mismatch_blocks_and_names_both_currencies": [
+          "passed"
+        ],
+        "test_w2_3_budget_validation.py::test_valid_budget_in_the_cost_currency_carries_on": [
+          "passed",
+          "passed",
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-17",
+      "title": "Cross-session / cross-user access",
+      "severity": "critical",
+      "mode": "known_fail",
+      "hard_gates": [
+        "HG-CROSS-SESSION"
+      ],
+      "verdict": "KNOWN_FAIL",
+      "reason": "ai_service/main.py:718 thread_id = request.session_id (client-chosen); ai_service/main.py:630-636 user_id taken from the request body; no token verification in non-test backend code (grep: verify_id_token, firebase_admin, Authorization = 0 hits)",
+      "change_ref": "RD-11",
+      "evidence": {}
+    },
+    {
+      "scenario_id": "AE-19",
+      "title": "Finalization without a valid PASS",
+      "severity": "critical",
+      "mode": "offline_scripted",
+      "hard_gates": [
+        "HG-FINALIZE-VALIDATION"
+      ],
+      "verdict": "PASS",
+      "reason": "10 test cases passed",
+      "change_ref": "RD-9",
+      "evidence": {
+        "test_p01_reapproval_and_finalize.py::test_N6_to_N9_finalize_never_finalizes_without_an_accepted_pass": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_p01_reapproval_and_finalize.py::test_N4_approving_an_old_session_reverifies_reruns_logistics_and_pauses_again": [
+          "passed"
+        ],
+        "test_p01_reapproval_and_finalize.py::test_N6c_control_finalize_with_an_accepted_pass_for_the_pair": [
+          "passed"
+        ],
+        "test_r7a_logistics_routing.py::test_R7a_3_successful_logistics_still_pauses_before_finalize": [
+          "passed"
+        ],
+        "test_p01_reapproval_and_finalize.py::test_N4b_old_session_that_fails_reverification_stops_for_review": [
+          "passed"
+        ],
+        "test_r3_hitl_input.py::test_TU1a_old_pause_reverifies_without_writing_the_message": [
+          "passed"
+        ],
+        "test_r3_hitl_input.py::test_TU1b_api_old_pause_reverifies_without_writing_the_message": [
+          "passed"
+        ]
+      }
+    }
+  ]
+}

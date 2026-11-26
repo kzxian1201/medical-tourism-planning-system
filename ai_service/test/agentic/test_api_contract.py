@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_api_contract.py
 """Contract between /chat/stream and the frontend.
 
 Every SSE line must parse as one of the StreamEvent models, and each run must

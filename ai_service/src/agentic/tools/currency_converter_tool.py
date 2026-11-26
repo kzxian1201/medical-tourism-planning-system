@@ -1,13 +1,12 @@
 # ai_service/src/agentic/tools/currency_converter_tool.py
 from __future__ import annotations
-import asyncio
 import json
 import logging
 from typing import Any
-import requests
 from langchain_core.tools import tool
 from ..config import AppConfig
 from ..models import CurrencyConverterInput
+from . import async_http
 
 logger = logging.getLogger(__name__)
 
@@ -119,10 +118,11 @@ def create_currency_converter_tool(config: AppConfig):
         )
 
         try:
-            response = await asyncio.to_thread(requests.get,url,timeout=timeout)
+            # Async and cancellable, no transport retry (Wave 1B).
+            response = await async_http.get(url, timeout=timeout)
             response.raise_for_status()
 
-        except requests.Timeout:
+        except async_http.TimeoutException:
             logger.warning(
                 "Currency API timeout: %s -> %s",
                 base,
@@ -131,7 +131,7 @@ def create_currency_converter_tool(config: AppConfig):
 
             return _error_response("Currency exchange service timed out.")
 
-        except requests.RequestException as exc:
+        except async_http.HTTPError as exc:
             logger.exception(
                 "Currency API request failed: %s",
                 exc,

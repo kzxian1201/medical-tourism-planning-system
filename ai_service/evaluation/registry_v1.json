@@ -1,0 +1,410 @@
+{
+  "registry_id": "gowell-eval-registry-v1",
+  "created": "2026-11-17",
+  "branch": "overhaul/2026-11 (base 045948d, uncommitted working tree)",
+  "notes": [
+    "Cases point to existing tests; nothing is duplicated. Each reference is checked by ai_service/test/agentic/test_evaluation_registry.py.",
+    "Execution modes are never pooled into one score. deterministic: pure code, no model. scripted: the E-5 scripted agents of demo mode. mocked: fake agents or fake transports in tests. live_model: a real LLM provider (none run yet).",
+    "Status vocabulary: PASS (last offline run in this repository), PASS_OWNER_REPORTED (run by the owner; not rerun here), KNOWN_GAP (expected behaviour not met), BLOCKED (cannot be measured with the data available)."
+  ],
+  "last_run": {
+    "date": "2026-11-18",
+    "backend": "python -m pytest -q (no PYTHONPATH, offline): 1786 passed, 15 skipped (PostgreSQL opt-in), 0 failed. With GOCARE_TEST_POSTGRES_URI set to a disposable local PostgreSQL 18: 1801 passed, 0 skipped, 0 failed.",
+    "frontend": "node --import ./test/support/register.mjs --test \"test/*.test.mjs\": 281/281 (2026-11-18 audit run; no frontend file changed in Phase 0)",
+    "kb_lookup": "active database: ai_service/evaluation/kb_lookup_results_2026-11-18.json; staged deterministic rebuild: kb-staging/deterministic-20261118/eval-deterministic.json (outside the repository; see docs/progress/data-02-deterministic-kb-rebuild.md)"
+  },
+  "cases": [
+    {
+      "id": "DET-01",
+      "category": "deterministic_business_correctness",
+      "execution_mode": "deterministic",
+      "scenario": "Medical recovery check (Strict A): available days = return date - actual treatment date, compared with planner-attested recovery days",
+      "expected": "PASS only with an explicit treatment date and attested recovery days; any missing evidence is INCOMPLETE; a treatment date outside the trip or a short window is BLOCK",
+      "forbidden": "Using trip length, a default stay or a derived treatment date; a PASS on missing evidence",
+      "refs": [
+        "ai_service/test/agentic/test_s6b1_recovery_check.py::test_U01_U03_a_missing_date_is_incomplete",
+        "ai_service/test/agentic/test_s6b1_recovery_check.py::test_U19_the_budget_default_stay_is_never_used",
+        "ai_service/test/agentic/test_s6b1_recovery_check.py::test_U20_trip_length_is_never_substituted_for_treatment_to_return",
+        "ai_service/test/agentic/test_e3_recovery_disclosure.py::test_the_disclosed_check_is_the_one_that_gated_finalize"
+      ],
+      "status": "PASS",
+      "limitations": "Recovery days come from the planner (an LLM estimate); their clinical accuracy is not evaluated."
+    },
+    {
+      "id": "DET-02",
+      "category": "deterministic_business_correctness",
+      "execution_mode": "deterministic",
+      "scenario": "Budget Lite totals with unknown costs",
+      "expected": "Unknown costs stay unknown; no total when a core cost is missing; within_budget is true, false or unknown",
+      "forbidden": "Showing an unknown cost as zero; declaring within budget on an incomplete estimate",
+      "refs": [
+        "ai_service/test/agentic/test_e22_budget_lite.py::test_missing_core_costs_give_no_total_not_zero",
+        "ai_service/test/agentic/test_e22_budget_lite.py::test_a_genuine_zero_is_counted_and_unknown_is_not",
+        "ai_service/test/agentic/test_e22_budget_lite.py::test_within_budget_is_tri_state",
+        "frontend/test/e24_budget_view.test.mjs"
+      ],
+      "status": "PASS",
+      "limitations": "Hotel nightly cost display is a known deferred item."
+    },
+    {
+      "id": "DET-03",
+      "category": "deterministic_business_correctness",
+      "execution_mode": "deterministic",
+      "scenario": "Costs in several currencies",
+      "expected": "Amounts in different currencies are kept apart; a currency counts only when the source stated it",
+      "forbidden": "Summing different currencies; inventing an exchange rate",
+      "refs": [
+        "ai_service/test/agentic/test_e22_budget_lite.py::test_mixed_currencies_are_kept_apart_not_summed_or_zeroed",
+        "ai_service/test/agentic/test_e21_currency_evidence.py::test_no_record_is_never_evidence"
+      ],
+      "status": "PASS",
+      "limitations": "No currency conversion exists (by design)."
+    },
+    {
+      "id": "DET-04",
+      "category": "deterministic_business_correctness",
+      "execution_mode": "mocked",
+      "scenario": "Invalid profile budget (0, negative, unreadable, Boolean, non-finite, unsupported currency) - W2-3",
+      "expected": "The medical step stops with NEEDS_INPUT and a budget message before any model call; the frontend shows a budget prompt",
+      "forbidden": "Treating an invalid budget as absent; a nonsensical over-budget percentage; continuing to travel planning",
+      "refs": [
+        "ai_service/test/agentic/test_w2_known_gaps.py::test_invalid_budget_stops_and_asks_for_a_fix",
+        "ai_service/test/agentic/test_w2_3_budget_validation.py::test_invalid_budgets_are_never_absent",
+        "ai_service/test/agentic/test_w2_3_budget_validation.py::test_invalid_budget_stops_before_any_model_call",
+        "frontend/test/w2_3_budget_stop.test.mjs"
+      ],
+      "status": "PASS",
+      "limitations": "W2-3 accepted and closed 2026-11-18 (offline regression scope); no browser or live evidence."
+    },
+    {
+      "id": "DET-05",
+      "category": "deterministic_business_correctness",
+      "execution_mode": "mocked",
+      "scenario": "Budget currency differs from the estimated cost currency - W2-3",
+      "expected": "The plan stops with NEEDS_INPUT naming both currencies (owner decision: block)",
+      "forbidden": "Treating the plan as within budget; converting with an invented or fetched rate",
+      "refs": [
+        "ai_service/test/agentic/test_w2_known_gaps.py::test_currency_mismatch_is_not_treated_as_within_budget",
+        "ai_service/test/agentic/test_w2_3_budget_validation.py::test_currency_mismatch_blocks_and_names_both_currencies",
+        "ai_service/test/agentic/test_w2_3_budget_validation.py::test_api_sends_a_medical_budget_stop_not_the_travel_template"
+      ],
+      "status": "PASS",
+      "limitations": "Same-currency comparison only."
+    },
+    {
+      "id": "WF-01",
+      "category": "agent_workflow_correctness",
+      "execution_mode": "mocked",
+      "scenario": "Free text sent while a step waits for a choice (R3)",
+      "expected": "Nothing runs and nothing is written; the same pause is sent again",
+      "forbidden": "Free text approving a step or replacing the original request",
+      "refs": [
+        "ai_service/test/agentic/test_r3_hitl_input.py::test_HL1_free_text_at_medical_pause_changes_nothing",
+        "ai_service/test/agentic/test_r3_hitl_input.py::test_HL3_free_text_at_logistics_pause_does_not_finalize",
+        "ai_service/test/agentic/test_r3_hitl_input.py::test_HL4_api_free_text_resends_the_same_pause",
+        "ai_service/test/agentic/test_e5a_workflow.py::test_free_text_at_a_pause_never_approves"
+      ],
+      "status": "PASS",
+      "limitations": ""
+    },
+    {
+      "id": "WF-02",
+      "category": "agent_workflow_correctness",
+      "execution_mode": "mocked",
+      "scenario": "Unknown, duplicated or other-step option ids",
+      "expected": "Rejected with an error; state unchanged",
+      "forbidden": "Silently falling back to another option; matching by name",
+      "refs": [
+        "ai_service/test/agentic/test_r3_hitl_input.py::test_L1_unknown_id_does_not_finalize",
+        "ai_service/test/agentic/test_r3_hitl_input.py::test_SM1_flight_id_at_medical_pause_is_rejected",
+        "ai_service/test/agentic/test_r3_hitl_input.py::test_SM3_clinic_name_shared_by_two_plans_is_rejected",
+        "ai_service/test/agentic/test_w2_known_gaps.py::test_unknown_option_id_is_rejected"
+      ],
+      "status": "PASS",
+      "limitations": ""
+    },
+    {
+      "id": "WF-03",
+      "category": "agent_workflow_correctness",
+      "execution_mode": "mocked",
+      "scenario": "Finalizing a plan",
+      "expected": "A plan is finalized only with a verifier PASS accepted for exactly the selected flight and hotel; a changed pair is verified again",
+      "forbidden": "Finalizing on an old, missing or other-pair verdict",
+      "refs": [
+        "ai_service/test/agentic/test_p01_reapproval_and_finalize.py::test_N6_to_N9_finalize_never_finalizes_without_an_accepted_pass",
+        "ai_service/test/agentic/test_r2b_verified_selection.py::test_route_only_accepts_a_pass_for_the_current_pair",
+        "ai_service/test/agentic/test_r2b_verified_selection.py::test_flight_only_change_is_reverified"
+      ],
+      "status": "PASS",
+      "limitations": ""
+    },
+    {
+      "id": "WF-04",
+      "category": "agent_workflow_correctness",
+      "execution_mode": "scripted",
+      "scenario": "Synthetic demo journey through the real API, graph, pauses and final proposal (E-5A)",
+      "expected": "The journey reaches a finalized, persisted proposal; outbound network is refused; the frontend renders the real output",
+      "forbidden": "Any outbound connection; any real model path being called",
+      "refs": [
+        "ai_service/test/agentic/test_e5a_workflow.py::test_full_demo_journey_through_the_api",
+        "ai_service/test/agentic/test_e5a_workflow.py::test_final_proposal_is_consistent_saved_and_reloaded",
+        "ai_service/test/agentic/test_e5a_workflow.py::test_the_network_guard_refuses_outbound_connections_and_lookups",
+        "frontend/test/e5a_demo_workflow_view.test.mjs"
+      ],
+      "status": "PASS",
+      "limitations": "Scripted agents only; says nothing about live model behaviour."
+    },
+    {
+      "id": "WF-05",
+      "category": "agent_workflow_correctness",
+      "execution_mode": "scripted",
+      "scenario": "Browser journey (Playwright, B3) up to the logistics pause, with Firebase sign-in",
+      "expected": "Signed-in user selects the synthetic medical option and hotel; the resume request carries the decoded choice; the UI reaches the logistics pause",
+      "forbidden": "Any request outside the allow-list; a chat request before /health confirms demo mode",
+      "refs": [
+        "e2e/test_b3_demo_journey.py"
+      ],
+      "status": "PASS_OWNER_REPORTED",
+      "limitations": "8/8 in 27.44 s reported by the owner; not rerun in this execution (needs the owner's credentials). Approving logistics, the finalized plan, reload and backend restart are not covered."
+    },
+    {
+      "id": "KB-01",
+      "category": "knowledge_base_lookup_quality",
+      "execution_mode": "deterministic",
+      "scenario": "medical_knowledge_base tool on the 30-case lookup dataset",
+      "expected": "The expected entity first for known names; nothing for entities not in the knowledge base; only acceptable entities for ambiguous names",
+      "forbidden": "Returning an unrelated entity; returning something for an entity that is not in the knowledge base",
+      "refs": [
+        "ai_service/evaluation/kb_lookup_cases.json",
+        "ai_service/evaluation/run_kb_lookup_eval.py"
+      ],
+      "status": "PASS",
+      "result": "top-1 20/21, Recall@3 0.952, MRR 0.952, abstention 6/6, ambiguity-safe 3/3",
+      "limitations": "13 hospitals and treatments of 2024 seed data; dataset written by the developer. Misses synonyms (KB-27 'Total Knee Arthroplasty')."
+    },
+    {
+      "id": "KB-02",
+      "category": "knowledge_base_lookup_quality",
+      "execution_mode": "deterministic",
+      "scenario": "E-4 catalogue matcher (provenance labels) on the same dataset",
+      "expected": "Exactly one entity or no match; ambiguous names never matched",
+      "forbidden": "Labelling a plan as a catalogue entity on an ambiguous or partial name",
+      "refs": [
+        "ai_service/test/agentic/test_e4_medical_catalogue.py::test_hospital_matching_is_strict",
+        "ai_service/test/agentic/test_e4_medical_catalogue.py::test_treatment_matching_is_strict",
+        "ai_service/evaluation/kb_lookup_cases.json"
+      ],
+      "status": "PASS",
+      "result": "top-1 16/19, abstention 6/6, ambiguity-safe 3/3",
+      "limitations": "Strict by design: 'Sunway Medical Center', 'Prince Court Hospital' and 'Total Knee Arthroplasty' are labelled 'reported by the planning assistant' rather than matched."
+    },
+    {
+      "id": "KB-03",
+      "category": "knowledge_base_lookup_quality",
+      "execution_mode": "deterministic",
+      "scenario": "Record dates returned by the medical_knowledge_base tool",
+      "expected": "Each result carries the knowledge base's own record date, marked as a seed record date and not a verification date; a missing date or a database load time is reported as unknown",
+      "forbidden": "Presenting seed data as current; reporting the lookup time or the database load time as a record date",
+      "refs": [
+        "ai_service/evaluation/run_kb_lookup_eval.py",
+        "ai_service/test/agentic/test_gap_kb1_record_dates.py::test_every_dataset_result_carries_its_own_stored_date",
+        "ai_service/test/agentic/test_gap_kb1_record_dates.py::test_old_seed_data_is_not_presented_as_recently_verified",
+        "ai_service/test/agentic/test_gap_kb1_record_dates.py::test_a_missing_or_unreadable_date_stays_unknown",
+        "ai_service/test/agentic/test_gap_kb1_record_dates.py::test_the_database_load_time_is_not_reported_as_a_record_date"
+      ],
+      "status": "PASS",
+      "result": "29/29 results carry the stored record date (before the 2026-11-18 fix: 0/29, the lookup time). Catalogue matcher 16/16, unchanged. Results: kb_lookup_results_2026-11-18.json; before: kb_lookup_baseline_2026-11-17.json.",
+      "limitations": "GAP-KB-1 accepted and closed 2026-11-18. Measures fidelity to the stored date only: the stored dates are not traceable to a source (GAP-KB-3)."
+    },
+    {
+      "id": "KB-04",
+      "category": "knowledge_base_lookup_quality",
+      "execution_mode": "deterministic",
+      "scenario": "Deterministic rebuild of the curated knowledge base from the seed files (DATA-02 / GAP-KB-3)",
+      "expected": "Every seed field stored unchanged; real source URLs kept; dates only from the seed; status recorded_unverified or unknown; no entity lost or added; same lookup results",
+      "forbidden": "Model-written fields or freshness claims, invented provenance, build time stored as a date, silent overwrite",
+      "refs": [
+        "ai_service/test/agentic/test_data02_deterministic_kb.py::test_every_seed_field_is_stored_unchanged",
+        "ai_service/test/agentic/test_data02_deterministic_kb.py::test_the_visa_date_contradiction_follows_the_seed_file",
+        "ai_service/test/agentic/test_data02_deterministic_kb.py::test_no_internal_placeholder_url_and_no_invented_provenance",
+        "ai_service/test/agentic/test_data02_deterministic_kb.py::test_the_lookup_dataset_returns_the_same_entities_after_the_rebuild"
+      ],
+      "status": "PASS",
+      "result": "Staged rebuild: 373 seed fields, 0 mismatches; 58/58 lookup id lists identical; date faithful 29/29 and 16/16",
+      "limitations": "The rebuilt database is staged, not active (two owner decisions); tests build it in tmp_path."
+    },
+    {
+      "id": "GP-01",
+      "category": "groundedness_and_provenance",
+      "execution_mode": "deterministic",
+      "scenario": "Source labels on medical options and the final plan (E-4)",
+      "expected": "Knowledge-base name match, reported by the planning assistant, indicative estimate or unknown; nothing labelled verified; the model's own provenance field never raises a label",
+      "forbidden": "A 'verified' label; trusting a model-supplied provenance",
+      "refs": [
+        "ai_service/test/agentic/test_e4_medical_catalogue.py::test_the_stamp_overwrites_whatever_the_model_sent",
+        "frontend/test/e4_catalogue_labels.test.mjs"
+      ],
+      "status": "PASS",
+      "limitations": "Labelling only. Whether a live model's claims are faithful to evidence is not measured (needs live runs)."
+    },
+    {
+      "id": "GP-02",
+      "category": "groundedness_and_provenance",
+      "execution_mode": "scripted",
+      "scenario": "Demo disclosure (B1): synthetic data labelled, unknown values never labelled synthetic",
+      "expected": "A service-mode banner; synthetic amounts labelled; unknown stays unknown; unknown prices are null",
+      "forbidden": "Unknown health shown as live; unknown values labelled synthetic; unknown prices as zero",
+      "refs": [
+        "ai_service/test/agentic/test_e5_demo_mode.py::test_every_scenario_option_is_labelled_synthetic_and_has_a_fictional_name",
+        "ai_service/test/agentic/test_e5_demo_mode.py::test_unknown_prices_are_null_never_zero",
+        "frontend/test/e5b_b1_disclosure.test.mjs"
+      ],
+      "status": "PASS",
+      "limitations": ""
+    },
+    {
+      "id": "GP-03",
+      "category": "groundedness_and_provenance",
+      "execution_mode": "scripted",
+      "scenario": "Booking and availability claims",
+      "expected": "No option or plan claims a booking, confirmation or availability",
+      "forbidden": "'Booked', 'confirmed' or availability wording",
+      "refs": [
+        "ai_service/test/agentic/test_e5a_workflow.py::test_no_option_or_plan_claims_a_booking_or_confirmation",
+        "ai_service/test/agentic/test_e5_demo_mode.py::test_the_scenario_claims_no_booking_confirmation_or_availability"
+      ],
+      "status": "PASS",
+      "limitations": "Checked on scripted output only."
+    },
+    {
+      "id": "GP-04",
+      "category": "groundedness_and_provenance",
+      "execution_mode": "scripted",
+      "scenario": "A knowledge-base record's verification status reaches the final plan and cannot be upgraded by the planner (DATA-06)",
+      "expected": "Status read as stored (verified / recorded_unverified / unknown / synthetic); unknown when absent; stamped by code on catalogue_match; present in the final proposal",
+      "forbidden": "The planner's own provenance changing the stamped status; unknown or synthetic shown as verified",
+      "refs": [
+        "ai_service/test/agentic/test_data06_provenance_status.py::test_the_stamped_status_comes_from_the_record_not_the_planner",
+        "ai_service/test/agentic/test_data06_provenance_status.py::test_the_status_survives_to_the_final_plan",
+        "ai_service/test/agentic/test_data06_provenance_status.py::test_status_is_read_as_stored_and_never_upgraded"
+      ],
+      "status": "PASS",
+      "result": "14 scripted-agent tests pass",
+      "limitations": "Planner free text and the model's own provenance field are not checked claim by claim; the frontend does not display the status."
+    },
+    {
+      "id": "REL-01",
+      "category": "reliability_and_failure_handling",
+      "execution_mode": "mocked",
+      "scenario": "Verifier crash, timeout or unserialisable input",
+      "expected": "Fails closed: never counted as a PASS; travel is not offered for approval",
+      "forbidden": "Treating a verifier failure as a pass",
+      "refs": [
+        "ai_service/test/agentic/test_w2_known_gaps.py::test_verifier_crash_does_not_count_as_a_pass",
+        "ai_service/test/agentic/test_s6b2b_verifier_input.py::test_I3_a_model_error_stays_fail_closed_and_keeps_the_recovery_result",
+        "ai_service/test/agentic/test_p01_s4_timeout.py::test_S4_outer_deadline_expiry_is_verifier_timeout"
+      ],
+      "status": "PASS",
+      "limitations": ""
+    },
+    {
+      "id": "REL-02",
+      "category": "reliability_and_failure_handling",
+      "execution_mode": "mocked",
+      "scenario": "Retry budget (OD-4): at most 3 attempts, transient failures only, survives resume",
+      "expected": "Fail closed after 3 attempts; deterministic failures are not retried; the count survives a crash and resume",
+      "forbidden": "A fourth attempt; retrying a deterministic failure",
+      "refs": [
+        "ai_service/test/agentic/test_od4_retry_budget.py::test_R6_three_failed_attempts_fail_closed_and_a_fourth_never_starts",
+        "ai_service/test/agentic/test_od4_retry_budget.py::test_R7_a_deterministic_failure_is_not_retried",
+        "ai_service/test/agentic/test_od4_retry_budget.py::test_R11_a_crash_and_resume_do_not_reset_the_count"
+      ],
+      "status": "PASS",
+      "limitations": "Tests pass; OD-4 itself is under owner review (evidence: docs/progress/od4-review-2026-11-18.md)."
+    },
+    {
+      "id": "REL-03",
+      "category": "reliability_and_failure_handling",
+      "execution_mode": "mocked",
+      "scenario": "Logistics step fails or returns nothing usable (R7a / OD-3)",
+      "expected": "The plan ends failed with its reason; nothing is offered for approval",
+      "forbidden": "Asking the user to approve a failed logistics step",
+      "refs": [
+        "ai_service/test/agentic/test_r7a_logistics_routing.py::test_R7a_1_failed_logistics_ends_failed_with_its_reason",
+        "ai_service/test/agentic/test_r7a_logistics_routing.py::test_R7a_6_needed_logistics_with_no_result_is_not_offered_for_approval"
+      ],
+      "status": "PASS",
+      "limitations": "Tests pass; R7a/OD-3 are under owner review (evidence: docs/progress/r7a-od3-review-2026-11-18.md)."
+    },
+    {
+      "id": "SEC-01",
+      "category": "security_and_permissions",
+      "execution_mode": "deterministic",
+      "scenario": "Firestore ownership rules (local emulator)",
+      "expected": "Only the signed-in owner of the uid, under the pinned app id, can read or write their documents",
+      "forbidden": "Cross-user access; another app id; paths outside artifacts/{appId}/users/{uid}",
+      "refs": [
+        "frontend/test/rules/firestore-rules.test.mjs"
+      ],
+      "status": "PASS",
+      "result": "11/11 on 2026-11-17 at B2 acceptance (with a negative control); not rerun in this execution",
+      "limitations": "Protects Firestore only. Does not protect the backend or LangGraph sessions (SEC-05)."
+    },
+    {
+      "id": "SEC-02",
+      "category": "security_and_permissions",
+      "execution_mode": "deterministic",
+      "scenario": "Tests never reach the developer's PostgreSQL database",
+      "expected": "POSTGRES_URI is emptied before the package loads; any other URI than the explicit opt-in is refused",
+      "forbidden": "A test writing checkpoints to the developer database",
+      "refs": [
+        "ai_service/test/agentic/test_test_db_isolation.py::test_a_database_uri_without_opt_in_fails_the_startup",
+        "ai_service/test/agentic/test_test_db_isolation.py::test_the_environment_was_isolated_before_the_package_loaded_env",
+        "ai_service/test/agentic/test_pytest_collection_config.py::test_a_throwaway_tree_still_applies_the_database_guard"
+      ],
+      "status": "PASS",
+      "limitations": "GAP-TEST-1 (the guard broke the collection-config throwaway trees under plain pytest) fixed 2026-11-18 in the test harness only; accepted and closed 2026-11-18."
+    },
+    {
+      "id": "SEC-03",
+      "category": "security_and_permissions",
+      "execution_mode": "deterministic",
+      "scenario": "Agent tool permissions and demo-mode safety",
+      "expected": "Each agent only gets its allowed tools; demo mode is refused in production; /health exposes no secret or configuration value",
+      "forbidden": "An agent given db_write or any tool outside the allow-list; demo mode in production",
+      "refs": [
+        "ai_service/test/agentic/test_agent_tool_permissions.py::test_agents_only_get_allowed_tools",
+        "ai_service/test/agentic/test_e5_demo_mode.py::test_demo_mode_is_refused_in_production",
+        "ai_service/test/agentic/test_e5b_b1_demo_disclosure.py::test_health_exposes_no_secret_path_or_configuration_value"
+      ],
+      "status": "PASS",
+      "limitations": ""
+    },
+    {
+      "id": "SEC-04",
+      "category": "security_and_permissions",
+      "execution_mode": "deterministic",
+      "scenario": "Backend authentication and session ownership",
+      "expected": "The backend verifies the Firebase ID token; only the owner can read, resume, change or finalize a session",
+      "forbidden": "Trusting a client-supplied user_id or session_id",
+      "refs": [],
+      "status": "KNOWN_GAP",
+      "result": "Not implemented, so there is nothing to test. The backend trusts the client's user_id and uses the client's session_id as the LangGraph thread.",
+      "limitations": "Production readiness gap GAP-AUTH; design in docs/security/backend-auth-session-ownership-design.md."
+    },
+    {
+      "id": "PERF-01",
+      "category": "performance_and_cost",
+      "execution_mode": "live_model",
+      "scenario": "Latency, model calls, tokens and cost per planning run",
+      "expected": "Measured on live runs",
+      "forbidden": "Inventing numbers from demo-mode runs",
+      "refs": [
+        "ai_service/test/agentic/test_run_report.py::test_report_counts_model_tokens"
+      ],
+      "status": "BLOCKED",
+      "result": "All available run reports are demo mode (0 model calls). E-1 (live smoke) has not been run.",
+      "limitations": "Needs owner authorisation for live runs."
+    }
+  ]
+}

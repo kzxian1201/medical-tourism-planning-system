@@ -1,15 +1,14 @@
 # ai_service/src/agentic/tools/web_research_tool.py
 from __future__ import annotations
-import asyncio
 import json
 from datetime import datetime, timezone
 from typing import Any, List, Optional
-import requests
 from langchain_core.tools import tool
 from pydantic import Field
 from ..config import AppConfig
 from ..logger import logging
 from ..models.common import AgenticBaseModel, OperationStatus
+from . import async_http
 
 class WebResearchToolInput(AgenticBaseModel):
     query: str = Field(
@@ -195,13 +194,10 @@ def create_web_research_tool(config: AppConfig):
         }
 
         try:
-            logging.info(
-                "🔍 Web research [%s]: %s",
-                endpoint.upper(),
-                actual_query,
-            )
+            logging.info("🔍 Web research [%s]", endpoint.upper())
 
-            response = await asyncio.to_thread(requests.post,url,headers=headers,data=json.dumps(payload),timeout=15,)
+            # Async and cancellable, no transport retry (Wave 1B).
+            response = await async_http.post(url, headers=headers, content=json.dumps(payload), timeout=15)
             response.raise_for_status()
 
             raw_result = response.json()
@@ -216,7 +212,7 @@ def create_web_research_tool(config: AppConfig):
                 fetched_at=datetime.now(timezone.utc),
             )
 
-        except requests.RequestException as exc:
+        except async_http.HTTPError as exc:
             logging.error(
                 "❌ Web search request failed: %s",
                 exc,

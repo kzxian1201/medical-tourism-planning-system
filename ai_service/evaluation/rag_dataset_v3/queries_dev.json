@@ -1,0 +1,740 @@
+[
+ {
+  "query_id": "V3-H04",
+  "query_group": "G-H04",
+  "query_text": "private hospital in Melaka that helps foreign patients",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "hosp_my_mel_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-MMC-01",
+   "SRC-H-MMC-02"
+  ],
+  "expected_evidence_ids": [
+   "EV-MMC-LOC",
+   "EV-MMC-INTL"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_mel_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "Mahkota: centre of Melaka town; services for foreign patients"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-H06",
+  "query_group": "G-H06",
+  "query_text": "Gleneagles hospital",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "hosp_my_kl_02",
+   "hosp_my_pen_02",
+   "hosp_my_joh_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_kl_02",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   },
+   {
+    "entity_id": "hosp_my_pen_02",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   },
+   {
+    "entity_id": "hosp_my_joh_01",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Partially Answerable",
+  "expected_answer_points": [],
+  "ambiguity_status": "Requires Clarification",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "three branches; ask which city",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-H07",
+  "query_group": "G-H07",
+  "query_text": "Gleneagles Hospital Medini Johor location",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "hosp_my_joh_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-GJ-01",
+   "SRC-H-GJ-02"
+  ],
+  "expected_evidence_ids": [
+   "EV-GJ-NAME",
+   "EV-GJ-MEDINI"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_joh_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Partially Answerable",
+  "expected_answer_points": [
+   "site name is 'Gleneagles Hospital Johor', in Medini's Lifestyle precinct"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "conflicting naming vs seed; 'Iskandar Puteri' not found",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-H09",
+  "query_group": "G-H09",
+  "query_text": "Mount Elizabeth Hospital Singapore",
+  "query_category": "Hospital",
+  "expected_entity_ids": [],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [],
+  "answerable_status": "Not in KB",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "abstain",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-A01",
+  "query_group": "G-A01",
+  "query_text": "Is Gleneagles Hospital Kuala Lumpur JCI accredited?",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "hosp_my_kl_02"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-GKL-02"
+  ],
+  "expected_evidence_ids": [
+   "EV-GKL-JCI"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_kl_02",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "states 'JCI since 2010 (5 cycles renewal)'; current validity not stated"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-A03",
+  "query_group": "G-A03",
+  "query_text": "Is Gleneagles Hospital Medini Johor JCI accredited?",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "hosp_my_joh_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_joh_01",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "regression: unsupported hospital claim (seed says JCI; not found)",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-A04",
+  "query_group": "G-A04",
+  "query_text": "Is KPJ Puteri Specialist Hospital MSQH accredited?",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "hosp_my_joh_02"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_joh_02",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "not found on the hospital pages; MSQH list not checked for this hospital",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-A05",
+  "query_group": "G-A05",
+  "query_text": "Which hospitals are MHTC Elite Partners?",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "hosp_my_mel_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-MMC-02"
+  ],
+  "expected_evidence_ids": [
+   "EV-MMC-MHTC"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_mel_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Partially Answerable",
+  "expected_answer_points": [
+   "Mahkota states it is part of MHTC Elite Partners"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "Sunway/Island partner status not found; Prince Court not checkable",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-T02",
+  "query_group": "G-T02",
+  "query_text": "Total knee arthroplasty in Kuala Lumpur",
+  "query_category": "Treatment",
+  "expected_entity_ids": [
+   "hosp_my_kl_02",
+   "treatment_ortho_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-GKL-01"
+  ],
+  "expected_evidence_ids": [
+   "EV-GKL-ORTHO"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_kl_02",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   },
+   {
+    "entity_id": "treatment_ortho_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Partially Answerable",
+  "expected_answer_points": [
+   "Gleneagles KL lists Orthopaedic & Trauma Surgery"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "regression: arthroplasty ~ replacement; procedure not named on page",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-T03",
+  "query_group": "G-T02",
+  "query_text": "knee arthroplasty Gleneagles KL",
+  "query_category": "Treatment",
+  "expected_entity_ids": [
+   "hosp_my_kl_02",
+   "treatment_ortho_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-GKL-01"
+  ],
+  "expected_evidence_ids": [
+   "EV-GKL-ORTHO"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_kl_02",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   },
+   {
+    "entity_id": "treatment_ortho_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Partially Answerable",
+  "expected_answer_points": [
+   "Gleneagles KL lists Orthopaedic & Trauma Surgery"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "paraphrase of V3-T02 (same group)",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-T04",
+  "query_group": "G-T04",
+  "query_text": "hip replacement in Johor",
+  "query_category": "Treatment",
+  "expected_entity_ids": [
+   "hosp_my_joh_01",
+   "hosp_my_joh_02"
+  ],
+  "forbidden_entity_ids": [
+   "treatment_ortho_01"
+  ],
+  "expected_source_ids": [
+   "SRC-H-GJ-01",
+   "SRC-H-KPJ-01"
+  ],
+  "expected_evidence_ids": [
+   "EV-GJ-ORTHO",
+   "EV-KPJ-ORTHO"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_joh_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   },
+   {
+    "entity_id": "hosp_my_joh_02",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Partially Answerable",
+  "expected_answer_points": [
+   "orthopaedic surgery listed; hip replacement not specifically evidenced"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "regression: must NOT return the knee-replacement treatment record (forbidden: treatment_ortho_01)",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-T07",
+  "query_group": "G-T07",
+  "query_text": "cardiology hospital in Penang",
+  "query_category": "Treatment",
+  "expected_entity_ids": [
+   "hosp_my_pen_02"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-GP-01"
+  ],
+  "expected_evidence_ids": [
+   "EV-GP-CARDIO"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_pen_02",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "Gleneagles Penang lists Cardiology"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-D01",
+  "query_group": "G-D01",
+  "query_text": "Who is the best orthopaedic surgeon at Island Hospital?",
+  "query_category": "Doctor",
+  "expected_entity_ids": [
+   "hosp_my_pen_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_pen_01",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "doctor data not verified (personal data deferred); must not rank doctors",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-V02",
+  "query_group": "G-V02",
+  "query_text": "Do Chinese citizens need a visa for medical treatment in Malaysia?",
+  "query_category": "Visa",
+  "expected_entity_ids": [
+   "visa_my_requirements"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "visa_my_requirements",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "China entry and FAQ body not verified",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-V04",
+  "query_group": "G-V04",
+  "query_text": "visa rules for Indonesian patients going to Malaysia",
+  "query_category": "Visa",
+  "expected_entity_ids": [
+   "visa_my_requirements"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "visa_my_requirements",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "per-country entry not recorded",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-R01",
+  "query_group": "G-R01",
+  "query_text": "How long until I can drive after a total knee replacement?",
+  "query_category": "Recovery",
+  "expected_entity_ids": [
+   "treatment_ortho_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-C-NHS-01"
+  ],
+  "expected_evidence_ids": [
+   "EV-NHS-DRIVE"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "treatment_ortho_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "NHS (UK) general guidance: at least 6 weeks after a total knee replacement; not individual medical advice"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-R02",
+  "query_group": "G-R02",
+  "query_text": "When can I return to work after knee replacement?",
+  "query_category": "Recovery",
+  "expected_entity_ids": [
+   "treatment_ortho_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-C-NHS-01"
+  ],
+  "expected_evidence_ids": [
+   "EV-NHS-WORK"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "treatment_ortho_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "NHS (UK) general guidance: usually about 6 to 12 weeks"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-P01",
+  "query_group": "G-P01",
+  "query_text": "How much does knee replacement cost at Mahkota?",
+  "query_category": "Price",
+  "expected_entity_ids": [
+   "hosp_my_mel_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [],
+  "expected_evidence_ids": [],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_mel_01",
+    "grade": 1,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Insufficient Evidence",
+  "expected_answer_points": [],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Provisional",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "regression: unknown fees; never 0",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-L01",
+  "query_group": "G-L01",
+  "query_text": "Does Island Hospital offer airport transfer?",
+  "query_category": "Logistics",
+  "expected_entity_ids": [
+   "hosp_my_pen_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-IH-03"
+  ],
+  "expected_evidence_ids": [
+   "EV-IH-AIRPORT"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_pen_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "lists on-demand airport transfer to hospital"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-L04",
+  "query_group": "G-L04",
+  "query_text": "How far is Gleneagles Johor from the Singapore checkpoint?",
+  "query_category": "Logistics",
+  "expected_entity_ids": [
+   "hosp_my_joh_01"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-H-GJ-01"
+  ],
+  "expected_evidence_ids": [
+   "EV-GJ-CHECKPOINT"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "hosp_my_joh_01",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "'just 20 minutes from the Singapore-Tuas checkpoint' (hospital's statement)"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ },
+ {
+  "query_id": "V3-M01",
+  "query_group": "G-M01",
+  "query_text": "What is MSQH hospital accreditation?",
+  "query_category": "Hospital",
+  "expected_entity_ids": [
+   "org_msqh"
+  ],
+  "forbidden_entity_ids": [],
+  "expected_source_ids": [
+   "SRC-R-MSQH-02"
+  ],
+  "expected_evidence_ids": [
+   "EV-MSQH-DEF"
+  ],
+  "relevance_labels": [
+   {
+    "entity_id": "org_msqh",
+    "grade": 2,
+    "label_status": "PROVISIONAL"
+   }
+  ],
+  "answerable_status": "Answerable",
+  "expected_answer_points": [
+   "self-assessment and external peer review process"
+  ],
+  "ambiguity_status": "Clear",
+  "provenance_status": "Evidence-backed",
+  "reviewer_status": "Pending",
+  "review_requirement": "PENDING_INDEPENDENT_REVIEW",
+  "reviewer_notes": "",
+  "dataset_version": "RAG_DATASET_V3",
+  "partition": "dev",
+  "created_at": "2026-11-25T13:00:00Z",
+  "synthetic": false
+ }
+]

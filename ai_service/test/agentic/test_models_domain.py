@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_models_domain.py
 import pytest
 from datetime import datetime, timedelta, timezone
 from pydantic import ValidationError
@@ -411,10 +412,10 @@ def test_medical_plan_option():
 
 
 def test_medical_plan_rejects_negative_recovery():
-    with pytest.raises(ValidationError):
-        MedicalPlanOption(
-            required_recovery_days=-1
-        )
+    # S6-B1 Q1 (approved 2026-11-11): a negative value is not a usable recovery
+    # period. It no longer fails the whole plan; it is normalized to None, which
+    # the recovery check reports as unavailable.
+    assert MedicalPlanOption(required_recovery_days=-1).required_recovery_days is None
 
 
 def test_medical_planning_output():

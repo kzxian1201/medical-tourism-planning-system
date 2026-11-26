@@ -1,0 +1,6 @@
+Licence statement, verbatim, from https://data.gov.my/data-catalogue/hospital_beds (retrieved 2026-11-23T02:23:29Z):
+This data is made open under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+The full retrieved page is kept outside the repository (site content is not covered by the dataset licence):
+E:/Utar/Degree/Y3/FYP/FYP 2/v1.0-evidence-20261123/phase2/raw/hospital_beds_page.html
+sha256 834c970b3727eb7ac6d91412501cc8651c8216bbe5e50c7e2d3fb2256dcb09bf

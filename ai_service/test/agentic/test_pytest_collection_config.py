@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_pytest_collection_config.py
 """Which tests the backend entry points collect.
 
 Each check runs pytest --collect-only in a subprocess, the way a developer or CI
@@ -137,6 +138,19 @@ def _tree(files):
     return tmp, root
 
 
+def _tree_env():
+    """The environment for a throwaway tree: the repository root is importable.
+
+    The copied conftest installs the test-database guard (B1, DB-INC-2), which
+    imports ai_service. In the repository the working directory provides that
+    import; a throwaway tree in the temp folder does not, so without this the
+    copied conftest cannot load (GAP-TEST-1). The guard itself is unchanged.
+    """
+    env = _env()
+    env["PYTHONPATH"] = os.pathsep.join(p for p in (str(ROOT), env.get("PYTHONPATH", "")) if p)
+    return env
+
+
 PASSING = "def test_ok():\n    assert True\n"
 
 
@@ -148,7 +162,7 @@ PASSING = "def test_ok():\n    assert True\n"
 def test_duplicate_test_file_names_are_reported_with_both_paths(files):
     tmp, root = _tree(files)
     with tmp:
-        code, out, ids = _pytest(["-c", str(root / "pytest.ini"), "--rootdir", str(root)], root, _env())
+        code, out, ids = _pytest(["-c", str(root / "pytest.ini"), "--rootdir", str(root)], root, _tree_env())
 
     assert code != 0, out[-3000:]
     assert "duplicate test file name" in out.lower(), out[-3000:]
@@ -159,8 +173,48 @@ def test_duplicate_test_file_names_are_reported_with_both_paths(files):
 def test_unique_test_file_names_are_not_reported():
     tmp, root = _tree({"a/test_one.py": PASSING, "b/test_two.py": PASSING})
     with tmp:
-        code, out, ids = _pytest(["-c", str(root / "pytest.ini"), "--rootdir", str(root)], root, _env())
+        code, out, ids = _pytest(["-c", str(root / "pytest.ini"), "--rootdir", str(root)], root, _tree_env())
 
     assert code == 0, out[-3000:]
     assert ids == ["a/test_one.py::test_ok", "b/test_two.py::test_ok"]
     assert "duplicate" not in out.lower()
+
+
+# The harness fix above must not bypass B1: inside a throwaway tree the copied
+# conftest still installs the guard, and the guard still refuses a PostgreSQL
+# URI without opt-in. The URI is a .invalid placeholder and is never contacted.
+GUARD_CHECK = '''\
+import asyncio
+from types import SimpleNamespace
+
+import pytest
+
+from ai_service.src.agentic.graph.server import GraphServer
+
+
+def test_guard_is_installed_and_refuses_an_unapproved_uri(monkeypatch):
+    marker = getattr(GraphServer.initialize, "__gocare_test_db_guard__", None)
+    assert marker and marker["opt_in_env"] == "GOCARE_TEST_POSTGRES_URI"
+    monkeypatch.delenv("GOCARE_TEST_POSTGRES_URI", raising=False)
+    server = GraphServer.__new__(GraphServer)
+    server.config = SimpleNamespace(storage=SimpleNamespace(
+        postgres_uri="postgresql://gocare-test:placeholder@sentinel.invalid:5432/not_a_database"))
+    with pytest.raises(marker["error"]):
+        asyncio.run(server.initialize())
+'''
+
+
+def test_a_throwaway_tree_still_applies_the_database_guard():
+    tmp, root = _tree({"a/test_guard.py": GUARD_CHECK})
+    with tmp:
+        proc = subprocess.run(
+            [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-c", str(root / "pytest.ini"),
+             "--rootdir", str(root)],
+            cwd=root, env=_tree_env(), capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=600,
+        )
+    out = proc.stdout + proc.stderr
+
+    assert proc.returncode == 0, out[-3000:]
+    assert "1 passed" in out, out[-3000:]
+    assert "sentinel.invalid" not in out

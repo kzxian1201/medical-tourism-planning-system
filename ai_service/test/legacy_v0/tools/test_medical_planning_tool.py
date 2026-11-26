@@ -1,4 +1,4 @@
-# ai_service/test/tools/test_medical_planning_tool.py
+# ai_service/test/legacy_v0/tools/test_medical_planning_tool.py
 import pytest
 import json
 from pydantic import ValidationError

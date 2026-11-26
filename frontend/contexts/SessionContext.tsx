@@ -2,8 +2,9 @@
 import React, { createContext, useState, useEffect, useCallback, useMemo, ReactNode } from 'react';
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getAuth, onAuthStateChanged, signOut as firebaseSignOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail as firebaseSendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, Auth, User } from 'firebase/auth';
-import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, getDocs, Timestamp, deleteDoc, runTransaction,onSnapshot,Firestore} from 'firebase/firestore';
+import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, getDocs, Timestamp, deleteDoc, onSnapshot,Firestore, deleteField, FieldValue} from 'firebase/firestore';
 import { getStorage, ref, uploadBytes, getDownloadURL, FirebaseStorage } from 'firebase/storage';
+import { createBackendSession, messageForError, TokenSource } from '../lib/backendClient';
 
 const firebaseConfig = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -94,6 +95,26 @@ export interface SessionState {
 
 export const SessionContext = createContext<any>(null);
 
+/**
+ * The profile as stored after `setDoc(ref, saved, { merge: true })` succeeded on `prev`.
+ * Top-level fields are replaced and deleteField() removes a field, as Firestore does.
+ * Returns `prev` unchanged when it is not loaded (the next fetch provides it) or when
+ * `saved` holds another sentinel whose stored value is not known here.
+ */
+export function mergeSavedProfile(prev: any, saved: any): any {
+    if (prev == null) return prev;
+    const next = { ...prev };
+    for (const [key, value] of Object.entries(saved || {})) {
+        if (value instanceof FieldValue) {
+            if (!value.isEqual(deleteField())) return prev;
+            delete next[key];
+        } else {
+            next[key] = value;
+        }
+    }
+    return next;
+}
+
 const getInitialSessionState = (userId: string | null, profileData: any = {}): SessionState => ({
     sessionId: null,
     userId,
@@ -151,6 +172,22 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
     const [isProfileLoading, setIsProfileLoading] = useState<boolean>(true);
 
     const hasStartedPlanRef = React.useRef<boolean>(false);
+    // Who is signed in now, for writes that finish after a sign-out or account switch.
+    // Set only by the auth listener, synchronously, so it never lags behind an auth
+    // change the way state read in an effect would (S6-B0 R1).
+    const currentUserIdRef = React.useRef<string | null>(null);
+    // Same rules; only used to ask the Firebase SDK for the user's ID token.
+    const currentUserRef = React.useRef<User | null>(null);
+    const [planError, setPlanError] = useState<string | null>(null);
+
+    // Tokens for requests made on behalf of `uid` only: after a sign-out or account
+    // switch, including one that happens while waiting, there is no token.
+    const getIdTokenFor = useCallback((uid: string | null): TokenSource => async (forceRefresh) => {
+        const user = currentUserRef.current;
+        if (!user || !uid || user.uid !== uid) return null;
+        const token = await user.getIdToken(forceRefresh);
+        return currentUserRef.current?.uid === uid ? token : null;
+    }, []);
 
     const updateSessionState = useCallback((newState: Partial<SessionState>) => {
         setSessionState(prev => {
@@ -204,7 +241,6 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
         if (!authInstance) return { success: false, error: "Firebase Auth not available." };
         try {
             const userCredential = await createUserWithEmailAndPassword(authInstance, email, password);
-            console.log("User registered with email:", userCredential.user.email);
             setFirebaseUserId(userCredential.user.uid);
             return { success: true };
         } catch (error: any) {
@@ -228,7 +264,6 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
         if (!authInstance) return { success: false, error: "Firebase Auth not available." };
         try {
             await firebaseSendPasswordResetEmail(authInstance, email);
-            console.log("Password reset email sent to:", email);
             return { success: true, message: 'A password reset link has been sent to your email!' };
         } catch (error: any) {
             console.error("Error sending password reset email:", error.message);
@@ -250,126 +285,16 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
         }
     }, []);
 
-    const handleAgentResponse = useCallback(async (backendResponse: any, planSessionId = sessionState.sessionId) => {
-        console.log("CRITICAL DEBUG: The raw backendResponse is:", backendResponse);
+    // Finished plans (WS-04 RM-P7-WS04-08): the plan from the SSE `result` event is kept
+    // only in this React state (`sessionState.final_report`, set by useMedicalAgent through
+    // updateSessionState). It lives in memory in the current browser tab and is lost on
+    // reload, sign-out or a new plan. It is NOT written to Firestore and NOT saved to the
+    // account. Durable finished-plan persistence is an open Owner decision (D-A0 /
+    // P7-OD-04, options FP-* in WS04_SESSION_FINISHED_PLAN_ARCHITECTURE.md); do not add a
+    // Firestore write here without that decision. The former handleAgentResponse
+    // transaction write path had no caller and expected a legacy response shape, so it
+    // was removed rather than wired.
 
-        const rawResponseText = typeof backendResponse === 'string' ? backendResponse : JSON.stringify(backendResponse);
-        
-        if (rawResponseText.trim().toLowerCase() === 'hi' || rawResponseText.trim().toLowerCase() === 'hello') {
-            const errorMessage = "Invalid backend response received.";
-            setSessionState(prev => ({
-            ...prev,
-            chat_history: [...(prev.chat_history || []), {
-                id: Timestamp.now().toMillis().toString() + "-error",
-                sender: "agent",
-                type: "text",
-                content: { prompt: "Sorry, there was a problem with our service." },
-                timestamp: Timestamp.now(),
-            }]
-            }));
-            setIsLoading(false);
-            setIsSaving(false);
-            return { success: false, error: errorMessage };
-        }
-        
-        if (!backendResponse || typeof backendResponse !== 'object') {
-            setSessionState(prev => ({
-                ...prev,
-                chat_history: [...(prev.chat_history || []), {
-                    id: Timestamp.now().toMillis().toString() + "-error",
-                    sender: "agent",
-                    type: "text",
-                    content: { prompt: "Sorry, there was a problem receiving a valid response." },
-                    timestamp: Timestamp.now(),
-                }]
-            }));
-            setIsLoading(false);
-            setIsSaving(false);
-            return { success: false, error: "Invalid backend response." };
-        }
-
-        if (!dbInstance || !firebaseUserId || !planSessionId) {
-            return { success: false, error: "Service unavailable." };
-        }
-
-        setIsSaving(true);
-        try {
-            let { agent_response, updated_session_state } = backendResponse;
-
-            if (!agent_response && backendResponse?.message_type) {
-                agent_response = {
-                    message_type: backendResponse.message_type,
-                    content: backendResponse.content
-                };
-                updated_session_state = backendResponse.updated_session_state || {};
-            }
-
-            if (typeof agent_response?.content !== "object") {
-                console.warn("Backend response invalid, applying fallback.");
-                agent_response = {
-                    message_type: "text",
-                    content: { prompt: typeof backendResponse === "string" ? backendResponse : "Sorry, the agent response was invalid." }
-                };
-                updated_session_state = updated_session_state || {};
-            }
-
-            const newTimestamp = Timestamp.now();
-            const newAgentMessage = {
-                id: newTimestamp.toMillis().toString() + "-agent",
-                sender: "agent",
-                type: agent_response.message_type,
-                content: agent_response.content,
-                timestamp: newTimestamp,
-            };
-
-            const sessionDocRef = doc(dbInstance, `artifacts/${appId}/users/${firebaseUserId}/sessions`, planSessionId);
-
-            await runTransaction(dbInstance, async (transaction) => {
-                const sessionDoc = await transaction.get(sessionDocRef);
-
-                let currentData: any;
-                if (sessionDoc.exists()) {
-                    currentData = sessionDoc.data();
-                } else {
-                    console.warn("Session document does not exist, creating new one.");
-                    currentData = {
-                        chat_history: [],
-                        session_state: {},
-                        timestamp: newTimestamp,
-                    };
-                }
-
-                const newChatHistory = [...(currentData.chat_history || []), newAgentMessage];
-
-                const updatedState = {
-                    ...currentData,
-                    ...updated_session_state,
-                    chat_history: newChatHistory,
-                    timestamp: newTimestamp,
-                };
-
-                transaction.set(sessionDocRef, updatedState, { merge: true });
-            });
-
-            return { success: true };
-        } catch (error: any) {
-            console.error("Error handling agent response:", error.message);
-            setSessionState(prev => {
-                const newChatHistory = [...(prev.chat_history || []), {
-                    id: Timestamp.now().toMillis().toString() + "-error",
-                    sender: "agent",
-                    type: "text",
-                    content: { prompt: "Sorry, there was a problem processing your request." },
-                    timestamp: Timestamp.now(),
-                }];
-                return { ...prev, chat_history: newChatHistory };
-            });
-            return { success: false, error: error.message };
-        } finally {
-            setIsSaving(false);
-        }
-    }, [firebaseUserId, sessionState.sessionId]);
-    
     const loadPlan = useCallback(async (planSessionId: string, currentUserId: string) => {
         if (!dbInstance || !currentUserId || !planSessionId) {
             return false;
@@ -399,22 +324,24 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
             return;
         }
         setIsLoading(true);
-        const newSessionId = typeof crypto?.randomUUID === 'function'
-            ? crypto.randomUUID()
-            : `${Date.now()}-${Math.random().toString(36).substring(2, 11)}`;
-            
-        const newSession = {
-            ...getInitialSessionState(firebaseUserId, profileDataFromContext),
-            sessionId: newSessionId
-        };
+        setPlanError(null);
         try {
+            // The server makes the session id and records who owns it.
+            const newSessionId = await createBackendSession(backendUrl, getIdTokenFor(firebaseUserId));
+            // Signed out or switched account meanwhile: this plan is nobody's here.
+            if (currentUserIdRef.current !== firebaseUserId) return;
+
+            const newSession = {
+                ...getInitialSessionState(firebaseUserId, profileDataFromContext),
+                sessionId: newSessionId
+            };
             const newTimestamp = Timestamp.now();
             
             const greetingMessage = {
                 id: newTimestamp.toMillis().toString() + "-agent",
                 sender: "agent",
                 type: "text",
-                content: { prompt: "Hello! I am your GoCare AI Agent. How can I help you plan your medical trip today?" },
+                content: { prompt: "Hello! I am the GoWell MY planning assistant. How can I help you plan your medical trip today?" },
                 timestamp: newTimestamp,
             };
 
@@ -427,19 +354,20 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
             };
 
             await setDoc(sessionDocRef, initialState);
-            
+            if (currentUserIdRef.current !== firebaseUserId) return;
+
             setSessionState(initialState);
             safeLocalStorage.set(`lastActiveSessionId_${firebaseUserId}`, newSessionId);
-            console.log("Started a new plan successfully:", newSessionId);
             
             return initialState;
         } catch (error) {
-            console.error("Error starting new plan:", error);
+            console.error("Error starting new plan:", (error as Error)?.name);
+            if (currentUserIdRef.current === firebaseUserId) setPlanError(messageForError(error));
             throw error;
         } finally {
             setIsLoading(false);
         }
-    }, [authReady, firebaseUserId, profileData]);
+    }, [authReady, firebaseUserId, profileData, getIdTokenFor]);
 
     const fetchUserPlans = useCallback(async () => {
         if (!dbInstance || !firebaseUserId) return [];
@@ -490,6 +418,12 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
         try {
             const userDocRef = doc(dbInstance, 'artifacts', appId, 'users', uid, 'profile', 'public');
             await setDoc(userDocRef, profileDataToSave, { merge: true });
+            // startNewPlan() reads profileData, so mirror the stored profile now,
+            // without another read. Only after a successful write; sessions
+            // already started keep their own copy.
+            if (uid === currentUserIdRef.current) {
+                setProfileData((prev: any) => mergeSavedProfile(prev, profileDataToSave));
+            }
             return true;
         } catch (error) {
             console.error("Error saving profile:", error);
@@ -506,6 +440,12 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
         try {
             const userProfileDocRef = doc(dbInstance, 'artifacts', appId, 'users', uid, 'profile', 'public');
             await deleteDoc(userProfileDocRef);
+            // No profile document now: the same {} fetchUserProfile() gives, so a
+            // new plan no longer gets the wiped data. Sessions already started
+            // keep their own copy.
+            if (uid === currentUserIdRef.current) {
+                setProfileData({});
+            }
             return true;
         } catch (error) {
             console.error("Error deleting profile:", error);
@@ -573,6 +513,10 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
         }
 
         const unsubscribe = onAuthStateChanged(authInstance, async (user: User | null) => {
+            // Before any await: a pending save or wipe must see the new user at once.
+            currentUserIdRef.current = user ? user.uid : null;
+            currentUserRef.current = user;
+            setPlanError(null);
             if (user) {
                 const currentUserId = user.uid;
                 setFirebaseUserId(currentUserId);
@@ -608,9 +552,11 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
     }, [fetchUserProfile, loadPlan]);
 
     useEffect(() => {
-        if (authReady && initialSessionLoaded && firebaseUserId && !isProfileLoading && !sessionState?.sessionId && !hasStartedPlanRef.current) {
+        if (authReady && initialSessionLoaded && firebaseUserId && !isProfileLoading && !sessionState?.sessionId && !hasStartedPlanRef.current
+            && currentUserIdRef.current === firebaseUserId) {
             hasStartedPlanRef.current = true;
-            startNewPlan(profileData);
+            // The failure is shown through planError; the plan page offers another try.
+            startNewPlan(profileData).catch(() => undefined);
         }
     }, [authReady, firebaseUserId, sessionState?.sessionId, isProfileLoading, profileData, startNewPlan, initialSessionLoaded]);
 
@@ -635,7 +581,10 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
                                 remoteData.timestamp?.nanoseconds > prev.timestamp?.nanoseconds
                             ))
                         ) {
-                            return { ...prev, ...remoteData };
+                            // The session document never holds the finished plan (it is kept
+                            // only in this tab's memory, see above), so a remote update must
+                            // not replace the plan on screen with the document's null.
+                            return { ...prev, ...remoteData, final_report: prev.final_report ?? remoteData.final_report ?? null };
                         }
                         return prev;
                     });
@@ -647,14 +596,14 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
     }, [authReady, firebaseUserId, sessionState.sessionId, isSaving]);
 
     const contextValue = useMemo(() => ({
-        sessionState, updateSessionState, deleteSession, handleAgentResponse, userId: firebaseUserId, userEmail, authReady, startNewPlan,
+        sessionState, updateSessionState, deleteSession, userId: firebaseUserId, userEmail, authReady, startNewPlan,
         fetchUserPlans, loadPlan, signIn, register, signOut, sendPasswordResetEmail, authInstance,
         fetchUserProfile, saveUserProfile, deleteUserProfile, uploadProfilePhoto, deleteAccount,
-        isLoading, isSaving, profileData, isProfileLoading
+        isLoading, isSaving, profileData, isProfileLoading, getIdTokenFor, planError
     }), [
-        sessionState, updateSessionState, deleteSession, handleAgentResponse, firebaseUserId, userEmail, authReady, startNewPlan,
+        sessionState, updateSessionState, deleteSession, firebaseUserId, userEmail, authReady, startNewPlan,
         fetchUserPlans, loadPlan, signIn, register, signOut, sendPasswordResetEmail, fetchUserProfile, saveUserProfile, deleteUserProfile, uploadProfilePhoto, deleteAccount,
-        isLoading, isSaving, profileData, isProfileLoading
+        isLoading, isSaving, profileData, isProfileLoading, getIdTokenFor, planError
     ]);
 
     return (

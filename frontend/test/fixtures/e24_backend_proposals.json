@@ -1,0 +1,268 @@
+{
+ "incomplete_myr_hotel": {
+  "accommodation": {
+   "alternatives": [],
+   "selected_accommodation": null
+  },
+  "disclaimer": "",
+  "document_title": "GoCare Itinerary",
+  "evidence_ids": [],
+  "financial_summary": {
+   "budget_range": {
+    "currency": "USD",
+    "max": 20000.0,
+    "min": 20000.0
+   },
+   "budget_status": "incomplete",
+   "components": [
+    {
+     "category": "medical",
+     "cost_range": {
+      "currency": "USD",
+      "max": 12000.0,
+      "min": 9000.0
+     },
+     "counted_in_total": true,
+     "currency_established": true,
+     "estimated_cost": {
+      "amount": 10500.0,
+      "currency": "USD"
+     },
+     "notes": null,
+     "reported_amount": null,
+     "required": true,
+     "source": "medical plan",
+     "source_date": null,
+     "value_class": "ai_reported_unverified"
+    },
+    {
+     "category": "flight",
+     "cost_range": null,
+     "counted_in_total": false,
+     "currency_established": false,
+     "estimated_cost": null,
+     "notes": "Outbound flight only. The flight price was given without a currency, so it is not counted.",
+     "reported_amount": 250.0,
+     "required": true,
+     "source": "flight selection (outbound, one-way)",
+     "source_date": null,
+     "value_class": "ai_reported_unverified"
+    },
+    {
+     "category": "accommodation",
+     "cost_range": null,
+     "counted_in_total": false,
+     "currency_established": true,
+     "estimated_cost": {
+      "amount": 4750.0,
+      "currency": "MYR"
+     },
+     "notes": "Worked out from the 19 nights x nightly rate. Priced in MYR; not converted to USD, so it is not in the total.",
+     "reported_amount": null,
+     "required": true,
+     "source": "accommodation selection",
+     "source_date": null,
+     "value_class": "ai_reported_unverified"
+    },
+    {
+     "category": "logistics",
+     "cost_range": null,
+     "counted_in_total": false,
+     "currency_established": null,
+     "estimated_cost": null,
+     "notes": "No logistics plan.",
+     "reported_amount": null,
+     "required": false,
+     "source": "logistics plan",
+     "source_date": null,
+     "value_class": "unknown"
+    },
+    {
+     "category": "insurance",
+     "cost_range": null,
+     "counted_in_total": false,
+     "currency_established": null,
+     "estimated_cost": null,
+     "notes": "No insurance price.",
+     "reported_amount": null,
+     "required": false,
+     "source": "logistics insurance suggestion",
+     "source_date": null,
+     "value_class": "unknown"
+    }
+   ],
+   "currency": "USD",
+   "estimated_total": {
+    "amount": 10500.0,
+    "currency": "USD"
+   },
+   "missing_components": [
+    "flight",
+    "accommodation",
+    "return flight"
+   ],
+   "notes": [
+    "Stay length: 19 nights, from your departure and return dates.",
+    "Return flight not priced: the flight search covers the outbound flight only.",
+    "Indicative estimate: prices reported by the planning assistant are not verified quotes and may change.",
+    "Not added to the USD total because there is no conversion: MYR amounts.",
+    "Budget estimate is incomplete: not counted - flight, accommodation, return flight. Known costs so far: 10,500.00 USD.",
+    "Not yet comparable with your budget: the estimate is incomplete."
+   ],
+   "within_budget": null
+  },
+  "flights": {
+   "alternatives": [],
+   "selected_flight": null
+  },
+  "human_approval_granted": false,
+  "human_approval_required": false,
+  "logistics": {
+   "plan": null
+  },
+  "medical_plan": {
+   "alternatives": [],
+   "selected_plan": null
+  },
+  "next_steps": [],
+  "status": "plan_finalized",
+  "total_estimated_budget": {
+   "amount": 10500.0,
+   "currency": "USD"
+  },
+  "verification_passed": false
+ },
+ "over_budget": {
+  "accommodation": {
+   "alternatives": [],
+   "selected_accommodation": null
+  },
+  "disclaimer": "",
+  "document_title": "GoCare Itinerary",
+  "evidence_ids": [],
+  "financial_summary": {
+   "budget_range": {
+    "currency": "USD",
+    "max": 3000.0,
+    "min": 3000.0
+   },
+   "budget_status": "incomplete",
+   "components": [
+    {
+     "category": "medical",
+     "cost_range": {
+      "currency": "USD",
+      "max": 12000.0,
+      "min": 9000.0
+     },
+     "counted_in_total": true,
+     "currency_established": true,
+     "estimated_cost": {
+      "amount": 10500.0,
+      "currency": "USD"
+     },
+     "notes": null,
+     "reported_amount": null,
+     "required": true,
+     "source": "medical plan",
+     "source_date": null,
+     "value_class": "ai_reported_unverified"
+    },
+    {
+     "category": "flight",
+     "cost_range": null,
+     "counted_in_total": true,
+     "currency_established": true,
+     "estimated_cost": {
+      "amount": 250.0,
+      "currency": "USD"
+     },
+     "notes": "Outbound flight only.",
+     "reported_amount": null,
+     "required": true,
+     "source": "flight selection (outbound, one-way)",
+     "source_date": null,
+     "value_class": "ai_reported_unverified"
+    },
+    {
+     "category": "accommodation",
+     "cost_range": null,
+     "counted_in_total": true,
+     "currency_established": true,
+     "estimated_cost": {
+      "amount": 4750.0,
+      "currency": "USD"
+     },
+     "notes": "Worked out from the 19 nights x nightly rate.",
+     "reported_amount": null,
+     "required": true,
+     "source": "accommodation selection",
+     "source_date": null,
+     "value_class": "ai_reported_unverified"
+    },
+    {
+     "category": "logistics",
+     "cost_range": null,
+     "counted_in_total": false,
+     "currency_established": null,
+     "estimated_cost": null,
+     "notes": "No logistics plan.",
+     "reported_amount": null,
+     "required": false,
+     "source": "logistics plan",
+     "source_date": null,
+     "value_class": "unknown"
+    },
+    {
+     "category": "insurance",
+     "cost_range": null,
+     "counted_in_total": false,
+     "currency_established": null,
+     "estimated_cost": null,
+     "notes": "No insurance price.",
+     "reported_amount": null,
+     "required": false,
+     "source": "logistics insurance suggestion",
+     "source_date": null,
+     "value_class": "unknown"
+    }
+   ],
+   "currency": "USD",
+   "estimated_total": {
+    "amount": 15500.0,
+    "currency": "USD"
+   },
+   "missing_components": [
+    "return flight"
+   ],
+   "notes": [
+    "Stay length: 19 nights, from your departure and return dates.",
+    "Return flight not priced: the flight search covers the outbound flight only.",
+    "Indicative estimate: prices reported by the planning assistant are not verified quotes and may change.",
+    "Budget estimate is incomplete: not counted - return flight. Known costs so far: 15,500.00 USD.",
+    "The known costs alone already exceed your budget of 3,000.00 USD."
+   ],
+   "within_budget": false
+  },
+  "flights": {
+   "alternatives": [],
+   "selected_flight": null
+  },
+  "human_approval_granted": false,
+  "human_approval_required": false,
+  "logistics": {
+   "plan": null
+  },
+  "medical_plan": {
+   "alternatives": [],
+   "selected_plan": null
+  },
+  "next_steps": [],
+  "status": "plan_finalized",
+  "total_estimated_budget": {
+   "amount": 15500.0,
+   "currency": "USD"
+  },
+  "verification_passed": false
+ }
+}

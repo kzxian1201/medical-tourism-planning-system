@@ -1,3 +1,4 @@
+// frontend/test/support/gap.mjs
 // Strict expected failure, like pytest xfail(strict=True) with our `gap` marker.
 // A gap test passes while its body fails, and fails once the body passes
 // ("remove the marker"). RUNXFAIL=1 runs the bodies plainly to show the real errors.

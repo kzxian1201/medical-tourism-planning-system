@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_w2_known_gaps.py
 """Week 2 known gaps, written before the fixes (W2-0).
 
 Each test states the behaviour we want and currently fails. They are marked
@@ -16,7 +17,7 @@ from ai_service.main import _select
 from ai_service.src.agentic.graph.workflow_state import status_of
 from ai_service.src.agentic.models.common import ProposalStatus, WorkflowStatus
 from ai_service.src.agentic.models.profile import UserProfile
-from test_graph_flow import CONFIG, agents, app, run, start  # noqa: F401  (fixtures)
+from test_graph_flow import CONFIG, DATED_TRIP, agents, app, run, start, start_dated  # noqa: F401  (fixtures)
 
 
 def gap(task, why):
@@ -25,7 +26,7 @@ def gap(task, why):
 
 def start_with_profile(**fields):
     data = {"user_id": "u1", "session_id": "s1", "nationality": "Indonesian",
-            "originCity": "Jakarta", "departureDate": "2026-12-01", **fields}
+            "originCity": "Jakarta", "departureDate": "2026-12-01", **DATED_TRIP, **fields}
     graph_input = start()
     graph_input["user_profile"] = UserProfile.from_legacy(data)
     return graph_input
@@ -35,7 +36,9 @@ def start_with_profile(**fields):
 # Budget (W2-3)
 # ---------------------------------------------------------------------------
 
-@gap("W2-3", "a missing budget is skipped silently; the plan never says it was not checked")
+# W2-3 (missing budget) closed by E-2 (Budget Lite): marker removed. The invalid
+# budget and currency mismatch gaps below were closed by the W2-3 budget
+# validation (2026-11-17): markers removed, assertions unchanged.
 @pytest.mark.asyncio
 async def test_missing_budget_is_reported_not_skipped(app, agents):
     # Budget is optional on the profile page, so we don't stop and ask.
@@ -51,7 +54,6 @@ async def test_missing_budget_is_reported_not_skipped(app, agents):
 
 
 @pytest.mark.parametrize("bad_budget", [0, -500, "about a lot"])
-@gap("W2-3", "invalid budgets are treated as 'no budget' and the plan carries on")
 @pytest.mark.asyncio
 async def test_invalid_budget_stops_and_asks_for_a_fix(app, agents, bad_budget):
     await run(app, start_with_profile(estimatedBudget=bad_budget))
@@ -65,7 +67,6 @@ async def test_invalid_budget_stops_and_asks_for_a_fix(app, agents, bad_budget):
     assert "budget" in state["workflow"].errors[-1].message.lower()
 
 
-@gap("W2-3", "budget in MYR vs cost in USD returns None from check_budget and travel goes ahead")
 @pytest.mark.asyncio
 async def test_currency_mismatch_is_not_treated_as_within_budget(app, agents):
     # 5,000 MYR is roughly 1,100 USD; the plan costs 3,000 USD. Without an
@@ -90,7 +91,7 @@ async def _verifier_times_out(**_):
 @pytest.mark.asyncio
 async def test_verifier_crash_does_not_count_as_a_pass(app, agents):
     agents.verifier.verify_plan = _verifier_times_out
-    await run(app, start())
+    await run(app, start_dated())
     await run(app, None)  # approve medical -> travel + verifier
     snapshot = await app.aget_state(CONFIG)
     state = snapshot.values
@@ -122,7 +123,7 @@ async def test_unknown_option_id_is_rejected(app, agents):
 @pytest.mark.asyncio
 async def test_resubmitting_an_old_choice_does_not_advance(app, agents):
     server = SimpleNamespace(graph=app)
-    await run(app, start())
+    await run(app, start_dated())
     await _select(server, CONFIG, "kl-1")
     await run(app, None)                      # now paused before logistics
     assert (await app.aget_state(CONFIG)).next == ("logistics_dept",)

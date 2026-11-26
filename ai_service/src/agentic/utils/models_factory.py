@@ -1,6 +1,7 @@
 # ai_service/src/agentic/utils/models_factory.py
 from __future__ import annotations
 import logging
+import os
 from functools import lru_cache
 from typing import Literal, Optional
 from langchain_core.language_models import BaseChatModel
@@ -10,6 +11,14 @@ from ..config import AppConfig, ModelConfig
 logger = logging.getLogger(__name__)
 
 ModelRole = Literal["planner","curator","verifier","auditor",]
+
+# Owner decision OD-4 (2026-11-14): the SDK never retries on its own. The retry
+# budget (3 attempts in total) belongs to the graph (graph/retry_budget.py), so
+# an SDK retry would multiply it. google-genai: HttpRetryOptions(attempts=1) is
+# exactly one HTTP call (attempts=0 would mean its default of 5). groq/openai
+# SDK: max_retries counts retries after the first call, so 0.
+GEMINI_SDK_ATTEMPTS = 1
+GROQ_SDK_RETRIES = 0
 ModelCandidate = tuple[str, str]
 
 # Exceptions
@@ -17,7 +26,8 @@ class ModelFactoryError(RuntimeError):
     """Raised when no configured model can be initialized."""
 
 # Provider Loaders
-def _load_gemini(model_name: str,api_key: str,*,max_output_tokens: int) -> BaseChatModel:
+def _load_gemini(model_name: str,api_key: str,*,max_output_tokens: int,
+                 timeout_seconds: Optional[float] = None) -> BaseChatModel:
     """
     Construct a Google Gemini Chat model.
 
@@ -31,13 +41,28 @@ def _load_gemini(model_name: str,api_key: str,*,max_output_tokens: int) -> BaseC
 
     logger.info("Initializing Gemini model: %s",model_name,)
 
-    return ChatGoogleGenerativeAI(
-        model=model_name,
-        google_api_key=api_key,
-        max_output_tokens=max_output_tokens,
-    )
+    kwargs = _gemini_kwargs(model_name, api_key, max_output_tokens, timeout_seconds)
+    testing = os.getenv("GOWELL_TESTING_CREDENTIAL_MODE") == "1"
+    if testing:
+        # Phase 8 WS-A: in a testing-credential process only the Developer API path is
+        # allowed; refuse before construction (environment and arguments) and after it.
+        from ai_service.evaluation.live_bounded_v1 import credentials
+        credentials.assert_developer_api_environment(os.environ)
+        credentials.assert_developer_api_kwargs(kwargs)
+    model = ChatGoogleGenerativeAI(**kwargs)
+    if testing:
+        credentials.assert_developer_api_model(model)
+    return model
 
-def _load_groq(model_name: str,api_key: str,*,max_output_tokens: int) -> BaseChatModel:
+
+def _gemini_kwargs(model_name: str, api_key: str, max_output_tokens: int,
+                   timeout_seconds: Optional[float]) -> dict:
+    """The Gemini constructor arguments (Developer API: no project, location or vertexai)."""
+    return dict(model=model_name, google_api_key=api_key, max_output_tokens=max_output_tokens,
+                max_retries=GEMINI_SDK_ATTEMPTS, timeout=timeout_seconds)
+
+def _load_groq(model_name: str,api_key: str,*,max_output_tokens: int,
+               timeout_seconds: Optional[float] = None) -> BaseChatModel:
     """
     Construct a Groq-hosted chat model.
 
@@ -61,6 +86,8 @@ def _load_groq(model_name: str,api_key: str,*,max_output_tokens: int) -> BaseCha
         temperature=0.1,
         max_tokens=max_output_tokens,
         groq_api_key=api_key,
+        max_retries=GROQ_SDK_RETRIES,
+        timeout=timeout_seconds,
     )
 
 # Model Specification
@@ -137,15 +164,25 @@ def _build_model(provider: str,model_name: str,config: AppConfig,*,role: ModelRo
         raise ValueError(f"Unsupported model role: {role}")
 
     if provider == "google":
-        return _load_gemini(model_name,config.api.google_api_key,max_output_tokens=max_output_tokens,)
+        return _load_gemini(model_name,config.api.google_api_key,max_output_tokens=max_output_tokens,
+                            timeout_seconds=config.models.request_timeout_seconds)
 
     if provider == "groq":
-        return _load_groq(model_name,config.api.groq_api_key,max_output_tokens=max_output_tokens,)
+        return _load_groq(model_name,config.api.groq_api_key,max_output_tokens=max_output_tokens,
+                          timeout_seconds=config.models.request_timeout_seconds)
 
     raise ModelFactoryError(
         f"Unsupported provider '{provider}' "
         f"for model '{model_name}'."
     )
+
+PIN_MODELS_ENV = "GOWELL_PIN_MODELS"
+
+
+def pinned_models() -> bool:
+    """GOWELL_PIN_MODELS on: no fallback model is ever built (live evaluation)."""
+    return os.getenv(PIN_MODELS_ENV, "").strip().lower() in {"1", "true", "yes", "on"}
+
 
 # Public Model Router
 def get_model(role: ModelRole,config: Optional[AppConfig] = None,) -> BaseChatModel:
@@ -160,6 +197,10 @@ def get_model(role: ModelRole,config: Optional[AppConfig] = None,) -> BaseChatMo
         config = AppConfig.from_env()
 
     candidates = _get_model_candidates(role,config,)
+    if pinned_models():
+        # Bounded live evaluation: exactly the configured primary model per
+        # role, so every result is attributable to one model (no fallback).
+        candidates = candidates[:1]
 
     errors: list[str] = []
 
@@ -177,6 +218,9 @@ def get_model(role: ModelRole,config: Optional[AppConfig] = None,) -> BaseChatMo
             return model
 
         except Exception as exc:
+            if getattr(exc, "refuse_fallback", False):
+                # A testing-credential / backend refusal: fail closed, never try another model.
+                raise
             error = (
                 f"{provider}:{model_name} -> "
                 f"{type(exc).__name__}: {exc}"

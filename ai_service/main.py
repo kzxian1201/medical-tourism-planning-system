@@ -5,34 +5,58 @@ if sys.platform == "win32":
     asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
 
 import os
+import re
 import json
 import logging
+import traceback
 from contextlib import asynccontextmanager
+from datetime import date
 from typing import Any, Dict, List, Optional, Tuple
 
-from fastapi import FastAPI, HTTPException
+import langsmith
+from fastapi import APIRouter, Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
-from ai_service.src.agentic.callbacks import RunReportHandler, run_reports_enabled
+from ai_service.src.agentic.callbacks import RunReportHandler, model_call_budget, run_reports_enabled
+from ai_service.src.agentic.cost_guard import cost_guard_from_env
+from ai_service.src.agentic.decision_trace import decision_trace
 from ai_service.src.agentic.config import AppConfig
+from ai_service.src.agentic.demo.scenario import SCENARIO_ID
+from ai_service.src.agentic.demo.scripted_agents import assert_demo_ready
 from ai_service.src.agentic.env import app_env
 from ai_service.src.agentic.graph.server import GraphServer
-from ai_service.src.agentic.graph.workflow_state import status_of, update_workflow, workflow_of
+from ai_service.src.agentic.graph.subgraphs.medical_subgraph import invalid_budget_message, validate_budget
+from ai_service.src.agentic.graph.workflow_state import (BUDGET_REVIEW_CODE, budget_review, budget_stop_message,
+                                                         open_budget_review, status_of, update_workflow,
+                                                         without_budget_stops, workflow_of)
+from ai_service.src.agentic.policies.budget_gate import BudgetGateResult, GateState, budget_gate
 from ai_service.src.agentic.models import NextStepRequest, UserProfile
 from ai_service.src.agentic.models.api import (
     ErrorEvent,
     InterruptEvent,
     InterruptPayload,
+    InterruptedEvent,
     ResultEvent,
+    SessionCreated,
     StatusEvent,
     TokenEvent,
 )
 from ai_service.src.agentic.models.common import ProposalStatus, WorkflowStatus
+from ai_service.src.agentic.models.medical_recovery import RecoveryOutcome, medical_recovery_note
 from ai_service.src.agentic.models.proposal import FinalProposal
-from ai_service.src.agentic.models.verification import VerificationDecision, VerificationVerdict, is_pass_for
+from ai_service.src.agentic.models.verification import (
+    ReasonCategory,
+    VerificationDecision,
+    is_pass_for,
+    system_incomplete,
+)
 from ai_service.src.agentic.models.workflow import WorkflowStage
+from ai_service.src.agentic.session_registry import SessionHandle, SessionNotFound
+from ai_service.src.agentic.session_runs import Run, RunManager, RunState, SessionBusy, fence_checkpointer
+from ai_service.src.auth import AuthSettings, VerifiedIdentity, current_identity
+from ai_service.src.auth.firebase_verifier import FirebaseTokenVerifier
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("main")
@@ -46,17 +70,43 @@ STAGE_MESSAGES = {
 }
 
 
+def _keep_tracing_off() -> None:
+    """Tracing sends prompts to a third party: off unless GOCARE_TRACING asks for it (AUTH-OD-20).
+
+    agentic.env clears two of the four variables LangSmith reads, and LangSmith
+    caches what it reads, so the switch that outranks the environment is set too.
+    """
+    if os.getenv("GOCARE_TRACING", "").strip().lower() in {"1", "true", "yes", "on"}:
+        return
+    for name in ("LANGSMITH_TRACING_V2", "LANGCHAIN_TRACING_V2", "LANGSMITH_TRACING", "LANGCHAIN_TRACING"):
+        os.environ[name] = "false"
+    langsmith.configure(enabled=False)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("Starting GoCare AI service (env=%s)", app_env())
+    logger.info("Starting GoWell MY AI service (env=%s)", app_env())
     try:
+        _keep_tracing_off()
         config = AppConfig.from_env()
         config.validate()
+        if config.demo_mode:
+            # E-5.0: refuses production and checks all four scripted agents
+            # build; any failure stops startup (no fallback to live models).
+            logger.warning(assert_demo_ready())
+
+        # After AppConfig, so values from .env are checked too. There is no
+        # setting that turns authentication off; a missing project id stops here.
+        auth_settings = AuthSettings.from_env()
 
         server = GraphServer(config)
         await server.initialize()
 
         app.state.graph_server = server
+        app.state.session_registry = server.create_session_registry()
+        fence_checkpointer(server.checkpointer)
+        app.state.runs = RunManager()
+        app.state.token_verifier = FirebaseTokenVerifier(auth_settings)
         app.state.config = config
         logger.info("Service ready")
         yield
@@ -64,12 +114,22 @@ async def lifespan(app: FastAPI):
         logger.exception("Startup failed")
         raise
     finally:
+        runs = getattr(app.state, "runs", None)
+        app.state.runs = None
+        if runs is not None:
+            # Before the checkpoint store goes away.
+            await runs.shutdown()
+        verifier = getattr(app.state, "token_verifier", None)
+        app.state.token_verifier = None
+        app.state.session_registry = None
+        if isinstance(verifier, FirebaseTokenVerifier):
+            verifier.close()
         if getattr(app.state, "graph_server", None):
             await app.state.graph_server.shutdown()
         logger.info("Service stopped")
 
 
-app = FastAPI(title="GoCare API", version="3.0.0", lifespan=lifespan)
+app = FastAPI(title="GoWell MY API", version="3.0.0", lifespan=lifespan)
 
 cors_origins = os.getenv("CORS_ORIGINS")
 if cors_origins:
@@ -86,13 +146,25 @@ app.add_middleware(
 )
 
 
+# Every route here needs a verified caller. Routes are added to this router, not
+# to `app`; /health is the only public one (test_route_inventory checks it).
+api = APIRouter(dependencies=[Depends(current_identity)])
+
+
 @app.get("/health")
 async def health_check():
     server_ready = getattr(app.state, "graph_server", None) is not None and app.state.graph_server.graph is not None
+    # E-5B B1: the running service's actual mode, so the frontend can disclose
+    # demo mode. Only a flag and the public scenario id; never configuration
+    # values, keys or paths. null while the service has not started.
+    config = getattr(app.state, "config", None)
+    demo_mode = bool(config.demo_mode) if server_ready and config is not None else None
     return {
         "status": "ok" if server_ready else "initializing",
         "environment": app_env(),
         "components": {"graph_engine": "ready" if server_ready else "not_ready"},
+        "demo_mode": demo_mode,
+        "scenario_id": SCENARIO_ID if demo_mode else None,
     }
 
 
@@ -171,6 +243,17 @@ def _paused_payload(next_node: str, state: Dict[str, Any]) -> InterruptPayload:
     raise ValueError(f"No approval step defined before {next_node}")
 
 
+def _interrupted_event(next_node: str) -> BaseModel:
+    """The last run stopped inside a step instead of at an approval pause (NF-25).
+
+    Nothing is approved or skipped: the options of that step do not exist yet,
+    so it has to be run again, which the user asks for with the ordinary redo.
+    """
+    if next_node == "medical_dept":
+        return InterruptedEvent(step="medical_dept", content=INTERRUPTED_NOTE)
+    return ErrorEvent(content=INTERRUPTED_RESTART_NOTE)
+
+
 def _early_stop_payload(state: Dict[str, Any], proposal: FinalProposal) -> Optional[InterruptPayload]:
     """A run that ended early but can carry on once the user answers.
 
@@ -185,6 +268,13 @@ def _early_stop_payload(state: Dict[str, Any], proposal: FinalProposal) -> Optio
             # user, so it ends here as a NEEDS_REVIEW proposal.
             return None
         flights, hotels = _travel_lists(state)
+        recovery_note = medical_recovery_note(verdict)
+        if recovery_note is not None:
+            # The deterministic recovery check stopped it (S6-B1): retrying the
+            # check or regenerating travel options cannot change that.
+            incomplete = getattr(verdict.medical_recovery, "outcome", None) is RecoveryOutcome.INCOMPLETE
+            return InterruptPayload(planning_type="travel_arrangements", output=[*flights, *hotels],
+                                    message=recovery_note, recovery_stop="incomplete" if incomplete else None)
         if verdict.decision == VerificationDecision.REVISE:
             message = (f"The flight and hotel need changes before going further: {reason}. "
                        "Regenerate the travel options, and say what to change if you like.")
@@ -200,6 +290,11 @@ def _early_stop_payload(state: Dict[str, Any], proposal: FinalProposal) -> Optio
             output=state.get("medical_plan_options") or [],
             message=note or "The selected treatment is well above your budget.",
         )
+    budget_stop = budget_stop_message(state)
+    if proposal.status == ProposalStatus.DRAFT and budget_stop is not None:
+        # W2-3: the medical step stopped because the profile budget can't be used.
+        # No options are offered: the fix is on the profile, not a choice here.
+        return InterruptPayload(planning_type="medical_plans", output=[], message=budget_stop)
     if proposal.status == ProposalStatus.DRAFT:
         return InterruptPayload(
             planning_type="travel_arrangements",
@@ -214,10 +309,25 @@ def _early_stop_payload(state: Dict[str, Any], proposal: FinalProposal) -> Optio
 # ---------------------------------------------------------------------------
 
 def _pending_travel_verdict(state: Dict[str, Any]):
-    """The travel verifier's verdict if it stopped the plan, else None."""
+    """The travel verdict that stops the plan, else None.
+
+    Only a PASS the system accepted for exactly the selected flight and hotel
+    (is_pass_for) counts as passed. No verdict at all is not a pending travel
+    review: travel was not verified yet (e.g. over budget before travel, or
+    nothing planned), so those flows are unchanged.
+
+    A verdict that says PASS but was never accepted for this pair (a session
+    saved before P0-1, a PASS for another pair, an accepted BLOCK) is shown as
+    not verified, so the user is asked to retry the check rather than shown
+    the over-budget choice. The stored verdict is not changed.
+    """
     verdict = state.get("travel_verification")
-    if verdict is None or verdict.decision == VerificationDecision.PASS:
+    if verdict is None or is_pass_for(verdict, state.get("final_selected_flight"),
+                                      state.get("final_selected_accommodation")):
         return None
+    if verdict.decision == VerificationDecision.PASS:
+        return system_incomplete(ReasonCategory.NOT_VERIFIED,
+                                 "the selected flight and hotel have no accepted verification")
     return verdict
 
 
@@ -239,6 +349,13 @@ class InvalidDecision(ValueError):
     """
 
 
+class InvalidProfileInput(ValueError):
+    """Profile data from the request that cannot be used (S6-B0: a malformed treatment date).
+
+    Raised before the graph runs, so nothing is written. The message is shown to the user.
+    """
+
+
 class _Hold:
     """Returned for free text while a choice is pending: answer, but don't run the graph."""
 
@@ -250,8 +367,18 @@ HOLD = _Hold()
 HOLD_NOTE = ("Your message wasn't taken as a choice. Pick one of the options shown, "
              "or use Regenerate to change them.")
 REVIEW_PENDING = "The travel options are waiting on review; regenerate or retry the check instead."
+# S6-B1 F1: a plan stopped by the deterministic recovery check is not a verifier
+# review; another flight or hotel cannot change it, and neither can a retry.
+RECOVERY_SELECTION_NOTE = "Choosing a different flight or hotel cannot change the recovery check result."
 SESSION_NOT_FOUND = ("This planning session was not found on the server, so it can't be redone. "
                      "Please start a new plan.")
+# NF-25: the last run ended inside a step.
+INTERRUPTED_NOTE = ("Planning was interrupted before the hospital options were ready. Nothing was approved. "
+                    "Use \"Run this step again\" to continue.")
+INTERRUPTED_RESTART_NOTE = "Planning was interrupted and can't be continued safely. Please start a new plan."
+APPROVAL_NODES = ("travel_dept", "logistics_dept", "finalize")
+# Before these have run, the request has not passed the input guard.
+UNGUARDED_NODES = ("__start__", "input_guard")
 
 
 def _pending_step(state: Dict[str, Any], next_nodes: Tuple[str, ...]) -> Optional[str]:
@@ -266,10 +393,105 @@ def _pending_step(state: Dict[str, Any], next_nodes: Tuple[str, ...]) -> Optiona
         return None
     if _pending_travel_verdict(state) is not None:
         return "travel_review"
-    if status_of(state) == WorkflowStatus.NEEDS_REVIEW:
-        # Stopped over budget; choosing a plan anyway is the user's approval.
+    if open_budget_review(state) is not None:
+        # Stopped over budget (keyed on the budget_review code, not on the
+        # NEEDS_REVIEW status alone, N-2); choosing a plan anyway is the
+        # user's approval.
         return "over_budget"
     return None
+
+
+# ---------------------------------------------------------------------------
+# P7-RM-24: the budget gate on every path that hands a medical plan to travel
+# (card selection at the medical pause and at the over-budget stop, and a
+# travel redo). The planner gates every option the same way.
+# ---------------------------------------------------------------------------
+
+REDO_AT_BUDGET_STOP = ("The budget check stopped this plan, so this step can't be redone. "
+                       "Fix the budget on your Profile page and send your request again, "
+                       "or regenerate the hospital options.")
+REDO_AT_BUDGET_REVIEW = ("This plan is waiting for your budget decision. Choose a hospital option to continue "
+                         "with it, or regenerate the hospital options.")
+REDO_UNCHECKED_PLAN = ("The selected hospital plan can't go on to travel planning. {reason} "
+                       "Regenerate the hospital options.")
+
+
+def _budget_reading(state: Dict[str, Any]):
+    trip = _get(state.get("user_profile"), "current_trip")
+    return validate_budget(_get(trip, "estimated_budget") if trip is not None else None)
+
+
+def _gate_plan(state: Dict[str, Any], plan: Any) -> BudgetGateResult:
+    return budget_gate(plan, _budget_reading(state), state.get("currency_evidence"))
+
+
+def _blocked_reason(state: Dict[str, Any], result: BudgetGateResult) -> str:
+    """Why a plan that does not pass the gate (and is not an approval case) can't be used."""
+    if result.state is GateState.BUDGET_INVALID:
+        return invalid_budget_message(_budget_reading(state))
+    return result.note or "Its cost could not be checked against your budget."
+
+
+def _blocked_choice(state: Dict[str, Any], result: BudgetGateResult) -> "InvalidDecision":
+    return InvalidDecision(f"{_blocked_reason(state, result)} Pick another option, or regenerate the hospital options.")
+
+
+def _approved_plan(state: Dict[str, Any], plan: Any) -> bool:
+    """True if the user approved exactly this over-budget plan at the over-budget stop of this run."""
+    review = budget_review(state)
+    if review is None or not review.details.get("approved"):
+        return False
+    position = review.details.get("approved_option_position")
+    options = state.get("medical_plan_options") or []
+    if isinstance(position, bool) or not isinstance(position, int) or not 1 <= position <= len(options):
+        return False
+    return options[position - 1] == plan
+
+
+def _budget_redo_refusal(state: Dict[str, Any], target: str) -> Optional[str]:
+    """Why a travel or logistics redo must not run from this state (P-4, P-4b, P-6), else None."""
+    if target not in ("travel_dept", "logistics_dept"):
+        return None
+    if budget_stop_message(state) is not None:
+        # Invalid budget, currency mismatch or unknown currency. Options left
+        # over from an earlier run on this thread (P-4b) must not go on either.
+        return REDO_AT_BUDGET_STOP
+    if open_budget_review(state) is not None:
+        return REDO_AT_BUDGET_REVIEW
+    if target != "travel_dept":
+        return None
+    plan = state.get("final_selected_medical_plan")
+    if plan is None:
+        return None
+    result = _gate_plan(state, plan)
+    if result.passes or (result.needs_approval and _approved_plan(state, plan)):
+        return None
+    if result.needs_approval:
+        return REDO_AT_BUDGET_REVIEW
+    return REDO_UNCHECKED_PLAN.format(reason=_blocked_reason(state, result))
+
+
+def _review_update(state: Dict[str, Any], plan: Any, position: int, card_id: str,
+                   result: BudgetGateResult) -> Dict[str, Any]:
+    """The over-budget stop for a plan the user picked at the medical pause (P-2)."""
+    update: Dict[str, Any] = {"final_selected_medical_plan": plan}
+    update.update(update_workflow(
+        without_budget_stops(state), stage=WorkflowStage.MEDICAL_PLANNING, status=WorkflowStatus.NEEDS_REVIEW,
+        error=result.note, recoverable=True,
+        details={"code": BUDGET_REVIEW_CODE, "option_position": position + 1, "card_id": card_id}))
+    return update
+
+
+def _approval_update(state: Dict[str, Any], plan: Any, position: int, card_id: str,
+                     result: BudgetGateResult) -> Dict[str, Any]:
+    """Continue from the over-budget stop with this plan; an over-budget plan is recorded as approved (N-3)."""
+    ctx = workflow_of(state).model_copy(deep=True)
+    ctx.status = WorkflowStatus.ACTIVE
+    if result.needs_approval:
+        review = ctx.errors[-1]
+        review.details = {**review.details, "approved": True, "approved_option_position": position + 1,
+                          "approved_card_id": card_id, "approved_gate_state": result.state.value}
+    return {"final_selected_medical_plan": plan, "workflow": ctx}
 
 
 def _require_id(selected_id: Any) -> str:
@@ -399,6 +621,14 @@ async def _redo(server: GraphServer, config: dict, target: Optional[str], extra:
         # lost in a restart). Writing the redo would create a session that never
         # existed and send back an empty paused step.
         raise InvalidDecision(SESSION_NOT_FOUND)
+    if any(node in UNGUARDED_NODES for node in snapshot.next):
+        # Interrupted before the input guard finished. A redo is written as if
+        # the guard had passed, so it would let an unchecked request through.
+        raise InvalidDecision(INTERRUPTED_RESTART_NOTE)
+    refusal = _budget_redo_refusal(snapshot.values, target)
+    if refusal is not None:
+        # P7-RM-24: a redo past the medical step never skips the budget gate.
+        raise InvalidDecision(refusal)
     verdict = snapshot.values.get("travel_verification")
 
     if (target == "travel_dept" and not extra and verdict is not None
@@ -434,15 +664,29 @@ async def _select(server: GraphServer, config: dict, selected_id: Optional[str])
 
     if step == "travel_review":
         # These flight/hotel options did not pass verification; picking one
-        # must not move the plan on. Regenerate or retry instead.
+        # must not move the plan on. Regenerate or retry instead, unless the
+        # recovery check stopped it: then say what actually fixes it.
+        recovery_note = medical_recovery_note(_pending_travel_verdict(state))
+        if recovery_note is not None:
+            raise InvalidDecision(f"{RECOVERY_SELECTION_NOTE} {recovery_note}")
         raise InvalidDecision(REVIEW_PENDING)
     if step is None:
         raise InvalidDecision("Nothing is waiting for a choice right now.")
     selected_id = _require_id(selected_id)
 
     if step == "medical":
-        plan = _pick_medical_plan(state, selected_id)
-        await server.graph.aupdate_state(config, {"final_selected_medical_plan": plan})
+        position, plan = _pick_medical_position(state, selected_id)
+        result = _gate_plan(state, plan)
+        if result.passes:
+            await server.graph.aupdate_state(config, {"final_selected_medical_plan": plan})
+        elif result.needs_approval:
+            # More than the tolerance over budget: not silently on to travel.
+            # It becomes the over-budget stop for this plan, where choosing it
+            # again is the user's approval (the existing over-budget HITL).
+            await server.graph.aupdate_state(config, _review_update(state, plan, position, selected_id, result),
+                                             as_node="medical_dept")
+        else:
+            raise _blocked_choice(state, result)
     elif step == "travel":
         flights, hotels = _travel_lists(state)
         position = _pick_card(_paused_payload("logistics_dept", state), [*flights, *hotels], selected_id)
@@ -454,18 +698,31 @@ async def _select(server: GraphServer, config: dict, selected_id: Optional[str])
         # Approving the logistics suggestions: nothing to store, the run
         # simply goes on to finalize.
         _check_logistics_approval(state, selected_id)
+        if not is_pass_for(state.get("travel_verification"),
+                           state.get("final_selected_flight"), state.get("final_selected_accommodation")):
+            # An old session (or any run) whose flight and hotel have no
+            # accepted PASS: verify the pair again first (P0-1 M5-B).
+            await _reapprove_unverified_travel(server, config)
     elif step == "over_budget":
-        # The run stopped over budget. Picking a plan anyway is the user's
-        # approval to continue, so pick up again right after medical.
-        plan = _pick_medical_plan(state, selected_id)
-        update = {"final_selected_medical_plan": plan}
-        update.update(update_workflow(state, status=WorkflowStatus.ACTIVE))
-        await server.graph.aupdate_state(config, update, as_node="medical_dept")
+        # The run stopped over budget. Picking an over-budget plan anyway is
+        # the user's approval to continue (recorded), so pick up again right
+        # after medical. A plan whose cost can't be compared is never approved.
+        position, plan = _pick_medical_position(state, selected_id)
+        result = _gate_plan(state, plan)
+        if not (result.passes or result.needs_approval):
+            raise _blocked_choice(state, result)
+        await server.graph.aupdate_state(config, _approval_update(state, plan, position, selected_id, result),
+                                         as_node="medical_dept")
+
+
+def _pick_medical_position(state: Dict[str, Any], selected_id: str) -> Tuple[int, Any]:
+    plans = state.get("medical_plan_options") or []
+    position = _pick_card(_paused_payload("travel_dept", state), plans, selected_id)
+    return position, plans[position]
 
 
 def _pick_medical_plan(state: Dict[str, Any], selected_id: str) -> Any:
-    plans = state.get("medical_plan_options") or []
-    return plans[_pick_card(_paused_payload("travel_dept", state), plans, selected_id)]
+    return _pick_medical_position(state, selected_id)[1]
 
 
 async def _select_travel(server: GraphServer, config: dict, state: Dict[str, Any],
@@ -496,22 +753,90 @@ async def _reverify_travel(server: GraphServer, config: dict, update: Dict[str, 
     """
     update = {
         **update,
-        "travel_verification": VerificationVerdict(
-            decision=VerificationDecision.INCOMPLETE,
-            feedback="the selected flight or hotel has not been checked yet",
-        ),
+        # Not verified yet (E6): an INCOMPLETE the system made, with its rule.
+        "travel_verification": system_incomplete(
+            ReasonCategory.NOT_VERIFIED, "the selected flight or hotel has not been checked yet"),
         "final_proposal": None,
     }
     await server.graph.aupdate_state(config, update, as_node=REDO_FROM["travel_dept"])
 
 
+async def _reapprove_unverified_travel(server: GraphServer, config: dict) -> None:
+    """Approving the logistics step without an accepted PASS for the pair (M5-B).
+
+    The old PASS is not reused: the same flight and hotel are verified again,
+    without re-planning travel. Only the travel department runs here; the
+    caller's resume then continues from where it stopped:
+    - accepted PASS: logistics runs again and the plan pauses before finalize,
+      so the user approves the new result;
+    - anything else: the run closes early for review; nothing after travel runs.
+    Finalize keeps its own guard either way (M5-A).
+    """
+    await _reverify_travel(server, config, {})
+    async for _ in server.graph.astream(None, config, stream_mode="updates",
+                                        interrupt_before=["logistics_dept", "close_early"]):
+        pass
+
+
+# Trip dates checked strictly at the request (S6-B1, D2). Not model validators:
+# stored profiles may hold free-text dates, and a failing validator there would
+# break ordinary patch application on restored state. The recovery check
+# re-validates whatever is stored.
+_REQUEST_TRIP_DATES = (("departure date", ("departureDate", "departure_date")),
+                       ("return date", ("returnDate", "return_date")))
+_ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+
+
+def _check_request_trip_dates(raw: Dict[str, Any]) -> None:
+    """Reject a malformed departure or return date sent with a new request.
+
+    Absent, None, "" and whitespace are allowed (missing, reported later by the
+    recovery check). Anything else must be a real YYYY-MM-DD date.
+    """
+    sources = [raw]
+    if isinstance(raw.get("current_trip"), dict):
+        sources.append(raw["current_trip"])
+    for label, keys in _REQUEST_TRIP_DATES:
+        for source in sources:
+            for key in keys:
+                value = source.get(key)
+                if value is None or (isinstance(value, str) and not value.strip()):
+                    continue
+                text = value.strip() if isinstance(value, str) else str(value)
+                problem = None
+                if not isinstance(value, str) or not _ISO_DATE.fullmatch(text):
+                    problem = f"{label.capitalize()} '{text}' must be written as YYYY-MM-DD."
+                else:
+                    try:
+                        date.fromisoformat(text)
+                    except ValueError:
+                        problem = f"{label.capitalize()} '{text}' is not a real calendar date."
+                if problem:
+                    raise InvalidProfileInput(
+                        f"{problem} Correct the {label} on your Profile page, then start a new plan.")
+
+
 def _profile_from_request(request: NextStepRequest) -> UserProfile:
     raw = (request.session_state or {}).get("user_profile") or {}
-    return UserProfile.from_legacy({
-        **raw,
-        "user_id": request.user_id or raw.get("user_id") or request.session_id,
-        "session_id": request.session_id,
-    })
+    _check_request_trip_dates(raw)
+    try:
+        return UserProfile.from_legacy({
+            **raw,
+            # The gate has already put the verified uid here; the uid inside the
+            # client's profile is never used.
+            "user_id": request.user_id or request.session_id,
+            "session_id": request.session_id,
+        })
+    except ValidationError as exc:
+        # A malformed treatment date is the user's input, so say what to fix.
+        # It is never dropped or replaced. Other errors propagate as before.
+        for error in exc.errors():
+            if "treatment_date" in error.get("loc", ()):
+                reason = str((error.get("ctx") or {}).get("error") or "Treatment date is not valid.")
+                raise InvalidProfileInput(
+                    f"{reason} Correct the treatment date on your Profile page, then start a new plan."
+                ) from None
+        raise
 
 
 async def _prepare_stream_input(server: GraphServer, config: dict, request: NextStepRequest) -> Any:
@@ -531,16 +856,12 @@ async def _prepare_stream_input(server: GraphServer, config: dict, request: Next
     if snapshot.next:
         # Free text while a choice is pending is not a choice: it never
         # approves a step and is not written into the plan (it would replace
-        # the original request in later prompts).
-        state = snapshot.values
-        if "logistics_dept" in snapshot.next and not is_pass_for(
-                state.get("travel_verification"),
-                state.get("final_selected_flight"), state.get("final_selected_accommodation")):
-            # Paused on a flight and hotel without a matching PASS (e.g. a
-            # session saved before verdicts recorded their pair): check them
-            # again. The run stops at the same approval step afterwards.
-            await _reverify_travel(server, config, {})
-            return None
+        # the original request in later prompts). It never re-verifies either,
+        # not even on a session whose flight and hotel have no matching PASS
+        # (e.g. one saved before verdicts recorded their pair): nothing runs
+        # and nothing is written. Re-checking is reached only through a
+        # structured choice: selecting a card (_select_travel) or redoing the
+        # travel step (_redo).
         return HOLD
 
     return {
@@ -554,6 +875,8 @@ async def _closing_event(server: GraphServer, config: dict, note: Optional[str] 
     snapshot = await server.graph.aget_state(config)
     state, next_nodes = snapshot.values, snapshot.next
 
+    if next_nodes and next_nodes[0] not in APPROVAL_NODES:
+        return _interrupted_event(next_nodes[0])
     if next_nodes:
         payload = _paused_payload(next_nodes[0], state)
         if note:
@@ -579,39 +902,141 @@ def _describe(event: BaseModel) -> str:
     return event.type
 
 
-@app.post("/chat/stream", responses={503: {"description": "Service not ready"}})
-async def chat_stream_endpoint(request: NextStepRequest):
+# ---------------------------------------------------------------------------
+# Authorization gate
+# ---------------------------------------------------------------------------
+
+NOT_READY_MESSAGE = "Service not ready"
+MISMATCH_MESSAGE = "This request does not match your account."
+NOT_FOUND_MESSAGE = "This planning session was not found."
+BUSY_MESSAGE = "This plan is already being updated."
+RECOVERY_MESSAGE = "This plan could not be stopped cleanly and can't be continued. Please start a new plan."
+STOPPED_NOTE = ("Planning took too long and was stopped. Nothing was approved. "
+                "Send a message to see where the plan stands.")
+DONE = "data: [DONE]\n\n"
+
+
+def _ready_server() -> GraphServer:
     server: GraphServer = getattr(app.state, "graph_server", None)
-    if not server or not server.graph:
-        raise HTTPException(status_code=503, detail="Service not ready")
+    if not server or not server.graph or getattr(app.state, "session_registry", None) is None \
+            or getattr(app.state, "runs", None) is None:
+        raise HTTPException(status_code=503, detail=NOT_READY_MESSAGE)
+    return server
 
-    async def event_generator():
-        config = {"configurable": {"thread_id": request.session_id}}
-        report = RunReportHandler(request.session_id) if run_reports_enabled() else None
-        if report is not None:
-            config["callbacks"] = [report]
-        try:
-            stream_input = await _prepare_stream_input(server, config, request)
-            if stream_input is HOLD:
-                closing = await _closing_event(server, config, note=HOLD_NOTE)
-            else:
-                async for event in server.graph.astream_events(stream_input, config=config, version="v2"):
-                    translated = _translate_graph_event(event)
-                    if translated is not None:
-                        yield sse(translated)
-                closing = await _closing_event(server, config)
-        except InvalidDecision as exc:
-            closing = ErrorEvent(content=str(exc))
-        except Exception:
-            logger.exception("Stream failed for session %s", request.session_id)
-            closing = ErrorEvent(content="Something went wrong while planning. Please try again.")
 
-        if report is not None:
-            report.record_outcome(_describe(closing))
-        yield sse(closing)
+def _authorized_session(request: NextStepRequest, identity: VerifiedIdentity) -> SessionHandle:
+    """The caller's own session, or 403/404. Reads no checkpoint.
 
-        yield "data: [DONE]\n\n"
+    Unknown, foreign and deleted sessions get the same answer.
+    """
+    if request.user_id is not None and request.user_id != identity.uid:
+        raise HTTPException(status_code=403, detail=MISMATCH_MESSAGE)
+    handle = None
+    try:
+        handle = app.state.session_registry.resolve(identity, request.session_id)
+    except SessionNotFound:
+        pass
+    if handle is None:
+        raise HTTPException(status_code=404, detail=NOT_FOUND_MESSAGE)
+    return handle
 
-    return StreamingResponse(event_generator(), media_type="text/event-stream")
 
-# run with: uvicorn ai_service.main:app --host 0.0.0.0 --port 8000
+def _with_verified_identity(request: NextStepRequest, identity: VerifiedIdentity,
+                            handle: SessionHandle) -> NextStepRequest:
+    """The request with every identity field replaced; other profile fields are kept (AUTH-OD-09)."""
+    state = dict(request.session_state or {})
+    profile = state.get("user_profile")
+    if isinstance(profile, dict):
+        state["user_profile"] = {**profile, "user_id": identity.uid, "session_id": handle.session_id}
+    return request.model_copy(update={
+        "user_id": identity.uid, "session_id": handle.session_id, "session_state": state})
+
+
+def _log_failure(handle: SessionHandle, exc: BaseException) -> None:
+    # The type and the code path, not the message: it can quote the user's text.
+    frames = "".join(traceback.format_tb(exc.__traceback__))
+    logger.error("Stream failed (session ref %s): %s\n%s", handle.reference, type(exc).__name__, frames)
+
+
+@api.post("/sessions", status_code=201, responses={401: {}, 503: {}})
+async def create_session(identity: VerifiedIdentity = Depends(current_identity)) -> SessionCreated:
+    _ready_server()
+    return SessionCreated(session_id=app.state.session_registry.create(identity).session_id)
+
+
+async def _run_plan(server: GraphServer, handle: SessionHandle, request: NextStepRequest, run: Run) -> List[str]:
+    """One graph run up to its next pause. Returns the closing events.
+
+    Runs as its own task and belongs to the session, not to the response: a
+    client that disconnects does not reach it.
+    """
+    config = {"configurable": {"thread_id": handle.thread_id}}
+    report = RunReportHandler(handle.reference) if run_reports_enabled() else None
+    budget = model_call_budget()          # bounded live evaluation only; None normally
+    guard = cost_guard_from_env()         # D-5: pre-dispatch money guard; None normally
+    # Order matters: the call caps first, then the cost guard (which reserves money),
+    # then the report; a refusal stops the handlers after it, so nothing is reserved
+    # for a call the caps refused.
+    callbacks = [handler for handler in (budget, guard, report) if handler is not None]
+    if callbacks:
+        config["callbacks"] = callbacks
+    try:
+        stream_input = await _prepare_stream_input(server, config, request)
+        if stream_input is HOLD:
+            closing = await _closing_event(server, config, note=HOLD_NOTE)
+        else:
+            async for event in server.graph.astream_events(stream_input, config=config, version="v2"):
+                translated = _translate_graph_event(event)
+                if translated is not None:
+                    run.emit(sse(translated))
+            closing = await _closing_event(server, config)
+    except (InvalidDecision, InvalidProfileInput) as exc:
+        closing = ErrorEvent(content=str(exc))
+    except Exception as exc:
+        _log_failure(handle, exc)
+        closing = ErrorEvent(content="Something went wrong while planning. Please try again.")
+
+    if report is not None:
+        report.record_outcome(_describe(closing), await _decisions(server, config))
+    return [sse(closing), DONE]
+
+
+async def _decisions(server: GraphServer, config: dict) -> Optional[dict]:
+    """The run's decision trace for its report; None if the state can't be read.
+    A trace problem never changes what the user gets."""
+    try:
+        snapshot = await server.graph.aget_state({"configurable": config["configurable"]})
+        return decision_trace(snapshot.values or {}, snapshot.next)
+    except Exception:
+        logging.getLogger(__name__).warning("Decision trace unavailable", exc_info=True)
+        return None
+
+
+def _stopped_events(run: Run) -> List[str]:
+    """Closing events of a run that was stopped before it could produce its own."""
+    note = RECOVERY_MESSAGE if run.state is RunState.RECOVERY_REQUIRED else STOPPED_NOTE
+    return [sse(ErrorEvent(content=note)), DONE]
+
+
+@api.post("/chat/stream", responses={401: {}, 403: {}, 404: {}, 409: {}, 503: {"description": NOT_READY_MESSAGE}})
+async def chat_stream_endpoint(request: NextStepRequest, identity: VerifiedIdentity = Depends(current_identity)):
+    server = _ready_server()
+    handle = _authorized_session(request, identity)
+    request = _with_verified_identity(request, identity, handle)
+
+    # The session is taken here, before any response exists, and given back by
+    # the run when it has really ended (session_runs), never by the response.
+    run, busy = None, None
+    try:
+        run = app.state.runs.start(
+            handle, lambda started: _run_plan(server, handle, request, started), _stopped_events)
+    except SessionBusy as exc:
+        busy = RECOVERY_MESSAGE if exc.recovery_required else BUSY_MESSAGE
+    if run is None:
+        raise HTTPException(status_code=409, detail=busy)
+    return StreamingResponse(run.read(), media_type="text/event-stream")
+
+
+app.include_router(api)
+
+# run with: uvicorn ai_service.main:app --host 127.0.0.1 --port 8000 (one worker)

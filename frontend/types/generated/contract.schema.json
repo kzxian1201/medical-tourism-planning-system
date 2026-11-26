@@ -190,6 +190,39 @@
         "category": {
           "type": "string"
         },
+        "cost_range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MoneyRange"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "counted_in_total": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "currency_established": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "estimated_cost": {
           "anyOf": [
             {
@@ -212,6 +245,28 @@
           ],
           "default": null
         },
+        "reported_amount": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "source": {
           "anyOf": [
             {
@@ -222,15 +277,63 @@
             }
           ],
           "default": null
+        },
+        "source_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "value_class": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BudgetValueClass"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
         "category",
+        "cost_range",
+        "counted_in_total",
+        "currency_established",
         "estimated_cost",
         "notes",
-        "source"
+        "reported_amount",
+        "required",
+        "source",
+        "source_date",
+        "value_class"
       ],
       "type": "object"
+    },
+    "BudgetStatus": {
+      "description": "Whether the estimate covers the whole trip (E-2, owner decision D-14).\n\nCOMPLETE: every required cost (treatment, outbound and return flight,\naccommodation) is counted, in one currency. INCOMPLETE: at least one is not.\nA summary without a status (older data) must be read as INCOMPLETE.",
+      "enum": [
+        "complete",
+        "incomplete"
+      ],
+      "type": "string"
+    },
+    "BudgetValueClass": {
+      "description": "Where an amount comes from (E-2, owner decisions D-3 and D-4).\n\nThere is deliberately no \"verified\" class: no price in GoCare is checked\nagainst a provider quote yet.",
+      "enum": [
+        "ai_reported_unverified",
+        "seed_range",
+        "system_estimate",
+        "unknown",
+        "invalid"
+      ],
+      "type": "string"
     },
     "DataProvenance": {
       "description": "Provenance attached to important facts/recommendations.",
@@ -341,6 +444,17 @@
         "medical_plan": {
           "$ref": "#/$defs/MedicalPlanSection"
         },
+        "medical_recovery": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MedicalRecoveryCheck"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "next_steps": {
           "items": {
             "type": "string"
@@ -351,7 +465,15 @@
           "$ref": "#/$defs/ProposalStatus"
         },
         "total_estimated_budget": {
-          "$ref": "#/$defs/Money"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "verification_passed": {
           "default": false,
@@ -369,6 +491,7 @@
         "human_approval_required",
         "logistics",
         "medical_plan",
+        "medical_recovery",
         "next_steps",
         "status",
         "total_estimated_budget",
@@ -389,6 +512,17 @@
           ],
           "default": null
         },
+        "budget_status": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BudgetStatus"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "components": {
           "items": {
             "$ref": "#/$defs/BudgetComponent"
@@ -400,7 +534,21 @@
           "type": "string"
         },
         "estimated_total": {
-          "$ref": "#/$defs/Money"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Money"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "missing_components": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
         },
         "notes": {
           "items": {
@@ -422,9 +570,11 @@
       },
       "required": [
         "budget_range",
+        "budget_status",
         "components",
         "currency",
         "estimated_total",
+        "missing_components",
         "notes",
         "within_budget"
       ],
@@ -668,12 +818,51 @@
             "travel_logistics"
           ],
           "type": "string"
+        },
+        "recovery_stop": {
+          "anyOf": [
+            {
+              "enum": [
+                "incomplete",
+                "block"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
         "message",
         "output",
-        "planning_type"
+        "planning_type",
+        "recovery_stop"
+      ],
+      "type": "object"
+    },
+    "InterruptedEvent": {
+      "description": "The last run stopped inside this step, so there is nothing to choose yet (NF-25).\n\nThe step is run again with an ordinary redo; nothing was approved or skipped.",
+      "properties": {
+        "content": {
+          "type": "string"
+        },
+        "step": {
+          "const": "medical_dept",
+          "type": "string"
+        },
+        "type": {
+          "const": "interrupted",
+          "default": "interrupted",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content",
+        "step",
+        "type"
       ],
       "type": "object"
     },
@@ -770,9 +959,15 @@
           "default": null
         },
         "required_recovery_days": {
-          "default": 0,
-          "minimum": 0,
-          "type": "integer"
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "supporting_evidence_ids": {
           "items": {
@@ -836,6 +1031,177 @@
       "required": [
         "alternatives",
         "selected_plan"
+      ],
+      "type": "object"
+    },
+    "MedicalRecoveryCheck": {
+      "description": "The result of check_medical_recovery(). System-owned; never model output.",
+      "properties": {
+        "available_days": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "departure_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_synthetic": {
+          "default": false,
+          "type": "boolean"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "gap_rules": {
+          "items": {
+            "$ref": "#/$defs/RecoveryRule"
+          },
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "medical_plan_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "message": {
+          "type": "string"
+        },
+        "outcome": {
+          "$ref": "#/$defs/RecoveryOutcome"
+        },
+        "planner_estimate_days": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "required_days": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "return_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "rule": {
+          "$ref": "#/$defs/RecoveryRule"
+        },
+        "treatment_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "treatment_entity_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "available_days",
+        "departure_date",
+        "evidence_id",
+        "evidence_source",
+        "evidence_synthetic",
+        "field",
+        "gap_rules",
+        "gaps",
+        "medical_plan_id",
+        "message",
+        "outcome",
+        "planner_estimate_days",
+        "required_days",
+        "return_date",
+        "rule",
+        "treatment_date",
+        "treatment_entity_id"
       ],
       "type": "object"
     },
@@ -959,6 +1325,32 @@
       ],
       "type": "string"
     },
+    "RecoveryOutcome": {
+      "enum": [
+        "pass",
+        "block",
+        "incomplete"
+      ],
+      "type": "string"
+    },
+    "RecoveryRule": {
+      "enum": [
+        "recovery_window_ok",
+        "medical_plan_missing",
+        "treatment_date_missing",
+        "treatment_date_invalid",
+        "departure_date_missing",
+        "departure_date_invalid",
+        "return_date_missing",
+        "return_date_invalid",
+        "recovery_days_unavailable",
+        "recovery_evidence_unavailable",
+        "trip_date_range_invalid",
+        "treatment_outside_trip",
+        "recovery_window_short"
+      ],
+      "type": "string"
+    },
     "ResultEvent": {
       "properties": {
         "data": {
@@ -1003,6 +1395,9 @@
         },
         {
           "$ref": "#/$defs/InterruptEvent"
+        },
+        {
+          "$ref": "#/$defs/InterruptedEvent"
         },
         {
           "$ref": "#/$defs/ResultEvent"
@@ -1295,6 +1690,17 @@
           ],
           "default": null
         },
+        "treatment_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "treatment_urgency": {
           "anyOf": [
             {
@@ -1323,6 +1729,7 @@
         "return_date",
         "sim_card_needed",
         "travel_date_flexibility",
+        "treatment_date",
         "treatment_urgency",
         "visa_assistance_required"
       ],

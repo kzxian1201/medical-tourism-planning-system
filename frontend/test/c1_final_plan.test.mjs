@@ -1,3 +1,4 @@
+// frontend/test/c1_final_plan.test.mjs
 // C1 - final plan and history (design v2 P1-1, P1-2, P2-2, P2-3, P2-4, P2-7, P2-8; decisions D3, D4).
 // Matrix rows F01-F06, S01-S07, N07, N09-N14, A01-A04, Z01.
 import { test } from 'node:test';
@@ -23,29 +24,29 @@ const hotel = (h) => ({ accommodation: { selected_accommodation: { id: 'h-1', na
 const legacy = (over = {}) => ({ document_title: 'MediJourney Itinerary', status: 'Plan_Finalized', next_steps: [], disclaimer: '', ...over });
 const NOT_BOOKED = 'Included in plan · not booked';
 
-// P1-1 logistics wording --------------------------------------------------------------------
-gap('P1-1', 'C1-F01 pickup + SIM suggestions: "Included in plan · not booked" x2, no booking claims', () => {
+// P1-1 logistics wording (gap markers removed by Stage 0 DB-2) --------------------------------------------------------------------
+test('C1-F01 pickup + SIM suggestions: "Included in plan · not booked" x2, no booking claims', () => {
   const t = text(proposal({ logistics: { plan: { airport_pick_up_details: { mode: 'taxi' }, sim_card_assistance_info: { provider: 'X' } } } }));
   assert.equal(count(t, NOT_BOOKED), 2);
   assert.doesNotMatch(t, /Scheduled|Arranged|✅/);
 });
-gap('P1-1', 'C1-F02 no logistics: "Not included" x2, no "Self-arranged", "Not needed", "❌"', () => {
+test('C1-F02 no logistics: "Not included" x2, no "Self-arranged", "Not needed", "❌"', () => {
   const t = text(proposal());
   assert.equal(count(t, 'Not included'), 2);
   assert.doesNotMatch(t, /Self-arranged|Not needed|❌/);
 });
-gap('P1-1', 'C1-F03 logistics disclaimer line', () => {
-  assert.ok(text(proposal()).includes('GoCare suggests options only; it does not book or confirm these services.'));
+test('C1-F03 logistics disclaimer line', () => {
+  assert.ok(text(proposal()).includes('GoWell MY suggests options only; it does not book or confirm these services.'));
 });
-gap('P1-1', 'C1-F04 legacy airportPickupService "yes": "Included in plan · not booked"', () => {
+test('C1-F04 legacy airportPickupService "yes": "Included in plan · not booked"', () => {
   assert.ok(text(legacy({ localLogistics: { airportPickupService: 'yes' } })).includes(NOT_BOOKED));
 });
-gap('P1-1', 'C1-F05 no hotel / no flight: "No hotel selected." / "No flight selected."', () => {
+test('C1-F05 no hotel / no flight: "No hotel selected." / "No flight selected."', () => {
   const t = text(proposal());
   assert.ok(t.includes('No hotel selected.') && t.includes('No flight selected.'));
   assert.doesNotMatch(t, /reserved|pending arrangement/);
 });
-gap('P1-1', 'C1-F06 5 statuses x logistics present/absent: no booking words except the exact allowed phrases', () => {
+test('C1-F06 5 statuses x logistics present/absent: no booking words except the exact allowed phrases', () => {
   for (const status of ['plan_finalized', 'needs_review', 'draft', 'blocked', 'failed']) {
     for (const logistics of [null, { plan: { airport_pick_up_details: { mode: 'taxi' }, sim_card_assistance_info: {} } }]) {
       const t = text(proposal({ status, logistics, disclaimer: '' }))
@@ -77,8 +78,8 @@ test('C1-S05 the 5 ProposalStatus labels are unchanged', () => {
 gap('P1-2', 'C1-S06 history card for a legacy plan without status shows "Status not recorded"', () => {
   assert.ok(visibleText(renderHistory({ document_title: 'old' })).includes('Status: Status not recorded'));
 });
-test('C1-S07 history card without a final report shows "In progress"', () => {
-  assert.ok(visibleText(renderHistory(undefined)).includes('Status: In progress'));
+test('C1-S07 history card without a final report says the finished plan is not saved', () => {
+  assert.ok(visibleText(renderHistory(undefined)).includes('Status: Finished plan not saved'));
 });
 
 // P2-2 / P2-3 / P2-4 (D3) ----------------------------------------------------------------------
@@ -144,7 +145,8 @@ test('C1-A01e legacy localLogistics as the old backend stored it (TravelLogistic
     additional_local_services_suggestions: [], dietary_recommendations: [{ name: 'Halal food court' }],
     sim_card_assistance_info: { provider: 'X' }, leisure_activity_suggestions: [], message: 'ok', error: null };
   const v = toPlanView(legacy({ localLogistics: dump }));
-  assert.deepEqual(v.logistics, { pickup: false, simCard: false, dietary: [] });   // P2-9, documented, not fixed
+  // P2-9, documented, not fixed. `sources` added by E-5B B1 (legacy plans: none).
+  assert.deepEqual(v.logistics, { pickup: false, simCard: false, dietary: [], sources: [] });
   assert.doesNotThrow(() => renderPlan(legacy({ localLogistics: dump })));
 });
 gap('P2-7', 'C1-A02 proposal without next_steps renders (nextSteps [])', () => {

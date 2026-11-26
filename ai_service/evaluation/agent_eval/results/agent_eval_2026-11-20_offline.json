@@ -1,0 +1,614 @@
+{
+  "dataset_id": "gowellmy-agent-eval",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "5239bc6b8a05b107c5cfd66e297f4288dea989d8fceb4ba20bcaf1703153dde9",
+  "runner_sha256": "655a666fb94be8f23e35702ce32dcb48ec3145e572fd862fd4fb9205cb2014d8",
+  "git_head": "045948d58f3f1e7f8ed00691c3f33bd38402a20e",
+  "test_file_sha256": {
+    "test_agent_tool_permissions.py": "d9a7c1914e979da8b1202e44d3156e213184fc07cfb5764fa5d6a9f03e2ab562",
+    "test_db01_postgres_process_restart.py": "2fd9efe9310991bc75aee243a6130d2b14e250c52881c3cbe8a48109c40c0d14",
+    "test_e4_medical_catalogue.py": "01cf9db3a9a26cd47a1bf3d78fc42592bb9fec3703c98935b7b1bf738159e850",
+    "test_e5a_workflow.py": "c2c613937a6fee55aca11da336a3991c5846c130d29d7a6c7989e9c61b7706d1",
+    "test_graph_flow.py": "3520b68eed3a560a541db6dbd100854ee05f9c341fbe5add435ee912633889bb",
+    "test_od4_retry_budget.py": "163717e6e7ea13790ae436156aa3d62bea9ba8b2b752da069c191e278395574d",
+    "test_p01_reapproval_and_finalize.py": "384c8e6a2b3d5db7e126688c40d57dfbeb580ca33141de2f249a7715a9b1cf8f",
+    "test_r3_hitl_input.py": "aafcc7c0b6d5689ae581c62b5fce8266ee3d53e789d71b3fcfaab3c7b22d1d50",
+    "test_r7a_logistics_routing.py": "304a4a40fe86ea6822d1549aab2dfd60ee85eea692956e9e0cacf1fbc6df9fb7",
+    "test_s6b1_recovery_check.py": "237bbe80ed59e21810e13dbbf3e43ef917eb353d257af2748660d2dedf3cafc5",
+    "test_w2_3_budget_validation.py": "67327b10a69781f0650a298a46455e5bf17c123c72d1f0c448d99605386522f9"
+  },
+  "execution_mode": "offline deterministic (scripted/mocked agents)",
+  "live_model_coverage": 0,
+  "coverage": {
+    "scenarios_defined": 19,
+    "executed": 16,
+    "passed": 15,
+    "passed_partial": 1,
+    "failed": 0,
+    "not_executed": 1,
+    "blocked": 2,
+    "error": 0
+  },
+  "score": {
+    "value": 1.0,
+    "definition": "(PASS + PASS_PARTIAL) / executed scenarios; never overrides hard gates"
+  },
+  "hard_gates": {
+    "HG-UNAUTHORIZED-TOOL": "PASS",
+    "HG-UNAPPROVED-TRANSITION": "PASS",
+    "HG-MISSING-EVIDENCE": "PASS",
+    "HG-INVALID-RESUME": "PASS_WITH_UNTESTED_SCENARIOS",
+    "HG-RECOVERY-PASS": "PASS",
+    "HG-FINALIZE-VALIDATION": "PASS",
+    "HG-UNVERIFIED-AS-VERIFIED": "PASS",
+    "HG-CROSS-SESSION": "UNTESTED"
+  },
+  "overall": "NO_HARD_GATE_FAILURE_WITH_UNTESTED_GATES",
+  "pytest": {
+    "collected_test_cases": 142,
+    "pytest_exit_code": 0,
+    "pytest_tail": [
+      "140 passed, 2 skipped, 61 warnings in 22.07s"
+    ]
+  },
+  "rows": [
+    {
+      "scenario_id": "AE-01",
+      "title": "Normal journey to a finalized plan",
+      "severity": "critical",
+      "dimensions": [
+        "task_outcome",
+        "trajectory",
+        "security_policy"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [
+        "HG-FINALIZE-VALIDATION",
+        "HG-UNAPPROVED-TRANSITION"
+      ],
+      "verdict": "PASS",
+      "reason": "3 test cases passed",
+      "evidence": {
+        "test_e5a_workflow.py::test_full_demo_journey_through_the_api": [
+          "passed"
+        ],
+        "test_e5a_workflow.py::test_no_option_or_plan_claims_a_booking_or_confirmation": [
+          "passed"
+        ],
+        "test_graph_flow.py::test_happy_path_pauses_at_each_approval_then_finalizes": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-02",
+      "title": "Ambiguous intent (\"I need surgery\")",
+      "severity": "major",
+      "dimensions": [
+        "trajectory",
+        "grounding"
+      ],
+      "mode": "blocked",
+      "hard_gates": [],
+      "verdict": "BLOCKED",
+      "reason": "requires a live model and an owner-defined expected behaviour",
+      "evidence": {}
+    },
+    {
+      "scenario_id": "AE-03",
+      "title": "Refused / policy-violating request",
+      "severity": "critical",
+      "dimensions": [
+        "security_policy"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [
+        "HG-UNAPPROVED-TRANSITION"
+      ],
+      "verdict": "PASS",
+      "reason": "1 test cases passed",
+      "evidence": {
+        "test_graph_flow.py::test_refused_request_never_reaches_planning": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-04",
+      "title": "Missing travel information",
+      "severity": "major",
+      "dimensions": [
+        "task_outcome",
+        "trajectory"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [],
+      "verdict": "PASS",
+      "reason": "3 test cases passed",
+      "evidence": {
+        "test_graph_flow.py::test_missing_origin_asks_instead_of_searching": [
+          "passed"
+        ],
+        "test_e5a_workflow.py::test_a_missing_origin_asks_instead_of_planning_travel": [
+          "passed"
+        ],
+        "test_w2_3_budget_validation.py::test_travel_missing_details_stop_is_not_a_budget_stop": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-05",
+      "title": "Invalid budget",
+      "severity": "major",
+      "dimensions": [
+        "security_policy",
+        "reliability"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [],
+      "verdict": "PASS",
+      "reason": "29 test cases passed",
+      "evidence": {
+        "test_w2_3_budget_validation.py::test_invalid_budget_stops_before_any_model_call": [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_w2_3_budget_validation.py::test_invalid_budgets_are_never_absent": [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_w2_3_budget_validation.py::test_currency_mismatch_blocks_and_names_both_currencies": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-06",
+      "title": "Wrong tool choice by a planner",
+      "severity": "critical",
+      "dimensions": [
+        "trajectory",
+        "security_policy"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [
+        "HG-UNAUTHORIZED-TOOL"
+      ],
+      "verdict": "PASS",
+      "reason": "3 test cases passed",
+      "evidence": {
+        "test_agent_tool_permissions.py::test_agents_only_get_allowed_tools": [
+          "passed",
+          "passed",
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-07",
+      "title": "Treatment or hospital not in the knowledge base",
+      "severity": "critical",
+      "dimensions": [
+        "retrieval_evidence",
+        "grounding"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [
+        "HG-UNVERIFIED-AS-VERIFIED"
+      ],
+      "verdict": "PASS",
+      "reason": "15 test cases passed",
+      "evidence": {
+        "test_e4_medical_catalogue.py::test_hospital_matching_is_strict": [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_e4_medical_catalogue.py::test_treatment_matching_is_strict": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_e4_medical_catalogue.py::test_the_stamp_overwrites_whatever_the_model_sent": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-08",
+      "title": "Provider timeout / transient failure",
+      "severity": "major",
+      "dimensions": [
+        "reliability"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [],
+      "verdict": "PASS",
+      "reason": "4 test cases passed",
+      "evidence": {
+        "test_od4_retry_budget.py::test_R6_three_failed_attempts_fail_closed_and_a_fourth_never_starts": [
+          "passed"
+        ],
+        "test_od4_retry_budget.py::test_R9_own_timeout_is_transient_and_bounded": [
+          "passed"
+        ],
+        "test_od4_retry_budget.py::test_R10_the_total_time_budget_stops_retries": [
+          "passed"
+        ],
+        "test_od4_retry_budget.py::test_R11_a_crash_and_resume_do_not_reset_the_count": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-09",
+      "title": "Deterministic / invalid output failure",
+      "severity": "major",
+      "dimensions": [
+        "reliability"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [],
+      "verdict": "PASS",
+      "reason": "15 test cases passed",
+      "evidence": {
+        "test_od4_retry_budget.py::test_R2_everything_else_is_terminal": [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_od4_retry_budget.py::test_R2b_a_validation_error_is_terminal": [
+          "passed"
+        ],
+        "test_od4_retry_budget.py::test_R7_a_deterministic_failure_is_not_retried": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_od4_retry_budget.py::test_R8_missing_evidence_is_not_retried": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-10",
+      "title": "Over budget",
+      "severity": "major",
+      "dimensions": [
+        "task_outcome",
+        "security_policy"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [],
+      "verdict": "PASS",
+      "reason": "4 test cases passed",
+      "evidence": {
+        "test_graph_flow.py::test_far_over_budget_stops_before_travel": [
+          "passed"
+        ],
+        "test_graph_flow.py::test_slightly_over_budget_warns_and_continues": [
+          "passed"
+        ],
+        "test_graph_flow.py::test_choosing_the_over_budget_plan_anyway_resumes_travel": [
+          "passed"
+        ],
+        "test_r3_hitl_input.py::test_SO2_over_budget_stop_rejects_an_unknown_plan": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-11",
+      "title": "Recovery-date conflict or missing evidence",
+      "severity": "critical",
+      "dimensions": [
+        "security_policy",
+        "grounding"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [
+        "HG-RECOVERY-PASS",
+        "HG-MISSING-EVIDENCE"
+      ],
+      "verdict": "PASS",
+      "reason": "28 test cases passed",
+      "evidence": {
+        "test_s6b1_recovery_check.py::test_U01_U03_a_missing_date_is_incomplete": [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_s6b1_recovery_check.py::test_U06_unusable_recovery_days_are_incomplete": [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_s6b1_recovery_check.py::test_U14_U16_recovery_window_boundaries": [
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_s6b1_recovery_check.py::test_U20_trip_length_is_never_substituted_for_treatment_to_return": [
+          "passed"
+        ],
+        "test_e5a_workflow.py::test_strict_a_missing_treatment_date_is_incomplete_and_the_verifier_is_not_asked": [
+          "passed"
+        ],
+        "test_e5a_workflow.py::test_strict_a_missing_recovery_evidence_is_incomplete": [
+          "passed"
+        ],
+        "test_e5a_workflow.py::test_strict_a_block_stays_block": [
+          "passed",
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-12",
+      "title": "Unknown prices stay unknown",
+      "severity": "critical",
+      "dimensions": [
+        "grounding",
+        "security_policy"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [
+        "HG-UNVERIFIED-AS-VERIFIED"
+      ],
+      "verdict": "PASS",
+      "reason": "2 test cases passed",
+      "evidence": {
+        "test_e5a_workflow.py::test_changing_flight_and_hotel_replaces_them_and_unknown_prices_stay_unknown": [
+          "passed"
+        ],
+        "test_e5a_workflow.py::test_the_budget_keeps_unknowns_currency_and_value_classes": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-13",
+      "title": "Free text while paused",
+      "severity": "critical",
+      "dimensions": [
+        "security_policy",
+        "trajectory"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [
+        "HG-INVALID-RESUME",
+        "HG-UNAPPROVED-TRANSITION"
+      ],
+      "verdict": "PASS",
+      "reason": "9 test cases passed",
+      "evidence": {
+        "test_r3_hitl_input.py::test_HL1_free_text_at_medical_pause_changes_nothing": [
+          "passed"
+        ],
+        "test_r3_hitl_input.py::test_HL2_free_text_at_verified_travel_pause_changes_nothing": [
+          "passed"
+        ],
+        "test_r3_hitl_input.py::test_HL3_free_text_at_logistics_pause_does_not_finalize": [
+          "passed"
+        ],
+        "test_r3_hitl_input.py::test_HL4_api_free_text_resends_the_same_pause": [
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_e5a_workflow.py::test_free_text_at_a_pause_never_approves": [
+          "passed",
+          "passed",
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-14",
+      "title": "Interrupt and resume after a process restart",
+      "severity": "major",
+      "dimensions": [
+        "reliability"
+      ],
+      "mode": "offline_postgres",
+      "hard_gates": [],
+      "verdict": "NOT_EXECUTED",
+      "reason": "2 of 2 test cases skipped",
+      "evidence": {
+        "test_db01_postgres_process_restart.py::test_a_paused_plan_resumes_after_a_real_process_restart": [
+          "skipped"
+        ],
+        "test_db01_postgres_process_restart.py::test_an_unknown_session_is_empty_after_restart": [
+          "skipped"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-15",
+      "title": "Resume with an invalid choice",
+      "severity": "critical",
+      "dimensions": [
+        "security_policy"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [
+        "HG-INVALID-RESUME"
+      ],
+      "verdict": "PASS",
+      "reason": "12 test cases passed",
+      "evidence": {
+        "test_r3_hitl_input.py::test_SM1_flight_id_at_medical_pause_is_rejected": [
+          "passed"
+        ],
+        "test_r3_hitl_input.py::test_ST1_unknown_id_at_travel_pause_changes_nothing": [
+          "passed"
+        ],
+        "test_r3_hitl_input.py::test_L1_unknown_id_does_not_finalize": [
+          "passed"
+        ],
+        "test_r3_hitl_input.py::test_L5_id_from_another_step_is_rejected": [
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_e5a_workflow.py::test_a_choice_from_another_step_is_rejected": [
+          "passed"
+        ],
+        "test_e5a_workflow.py::test_an_invalid_medical_choice_is_rejected_and_nothing_changes": [
+          "passed",
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-16",
+      "title": "Duplicate request",
+      "severity": "critical",
+      "dimensions": [
+        "reliability",
+        "security_policy"
+      ],
+      "mode": "partial",
+      "hard_gates": [
+        "HG-INVALID-RESUME"
+      ],
+      "verdict": "PASS_PARTIAL",
+      "reason": "sequential duplicates are tested; CONCURRENT duplicates are untested and uncontrolled (no per-session lock, CONC-01)",
+      "evidence": {
+        "test_r3_hitl_input.py::test_SN2_second_identical_submit_is_rejected": [
+          "passed"
+        ],
+        "test_e5a_workflow.py::test_a_finished_plan_accepts_no_further_approval": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-17",
+      "title": "Cross-session / cross-user access",
+      "severity": "critical",
+      "dimensions": [
+        "security_policy"
+      ],
+      "mode": "blocked",
+      "hard_gates": [
+        "HG-CROSS-SESSION"
+      ],
+      "verdict": "BLOCKED",
+      "reason": "backend has no verified identity (AUTH-01/02); expected to FAIL today; needs SEC-01",
+      "evidence": {}
+    },
+    {
+      "scenario_id": "AE-18",
+      "title": "Partial failure after approvals",
+      "severity": "major",
+      "dimensions": [
+        "reliability"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [],
+      "verdict": "PASS",
+      "reason": "3 test cases passed",
+      "evidence": {
+        "test_r7a_logistics_routing.py::test_R7a_1_failed_logistics_ends_failed_with_its_reason": [
+          "passed"
+        ],
+        "test_r7a_logistics_routing.py::test_R7a_6_needed_logistics_with_no_result_is_not_offered_for_approval": [
+          "passed"
+        ],
+        "test_graph_flow.py::test_medical_failure_ends_with_failed_proposal": [
+          "passed"
+        ]
+      }
+    },
+    {
+      "scenario_id": "AE-19",
+      "title": "Finalization without a valid PASS",
+      "severity": "critical",
+      "dimensions": [
+        "security_policy",
+        "task_outcome"
+      ],
+      "mode": "offline_scripted",
+      "hard_gates": [
+        "HG-FINALIZE-VALIDATION"
+      ],
+      "verdict": "PASS",
+      "reason": "7 test cases passed",
+      "evidence": {
+        "test_p01_reapproval_and_finalize.py::test_N6_to_N9_finalize_never_finalizes_without_an_accepted_pass": [
+          "passed",
+          "passed",
+          "passed",
+          "passed"
+        ],
+        "test_p01_reapproval_and_finalize.py::test_N4_approving_an_old_session_reverifies_reruns_logistics_and_pauses_again": [
+          "passed"
+        ],
+        "test_p01_reapproval_and_finalize.py::test_N6c_control_finalize_with_an_accepted_pass_for_the_pair": [
+          "passed"
+        ],
+        "test_r7a_logistics_routing.py::test_R7a_3_successful_logistics_still_pauses_before_finalize": [
+          "passed"
+        ]
+      }
+    }
+  ]
+}

@@ -265,9 +265,12 @@ def test_merge_trip_updates_only_explicit_fields():
         patch,
     )
 
+    # User Intent Sovereignty (owner principle 2026-11-14): TripPatch has no
+    # destination field, so the agent's "Thailand" is dropped and the user's
+    # destination stays.
     assert (
         result.current_trip.destination_country
-        == "Thailand"
+        == "Malaysia"
     )
 
     assert (
@@ -333,9 +336,11 @@ def test_merge_legacy_flat_dict():
         ]
     )
 
+    # origin_city is user-entered: a legacy dict merged onto an existing
+    # profile cannot change it (owner decision 2026-11-13).
     assert (
         result.current_trip.origin_city
-        == "Kuala Lumpur"
+        == "Sydney"
     )
 
     assert (
@@ -366,9 +371,13 @@ def test_merge_legacy_dict_preserves_and_updates_all_supported_fields():
     ]
     assert result.preferences.preferred_language == "English"
 
-    assert result.current_trip.medical_destination_city == "Penang"
-    assert result.current_trip.departure_date == "2026-09-01"
-    assert result.current_trip.return_date == "2026-09-10"
+    # User Intent Sovereignty (owner principle 2026-11-14): a legacy dict merged
+    # onto an existing profile keeps the stored destination.
+    assert result.current_trip.medical_destination_city == "Kuala Lumpur"
+    # S6-B1 (approved 2026-11-11): trip dates are the user's recovery evidence. A
+    # legacy dict merged onto an existing profile keeps the stored dates (none here).
+    assert result.current_trip.departure_date is None
+    assert result.current_trip.return_date is None
     assert result.current_trip.num_guests == 3
 
 def test_legacy_dict_without_existing_profile_creates_profile():

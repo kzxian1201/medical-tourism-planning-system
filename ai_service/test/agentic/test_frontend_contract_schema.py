@@ -1,3 +1,4 @@
+# ai_service/test/agentic/test_frontend_contract_schema.py
 """The committed frontend schema must match the pydantic models.
 
 If this fails, run `python scripts/gen_frontend_types.py` and then

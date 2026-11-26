@@ -4,6 +4,7 @@ import json
 from langchain.agents import create_agent
 from langchain.agents.structured_output import ProviderStrategy
 from ..config import AppConfig
+from ..demo.scripted_agents import DemoModeError, scripted_verifier_agents
 from ..logger import logging
 from ..models import VerificationOutput
 from ..utils.models_factory import get_model
@@ -23,6 +24,15 @@ class VerificationAgent:
 
     def __init__(self, config: AppConfig):
         self.config = config
+        if config.demo_mode:
+            # E-5.0: scripted synthetic verifier for every scope; no model is
+            # built, and verify_plan below runs unchanged on its output.
+            self.llm = None
+            self.base_template = ""
+            self.agents = scripted_verifier_agents()
+            if set(self.agents) != self.VALID_SCOPES:
+                raise DemoModeError("Scripted verifier scopes do not match VerificationAgent.VALID_SCOPES")
+            return
         self.llm = get_model("verifier", config)
 
         self.base_template = self._load_base_prompt()
@@ -56,10 +66,14 @@ class VerificationAgent:
             ),
             "travel": (
                 "Travel verification:\n"
-                "1. Verify that flights connect the origin and "
-                "destination.\n"
-                "2. If origin and destination are adjacent cities, "
-                "an empty flight list may be acceptable."
+                "1. Verify that the selected flight connects the trip "
+                "origin with the destination country, as established "
+                "from the data.\n"
+                "2. Verify that the selected hotel is in the medical "
+                "destination city.\n"
+                "3. A detail that a required check needs but that cannot "
+                "be established from the data is an evidence gap, "
+                "never a pass."
             ),
             "logistics": (
                 "Logistics verification:\n"
@@ -88,6 +102,21 @@ class VerificationAgent:
             response_format=ProviderStrategy(schema=VerificationOutput),
         )
 
+    @staticmethod
+    def _encode(section: str, data: dict, scope: str) -> str:
+        """Strict JSON for one input section (S6-B2-B).
+
+        Callers pass JSON-compatible data (models dumped in JSON mode). Anything
+        else (a datetime, an arbitrary object, NaN or infinity) is not converted
+        or dropped: it raises, naming the section, before any model call.
+        """
+        try:
+            return json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False)
+        except (TypeError, ValueError) as exc:
+            raise TypeError(
+                f"Verifier input '{section}' for scope={scope} is not JSON-serializable: {exc}"
+            ) from exc
+
     async def verify_plan(self,user_profile: dict,plan_data: dict,scope: str = "travel") -> VerificationOutput:
         """
         Verify one planning scope.
@@ -110,9 +139,9 @@ class VerificationAgent:
         input_content = (
             "Verify the following plan.\n\n"
             "User Profile:\n"
-            f"{json.dumps(user_profile, ensure_ascii=False, indent=2)}\n\n"
+            f"{self._encode('User Profile', user_profile, scope)}\n\n"
             "Plan Data:\n"
-            f"{json.dumps(plan_data, ensure_ascii=False, indent=2)}"
+            f"{self._encode('Plan Data', plan_data, scope)}"
         )
 
         try:

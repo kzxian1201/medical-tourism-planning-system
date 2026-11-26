@@ -1,4 +1,4 @@
-// motion/navigation/stack.ts
+// frontend/motion/navigation/stack.ts
 import { motionKernel } from "../kernel/engine";
 
 export function useNavigationStack() {

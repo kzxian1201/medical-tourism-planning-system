@@ -73,10 +73,31 @@ class _Span:
 class _ModelCall(_Span):
     input_tokens: int = 0
     output_tokens: int = 0
+    # D-4: where the call was made, e.g. "travel_dept/planner/model", from the
+    # LangGraph checkpoint namespace; "planner" alone can't tell the departments apart.
+    path: Optional[str] = None
+    # D-9: the LangChain run id, so a call is never counted twice when aggregating.
+    run_id: Optional[str] = None
+    # True when the provider reported token usage for this call.
+    usage_reported: bool = False
+
+
+def model_call_path(metadata: Optional[Dict[str, Any]]) -> Optional[str]:
+    """'travel_dept/planner/...' for a model call, from its checkpoint namespace; None if unknown."""
+    namespace = (metadata or {}).get("langgraph_checkpoint_ns") or ""
+    parts = [segment.split(":")[0] for segment in namespace.split("|") if segment]
+    return "/".join(parts) if parts else None
+
+
+def department_of(path: Optional[str]) -> Optional[str]:
+    """The graph department of a model call path ('travel_dept'), or None if it can't be told."""
+    head = (path or "").split("/")[0]
+    return head if head.endswith("_dept") else None
 
 
 @dataclass
 class RunReport:
+    # A keyed reference from the API, not the checkpoint thread id.
     thread_id: str
     started_at: str
     duration_ms: Optional[int] = None
@@ -90,6 +111,91 @@ class RunReport:
     tool_calls: List[Dict[str, Any]] = field(default_factory=list)
     totals: Dict[str, int] = field(default_factory=dict)
     versions: Dict[str, str] = field(default_factory=dict)
+    # Why the run ended where it did (decision_trace.py): gate outcomes, codes
+    # and counts read from the graph state after the run. Never health details.
+    decisions: Dict[str, Any] = field(default_factory=dict)
+
+
+MODEL_CALL_CAP_ENV = "GOWELL_MODEL_CALL_CAP"
+
+
+class ModelCallBudgetExceeded(RuntimeError):
+    """The process has used its whole model-call budget (bounded live evaluation)."""
+
+
+class ModelCallBudget(BaseCallbackHandler):
+    """A hard, process-wide cap on model calls (bounded live evaluation).
+
+    Off unless GOWELL_MODEL_CALL_CAP is set. Every chat-model start is counted
+    before the request is sent; the call that would exceed the cap raises
+    instead (raise_error makes LangChain propagate it), so the cap can't be
+    overrun by retries, fallbacks or tool loops. The run then ends as a failure.
+    """
+
+    raise_error = True
+    run_inline = True
+    used = 0
+    # Per-scenario budget (bounded live evaluation): set by begin_scenario().
+    scenario_cap: Optional[int] = None
+    scenario_used = 0
+
+    def __init__(self, cap: int):
+        if isinstance(cap, bool) or not isinstance(cap, int) or cap < 0:
+            raise ValueError("model call cap must be a non-negative integer")
+        self.cap = cap
+
+    @classmethod
+    def begin_scenario(cls, cap: Optional[int]) -> None:
+        """Start a new scenario's own budget (None: no per-scenario limit)."""
+        if cap is not None and (isinstance(cap, bool) or not isinstance(cap, int) or cap < 0):
+            raise ValueError("scenario call cap must be a non-negative integer")
+        cls.scenario_cap, cls.scenario_used = cap, 0
+
+    refused = 0      # calls stopped by a cap (evidence that the guard was reached)
+    # Every refused call, in order: {"reason": global_cap|scenario_cap|cost_guard|..., "path": ...}.
+    refusals: List[Dict[str, Any]] = []
+    _last_counted: Optional[UUID] = None
+
+    @classmethod
+    def reset(cls) -> None:
+        cls.used = cls.refused = cls.scenario_used = 0
+        cls.scenario_cap, cls._last_counted, cls.refusals = None, None, []
+
+    @classmethod
+    def record_refusal(cls, reason: str, metadata: Optional[Dict[str, Any]]) -> None:
+        cls.refused += 1
+        cls.refusals.append({"reason": reason, "path": model_call_path(metadata)})
+
+    @classmethod
+    def uncount(cls, run_id: UUID) -> None:
+        """A later guard (the cost guard) refused this call after it was counted: it was never sent."""
+        if cls._last_counted == run_id:
+            cls.used -= 1
+            cls.scenario_used -= 1
+            cls._last_counted = None
+
+    def on_chat_model_start(self, serialized, messages, *, run_id, metadata=None, **kwargs):
+        # Both checks come before the counter moves and before any request is sent.
+        if ModelCallBudget.used >= self.cap:
+            ModelCallBudget.record_refusal("global_cap", metadata)
+            raise ModelCallBudgetExceeded(f"model call cap of {self.cap} reached; no further model call is made")
+        if ModelCallBudget.scenario_cap is not None and ModelCallBudget.scenario_used >= ModelCallBudget.scenario_cap:
+            ModelCallBudget.record_refusal("scenario_cap", metadata)
+            raise ModelCallBudgetExceeded(
+                f"scenario call cap of {ModelCallBudget.scenario_cap} reached; no further model call is made")
+        ModelCallBudget.used += 1
+        ModelCallBudget.scenario_used += 1
+        ModelCallBudget._last_counted = run_id
+
+    on_llm_start = on_chat_model_start
+
+
+def model_call_budget() -> Optional[ModelCallBudget]:
+    """The cap handler when GOWELL_MODEL_CALL_CAP is set, else None."""
+    raw = os.getenv(MODEL_CALL_CAP_ENV)
+    if raw is None or not raw.strip():
+        return None
+    return ModelCallBudget(int(raw.strip()))
 
 
 class RunReportHandler(BaseCallbackHandler):
@@ -136,7 +242,8 @@ class RunReportHandler(BaseCallbackHandler):
         if run_id == self._root:
             # interrupt() inside a node surfaces here as GraphInterrupt.
             paused = type(error).__name__ in {"GraphInterrupt", "NodeInterrupt"}
-            self._finish("paused" if paused else "failed", None if paused else repr(error))
+            # The type only: an error message can quote the user's text.
+            self._finish("paused" if paused else "failed", None if paused else type(error).__name__)
         elif run_id in self._nodes:
             span = self._nodes[run_id]
             span.ended, span.error = time.perf_counter(), type(error).__name__
@@ -146,7 +253,8 @@ class RunReportHandler(BaseCallbackHandler):
     def on_chat_model_start(self, serialized, messages, *, run_id, metadata=None, **kwargs):
         meta = metadata or {}
         model = meta.get("ls_model_name") or (serialized or {}).get("name") or "unknown"
-        self._models[run_id] = _ModelCall(name=model, node=meta.get("langgraph_node"), started=time.perf_counter())
+        self._models[run_id] = _ModelCall(name=model, node=meta.get("langgraph_node"), started=time.perf_counter(),
+                                          path=model_call_path(meta), run_id=str(run_id))
 
     def on_llm_end(self, response, *, run_id, **kwargs):
         call = self._models.get(run_id)
@@ -156,6 +264,8 @@ class RunReportHandler(BaseCallbackHandler):
         for generations in response.generations:
             for gen in generations:
                 usage = getattr(getattr(gen, "message", None), "usage_metadata", None) or {}
+                if usage:
+                    call.usage_reported = True
                 call.input_tokens += usage.get("input_tokens", 0)
                 call.output_tokens += usage.get("output_tokens", 0)
 
@@ -181,8 +291,10 @@ class RunReportHandler(BaseCallbackHandler):
 
     # -- output ------------------------------------------------------------
 
-    def record_outcome(self, outcome: str) -> None:
+    def record_outcome(self, outcome: str, decisions: Optional[Dict[str, Any]] = None) -> None:
         self.report.outcome = outcome
+        if decisions is not None:
+            self.report.decisions = decisions
         if self.path is not None:
             self._write()
 
@@ -194,7 +306,8 @@ class RunReportHandler(BaseCallbackHandler):
         if span.error:
             row["error"] = span.error
         if isinstance(span, _ModelCall):
-            row.update(input_tokens=span.input_tokens, output_tokens=span.output_tokens)
+            row.update(input_tokens=span.input_tokens, output_tokens=span.output_tokens, path=span.path,
+                       run_id=span.run_id, usage_reported=span.usage_reported)
         return row
 
     def _finish(self, status: str, error: Optional[str] = None) -> None:
@@ -216,7 +329,10 @@ class RunReportHandler(BaseCallbackHandler):
     def _write(self) -> None:
         try:
             day = self.report.started_at[:10]
-            stamp = self.report.started_at[11:19].replace(":", "")
+            # HHMMSS plus microseconds: several runs of one session (each pause
+            # is its own run) can start within the same second, and must not
+            # overwrite each other's report (WS-E).
+            stamp = self.report.started_at[11:26].replace(":", "").replace(".", "-")
             folder = self.out_dir / day
             folder.mkdir(parents=True, exist_ok=True)
             safe_thread = "".join(ch if ch.isalnum() or ch in "-_" else "_" for ch in self.thread_id)[:64]

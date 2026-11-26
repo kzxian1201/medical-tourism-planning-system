@@ -1,7 +1,8 @@
+# ai_service/test/agentic/test_search_flights_tool.py
 from datetime import datetime, timedelta, timezone
 
 import pytest
-import requests
+import httpx
 
 from ai_service.src.agentic.models.common import Money, OperationStatus
 from ai_service.src.agentic.models.travel import SearchFlightsInput
@@ -105,7 +106,7 @@ async def test_flight_tool_success_with_mocked_provider(tmp_path, monkeypatch):
 @pytest.mark.asyncio
 async def test_flight_tool_handles_provider_failure(tmp_path, monkeypatch):
     async def fail(*args, **kwargs):
-        raise requests.RequestException("provider down")
+        raise httpx.ConnectError("provider down")
     monkeypatch.setattr(mod, "_fetch_skyscanner_data", fail)
     result = await create_search_flights_tool(make_config(tmp_path, rapid_api_key="key")).ainvoke({
         "origin": "KUL", "destination": "SIN", "departure_date": future_date()

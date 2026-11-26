@@ -32,12 +32,22 @@ const PlanSummaryDisplay: React.FC<PlanSummaryProps> = ({ content, onSelect }) =
   const targetNode = redoTargetMap[planning_type];
   const cards = (payload?.output || []).map(toOptionCard);
   const isOutputEmpty = cards.length === 0;
+  // S6-B1 F2: the deterministic medical recovery check stopped the plan. Regenerating
+  // or retrying cannot change that; payload.message says what does.
+  const recoveryStop = payload?.recovery_stop ?? null;
 
   if (isOutputEmpty) {
     const isTravel = planning_type === 'travel_arrangements';
-    const emptyTitle = isTravel ? 'CRITICAL TRAVEL DETAILS REQUIRED' : 'LOGISTICS PREFERENCES REQUIRED';
-    const emptyIcon = isTravel ? '✈️' : '🚕';
-    const emptyDesc = isTravel 
+    // W2-3: the medical step pauses with no options only when the profile budget
+    // can't be used; payload.message says why. Redoing the step reuses the same
+    // profile, so no retry link is offered: the fix is on the Profile page.
+    const isBudgetStop = planning_type === 'medical_plans';
+    const emptyTitle = isBudgetStop ? 'BUDGET NEEDS ATTENTION'
+      : isTravel ? 'CRITICAL TRAVEL DETAILS REQUIRED' : 'LOGISTICS PREFERENCES REQUIRED';
+    const emptyIcon = isBudgetStop ? '💰' : isTravel ? '✈️' : '🚕';
+    const emptyDesc = isBudgetStop
+      ? payload?.message ?? 'The budget on your profile could not be used. Check it on your Profile page, then send your request again.'
+      : isTravel
       ? payload?.message ?? <>I noticed your <span className="text-amber-400 font-semibold">Departure City</span> or <span className="text-amber-400 font-semibold">Travel Dates</span> are missing. Please provide them below (e.g., <span className="italic text-gray-300">&quot;Flying from London, June 10 to June 15&quot;</span>) to fetch live flight data.</>
       : <>To provide tailored transport and dining options, please specify any <span className="text-amber-400 font-semibold">Dietary Restrictions</span> or <span className="text-amber-400 font-semibold">Accessibility Needs</span> (e.g., <span className="italic text-gray-300">&quot;Wheelchair access, Halal diet&quot;</span>).</>;
 
@@ -51,12 +61,14 @@ const PlanSummaryDisplay: React.FC<PlanSummaryProps> = ({ content, onSelect }) =
           {emptyDesc}
         </p>
         
-        <button
-          onClick={() => onSelect({ type: 'redo', target_node: targetNode })}
-          className="text-xs text-gray-500 hover:text-amber-400 transition-colors underline"
-        >
-          Skip & force retry anyway
-        </button>
+        {!recoveryStop && !isBudgetStop && (
+          <button
+            onClick={() => onSelect({ type: 'redo', target_node: targetNode })}
+            className="text-xs text-gray-500 hover:text-amber-400 transition-colors underline"
+          >
+            Skip & force retry anyway
+          </button>
+        )}
       </div>
     );
   }
@@ -68,12 +80,14 @@ const PlanSummaryDisplay: React.FC<PlanSummaryProps> = ({ content, onSelect }) =
         <h2 className="text-sm md:text-base font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200 tracking-[0.2em] md:pl-4">
           {title}
         </h2>
-        <button
-          onClick={() => onSelect({ type: 'redo', target_node: targetNode })}
-          className="px-4 py-2 bg-gray-800/80 hover:bg-gray-700 text-xs font-bold text-gray-300 rounded-xl transition-colors border border-gray-600 shadow-inner flex items-center gap-2"
-        >
-          <span>🔄</span> Regenerate
-        </button>
+        {!recoveryStop && (
+          <button
+            onClick={() => onSelect({ type: 'redo', target_node: targetNode })}
+            className="px-4 py-2 bg-gray-800/80 hover:bg-gray-700 text-xs font-bold text-gray-300 rounded-xl transition-colors border border-gray-600 shadow-inner flex items-center gap-2"
+          >
+            <span>🔄</span> Regenerate
+          </button>
+        )}
       </div>
       
       {payload?.message && (
@@ -105,6 +119,13 @@ const PlanSummaryDisplay: React.FC<PlanSummaryProps> = ({ content, onSelect }) =
                 <div className="text-sm text-gray-300 leading-relaxed">
                   {card.description || "More details will follow once you select this option."}
                 </div>
+                {card.sources && card.sources.length > 0 && (
+                  <dl className="mt-3 space-y-0.5 text-[10px] text-gray-500" data-sources={card.sourceKind ?? 'medical'}>
+                    {card.sources.map((s) => (
+                      <div key={s.label}><dt className="inline font-semibold">{s.label}:</dt> <dd className="inline">{s.value}</dd></div>
+                    ))}
+                  </dl>
+                )}
               </div>
               
               <div className="shrink-0 mt-auto pt-2">

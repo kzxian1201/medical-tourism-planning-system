@@ -54,6 +54,10 @@ jobs:
         run: |
           npm run gen:types
           git diff --exit-code -- types/generated
+      - name: Frontend tests
+        # Blocking (no continue-on-error). Node's built-in runner; register.mjs
+        # loads the TypeScript hooks (typescript from devDependencies).
+        run: node --import ./test/support/register.mjs --test "test/*.test.mjs"
       - name: Type check (reported, not yet enforced)
         # 30 errors pre-date the overhaul (same count on the baseline code with
         # the locked versions). This records the count so it can only go down;

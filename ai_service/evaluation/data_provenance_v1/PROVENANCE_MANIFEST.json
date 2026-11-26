@@ -1,0 +1,67 @@
+{
+ "manifest_id": "gowellmy-data-provenance-v1",
+ "created": "2026-11-23",
+ "sources": [
+  {
+   "source_id": "SRC-MOH-BEDS",
+   "data_owner": "Ministry of Health Malaysia (stated as data source on the page)",
+   "publisher": "data.gov.my (Malaysian government open data portal)",
+   "title": "Hospital Beds by State and Hospital Type",
+   "catalogue_url": "https://data.gov.my/data-catalogue/hospital_beds",
+   "download_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+   "retrieved_utc": [
+    "2026-11-23T02:23:29Z",
+    "2026-11-23T02:23:31Z"
+   ],
+   "retrieved_by": "Claude Code session (automated HTTP GET, public URL, no login)",
+   "page_last_updated": "2026-10-11 12:00 (page metadata)",
+   "page_next_update": "2026-12-31 16:00 (page metadata)",
+   "data_as_of": "2024 (page metadata); beds counted at 31 December each year (page methodology)",
+   "validity": "until superseded by the next update; the page states the next update date",
+   "licence": "CC BY 4.0",
+   "licence_statement_verbatim": "This data is made open under the Creative Commons Attribution 4.0 International License (CC BY 4.0).",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution_required": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+   "commercial_use": "permitted by CC BY 4.0 with attribution (licence terms; not a legal opinion)",
+   "portal_terms": "data.gov.my terms page not found (HTTP 404 at /terms-of-use and /terms); only the dataset-level licence statement was read",
+   "verification_status": "retrieval_verified",
+   "verification_meaning": "file hashes recorded and the licence sentence found verbatim in the retrieved page; the correctness of the counts is the publisher's and was not independently checked",
+   "raw_files": {
+    "raw/hospital_beds.csv": "97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862",
+    "retrieved page (outside the repository)": "834c970b3727eb7ac6d91412501cc8651c8216bbe5e50c7e2d3fb2256dcb09bf"
+   },
+   "raw_rows": 6828,
+   "limitations": [
+    "aggregate only: no hospital names, locations, services, prices or availability",
+    "public sector only (MOH, non-MOH public, special medical institutions); private hospitals not covered",
+    "the catalogue page was read by automated fetch; the owner should confirm the licence on the live page"
+   ]
+  }
+ ],
+ "normalised": {
+  "file": "normalised_hospital_beds_2024.json",
+  "records": 68,
+  "rule": "2024; national 'All' and state 'All Districts' rows",
+  "internal_sum_check": {
+   "Johor": true,
+   "Kedah": true,
+   "Kelantan": true,
+   "Malaysia": true,
+   "Melaka": true,
+   "Negeri Sembilan": true,
+   "Pahang": true,
+   "Perak": true,
+   "Perlis": true,
+   "Pulau Pinang": true,
+   "Sabah": true,
+   "Sarawak": true,
+   "Selangor": true,
+   "Terengganu": true,
+   "W.P. Kuala Lumpur": true,
+   "W.P. Labuan": true,
+   "W.P. Putrajaya": true
+  },
+  "sha256": "f19677716f11249e07bd77b42b1dc93a2aa9ee22f9076e67fdb3388c37dcd51c"
+ },
+ "excluded_existing_data": "all seed and KB records (see DATA_GOVERNANCE_AND_PERMISSION_AUDIT.md); none qualifies as permissioned real data"
+}

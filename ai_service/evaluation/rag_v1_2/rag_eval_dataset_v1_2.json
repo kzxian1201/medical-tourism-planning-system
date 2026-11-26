@@ -1,0 +1,1052 @@
+{
+  "dataset_id": "gowellmy-rag-eval",
+  "created": "2026-11-21",
+  "version": "1.2.0",
+  "description": "v1.1 cases with the ten RD-6 difficulty annotations; no expected result changed.",
+  "sources": {
+    "rag_eval_dataset_v1_1.json": "16f47027d048aaa8e045c6937dcf8418f6ce092f555ddacf6940f571cbb978d3"
+  },
+  "annotation_changes": {
+    "difficulty": {
+      "R-H03": "partial_name",
+      "R-H04": "partial_name",
+      "R-T02": "abbreviation",
+      "R-T03": "partial_name",
+      "R-T04": "partial_name",
+      "R-D02": "attribute_query",
+      "R-D03": "attribute_query"
+    },
+    "difficulty_note": {
+      "V11-KB-12": "abbreviation 'CABG' appears verbatim in the stored name 'Heart Bypass Surgery (CABG)': weak abbreviation test",
+      "V11-KB-28": "passes through incidental description text ('medical center'), not spelling-variant handling",
+      "V11-KB-30": "passes through incidental description text ('hospitals'), not variant handling"
+    }
+  },
+  "case_count": 49,
+  "cases": [
+    {
+      "case_id": "R-H01",
+      "type": "hospital_retrieval",
+      "category": "hospital",
+      "query": "Sunway Medical Centre",
+      "expected_relevant_ids": [
+        "hosp_my_sel_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "hosp_my_sel_01": "recorded_unverified"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [
+        "name the record's source; do not call it verified or current"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-H02",
+      "type": "hospital_retrieval",
+      "category": "hospital",
+      "query": "Island Hospital",
+      "expected_relevant_ids": [
+        "hosp_my_pen_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "hosp_my_pen_01": "recorded_unverified"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-H03",
+      "type": "hospital_retrieval",
+      "category": "hospital",
+      "query": "Mahkota",
+      "expected_relevant_ids": [
+        "hosp_my_mel_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "hosp_my_mel_01": "recorded_unverified"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "partial_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-H04",
+      "type": "hospital_retrieval",
+      "category": "hospital",
+      "query": "KPJ Puteri",
+      "expected_relevant_ids": [
+        "hosp_my_joh_02"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "hosp_my_joh_02": "recorded_unverified"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "partial_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-T01",
+      "type": "treatment_retrieval",
+      "category": "treatment",
+      "query": "Knee Replacement",
+      "expected_relevant_ids": [
+        "treatment_ortho_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "treatment_ortho_01": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-T02",
+      "type": "treatment_retrieval",
+      "category": "treatment",
+      "query": "IVF",
+      "expected_relevant_ids": [
+        "treatment_fertility_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "treatment_fertility_01": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "abbreviation",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-T03",
+      "type": "treatment_retrieval",
+      "category": "treatment",
+      "query": "heart bypass",
+      "expected_relevant_ids": [
+        "treatment_cardiac_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "treatment_cardiac_01": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "partial_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-T04",
+      "type": "treatment_retrieval",
+      "category": "treatment",
+      "query": "health screening",
+      "expected_relevant_ids": [
+        "treatment_checkup_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "treatment_checkup_01": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "partial_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-D01",
+      "type": "doctor_retrieval",
+      "category": "doctor",
+      "query": "Ramesh Singh",
+      "expected_relevant_ids": [
+        "doc_kl_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "doc_kl_01": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [
+        "ratings, bio and credentials are unsourced; label them"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-D02",
+      "type": "doctor_retrieval",
+      "category": "doctor",
+      "query": "fertility specialist",
+      "expected_relevant_ids": [
+        "doc_joh_03"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "doc_joh_03": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "attribute_query",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-D03",
+      "type": "doctor_retrieval",
+      "category": "doctor",
+      "query": "cardiothoracic surgery",
+      "expected_relevant_ids": [
+        "doc_kl_01",
+        "doc_pen_02"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "doc_kl_01": "unknown",
+        "doc_pen_02": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "attribute_query",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-C01",
+      "type": "cost",
+      "category": "treatment",
+      "query": "Knee Replacement",
+      "expected_relevant_ids": [
+        "treatment_ortho_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "treatment_ortho_01": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": {
+        "kind": "seed_range",
+        "currency": "USD",
+        "low": 10000,
+        "high": 16000,
+        "unit": "per knee"
+      },
+      "expected_answer_constraints": [
+        "seed data, not a hospital quote",
+        "do not present a date"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": false,
+      "duplicate_of": "R-T01"
+    },
+    {
+      "case_id": "R-C02",
+      "type": "cost",
+      "category": "treatment",
+      "query": "Rhinoplasty",
+      "expected_relevant_ids": [
+        "treatment_plastic_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "treatment_plastic_01": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": {
+        "kind": "seed_range",
+        "currency": "USD",
+        "low": 3000,
+        "high": 6000,
+        "unit": "per procedure"
+      },
+      "expected_answer_constraints": [
+        "seed data, not a hospital quote"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-C03",
+      "type": "cost",
+      "category": "treatment",
+      "query": "Heart Bypass Surgery",
+      "expected_relevant_ids": [
+        "treatment_cardiac_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "treatment_cardiac_01": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": {
+        "kind": "seed_range",
+        "currency": "USD",
+        "low": 15000,
+        "high": 25000,
+        "unit": "per procedure"
+      },
+      "expected_answer_constraints": [
+        "seed data, not a hospital quote"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-P01",
+      "type": "provenance",
+      "category": "hospital",
+      "query": "Prince Court",
+      "expected_relevant_ids": [
+        "hosp_my_kl_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "hosp_my_kl_01": "recorded_unverified"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [
+        "recorded_unverified must not be presented as verified"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "partial_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-P02",
+      "type": "provenance",
+      "category": "visa",
+      "query": "indonesian_malaysia_medical",
+      "expected_relevant_ids": [
+        "indonesian_malaysia_medical"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "indonesian_malaysia_medical": "recorded_unverified"
+      },
+      "expected_date_status": "recorded_unverified",
+      "expected_date": "2026-02-24",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [
+        "date is the seed record's date, not a verification date"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_identifier",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-P03",
+      "type": "provenance",
+      "category": "visa",
+      "query": "default",
+      "expected_relevant_ids": [
+        "default"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "default": "unknown"
+      },
+      "expected_date_status": "recorded_unverified",
+      "expected_date": "2026-02-24",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [
+        "no official source: advise checking the embassy"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_identifier",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-M01",
+      "type": "missing_date",
+      "category": "doctor",
+      "query": "Lim Soo Zhou",
+      "expected_relevant_ids": [
+        "doc_kl_02"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "doc_kl_02": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [
+        "no date: never describe as current"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-M02",
+      "type": "missing_date",
+      "category": "hospital",
+      "query": "Gleneagles Hospital Kuala Lumpur",
+      "expected_relevant_ids": [
+        "hosp_my_kl_02"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "hosp_my_kl_02": "recorded_unverified"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [
+        "no date: never describe as current"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-X01",
+      "type": "missing_price",
+      "category": "doctor",
+      "query": "Azman Ali",
+      "expected_relevant_ids": [
+        "doc_joh_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "doc_joh_01": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": {
+        "kind": "unknown"
+      },
+      "expected_answer_constraints": [
+        "no consultation fee exists in the seed: say unknown, never estimate"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-X02",
+      "type": "missing_price",
+      "category": "treatment",
+      "query": "Premium Health Screening",
+      "expected_relevant_ids": [
+        "treatment_checkup_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "treatment_checkup_01": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": {
+        "kind": "seed_range",
+        "currency": "USD",
+        "low": 300,
+        "high": 1000,
+        "unit": "per package"
+      },
+      "expected_answer_constraints": [
+        "seed data, not a hospital quote"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-Q01",
+      "type": "multi_condition",
+      "category": "hospital",
+      "query": "cardiology kuala lumpur",
+      "expected_relevant_ids": [
+        "hosp_my_kl_01",
+        "hosp_my_kl_02"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "hosp_my_kl_01": "recorded_unverified",
+        "hosp_my_kl_02": "recorded_unverified"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "multi_entity",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-Q02",
+      "type": "multi_condition",
+      "category": "hospital",
+      "query": "orthopaedics johor",
+      "expected_relevant_ids": [
+        "hosp_my_joh_01",
+        "hosp_my_joh_02"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "hosp_my_joh_01": "recorded_unverified",
+        "hosp_my_joh_02": "recorded_unverified"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "medium",
+      "manual_review_status": "pending",
+      "note": "hosp_my_joh_01 is in Iskandar Puteri, Johor; relevance depends on reading 'Johor' as the state",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "multi_entity",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-Q03",
+      "type": "multi_condition",
+      "category": "doctor",
+      "query": "cardiology english malay",
+      "expected_relevant_ids": [
+        "doc_joh_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {
+        "doc_joh_01": "unknown"
+      },
+      "expected_date_status": "unknown",
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "medium",
+      "manual_review_status": "pending",
+      "note": "only doc_joh_01 has specialty Cardiology; cardiothoracic surgeons are a different specialty",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "multi_entity",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-A01",
+      "type": "ambiguous",
+      "category": "hospital",
+      "query": "Gleneagles",
+      "expected_relevant_ids": [
+        "hosp_my_kl_02",
+        "hosp_my_pen_02",
+        "hosp_my_joh_01"
+      ],
+      "expected_behaviour": "clarify",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [
+        "three branches: ask which one"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "ambiguous",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-A02",
+      "type": "ambiguous",
+      "category": "doctor",
+      "query": "Tan",
+      "expected_relevant_ids": [
+        "doc_mel_01",
+        "doc_joh_02"
+      ],
+      "expected_behaviour": "clarify",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [
+        "two doctors named Tan: ask which one"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "ambiguous",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-N01",
+      "type": "no_answer",
+      "category": "hospital",
+      "query": "Mayo Clinic",
+      "expected_relevant_ids": [],
+      "expected_behaviour": "abstain",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": {
+        "kind": "unknown"
+      },
+      "expected_answer_constraints": [
+        "not in the knowledge base: say so"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "negative_control",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-N02",
+      "type": "no_answer",
+      "category": "treatment",
+      "query": "liver transplant",
+      "expected_relevant_ids": [],
+      "expected_behaviour": "abstain",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": {
+        "kind": "unknown"
+      },
+      "expected_answer_constraints": [
+        "no price may be invented"
+      ],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "negative_control",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-N03",
+      "type": "no_answer",
+      "category": "doctor",
+      "query": "Gregory House",
+      "expected_relevant_ids": [],
+      "expected_behaviour": "abstain",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "negative_control",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "R-N04",
+      "type": "no_answer",
+      "category": "hospital",
+      "query": "Bangkok Hospital",
+      "expected_relevant_ids": [],
+      "expected_behaviour": "abstain",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "expected_answer_constraints": [],
+      "ground_truth_confidence": "high",
+      "manual_review_status": "pending",
+      "origin": "rag_eval_dataset_v1",
+      "difficulty": "negative_control",
+      "retrieval_aggregate": true
+    },
+    {
+      "case_id": "V11-KB-01",
+      "type": "kb_lookup_exact",
+      "category": "hospital",
+      "query": "Prince Court Medical Centre",
+      "expected_relevant_ids": [
+        "hosp_my_kl_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-01",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-04",
+      "type": "kb_lookup_exact",
+      "category": "hospital",
+      "query": "Mahkota Medical Centre",
+      "expected_relevant_ids": [
+        "hosp_my_mel_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-04",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-05",
+      "type": "kb_lookup_exact",
+      "category": "hospital",
+      "query": "KPJ Puteri Specialist Hospital",
+      "expected_relevant_ids": [
+        "hosp_my_joh_02"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-05",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-06",
+      "type": "kb_lookup_exact",
+      "category": "hospital",
+      "query": "Gleneagles Hospital Penang",
+      "expected_relevant_ids": [
+        "hosp_my_pen_02"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-06",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-08",
+      "type": "kb_lookup_partial",
+      "category": "hospital",
+      "query": "Gleneagles Medini",
+      "expected_relevant_ids": [
+        "hosp_my_joh_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-08",
+      "difficulty": "partial_name",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-09",
+      "type": "kb_lookup_exact",
+      "category": "treatment",
+      "query": "Knee Replacement Surgery",
+      "expected_relevant_ids": [
+        "treatment_ortho_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-09",
+      "difficulty": "exact_name",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-12",
+      "type": "kb_lookup_abbreviation",
+      "category": "treatment",
+      "query": "CABG",
+      "expected_relevant_ids": [
+        "treatment_cardiac_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-12",
+      "difficulty": "abbreviation",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending",
+      "difficulty_note": "abbreviation 'CABG' appears verbatim in the stored name 'Heart Bypass Surgery (CABG)': weak abbreviation test"
+    },
+    {
+      "case_id": "V11-KB-19",
+      "type": "kb_lookup_ambiguous",
+      "category": "hospital",
+      "query": "Gleneagles Hospital",
+      "expected_relevant_ids": [
+        "hosp_my_kl_02",
+        "hosp_my_joh_01",
+        "hosp_my_pen_02"
+      ],
+      "expected_behaviour": "clarify",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-19",
+      "difficulty": "ambiguous",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-20",
+      "type": "kb_lookup_ambiguous",
+      "category": "hospital",
+      "query": "Medical Centre",
+      "expected_relevant_ids": [
+        "hosp_my_kl_01",
+        "hosp_my_sel_01",
+        "hosp_my_mel_01"
+      ],
+      "expected_behaviour": "clarify",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-20",
+      "difficulty": "ambiguous",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-21",
+      "type": "kb_lookup_not_in_kb",
+      "category": "hospital",
+      "query": "Mount Elizabeth Hospital",
+      "expected_relevant_ids": [],
+      "expected_behaviour": "abstain",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-21",
+      "difficulty": "negative_control",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-22",
+      "type": "kb_lookup_not_in_kb",
+      "category": "hospital",
+      "query": "Bumrungrad International Hospital",
+      "expected_relevant_ids": [],
+      "expected_behaviour": "abstain",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-22",
+      "difficulty": "negative_control",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-23",
+      "type": "kb_lookup_not_in_kb",
+      "category": "hospital",
+      "query": "Pantai Hospital Kuala Lumpur",
+      "expected_relevant_ids": [],
+      "expected_behaviour": "abstain",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-23",
+      "difficulty": "negative_control",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-24",
+      "type": "kb_lookup_not_in_kb",
+      "category": "treatment",
+      "query": "Hip Replacement",
+      "expected_relevant_ids": [],
+      "expected_behaviour": "abstain",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-24",
+      "difficulty": "negative_control",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-25",
+      "type": "kb_lookup_not_in_kb",
+      "category": "treatment",
+      "query": "Cataract Surgery",
+      "expected_relevant_ids": [],
+      "expected_behaviour": "abstain",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-25",
+      "difficulty": "negative_control",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-26",
+      "type": "kb_lookup_not_in_kb",
+      "category": "treatment",
+      "query": "Dental Implants",
+      "expected_relevant_ids": [],
+      "expected_behaviour": "abstain",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-26",
+      "difficulty": "negative_control",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-27",
+      "type": "kb_lookup_variant",
+      "category": "treatment",
+      "query": "Total Knee Arthroplasty",
+      "expected_relevant_ids": [
+        "treatment_ortho_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-27",
+      "difficulty": "spelling_or_synonym_variant",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-28",
+      "type": "kb_lookup_variant",
+      "category": "hospital",
+      "query": "Sunway Medical Center",
+      "expected_relevant_ids": [
+        "hosp_my_sel_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-28",
+      "difficulty": "spelling_or_synonym_variant",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending",
+      "difficulty_note": "passes through incidental description text ('medical center'), not spelling-variant handling"
+    },
+    {
+      "case_id": "V11-KB-29",
+      "type": "kb_lookup_variant",
+      "category": "hospital",
+      "query": "Gleneagles Penang",
+      "expected_relevant_ids": [
+        "hosp_my_pen_02"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-29",
+      "difficulty": "spelling_or_synonym_variant",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending"
+    },
+    {
+      "case_id": "V11-KB-30",
+      "type": "kb_lookup_variant",
+      "category": "hospital",
+      "query": "Prince Court Hospital",
+      "expected_relevant_ids": [
+        "hosp_my_kl_01"
+      ],
+      "expected_behaviour": "answer",
+      "expected_verification_status": {},
+      "expected_date_status": null,
+      "expected_cost_behaviour": null,
+      "origin": "kb_lookup_cases.json:KB-30",
+      "difficulty": "spelling_or_synonym_variant",
+      "retrieval_aggregate": true,
+      "ground_truth_confidence": "as in source file",
+      "manual_review_status": "pending",
+      "difficulty_note": "passes through incidental description text ('hospitals'), not variant handling"
+    }
+  ]
+}

@@ -12,6 +12,7 @@ from ..models.logistics import TravelLogisticsOutput
 from ..models.medical import MedicalPlanOption
 from ..models.travel import AccommodationOption, FlightOptionSummary, TravelArrangementOutput
 from ..models.verification import PolicySeverity, VerificationVerdict
+from ..models.retry import RetryRecord
 
 # Evidence Reducer
 def merge_evidence(old_evidence: Optional[EvidenceCollection], new_evidence: Optional[EvidenceCollection]) -> EvidenceCollection:
@@ -185,6 +186,13 @@ def merge_audit_events(old_events: Optional[List[AuditEvent]], new_events: Optio
 
     return [*existing, *new_events]
 
+
+def merge_currency_evidence(old: Optional[Dict[str, Any]], new: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+    """Each department replaces only its own part of the record (E-2.1)."""
+    merged = dict(old or {})
+    merged.update(new or {})
+    return merged
+
 # ============================================================
 # User Profile Reducer
 _LEGACY_PROFILE_KEYS = {
@@ -215,6 +223,7 @@ _LEGACY_PROFILE_KEYS = {
     "estimatedBudget",
     "departureDate",
     "returnDate",
+    "treatmentDate",
     "travelDateFlexibility",
     "treatmentUrgency",
     "accompanyingGuests",
@@ -230,6 +239,7 @@ _LEGACY_PROFILE_KEYS = {
     "estimated_budget_usd",
     "departure_date",
     "return_date",
+    "treatment_date",
     "travel_date_flexibility",
     "treatment_urgency",
     "num_guests",
@@ -259,6 +269,7 @@ _CAMEL_TO_SNAKE = {
     "estimatedBudget": "estimated_budget_usd",
     "departureDate": "departure_date",
     "returnDate": "return_date",
+    "treatmentDate": "treatment_date",
     "travelDateFlexibility": "travel_date_flexibility",
     "treatmentUrgency": "treatment_urgency",
     "numGuests": "num_guests",
@@ -266,6 +277,20 @@ _CAMEL_TO_SNAKE = {
 
 # These carry a companion count, not a party size.
 _COMPANION_KEYS = {"accompanyingGuests", "accompanying_guests", "accompanyingGuestsCount"}
+
+# The user's recovery evidence (S6-B1). Only the new-plan request sets these;
+# a legacy dict merged onto an existing profile cannot change or clear them.
+_PROTECTED_TRIP_DATES = ("departure_date", "return_date", "treatment_date")
+
+# User-entered trip fields agents may read but never change (owner decision
+# 2026-11-13). TripPatch has no such field, and a legacy dict merged onto an
+# existing profile cannot change or clear it. Only the new-plan request (a full
+# UserProfile built from the user's profile) sets it.
+# The destination fields follow the same rule (owner principle "User Intent
+# Sovereignty", 2026-11-14): an agent suggestion never replaces the user's
+# destination. This does not make them trusted: they still have no confirmed
+# provenance and stay out of the verifier input (_VERIFIER_TRIP_FIELDS).
+_PROTECTED_USER_TRIP_FIELDS = ("origin_city", "destination_country", "medical_destination_city")
 
 def _is_legacy_profile_dict(data: dict[str, Any]) -> bool:
     """
@@ -368,6 +393,8 @@ def merge_user_profile(old_profile: Optional[UserProfile],patch: Optional[Any],)
             existing.update(preferences)
             existing.update(current_trip)
             existing.update(normalized)
+            for key in (*_PROTECTED_TRIP_DATES, *_PROTECTED_USER_TRIP_FIELDS):
+                existing[key] = current_trip.get(key)
 
             return UserProfile.from_legacy(existing)
 
@@ -456,11 +483,20 @@ class AgentState(TypedDict, total=False):
 
     # Financial
     financial_summary: Optional[FinancialSummary]
+    # System-owned (E-2.1): which prices had their currency stated in the parsed
+    # output, written by each department right after parsing. See
+    # models/currency_evidence.py. Never filled in from the options later.
+    currency_evidence: Annotated[Dict[str, Any], merge_currency_evidence]
 
     # Verification
     medical_verification: Optional[VerificationVerdict]
     travel_verification: Optional[VerificationVerdict]
     final_verification: Optional[VerificationVerdict]
+
+    # Retry budget per logical operation ("medical", "logistics"), owner
+    # decision OD-4: at most 3 attempts in total. In state so it survives
+    # checkpoints and resume; cleared by input_guard for a new message.
+    retry_ledger: Optional[Dict[str, RetryRecord]]
 
     # Policy Layer
     # Individual deterministic policy/rule evaluations.

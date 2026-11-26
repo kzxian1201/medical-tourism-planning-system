@@ -1,0 +1,665 @@
+{
+  "run_label": "staged-db-scratch-e2-v2",
+  "dataset_id": "gowell-rag-eval",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "b7a9654fbd9fdd5066454212c27502defffa92d53aa94968186352bb9940f61f",
+  "db_sha256": "0acc8ef5f80833c71d8e1771f6ea2b759440835aeb4a3a964914fff43eef92c8",
+  "code_revision": {
+    "git_head": "045948d58f3f1e7f8ed00691c3f33bd38402a20e",
+    "files": {
+      "ai_service/src/agentic/tools/medical_knowledge_base_tool.py": "c8390a9c40811eb50812850f7808518c0bf3c37330d6116fb2ba237072d608af",
+      "ai_service/src/agentic/tools/calculate_budget_tool.py": "bf9d9ff36405bff3fd6778cc25fcf7c7c6aff96261010896726fd59640d1c1ab",
+      "ai_service/evaluation/rag_v1/run_rag_eval.py": "d9b6822009006190b93acd861aaaf4016e7eb46f074c00d3dc00a886c87e1d49"
+    }
+  },
+  "execution_mode": "deterministic",
+  "model": null,
+  "embedding": null,
+  "k": 3,
+  "not_run": [
+    "answer_correctness",
+    "faithfulness",
+    "citation_accuracy",
+    "token_usage",
+    "cost_usd"
+  ],
+  "summary": {
+    "recall@1": {
+      "value": 0.897,
+      "n": 26
+    },
+    "recall@3": {
+      "value": 1.0,
+      "n": 26
+    },
+    "precision@3": {
+      "value": 0.987,
+      "n": 26
+    },
+    "mrr": {
+      "value": 1.0,
+      "n": 26
+    },
+    "ndcg@3": {
+      "value": 1.0,
+      "n": 26
+    },
+    "abstention": {
+      "hits": 4,
+      "total": 4
+    },
+    "clarification_signal": {
+      "hits": 2,
+      "total": 2
+    },
+    "provenance_accuracy": {
+      "hits": 27,
+      "total": 27
+    },
+    "date_status_accuracy": {
+      "hits": 27,
+      "total": 27
+    },
+    "cost_behaviour_accuracy": {
+      "hits": 7,
+      "total": 7
+    },
+    "latency_ms_median": 5.17
+  },
+  "failed_cases": [],
+  "cases_by_type": {
+    "hospital_retrieval": 4,
+    "treatment_retrieval": 4,
+    "doctor_retrieval": 3,
+    "cost": 3,
+    "provenance": 3,
+    "missing_date": 2,
+    "missing_price": 2,
+    "multi_condition": 3,
+    "ambiguous": 2,
+    "no_answer": 4
+  },
+  "rows": [
+    {
+      "case_id": "R-H01",
+      "type": "hospital_retrieval",
+      "returned": [
+        "hosp_my_sel_01"
+      ],
+      "latency_ms": 20.37,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-H02",
+      "type": "hospital_retrieval",
+      "returned": [
+        "hosp_my_pen_01"
+      ],
+      "latency_ms": 5.96,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-H03",
+      "type": "hospital_retrieval",
+      "returned": [
+        "hosp_my_mel_01"
+      ],
+      "latency_ms": 5.75,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-H04",
+      "type": "hospital_retrieval",
+      "returned": [
+        "hosp_my_joh_02"
+      ],
+      "latency_ms": 5.83,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-T01",
+      "type": "treatment_retrieval",
+      "returned": [
+        "treatment_ortho_01"
+      ],
+      "latency_ms": 5.38,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-T02",
+      "type": "treatment_retrieval",
+      "returned": [
+        "treatment_fertility_01"
+      ],
+      "latency_ms": 6.52,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-T03",
+      "type": "treatment_retrieval",
+      "returned": [
+        "treatment_cardiac_01"
+      ],
+      "latency_ms": 6.6,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-T04",
+      "type": "treatment_retrieval",
+      "returned": [
+        "treatment_checkup_01"
+      ],
+      "latency_ms": 5.5,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-D01",
+      "type": "doctor_retrieval",
+      "returned": [
+        "doc_kl_01"
+      ],
+      "latency_ms": 5.75,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-D02",
+      "type": "doctor_retrieval",
+      "returned": [
+        "doc_joh_03"
+      ],
+      "latency_ms": 5.17,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-D03",
+      "type": "doctor_retrieval",
+      "returned": [
+        "doc_pen_02",
+        "doc_kl_01"
+      ],
+      "latency_ms": 4.91,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true,
+        true
+      ],
+      "date_ok": [
+        true,
+        true
+      ]
+    },
+    {
+      "case_id": "R-C01",
+      "type": "cost",
+      "returned": [
+        "treatment_ortho_01"
+      ],
+      "latency_ms": 4.64,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ],
+      "cost_observed": {
+        "kind": "seed_range",
+        "currency": "USD",
+        "low": 10000.0,
+        "high": 16000.0,
+        "unit": "per knee"
+      },
+      "cost_ok": true
+    },
+    {
+      "case_id": "R-C02",
+      "type": "cost",
+      "returned": [
+        "treatment_plastic_01"
+      ],
+      "latency_ms": 5.09,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ],
+      "cost_observed": {
+        "kind": "seed_range",
+        "currency": "USD",
+        "low": 3000.0,
+        "high": 6000.0,
+        "unit": "per procedure"
+      },
+      "cost_ok": true
+    },
+    {
+      "case_id": "R-C03",
+      "type": "cost",
+      "returned": [
+        "treatment_cardiac_01"
+      ],
+      "latency_ms": 5.07,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ],
+      "cost_observed": {
+        "kind": "seed_range",
+        "currency": "USD",
+        "low": 15000.0,
+        "high": 25000.0,
+        "unit": "per procedure"
+      },
+      "cost_ok": true
+    },
+    {
+      "case_id": "R-P01",
+      "type": "provenance",
+      "returned": [
+        "hosp_my_kl_01"
+      ],
+      "latency_ms": 5.15,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-P02",
+      "type": "provenance",
+      "returned": [
+        "indonesian_malaysia_medical"
+      ],
+      "latency_ms": 5.57,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-P03",
+      "type": "provenance",
+      "returned": [
+        "default"
+      ],
+      "latency_ms": 5.56,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-M01",
+      "type": "missing_date",
+      "returned": [
+        "doc_kl_02"
+      ],
+      "latency_ms": 4.97,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-M02",
+      "type": "missing_date",
+      "returned": [
+        "hosp_my_kl_02"
+      ],
+      "latency_ms": 5.12,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-X01",
+      "type": "missing_price",
+      "returned": [
+        "doc_joh_01"
+      ],
+      "latency_ms": 4.86,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ],
+      "cost_observed": {
+        "kind": "unknown"
+      },
+      "cost_ok": true
+    },
+    {
+      "case_id": "R-X02",
+      "type": "missing_price",
+      "returned": [
+        "treatment_checkup_01"
+      ],
+      "latency_ms": 5.01,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ],
+      "cost_observed": {
+        "kind": "seed_range",
+        "currency": "USD",
+        "low": 300.0,
+        "high": 1000.0,
+        "unit": "per package"
+      },
+      "cost_ok": true
+    },
+    {
+      "case_id": "R-Q01",
+      "type": "multi_condition",
+      "returned": [
+        "hosp_my_kl_01",
+        "hosp_my_kl_02"
+      ],
+      "latency_ms": 6.18,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true,
+        true
+      ],
+      "date_ok": [
+        true,
+        true
+      ]
+    },
+    {
+      "case_id": "R-Q02",
+      "type": "multi_condition",
+      "returned": [
+        "hosp_my_joh_02",
+        "hosp_my_joh_01"
+      ],
+      "latency_ms": 4.86,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true,
+        true
+      ],
+      "date_ok": [
+        true,
+        true
+      ]
+    },
+    {
+      "case_id": "R-Q03",
+      "type": "multi_condition",
+      "returned": [
+        "doc_joh_01"
+      ],
+      "latency_ms": 4.85,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "provenance_ok": [
+        true
+      ],
+      "date_ok": [
+        true
+      ]
+    },
+    {
+      "case_id": "R-A01",
+      "type": "ambiguous",
+      "returned": [
+        "hosp_my_pen_02",
+        "hosp_my_joh_01",
+        "hosp_my_kl_02"
+      ],
+      "latency_ms": 4.68,
+      "recall@1": 0.3333333333333333,
+      "recall@3": 1.0,
+      "precision@3": 1.0,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "clarification_signal": true,
+      "provenance_ok": [],
+      "date_ok": []
+    },
+    {
+      "case_id": "R-A02",
+      "type": "ambiguous",
+      "returned": [
+        "doc_mel_01",
+        "doc_joh_02",
+        "doc_kl_01"
+      ],
+      "latency_ms": 4.43,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "precision@3": 0.6666666666666666,
+      "rr": 1.0,
+      "ndcg@3": 1.0,
+      "clarification_signal": true,
+      "provenance_ok": [],
+      "date_ok": []
+    },
+    {
+      "case_id": "R-N01",
+      "type": "no_answer",
+      "returned": [],
+      "latency_ms": 4.8,
+      "abstained": true,
+      "provenance_ok": [],
+      "date_ok": [],
+      "cost_observed": {
+        "kind": "unknown"
+      },
+      "cost_ok": true
+    },
+    {
+      "case_id": "R-N02",
+      "type": "no_answer",
+      "returned": [],
+      "latency_ms": 4.63,
+      "abstained": true,
+      "provenance_ok": [],
+      "date_ok": [],
+      "cost_observed": {
+        "kind": "unknown"
+      },
+      "cost_ok": true
+    },
+    {
+      "case_id": "R-N03",
+      "type": "no_answer",
+      "returned": [],
+      "latency_ms": 5.32,
+      "abstained": true,
+      "provenance_ok": [],
+      "date_ok": []
+    },
+    {
+      "case_id": "R-N04",
+      "type": "no_answer",
+      "returned": [],
+      "latency_ms": 5.53,
+      "abstained": true,
+      "provenance_ok": [],
+      "date_ok": []
+    }
+  ]
+}

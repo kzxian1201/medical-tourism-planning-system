@@ -1,15 +1,14 @@
 # ai_service/src/agentic/tools/get_weather_data_tool.py
 from __future__ import annotations
-import asyncio
 from datetime import date as date_type
 from typing import Any, Dict, Optional
-import requests
 from langchain_core.tools import tool
 from pydantic import Field
 from ..config import AppConfig
 from ..logger import logging
 from ..models.common import AgenticBaseModel, DataProvenance, OperationStatus
 from ..models.travel import WeatherData
+from . import async_http
 
 GEO_URL = "https://geocoding-api.open-meteo.com/v1/search"
 WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
@@ -37,8 +36,9 @@ class GetWeatherDataOutput(AgenticBaseModel):
 def _validate_requested_date(value: str) -> None:
     date_type.fromisoformat(value)
 
-def _geocode_sync(destination: str) -> dict:
-    response = requests.get(
+async def _geocode(destination: str) -> dict:
+    # Async and cancellable, no transport retry (Wave 1B).
+    response = await async_http.get(
         GEO_URL,
         params={
             "name": destination,
@@ -57,8 +57,8 @@ def _geocode_sync(destination: str) -> dict:
 
     return results[0]
 
-def _weather_sync(latitude: float,longitude: float,requested_date: str) -> dict:
-    response = requests.get(
+async def _fetch_weather(latitude: float,longitude: float,requested_date: str) -> dict:
+    response = await async_http.get(
         WEATHER_URL,
         params={
             "latitude": latitude,
@@ -144,15 +144,12 @@ def create_get_weather_data_tool(config: AppConfig):
         try:
             _validate_requested_date(date)
 
-            location = await asyncio.to_thread(
-                _geocode_sync,
-                destination,
-            )
+            location = await _geocode(destination)
 
             latitude = float(location["latitude"])
             longitude = float(location["longitude"])
 
-            payload = await asyncio.to_thread(_weather_sync,latitude,longitude,date)
+            payload = await _fetch_weather(latitude,longitude,date)
 
             daily = payload.get("daily") or {}
             dates = daily.get("time") or []
@@ -249,7 +246,7 @@ def create_get_weather_data_tool(config: AppConfig):
                 error=str(exc),
             )
 
-        except requests.RequestException as exc:
+        except async_http.HTTPError as exc:
             logging.error(
                 "❌ Weather API request failed: %s",
                 exc,

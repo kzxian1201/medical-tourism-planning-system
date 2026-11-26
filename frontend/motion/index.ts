@@ -1,4 +1,4 @@
-// motion/index.ts
+// frontend/motion/index.ts
 
 export * from "./kernel/engine";
 

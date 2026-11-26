@@ -131,11 +131,13 @@ class DataProvenance(AgenticBaseModel):
 
     @field_validator("timestamp")
     @classmethod
-    def normalize_timestamp(cls, value: datetime) -> datetime:
+    def normalize_timestamp(cls, value: Optional[datetime]) -> Optional[datetime]:
         """
         Normalize naive datetimes to UTC and preserve
         timezone-aware datetimes.
         """
+        if value is None:  # only RecordProvenance allows an unknown timestamp
+            return None
         if value.tzinfo is None:
             return value.replace(tzinfo=timezone.utc)
 
@@ -149,6 +151,21 @@ class ValidationVerdict(AgenticBaseModel):
     requires_human_review: bool = False
     error_log: List[str] = Field(default_factory=list)
 
+class RecordProvenance(DataProvenance):
+    """
+    Provenance of a stored knowledge-base record (GAP-KB-1).
+
+    The timestamp is the one stored with the record, or None when none is
+    known; it never defaults to the time of the lookup. Not part of the
+    frontend contract (DataProvenance there is unchanged).
+    """
+    timestamp: Optional[datetime] = Field(default=None, description="Timestamp stored with the record; None when unknown.",)
+    # DATA-06: a record without stored scores has unknown scores, not 1.0.
+    confidence_score: Optional[float] = Field(default=None, ge=0.0, le=1.0, description="Stored confidence; None when unknown.",)
+    authority_score: Optional[float] = Field(default=None, ge=0.0, le=1.0, description="Stored authority; None when unknown.",)
+    # verified / recorded_unverified / unknown / synthetic, as stored; never upgraded.
+    verification_status: str = Field(default="unknown", description="Stored verification status of the record.",)
+
 class KnowledgeEntity(AgenticBaseModel):
     """
     Entity-centric representation used by the RAG/data layer.
@@ -157,9 +174,19 @@ class KnowledgeEntity(AgenticBaseModel):
     category: str
     name: str
     data: Dict[str, Any] = Field(default_factory=dict,)
-    last_updated: datetime = Field(default_factory=utc_now)
+    # The date stored with the record, or None when unknown. Never defaults to
+    # the current time: that would present old data as just verified (GAP-KB-1).
+    last_updated: Optional[datetime] = None
     conflict_warning: Optional[str] = None
-    provenance: DataProvenance
+    provenance: RecordProvenance
+
+    @field_validator("provenance", mode="before")
+    @classmethod
+    def accept_plain_provenance(cls, value: Any) -> Any:
+        # A plain DataProvenance is still accepted, with its own values.
+        if isinstance(value, DataProvenance) and not isinstance(value, RecordProvenance):
+            return value.model_dump()
+        return value
 
 class KnowledgeUpdateEvent(AgenticBaseModel):
     """

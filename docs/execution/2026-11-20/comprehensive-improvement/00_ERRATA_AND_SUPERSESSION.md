@@ -1,0 +1,22 @@
+# Errata and supersession notes (2026-11-20, comprehensive-improvement)
+
+Historical reports are not edited. Each row names the earlier statement, what supersedes it, and the evidence.
+
+| # | Earlier statement (file) | Status | Superseded by | Evidence |
+|---|---|---|---|---|
+| ER-1 | "precision@3 0.987" (`FINAL_EXECUTION_REPORT_2026-11-20.md` §H; `RAG_EVALUATION_PROTOCOL_AND_BASELINE.md`; v1 result files) | **Mislabelled**: it is result-set precision (hits ÷ results returned) | Strict precision@3 = **0.412** (15.667/38 cases); result-set precision@3 = 0.991 (36.667/37) on dataset v1.1; on the v1 subset strict P@3 = 0.41 | `rag/RAG_EVALUATION_RESULTS_V1_1.md`; `ai_service/evaluation/rag_v1_1/results/*.json` |
+| ER-2 | "recall@1 0.897" read as a quality figure (v1 results) | Ceiling-limited for multi-relevant cases | recall@1 on single-relevant cases = 0.968 (30/31); hit-rate@1 = 0.974 (37/38) | same |
+| ER-3 | "provenance 16/27 vs 27/27", "date 27/27" | Units unstated (records, not cases) | v1.1 reports every figure with numerator, denominator and unit | same |
+| ER-4 | Agent architecture comparison (`AGENT_ARCHITECTURE_COMPARISON_AND_EVALUATION.md`): D_hybrid "0 violations" | Correct numbers, **holds by construction** | `architecture/AGENT_ARCHITECTURE_COMPARISON_V2.md` §2 | `harness.py` `_validated_response` (L291-306) ignores the policy's claims |
+| ER-5 | Engineering-validation UI audit: "double click can send two choices" (Duplicate actions, Medium) | **Overstated for the card path** | Cards unmount on the first click (`useMedicalAgent.ts:161` `setInterruptData(null)`), the input is disabled while loading (`pages/plan/index.tsx:36,53`). Remaining gap: `sendMessage` has no re-entry guard, and other clients (second tab, API) are not limited: server-side CONC-01 stands | `ui-ux/INTERACTION_RELIABILITY_GAP_REGISTER.md` IR-1 |
+| ER-6 | Engineering-validation UI audit: "0 aria-live" | Accurate but incomplete | `ServiceModeBanner.tsx:16,24` uses `role="status"` (implicit polite live region) for the service banner only; agent status and new cards are still not announced | `ui-ux/ACCESSIBILITY_GAP_REGISTER.md` A-1 |
+| ER-7 | Engineering-validation performance doc: "LangSmith installed (no usage found)" | Incomplete | `langsmith` 0.6.6 is a dependency of `langchain-core`; `evaluators/plan_evaluator.py:6` imports `langsmith.Client` (offline evaluator, not called by the server); `env.py:34-37` forces tracing off unless `GOCARE_TRACING` is set | `framework/LANGSMITH_OBSERVABILITY_ASSESSMENT.md` |
+| ER-8 | Engineering-validation framework doc: v3 streaming "check before upgrade" | Refined | Installed langgraph 1.2.10 already accepts `version="v3"` (`Pregel.astream_events` default `"v2"`; langchain-core literal `"v1","v2","v3"`); v2 is supported, not deprecated in the installed code | `framework/STREAMING_COMPATIBILITY_ASSESSMENT.md` |
+
+## Appended 2026-11-21 (owner decisions RD-1, RD-2, RD-7; rows above unchanged)
+
+| # | Earlier statement (file) | Status | Superseded by | Evidence |
+|---|---|---|---|---|
+| ER-9 | RAG v1.1 evidence metrics "16/27 / 27/27 expected records", "date 1/27 / 27/27 returned relevant records" (`rag/RAG_EVALUATION_RESULTS_V1_1.md`; v1.1 result files) | **Unit mislabelled and duplicate included**: the 27 are case-record pairs over 19 unique records, including the duplicate case R-C01 | RAG v1.2 excludes duplicate cases from evidence aggregates and reports both units: evidence coverage active **15/26 pairs, 11/19 unique records**; staged 26/26, 19/19; date match active 1/26 pairs (1/19 records), staged 26/26 (19/19) | `docs/execution/2026-11-21/evaluation-v1-2/RAG_V1_2_METRIC_RESULTS.md`; `ai_service/evaluation/rag_v1_2/results/rag_v1_2_2026-11-21_*.json` |
+| ER-10 | RAG v1.1 "unit_match 0/4" on the staged KB; `security/DATA02_READINESS_ASSESSMENT.md` G4 citing it | **Misread risk**: 0/4 meant no seed range was observed under repo code, not a unit mismatch | v1.2 counts only observed ranges: staged **0/0 (n/a)**, range not observed for R-C01, R-C02, R-C03, R-X02; active 2/2; no unit mismatch in either KB | same |
+| ER-11 | RAG v1.1 "spelling_or_synonym_variant recall@3 0.75" read as variant robustness | **Overstated**: V11-KB-28 and V11-KB-30 pass via incidental description text | v1.2 dataset carries `difficulty_note` on V11-KB-28/30 (and V11-KB-12); the figure stays 0.75 (3/4) but only V11-KB-29 is a genuine variant pass, and V11-KB-27 is a genuine miss | `ai_service/evaluation/rag_v1_2/rag_eval_dataset_v1_2.json` |

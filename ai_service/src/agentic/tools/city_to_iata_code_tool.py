@@ -2,16 +2,23 @@
 from __future__ import annotations
 import asyncio
 import json
-import urllib.request
+import os
 from pathlib import Path
+from uuid import uuid4
 from typing import List, Optional
 from langchain_core.tools import tool
 from pydantic import Field
 from ..config import AppConfig
 from ..logger import logging
 from ..models.common import AgenticBaseModel, DataProvenance, OperationStatus
+from . import async_http
 
 AIRPORTS_JSON_URL = ("https://raw.githubusercontent.com/jbrooksuk/JSON-Airports/master/airports.json")
+DOWNLOAD_TIMEOUT_SECONDS = 30.0
+
+# Caches already checked in this process, keyed by (path, mtime_ns, size), so the
+# file is parsed for validation once, not on every lookup.
+_VALID_CACHES: set[tuple] = set()
 
 class AirportInfo(AgenticBaseModel):
     city_name: str
@@ -29,16 +36,72 @@ class CityToIATACodeOutput(AgenticBaseModel):
     message: str = "Airport lookup completed."
     error: Optional[str] = None
 
-def _ensure_airport_cache_sync(cache_file: Path) -> None:
-    if cache_file.exists():
-        return
+def _cache_signature(cache_file: Path) -> Optional[tuple]:
+    try:
+        stat = cache_file.stat()
+    except OSError:
+        return None
+    return (str(cache_file), stat.st_mtime_ns, stat.st_size)
 
-    logging.info("📥 Downloading airport database to %s", cache_file)
+
+def _cache_is_valid(cache_file: Path) -> bool:
+    """True only for a readable file holding a JSON list (a partial or corrupt file is not valid)."""
+    signature = _cache_signature(cache_file)
+    if signature is None:
+        return False
+    if signature in _VALID_CACHES:
+        return True
+    try:
+        with cache_file.open("r", encoding="utf-8") as handle:
+            valid = isinstance(json.load(handle), list)
+    except (OSError, ValueError):
+        valid = False
+    if valid:
+        _VALID_CACHES.add(signature)
+    return valid
+
+
+async def _download_airport_database() -> bytes:
+    """Download and validate the airport database. Never writes anything.
+
+    Async and cancellable (Wave 1B helper, no transport retry), with an explicit
+    timeout. Raises on an HTTP error status, invalid JSON, or a top level that is
+    not a list.
+    """
+    response = await async_http.get(AIRPORTS_JSON_URL, timeout=DOWNLOAD_TIMEOUT_SECONDS)
+    response.raise_for_status()
+    if not isinstance(response.json(), list):
+        raise ValueError("The airport database is not a JSON list.")
+    return response.content
+
+
+def _write_cache_atomically(cache_file: Path, content: bytes) -> None:
+    """Write to a temporary file in the same directory, then replace the cache in one step.
+
+    A failure leaves the previous cache (or none) in place, never a partial file
+    under the cache name; the temporary file is removed.
+    """
     cache_file.parent.mkdir(parents=True, exist_ok=True)
+    temporary = cache_file.with_name(f".{cache_file.name}.{uuid4().hex}.tmp")
+    try:
+        temporary.write_bytes(content)
+        os.replace(temporary, cache_file)
+    finally:
+        if temporary.exists():
+            temporary.unlink()
 
-    # The network operation is intentionally isolated here so the async
-    # tool can execute it through asyncio.to_thread().
-    urllib.request.urlretrieve(AIRPORTS_JSON_URL, cache_file)
+
+async def _ensure_airport_cache(cache_file: Path) -> None:
+    """Make sure a valid cache exists, downloading it on a miss or when the file is corrupt."""
+    if await asyncio.to_thread(_cache_is_valid, cache_file):
+        return
+    if cache_file.exists():
+        logging.warning("⚠️ Airport cache at %s is unreadable; downloading it again.", cache_file)
+    logging.info("📥 Downloading airport database to %s", cache_file)
+    content = await _download_airport_database()
+    # Validated content only, and nothing is awaited between here and the replace,
+    # so a cancelled download never touches the cache.
+    _write_cache_atomically(cache_file, content)
     logging.info("✅ Airport database cached.")
 
 def _load_airports(cache_file: Path) -> list[dict]:
@@ -149,7 +212,7 @@ def create_city_to_iata_code_tool(config: AppConfig):
         logging.info("📍 IATA lookup: %s", city_name)
 
         try:
-            await asyncio.to_thread(_ensure_airport_cache_sync,cache_file)
+            await _ensure_airport_cache(cache_file)
 
             airports = await asyncio.to_thread(_search_airport_cache,city_name,cache_file)
 
