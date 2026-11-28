@@ -1,1 +1,16 @@
 * text=auto
+
+# Frozen historical evidence: these files were created and SHA-256-pinned on Windows with CRLF
+# line endings (the pins are in ai_service/test/agentic/test_agent_eval_v2.py,
+# test_agent_eval_v2_0_1.py, test_rag_method_eval_v2.py and test_data_provenance_v1.py).
+# Git stores them LF-normalised (text=auto), so a Linux checkout produced different bytes and
+# the pins failed in CI. eol=crlf makes every checkout write the exact bytes that were hashed;
+# the stored content and the pinned hashes are unchanged.
+# Guarded by ai_service/test/agentic/test_evidence_line_endings.py.
+ai_service/evaluation/agent_eval/agent_scenarios_v1_1.json eol=crlf
+ai_service/evaluation/agent_eval/agent_scenarios_v2.json eol=crlf
+ai_service/evaluation/agent_eval/run_agent_eval_v2.py eol=crlf
+ai_service/evaluation/agent_eval/results/agent_eval_v2_2026-11-23_offline.json eol=crlf
+ai_service/evaluation/rag_v1_1/rag_eval_dataset_v1_1.json eol=crlf
+ai_service/evaluation/rag_v1_2/rag_eval_dataset_v1_2.json eol=crlf
+ai_service/evaluation/data_provenance_v1/normalised_hospital_beds_2024.json eol=crlf

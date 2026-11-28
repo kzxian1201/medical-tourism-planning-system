@@ -58,14 +58,14 @@ jobs:
         # Blocking (no continue-on-error). Node's built-in runner; register.mjs
         # loads the TypeScript hooks (typescript from devDependencies).
         run: node --import ./test/support/register.mjs --test "test/*.test.mjs"
-      - name: Type check (reported, not yet enforced)
-        # 30 errors pre-date the overhaul (same count on the baseline code with
-        # the locked versions). This records the count so it can only go down;
-        # make it blocking once it reaches zero.
-        continue-on-error: true
+      - name: Type check
+        # The project's own tsconfig.json (the configuration `next build` uses) plus --strict,
+        # so application code must stay strict-clean. Blocking: the count reached zero.
+        # The former step copied jsconfig.json over tsconfig.json; that dropped the project's
+        # skipLibCheck and include list, so Next's bundled .d.ts files were type-checked
+        # (15 upstream errors, none in application code; 2026-11-28).
         run: |
-          cp jsconfig.json tsconfig.json
-          npx tsc --noEmit --jsx preserve -p tsconfig.json | tee tsc.log || true
+          npx tsc --noEmit -p tsconfig.json --strict | tee tsc.log
           count=$(grep -c "error TS" tsc.log || true)
           echo "TypeScript errors: $count" >> "$GITHUB_STEP_SUMMARY"
           test "$count" -eq 0
