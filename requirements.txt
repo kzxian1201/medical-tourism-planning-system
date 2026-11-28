@@ -32,7 +32,7 @@ google-genai==1.59.0
 # bound (test_gemini_transport_bound.py) is defined for that transport. Highest release
 # inside google-genai 1.59.0's declared aiohttp range (<3.13.3).
 aiohttp==3.13.2
-proto-plus==1.26.1
+proto-plus==1.29.0
 firebase-admin==7.4.0
 
 # Utilities
