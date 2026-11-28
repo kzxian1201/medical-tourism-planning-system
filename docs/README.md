@@ -1,32 +1,45 @@
 # docs: index
 
-Added during the repository consolidation of 2026-11-26.
+This index was added during the repository consolidation of 2026-11-26 and updated for **Portfolio v1.0 (2026-11-28)**.
 
 **Rules:**
-- Historical records are kept as written. They describe the repository *at their own date*.
-- The current repository layout is described in the evidence package `v1.0-evidence-20261123/repo-consolidation-20261126/`.
-- Older documents may name paths that have since moved. The file mapping in that package, `14_FILE_MAPPING.csv`, resolves them.
+- Historical records are kept as written. They describe the repository *at their own date*. Some carry a short status note at the top that points to the current document.
+- Older documents may name paths that have since moved. The file mapping `14_FILE_MAPPING.csv`, in the evidence package `v1.0-evidence-20261123/repo-consolidation-20261126/`, resolves them. That package is kept outside the repository.
 
-## Current reference documents
+## Start here (current, Portfolio v1.0)
 
 | Document | Content |
 |---|---|
-| `technical-overview.md` | System technical overview (status line dated 2026-11-18) |
-| `architecture/architecture-overview.md` | Architecture overview |
-| `adr/ADR-001-agentic-workflow.md` | Architecture decision: agentic workflow |
-| `security/backend-auth-session-ownership-design.md`, `security/sec-01-implementation-plan.md` | Authentication and session-ownership design |
-| `evaluation/evaluation-registry-v1.md` | Evaluation registry (mirrors `ai_service/evaluation/registry_v1.json`) |
-| `gap-register.md` | Gap register (dated 2026-11-21). Superseded for readiness by the pre-UI/UX closure gap register in the evidence workspace. |
-| `case-studies/engineering-case-studies.md` | Engineering case studies |
-| `reference/langchain_llms.txt` | Third-party LangChain documentation index (reference material; moved from the repository root) |
+| [`assessment/EXECUTIVE_SUMMARY.md`](assessment/EXECUTIVE_SUMMARY.md) | Final summary and readiness decisions |
+| [`technical-overview.md`](technical-overview.md) | Technical overview |
+| [`architecture/architecture-overview.md`](architecture/architecture-overview.md) | Architecture and component status |
+| [`assessment/01_ARCHITECTURE_AND_BUSINESS_RULE_TRACEABILITY.md`](assessment/01_ARCHITECTURE_AND_BUSINESS_RULE_TRACEABILITY.md) | Requirement → code → test traceability |
+| [`assessment/TEST_RESULT_INDEX.md`](assessment/TEST_RESULT_INDEX.md) | Index of every test and evaluation result, by mode |
+| [`assessment/09_GAP_REGISTER_AND_READINESS.md`](assessment/09_GAP_REGISTER_AND_READINESS.md) | Current gap register and readiness per stage |
+| [`assessment/ORIGINAL_FYP_ACHIEVEMENT_AND_EVOLUTION.md`](assessment/ORIGINAL_FYP_ACHIEVEMENT_AND_EVOLUTION.md) | From the original final-year project to v1.0 |
+| [`adr/ADR-001-agentic-workflow.md`](adr/ADR-001-agentic-workflow.md) | Architecture decision: a code-orchestrated agentic workflow |
+| [`case-studies/engineering-case-studies.md`](case-studies/engineering-case-studies.md) | Engineering case studies (mid-November; see the note at its top) |
+
+The assessment folder (`assessment/00` to `10`) is the validation of record of 2026-11-28. It covers offline regression, real-HTTP and E2E readiness, agent evaluation, retrieval evaluation, security and persistence, performance, product acceptance and Git closure.
+
+**Updates after the run of record:** later CI baseline changes are recorded as dated addenda (`02` §8, `09` §5). The original results are not rewritten.
+
+## Reference and design records
+
+| Document | Content |
+|---|---|
+| `evaluation/evaluation-registry-v1.md` | Evaluation registry, 17–18 Nov. It mirrors `ai_service/evaluation/registry_v1.json` and has a status note at its top. |
+| `gap-register.md` | Gap register, 21 Nov. Superseded by `assessment/09` for readiness. |
+| `security/backend-auth-session-ownership-design.md`, `security/sec-01-implementation-plan.md` | Authentication design and plan, 17–18 Nov, since implemented |
+| `reference/langchain_llms.txt` | Third-party LangChain documentation index (reference material, moved from the repository root) |
 
 ## Historical records (never rewritten)
 
 | Folder | Content |
 |---|---|
 | `baseline/` | Pre-overhaul baseline (2026-11-01), including `reproduce-2026-11-01.txt`. Its README runs `reproduce_findings.py` from the repository root, where that script remains. |
-| `progress/` | Milestone and acceptance records (`acceptance-register.md` and the per-milestone records) |
+| `progress/` | Milestone and acceptance records: `acceptance-register.md` and the per-milestone records |
 | `execution/<date>/` | Execution programmes, 2026-11-20 to 2026-11-23 |
 | `archive/root-notes/` | Notes moved out of the repository root: `github_self_hosted_runner_setup_notes.sh`, formerly `scripts.sh`. It is not an executable script, because its first line is a Python docstring. |
 
-**Owner decisions and evidence packages after 2026-11-23** are kept outside the repository, in `v1.0-evidence-20261123/`.
+Owner decisions and evidence packages from after 2026-11-23 are kept outside the repository, in `v1.0-evidence-20261123/`.

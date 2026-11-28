@@ -1,5 +1,7 @@
 # Backend authentication and session ownership — risk assessment and design
 
+> **Historical design record.** The status below is as of its own date. Backend authentication and session ownership were later implemented and are tested offline. For the current state see [`../assessment/06_SECURITY_PRIVACY_PERSISTENCE.md`](../assessment/06_SECURITY_PRIVACY_PERSISTENCE.md) §1.
+
 Gap **GAP-AUTH** (`docs/gap-register.md`). Status: **DESIGN ONLY — NOT IMPLEMENTED** (2026-11-17).
 Nothing in this document is built. Implementation needs separate owner authorisation and is planned for
 after the 30 Nov Concept Demo.

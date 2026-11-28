@@ -1,5 +1,10 @@
 # Gap register
 
+> **Historical register (last updated 2026-11-21).** For Portfolio v1.0, the current gaps and readiness decisions are in [`assessment/09_GAP_REGISTER_AND_READINESS.md`](assessment/09_GAP_REGISTER_AND_READINESS.md) (2026-11-28). This page is kept as it was written. These rows have since changed:
+> - **GAP-AUTH:** backend authentication and session ownership are now implemented and tested offline. See `assessment/06_SECURITY_PRIVACY_PERSISTENCE.md` §1.
+> - **CONC-01:** a per-session run lock is now in place for a single process.
+> - **GAP-PG:** PostgreSQL durability is not re-verified on the current code. It continues as G-P1-12.
+
 Single register of known gaps, reconciled 2026-11-17, updated 2026-11-18 (owner decisions and Phase 0) and 2026-11-21 (GAP-DEL-1, OD-R7) (branch `overhaul/2026-11`, base `045948d`,
 uncommitted). Severity: **P0** blocks any real-user deployment; **P1** must be fixed before a pilot;
 **P2** a quality or evidence gap; **P3** minor. Owner: who decides; "Dev" means the developer once

@@ -1,5 +1,7 @@
 # Engineering case studies
 
+> **Written mid-November 2026.** Each case study describes the code at that date. Since then, **case study 8's gap has been closed**: Firebase ID-token verification and per-user session ownership are implemented and tested offline (`../assessment/06_SECURITY_PRIVACY_PERSISTENCE.md` §1). That also resolves the session-ownership limitation noted in case study 2. The current status is in `../assessment/09_GAP_REGISTER_AND_READINESS.md`.
+
 Eight evidence-backed case studies from GoWell MY (code name GoCare), November 2026. Each cites the
 tests or records behind it. No performance, accuracy, cost or business-impact figures are claimed beyond
 what the cited evidence measures. All evidence is offline (deterministic, mocked or scripted) unless

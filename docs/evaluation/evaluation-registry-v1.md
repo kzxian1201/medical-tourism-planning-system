@@ -1,5 +1,9 @@
 # Evaluation Registry v1
 
+> **Status note (2026-11-28, Portfolio v1.0).** This registry and its cases are kept as recorded on 2026-11-17 and 2026-11-18. The current results are indexed in [`../assessment/TEST_RESULT_INDEX.md`](../assessment/TEST_RESULT_INDEX.md), with agent evaluation in `../assessment/04_AGENT_EVALUATION.md` and retrieval in `05A` and `05B`.
+> - **SEC-04:** backend authentication and session ownership have since been implemented and tested offline (`../assessment/06_SECURITY_PRIVACY_PERSISTENCE.md` §1). The machine-readable registry still records SEC-04 as of its own date.
+> - **Live model:** no live-model evaluation has been run.
+
 Created 2026-11-17, updated 2026-11-18. Machine-readable source: `ai_service/evaluation/registry_v1.json`
 (26 cases since 2026-11-18; it held 24 before, although earlier documents said 25 in error),
 checked by `ai_service/test/agentic/test_evaluation_registry.py` (every cited file and test function

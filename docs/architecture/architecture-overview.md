@@ -1,10 +1,12 @@
 # Architecture overview
 
-GoWell MY (repository and code still named GoCare) plans a medical trip to Malaysia: treatment options,
-then flights and a hotel, then local logistics, with a budget summary and an explicit approval by the
-user at each step. Written 2026-11-17, updated 2026-11-18 (Phase 0), from the source on branch `overhaul/2026-11` (base `045948d`,
-uncommitted). Design decision: `docs/adr/ADR-001-agentic-workflow.md` (a workflow whose order is fixed in
-code, with LLM steps inside it; not an autonomous multi-agent system).
+GoWell MY plans medical travel in Malaysia, for domestic travellers and for international patients. It plans treatment options, then flights and a hotel, then local logistics. The result is a budget summary, and the user approves each step explicitly. Some identifiers still use the internal name GoCare.
+
+**Written:** 2026-11-17 and updated 2026-11-18 (Phase 0). **Updated for Portfolio v1.0** on 2026-11-28 (`main` = `02c6f3e`): backend authentication, the deterministic intent check, the session registry and the run lock.
+
+**Design decision:** `docs/adr/ADR-001-agentic-workflow.md`. The workflow's order is fixed in code, with LLM steps inside it; it is not an autonomous multi-agent system.
+
+**Code-level trace:** `docs/assessment/01_ARCHITECTURE_AND_BUSINESS_RULE_TRACEABILITY.md` traces each rule from requirement to code to test on the current code.
 
 ## Diagram
 
@@ -16,12 +18,13 @@ flowchart TD
     end
 
     subgraph API["FastAPI (ai_service/main.py)"]
-        H["GET /health<br/>ready, demo_mode, scenario_id"]
-        S["POST /chat/stream (SSE)<br/>new run | resume | select | redo<br/>R3: free text never resumes"]
+        H["GET /health (public)<br/>ready, demo_mode, scenario_id"]
+        AU["Firebase ID token verified<br/>session owner = verified uid<br/>one run per session"]
+        S["POST /sessions, POST /chat/stream (SSE)<br/>new run | resume | select | redo<br/>R3: free text never resumes"]
     end
 
     subgraph Graph["LangGraph StateGraph (graph/graph.py)"]
-        IG["input_guard<br/>keyword refusal; resets verdict and retry ledger"]
+        IG["input_guard<br/>deterministic intent check (refuse / clarify);<br/>resets verdict and retry ledger"]
         MED["medical_dept<br/>W2-3 budget validation (deterministic)<br/>medical planner (LLM, ≤3 attempts)<br/>E-4 catalogue stamp, currency evidence"]
         TR["travel_dept<br/>travel planner (LLM + flight / weather tools)<br/>S6-B1 recovery check (deterministic)<br/>verifier (LLM) - fail closed"]
         LOG["logistics_dept<br/>check travel PASS, logistics planner (LLM)"]
@@ -34,7 +37,8 @@ flowchart TD
     KB[("SQLite knowledge base<br/>read-only; active copy LLM-registrar built,<br/>deterministic rebuild staged")]
     EXT["External APIs (live mode only)<br/>Gemini, flights, weather, research"]
 
-    UI -- "fetch, SSE" --> S
+    UI -- "fetch, SSE + ID token" --> AU
+    AU --> S
     UI --> H
     UI <--> FB
     S --> IG
@@ -77,10 +81,11 @@ Legend: **I** implemented · **T** tested offline · **B** tested in a browser (
 | Demo mode | `GOCARE_DEMO_MODE=on`: all four model call sites scripted, synthetic scenario, refused in production, fails closed | I, T, B |
 | Demo disclosure | Service-mode banner from `/health`; synthetic amounts labelled; unknown never synthetic | I, T, B |
 | Firebase | Email/password sign-in; Firestore profile and a session document per plan (greeting only: the conversation and the final plan are **not** saved, FE-01); ownership rules | I, T (emulator), B (sign-in), O (rules deployed, Playground) |
-| Checkpoints | In-memory in development and demo; PostgreSQL when configured, required in production | I; PostgreSQL T on a disposable database 2026-11-18 (write, process restart, resume); concurrency and production **U** |
-| Backend authentication / session ownership | Implementation plan only (`docs/security/sec-01-implementation-plan.md`) | **N** (GAP-AUTH) |
-| Policy layer (`policies/`) | Freshness, provenance, visa and other policy classes; unit-tested, **not called by the runtime graph** (AG-01) | T (unit only); runtime **N** |
-| Live model quality, latency, cost | — | **U** (no live run; E-1 deferred) |
+| Checkpoints | In-memory in development and demo; PostgreSQL when configured, required in production | I; PostgreSQL T on a disposable database 2026-11-18 (write, process restart, resume); not re-verified on the current code (tests skipped without a disposable database); concurrency and production **U** |
+| Backend authentication / session ownership | Firebase ID token verified server-side; sessions keyed by (verified uid, session id), and another user's session is unknown (404); identity in the body can't override the token (403); one run per session. Design history: `docs/security/` | I, T (`test_auth_*`, `test_session_ownership.py`, `test_thread_isolation.py`); signed-in browser run not re-verified on the current code |
+| Intent check | Deterministic, before any model call: refuses banned and unrecognised requests, and asks a clarifying question when no treatment is named | I, T |
+| Policy layer (`policies/`) | The freshness, provenance, visa and other policy classes are unit-tested but **not called by the runtime graph** (AG-01). The exception is the budget gate (`policies/budget.py`, `policies/budget_gate.py`), which the medical step and the API use. | Budget gate: I, T. Other policy classes: T (unit only), runtime **N** |
+| Live model quality, latency, cost | — | **U** (no live run has been authorised) |
 
 ## Deterministic code versus LLM
 
@@ -93,5 +98,7 @@ Legend: **I** implemented · **T** tested offline · **B** tested in a browser (
 | Option-id validation, finalize guard, retry limits | |
 
 ## Not part of the architecture today
-Retrieval-augmented generation with embeddings or vector search; autonomous agent hand-offs; bookings or
-payments (GoCare only suggests); backend user authentication.
+- Retrieval-augmented generation with embeddings or vector search: the runtime uses keyword retrieval.
+- Autonomous agent hand-offs.
+- Bookings or payments: GoWell MY only suggests.
+- Multi-instance operation or a durable session registry: the session registry is in memory, in one process. PostgreSQL checkpoints can be configured, but their durability is not verified on the current code.

@@ -1,5 +1,7 @@
 # SEC-01 backend authentication and session ownership: implementation plan
 
+> **Historical design record.** The status below is as of its own date. Backend authentication and session ownership were later implemented and are tested offline. For the current state see [`../assessment/06_SECURITY_PRIVACY_PERSISTENCE.md`](../assessment/06_SECURITY_PRIVACY_PERSISTENCE.md) §1.
+
 Status: **PLAN — NOT IMPLEMENTED** (owner decision 2026-11-18: PLAN only). Builds on
 `backend-auth-session-ownership-design.md` (requirements A-1 to A-6). No code, configuration, rules or
 frontend file was changed for this plan.

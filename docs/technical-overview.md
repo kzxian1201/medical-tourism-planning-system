@@ -1,110 +1,154 @@
 # GoWell MY — technical overview
 
-Status as of 2026-11-18 (branch `overhaul/2026-11`, base `045948d`, uncommitted). A final-year-project
-system preparing for a Concept Demo on 30 Nov 2026. **Not production-ready**: see the gap register.
-The code and repository still use the earlier name GoCare.
+**Status:** Portfolio v1.0, 28 November 2026 (`main` = `02c6f3e`). The project is not production-ready. The readiness decisions are in `docs/assessment/09_GAP_REGISTER_AND_READINESS.md`.
+
+**Names:** the internal name GoCare remains in environment variables, the demo scenario id and some log text.
+
+**Earlier versions:** the version of this page dated 18 Nov 2026 is in the git history. It predates backend authentication, the deterministic intent check and the per-session run lock.
 
 ## 1. Problem and intended users
-International patients (the demo scenario: Indonesia to Kuala Lumpur) who want a treatment in Malaysia
-and need to plan the trip around it: which hospital and treatment, when to fly, where to stay, how long
-to stay for recovery, what it may cost, and local logistics. The system suggests; it does not book, pay,
-diagnose or give medical clearance. Every step needs the user's explicit approval.
+
+**Users:** people planning medical travel in Malaysia. There are two groups:
+- Malaysians travelling within the country for treatment;
+- international patients travelling to Malaysia (the demo scenario is Jakarta to Kuala Lumpur).
+
+**What they need to plan:**
+- which hospital and treatment;
+- when to travel;
+- where to stay;
+- how long to stay for recovery;
+- what the trip may cost;
+- local logistics.
+
+The system suggests options, and every step needs the user's explicit approval. It does not book, pay, diagnose or give medical clearance.
 
 ## 2. Architecture and agent workflow
-Next.js frontend, FastAPI backend with a single streaming endpoint (`POST /chat/stream`, Server-Sent
-Events), and a LangGraph `StateGraph` with three departments in a fixed order: medical, travel,
-logistics, then finalize. Each department contains one LLM planner (LangChain `create_agent` with
-structured output and an allow-listed set of read-only tools); the order, routing and stop conditions are
-code. Details and a diagram: `docs/architecture/architecture-overview.md`; the reasoning:
-`docs/adr/ADR-001-agentic-workflow.md`.
+
+**Frontend:** a Next.js app (pages router) with Firebase Authentication and Firestore.
+
+**Backend:** FastAPI, with two authenticated routes and one public route:
+- `POST /sessions`;
+- `POST /chat/stream`, which streams Server-Sent Events;
+- `GET /health` (public).
+
+**Workflow:** a LangGraph `StateGraph` with a fixed order:
+1. input guard;
+2. medical;
+3. travel;
+4. logistics;
+5. finalize.
+
+Each department contains one LLM planner: LangChain `create_agent` with structured output and an allow-listed set of read-only tools. The order, routing and stop conditions are code.
+
+Further reading:
+- `docs/architecture/architecture-overview.md` has the component diagram.
+- `docs/assessment/01_ARCHITECTURE_AND_BUSINESS_RULE_TRACEABILITY.md` traces each requirement to code and tests.
+- `docs/adr/ADR-001-agentic-workflow.md` gives the reasoning.
 
 ## 3. Deterministic versus LLM responsibilities
-LLMs propose options and write text. Deterministic code decides everything that must be right:
-- **Budget** (E-2): totals never treat an unknown cost as zero; currencies are never summed or converted;
-  `within_budget` is true, false or unknown. The medical step validates the profile budget first
-  (W2-3): zero, negative, unreadable, non-finite or Boolean budgets and unsupported currencies stop the
-  plan and ask for a fix; a budget in another currency than the cost stops it too.
-- **Recovery dates** (S6-B1, "Strict A"): available days = return date − the user's explicit treatment
-  date, compared with the planner's attested recovery days. Missing evidence is INCOMPLETE; no trip-length
-  or default substitute.
-- **Provenance** (E-4): whether a hospital or treatment name matches the seed knowledge base is decided by
-  code, never by the model's own claim.
-- **Finalize guard**: a plan is finalized only with a verifier PASS accepted for exactly the selected
-  flight and hotel.
+
+LLMs propose options and write text. Deterministic code decides everything that must be right.
+
+**Intent check.** Before any model call, banned requests and unrecognised requests are refused. When neither the message nor the profile names a treatment, the user is asked a clarifying question.
+
+**Budget.**
+- Each medical option is checked against the profile budget with a 20% tolerance.
+- Zero, negative, unreadable or non-finite budgets stop the plan and ask for a fix.
+- A budget in a different currency from the cost stops the plan too. There is no conversion.
+- Totals never treat an unknown cost as zero, and `within_budget` is true, false or unknown.
+
+**Recovery.** The check uses the user's explicit treatment and return dates and a reviewed recovery-evidence record for the selected treatment. Missing evidence gives INCOMPLETE. The planner's own estimate is never used to pass the check.
+
+**Provenance.** Whether a hospital or treatment matches the knowledge base is decided by code, never by the model's own claim. Verification statuses are read as stored and never upgraded.
+
+**Finalize guard.** A plan is finalized only when the verifier has accepted a PASS for exactly the selected flight and hotel.
 
 ## 4. Human-in-the-loop design
-LangGraph `interrupt_before` pauses before travel, logistics and finalize, with checkpoints per session.
-The user answers with structured choices only (`select` an offered option id, or `redo` a step). Each
-choice is validated against the step that is actually paused (R3): unknown ids, ids from another step,
-duplicated ids and names as selectors are rejected and nothing changes. Free text while a step is paused
-never approves or resumes anything. A changed flight or hotel is verified again before logistics.
 
-## 5. Validation and failure handling
-- The LLM verifier fails closed: an error, timeout, unusable output or unserialisable input is
-  INCOMPLETE, never a pass (S6-B2, P01-S4).
-- Retries: at most three attempts per operation (medical and logistics planning), only for transient
-  failures, counted in checkpointed state so a crash and resume do not reset the count (OD-4, under owner
-  review). The PostgreSQL-backed Wave-0 ledger is in progress: its migration is written and tested on a
-  disposable database and awaits SQL review; it is not used at runtime.
-- A failed or empty logistics step is not offered for approval (R7a/OD-3, under owner review).
-- The `policies/` modules (freshness, provenance, visa and others) are unit-tested but **not called by
-  the runtime graph**; the guarantees above come from the code paths named, not from that layer.
-- Early stops produce an honest proposal status: DRAFT (needs input), NEEDS_REVIEW, FAILED or BLOCKED.
+**Pauses.** LangGraph `interrupt_before` pauses the run before travel, logistics and finalize. Each session has its own checkpoints.
 
-## 6. Knowledge-base lookup
-A small SQLite knowledge base (8 hospitals, 5 treatments, 7 doctors, 5 visa rules, 8 accommodations,
-airports). The active database was built by an LLM registrar from the seed files, which rewrote fields
-and added model-written freshness claims (DATA-02). A deterministic, seed-faithful rebuild
-(`ai_service/kb_rebuild.py`) is implemented and staged but **not yet activated**; it keeps the seed
-records exactly, real source URLs, and dates only where the seed states one. Two deterministic lookups: the agent tool `medical_knowledge_base` (every query
-word must occur in the record; up to three results) and the strict catalogue matcher used for provenance
-labels. There are no embeddings or vector search; this is keyword lookup, not RAG. Baseline on a 30-case
-dataset: tool top-1 20/21, abstention 6/6; matcher top-1 16/19, abstention 6/6. Record dates: the tool
-returns the date stored with each record as `_last_updated` with `_date_status: recorded_unverified` and a
-note that it is a seed record date, not a verification date; a missing date, and the database load time
-stored for airports and metadata, are `unknown`. Until 2026-11-18 it returned the lookup time instead
-(GAP-KB-1, accepted and closed). The active database's dates are not traceable to a source (GAP-KB-3;
-resolved in the staged rebuild). Each result also carries `_verification_status`
-(verified / recorded_unverified / unknown / synthetic, read as stored and never upgraded), which code
-also stamps on each medical option's catalogue match and which reaches the final plan (DATA-06).
+**Structured choices.** The user answers with `select` (an offered option id) or `redo` (repeat the step). Each choice is checked against the step that is actually paused. These are rejected, and nothing changes:
+- unknown ids;
+- ids from another step;
+- duplicated ids;
+- names used instead of ids.
 
-## 7. Evaluation methodology
-`docs/evaluation/evaluation-registry-v1.md`: 26 cases in seven categories (24 before 2026-11-18; an earlier
-version of this page said 25 in error), each citing existing tests,
-with execution modes kept separate (deterministic, mocked, scripted, live model). A consistency test checks
-that every cited test exists. Results on 2026-11-18 after Phase 0: backend `python -m pytest -q` (no
-`PYTHONPATH`, offline) 1,786 passed, 15 skipped (the PostgreSQL opt-in tests), 0 failed; with a
-disposable local PostgreSQL (`GOCARE_TEST_POSTGRES_URI`) 1,801 passed, 0 skipped, 0 failed. Frontend
-281/281, TypeScript clean and build passing were last run on 2026-11-17/18 (no frontend file changed in
-Phase 0).
-Performance and cost are **blocked**: no live-model run has been made.
+**Free text.** Free text sent while a step is paused never approves or resumes anything.
 
-## 8. Security boundaries
-- Firestore rules: a user can read and write only their own documents under the pinned app id (emulator
-  tests 11/11; deployed and checked in the Rules Playground by the owner).
-- Agents get only allow-listed tools; no database write tool.
-- Demo mode is refused in production; `/health` exposes no secrets.
-- Tests are isolated from the developer database.
-- **Not in place:** backend authentication and session ownership. The backend trusts the client's
-  `user_id` and profile and uses the client's session id as the checkpoint key (GAP-AUTH; design in
-  `docs/security/backend-auth-session-ownership-design.md`; implementation plan, not implemented,
-  in `docs/security/sec-01-implementation-plan.md`).
-- The frontend does not save the conversation or the final plan to Firestore; session documents hold the
-  greeting only (FE-01).
+**Re-verification.** If the user changes the flight or hotel, the new pair is verified again before logistics runs.
 
-## 9. Current limitations
-No live-model evaluation; in-memory checkpoints in development and demo (PostgreSQL validated only on a
-disposable database); no backend authentication; no per-session lock; plans not saved in Firestore; a
-small knowledge base whose active copy is registrar-written (rebuild staged); no currency conversion; browser tests stop at the
-logistics pause; logs not redacted. Full list: `docs/gap-register.md`.
+## 5. Identity and session ownership
 
-## 10. Next engineering priorities
-1. Backend authentication and session ownership (A-1 to A-6), with PostgreSQL ownership records and
-   per-session locking.
-2. PostgreSQL persistence: restarts validated on a disposable database (2026-11-18); concurrency,
-   multi-worker and production still to validate; Wave-0 1C SQL review, then 1D.
-3. E-1 live smoke test, then live-model cases in the registry (quality, latency, cost) reported apart
-   from offline results.
-4. Activate the deterministic knowledge base (DATA-02, two owner decisions), then synonym coverage
-   (GAP-KB-2) measured on the lookup dataset.
-5. Log redaction and retention.
+**Token verification.** The backend verifies the Firebase ID token on every request to the planning routes. It accepts a single `Authorization: Bearer` header and returns 401 or 503 with fixed messages. There is no setting that turns authentication off, and the emulator and credential variables are refused at start-up.
+
+**Session ownership.** Sessions are registered under (verified uid, session id). Another user's session id is treated as unknown and returns 404.
+
+**Identity in the body.** A `user_id` in the request body that differs from the verified uid returns 403. Identity fields are rewritten from the token.
+
+**One run at a time.** Each session handles one run at a time.
+
+Evidence: `docs/assessment/06_SECURITY_PRIVACY_PERSISTENCE.md` §1.
+
+## 6. Validation and failure handling
+
+- **Verifier.** The LLM verifier fails closed. An error, a timeout, unusable output or input that can't be serialised counts as INCOMPLETE, never as a pass.
+- **Retries.** At most three attempts per operation, for transient failures only. The count is kept in checkpointed state.
+- **Logistics.** A failed or empty logistics step is not offered for approval.
+- **Early stops.** An early stop produces an honest proposal status: DRAFT, NEEDS_REVIEW, FAILED or BLOCKED.
+- **Policy modules.** Some modules in `policies/` have no runtime consumer, for example the non-strict `policies/recovery.py`. The guarantees above come from the code paths named, not from that layer.
+
+## 7. Knowledge-base retrieval
+
+**The store.** A small SQLite knowledge base built from seed files: 8 hospitals, 5 treatments, 7 doctors, 5 visa rules, 8 accommodations, plus airports. The Active copy is git-ignored and was rewritten by an LLM registrar. A deterministic, seed-faithful rebuild (`ai_service/kb_rebuild.py`) is implemented and staged, but **not activated**.
+
+**The lookups:**
+- `medical_knowledge_base`: the agent tool. It uses keywords, a reviewed alias table and a deterministic tie-break, and returns up to three results.
+- A strict catalogue matcher, used for provenance labels.
+
+There are no embeddings in the runtime, so this is keyword retrieval, not semantic RAG.
+
+**Results** (offline):
+- `docs/assessment/05B_RAG_METRICS_EVALUATION.md`: retrieval metrics on a developer-written dataset.
+- `docs/assessment/05A_RAG_METHOD_EVALUATION.md`: a method comparison on a synthetic corpus, with no overall winner.
+
+## 8. Evaluation methodology
+
+**Execution modes.** Results are kept separate by mode and never pooled into one score:
+- deterministic;
+- mocked;
+- scripted (demo-mode agents);
+- live model.
+
+`docs/evaluation/evaluation-registry-v1.md` describes the modes. The current results are indexed in `docs/assessment/TEST_RESULT_INDEX.md`.
+
+**Portfolio v1.0:**
+- **CI.** GitHub Actions run `46143506716` on `02c6f3e`: the backend and frontend jobs succeeded.
+- **Backend.** Locally, on a clean, Linux-equivalent export of the commit, as a projection of CI rather than the count reported by Actions: 2,908 passed, 0 failed, 25 skipped. The skips cover PostgreSQL, the Active Knowledge Base, the live model and a Windows-only test.
+- **Frontend.** 340 passed. Strict TypeScript has 0 errors.
+- **Agent behaviour.** Offline only, with scripted agents (`docs/assessment/04_AGENT_EVALUATION.md`).
+- **Live model.** Quality, latency and cost have **not** been measured.
+
+## 9. Security and privacy boundaries
+
+- **Firestore.** The rules limit each user to their own documents. They were last verified with the emulator before the current tree.
+- **Agent tools.** Agents get only allow-listed tools, and there is no database write tool.
+- **Demo mode** is refused in production.
+- **`/health`** exposes no secrets or configuration values.
+- **Tests** are isolated from any developer database.
+- **Not in place:**
+  - recorded, health-specific consent;
+  - legal review of the privacy and terms pages;
+  - deletion of the profile photo and backend data on account deletion;
+  - log redaction;
+  - prompt-level guidance on untrusted content.
+
+## 10. Current limitations
+
+The main limitations:
+- **Budgets:** no MYR budgets.
+- **Data:** no verified real provider data, and an empty recovery-evidence registry.
+- **Saving:** finished plans aren't saved.
+- **Sessions:** in memory in one process. PostgreSQL durability isn't verified on the current code.
+- **Not verified:** the live model and the signed-in browser journey.
+
+Full register: `docs/assessment/09_GAP_REGISTER_AND_READINESS.md`.

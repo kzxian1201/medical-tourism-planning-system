@@ -131,3 +131,11 @@ The full bodies are in `10` §4.
 - **External calls:** none. No live model, Firebase or Firestore operation, external API, DB mutation, deployment, staging, commit or push.
 - **RAM gate:** passed before every run (3.36–4.31 GB free).
 - **Demo:** one rejected take, removed (its caption claimed demo mode while the banner said "unknown").
+
+---
+
+**Addendum (2026-11-28, after publication).** Items 13–15 have been carried out. Both commits were made and pushed, the CI baseline was then fixed, and GitHub Actions run `46143506716` passed the backend and frontend jobs on `02c6f3e`, which is now `main`.
+
+In CI, the 3 Active Knowledge Base tests are skipped because the database is git-ignored. The backend count from a local, Linux-equivalent CI projection is 2,908 passed, 0 failed, 25 skipped. That is a projection, not the count GitHub Actions reported.
+
+The readiness decisions above are unchanged. See `09` §5.

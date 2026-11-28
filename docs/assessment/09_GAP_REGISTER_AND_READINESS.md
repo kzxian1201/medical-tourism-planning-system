@@ -70,3 +70,14 @@ Blocked by G-P1-01, 02, 03, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14 and 15. Most 
 ### Stage 3: Production → **NOT READY**
 
 Everything in Stage 2, plus G-P2-01, 02 and 03 (multi-instance, operations, governance and medical/legal review).
+
+## 5. Addendum (2026-11-28, after publication; the register above is unchanged)
+
+| ID | Change since the run of record |
+|---|---|
+| G-P1-16 | **Closed.** The work was committed and pushed. The CI baseline was fixed in `aaa6731`, `a7e0f75` and `02c6f3e`. GitHub Actions run `46143506716` passed both the backend and the frontend jobs on `02c6f3e`, and `main` was then fast-forwarded to `02c6f3e`. |
+| G-P2-08 | **Closed** in `aaa6731`. The `LiquidGlassModal.tsx` props are typed, and CI now runs a blocking `tsc --noEmit -p tsconfig.json --strict` with 0 errors (`02` §8). |
+| G-P2-10 | **README part closed** by the Portfolio v1.0 documentation update. `docs/reference/original-fyp` is untracked and not part of the repository. |
+| New (CI scope) | The 3 Active Knowledge Base tests are **skipped, not passed**, in clean CI, because the database is git-ignored (`02` §8). What they guard is verified only where the file exists. |
+
+**Readiness decisions:** unchanged. Portfolio: READY WITH DOCUMENTED LIMITATIONS. Controlled pilot: NOT READY. Production: NOT READY. Condition 3 of Stage 1 (commit the work) is now met.

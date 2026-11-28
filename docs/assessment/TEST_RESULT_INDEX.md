@@ -23,3 +23,8 @@ Every row is a separate suite, mode or version. **Do not add the rows together.*
 | Live model evaluation | — | NOT AUTHORISED | — | `04` |
 | Formal RAG E1 / E2 | — | BLOCKED | — | `05A`, `05B` |
 | Postgres persistence | — | BLOCKED (15 skipped) | — | `06` |
+
+**Addendum (2026-11-28, after publication; the rows above are unchanged).**
+- **CI.** GitHub Actions run `46143506716` passed both jobs on `02c6f3e`.
+- **TypeScript.** The `jsconfig` row is superseded: CI now runs `tsc --noEmit -p tsconfig.json --strict`, with 0 errors.
+- **Backend projection.** A local, Linux-equivalent CI projection of `02c6f3e` gives 2,908 passed, 0 failed, 25 skipped. That includes the 3 Active Knowledge Base tests, which are skipped, not passed. See `02` §8.
