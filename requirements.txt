@@ -27,7 +27,7 @@ psycopg-pool==3.3.0
 aiosqlite==0.22.1
 
 # Google SDK pieces imported directly
-google-genai==1.59.0
+google-genai==3.6.1
 # google-genai uses aiohttp as its async transport only when it is installed; the retry
 # bound (test_gemini_transport_bound.py) is defined for that transport. Highest release
 # inside google-genai 1.59.0's declared aiohttp range (<3.13.3).
