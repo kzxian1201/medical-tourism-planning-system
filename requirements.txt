@@ -22,7 +22,7 @@ langgraph-checkpoint-postgres==3.0.4
 langsmith==0.6.6
 
 # Persistence
-psycopg==3.3.2
+psycopg==3.3.9
 psycopg-pool==3.3.0
 aiosqlite==0.22.1
 
