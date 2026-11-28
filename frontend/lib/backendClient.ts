@@ -19,16 +19,16 @@ export class BackendError extends Error {
 
 const MESSAGES: Record<number, string> = {
   0: 'Connection error. Please check if backend is running.',
-  401: 'Your sign-in has expired. Please sign in again to continue.',
-  403: 'This plan does not belong to the account you are signed in with. Please sign in again or start a new plan.',
-  404: 'This planning session is no longer available on the server. Please start a new plan.',
-  409: 'This plan is still being updated. Please wait a moment and try again, or start a new plan.',
-  422: 'The planning service could not read this request. Please try again.',
-  503: 'The planning service is temporarily unavailable. Please try again later.',
+  401: "You've been logged out. Please log in again to continue.",
+  403: 'This plan belongs to a different account. Log in with that account, or start a new plan.',
+  404: 'This planning session has ended. Please start a new plan.',
+  409: 'This plan is still updating. Wait a moment and try again, or start a new plan.',
+  422: "We couldn't process that request. Please try again.",
+  503: "The planning service isn't available right now. Please try again later.",
 };
 
 export function messageForStatus(status: number): string {
-  return MESSAGES[status] ?? 'Something went wrong while contacting the planning service. Please try again.';
+  return MESSAGES[status] ?? 'Something went wrong while reaching the planning service. Please try again.';
 }
 
 export function messageForError(error: unknown): string {

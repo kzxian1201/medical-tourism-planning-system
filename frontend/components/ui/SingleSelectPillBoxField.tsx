@@ -1,5 +1,8 @@
 // frontend/components/ui/SingleSelectPillBoxField.tsx
-import React from 'react';
+// Single-choice pills: the same look as the multi-select (aria-pressed + check icon).
+import React, { useId } from 'react';
+import { Check } from 'lucide-react';
+import { pillClasses } from './MultiSelectPillBoxField';
 
 interface Option {
   value: string | number;
@@ -13,6 +16,7 @@ interface SingleSelectProps {
   onChange: (newValue: string | number) => void;
   className?: string;
   required?: boolean;
+  hint?: React.ReactNode;
 }
 
 const SingleSelectPillBoxField: React.FC<SingleSelectProps> = ({
@@ -21,65 +25,38 @@ const SingleSelectPillBoxField: React.FC<SingleSelectProps> = ({
   value,
   onChange,
   className = '',
-  required = false
+  required = false,
+  hint
 }) => {
-
+  const labelId = useId();
+  const hintId = useId();
   return (
-    <div className={`mb-4 ${className}`}>
-
-      {label && (
-        <label className="block text-gray-200 text-sm font-medium mb-3">
-          {label}
-          {required && <span className="text-red-500 ml-1">*</span>}
-        </label>
-      )}
-
-      <div className="flex flex-wrap gap-3">
-        {options.map((option) => {
-          const isSelected = value === option.value;
-
-          return (
-            <button
-              key={option.value}
-              type="button"
-              onClick={() =>
-                onChange(isSelected ? '' : option.value)
-              }
-              className={`
-                px-4 py-2 rounded-full text-sm font-medium
-                min-w-[120px] text-center select-none
-
-                border border-white/10
-                backdrop-blur-sm
-
-                transition-all duration-200 ease-out
-
-                hover:scale-[1.02] active:scale-[0.97]
-
-                focus:outline-none focus:ring-2 focus:ring-primary
-
-                ${isSelected
-                  ? `
-                    bg-white/15
-                    border-white/20
-                    text-white
-                    shadow-md
-                  `
-                  : `
-                    bg-white/5
-                    text-gray-300
-                    hover:bg-white/10
-                    hover:text-white
-                  `
-                }
-              `}
-            >
-              {option.label}
-            </button>
-          );
-        })}
-      </div>
+  <div className={`mb-2 ${className}`}>
+    {label && (
+      <p id={labelId} className="mb-1.5 block text-body-s font-semibold text-gw-ink">
+        {label}
+        {required && <span className="ml-1 text-gw-block-fg" aria-hidden="true">*</span>}
+      </p>
+    )}
+    {hint && <p id={hintId} className="mb-3 max-w-[60ch] text-body-s text-gw-ink-soft text-pretty">{hint}</p>}
+    <div role="group" aria-labelledby={label ? labelId : undefined} aria-describedby={hint ? hintId : undefined} className={`flex flex-wrap gap-2.5 ${label && !hint ? 'mt-3' : ''}`}>
+      {options.map((option) => {
+        const isSelected = value === option.value;
+        return (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={isSelected}
+            onClick={() => onChange(isSelected ? '' : option.value)}
+            className={pillClasses(isSelected)}
+          >
+            {isSelected && <Check className="h-4 w-4 shrink-0 text-gw-decision" aria-hidden />}
+            {option.label}
+          </button>
+        );
+      })}
     </div>
+  </div>
   );
 };
 

@@ -5,8 +5,9 @@ import { useRouter } from 'next/router';
 import { SessionContext } from '../contexts/SessionContext';
 import AuthLayout from '../components/layouts/AuthLayout';
 import InputField from '../components/ui/InputField';
-import LiquidGlassButton from '../components/ui/LiquidGlassButton';
+import Button from '../components/ui/Button';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
+import { Notice } from '../components/ui/Notice';
 
 const LoginPage: React.FC = () => {
     const { signIn, authReady, userId } = useContext(SessionContext) as any;
@@ -35,16 +36,16 @@ const LoginPage: React.FC = () => {
         if (e) e.preventDefault();
         setFormErrors({});
         setLoading(true);
-        
+
         let hasError = false;
         const newErrors: Record<string, string> = {};
 
         if (!formData.email) {
-            newErrors.email = 'Email is required!';
+            newErrors.email = 'Enter your email address.';
             hasError = true;
         }
         if (!formData.password) {
-            newErrors.password = 'Password is required!';
+            newErrors.password = 'Enter your password.';
             hasError = true;
         }
 
@@ -59,11 +60,11 @@ const LoginPage: React.FC = () => {
             if (result.success) {
                 router.push('/');
             } else {
-                setFormErrors({ general: result.error || 'Invalid email or password. Please try again.' });
+                setFormErrors({ general: result.error || "That email and password don't match. Check them and try again." });
             }
         } catch (err: any) {
             console.error('Login error:', err);
-            setFormErrors({ general: 'An unexpected error occurred. Please try again.' });
+            setFormErrors({ general: 'Something went wrong. Please try again in a moment.' });
         } finally {
             setLoading(false);
         }
@@ -72,76 +73,57 @@ const LoginPage: React.FC = () => {
     if (!authReady || (authReady && userId)) {
         return (
             <AuthLayout>
-                <div className="flex justify-center items-center h-full">
-                        <LoadingSpinner messageType="auth" />
-                </div>
+                <LoadingSpinner messageType="auth" />
             </AuthLayout>
         );
     }
 
     return (
         <AuthLayout>
-            <div className="w-full max-w-md mx-auto animate-in fade-in zoom-in-95 duration-500">
-                <div className="bg-gray-800 bg-opacity-40 backdrop-filter backdrop-blur-xl rounded-2xl border border-gray-700 shadow-2xl overflow-hidden relative">
-                    <div className="p-8 sm:p-10">
-                        <div className="text-center mb-8">
-                            <h2 className="text-3xl font-extrabold text-white">Welcome Back</h2>
-                            <p className="text-gray-400 mt-2">Log in to continue your journey.</p>
-                        </div>
+            <h1 className="text-h1 font-semibold text-gw-ink">Welcome back</h1>
+            <p className="mt-2 text-body text-gw-ink-soft">Log in to pick up where you left off.</p>
 
-                        {formErrors.general && (
-                            <div className="mb-6 p-4 bg-red-900/30 border border-red-500/50 rounded-xl text-red-400 text-sm text-center">
-                                {formErrors.general}
-                            </div>
-                        )}
+            {formErrors.general && (
+                <Notice tone="block" role="alert" className="mt-6">{formErrors.general}</Notice>
+            )}
 
-                        {loading ? (
-                            <div className="py-8"><LoadingSpinner messageType="auth" /></div>
-                        ) : (
-                            <form onSubmit={handleLogin} className="space-y-5">
-                                <InputField
-                                    label="Email Address"
-                                    type="email"
-                                    name="email"
-                                    value={formData.email}
-                                    onChange={handleChange}
-                                    placeholder="your-email@example.com"
-                                />
-                                {formErrors.email && (
-                                    <p className="text-red-400 text-left text-sm mt-1">{formErrors.email}</p>
-                                )}
-
-                                <InputField
-                                    label="Password"
-                                    type="password"
-                                    name="password"
-                                    value={formData.password}
-                                    onChange={handleChange}
-                                    placeholder="••••••••"
-                                />
-                                {formErrors.password && (
-                                    <p className="text-red-400 text-left text-sm mt-1">{formErrors.password}</p>
-                                )}
-                                <div className="text-right pt-2">
-                                    <Link href="/forgot-password" className="text-sm text-primary hover:text-primary-light transition-colors">
-                                        Forgot Password?
-                                    </Link>
-                                </div>
-                                <LiquidGlassButton type="submit" className="w-full mt-6" disabled={loading}>
-                                    Log In
-                                </LiquidGlassButton>
-                            </form>
-                        )}
-
-                        <div className="border-t border-gray-600/40 mt-8 pt-4 text-center text-gray-300">
-                            Don&apos;t have an account?{' '}
-                            <Link href="/register" className="text-primary hover:text-primary-light transition-colors">
-                                Sign Up
-                            </Link>
-                        </div>
-                    </div>
+            <form onSubmit={handleLogin} noValidate className="mt-8">
+                <InputField
+                    label="Email address"
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="name@example.com"
+                    autoComplete="email"
+                    spellCheck={false}
+                    error={formErrors.email}
+                />
+                <InputField
+                    label="Password"
+                    type="password"
+                    name="password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    autoComplete="current-password"
+                    error={formErrors.password}
+                />
+                <div className="-mt-2 mb-6 text-right">
+                    <Link href="/forgot-password" className="text-body-s text-gw-rain underline-offset-4 hover:underline">
+                        Forgot password?
+                    </Link>
                 </div>
-            </div>
+                <Button type="submit" fullWidth loading={loading}>
+                    Log in
+                </Button>
+            </form>
+
+            <p className="mt-8 border-t border-gw-stone pt-5 text-center text-body-s text-gw-ink-soft">
+                Don&apos;t have an account?{' '}
+                <Link href="/register" className="font-semibold text-gw-rain underline-offset-4 hover:underline">
+                    Create an account
+                </Link>
+            </p>
         </AuthLayout>
     );
 };

@@ -11,18 +11,17 @@ interface LoadingSpinnerProps {
 // no caller and were removed; unknown message types use the default list.
 const STREAMING_STEPS: Record<string, string[]> = {
   auth: [
-    "Signing you in...",
-    "Checking your account..."
+    "One moment…"
   ],
   'profile-load': [
-    "Loading your details..."
+    "Loading your profile…"
   ],
   default: [
-    "Loading...",
-    "Please wait..."
+    "Loading…"
   ]
 };
 
+// A calm, single indicator: the ring turns only when reduced motion is not requested.
 const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   message,
   messageType = "default"
@@ -42,18 +41,12 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   const activeText = message || steps[currentStepIndex];
 
   return (
-    <div className="flex flex-col items-center justify-center p-8 space-y-4 animate-in fade-in duration-500">
-      <div className="relative flex items-center justify-center">
-        <div className="absolute h-16 w-16 rounded-full bg-emerald-500/10 animate-ping" />
-        <div className="h-12 w-12 rounded-full border-2 border-white/10 border-t-emerald-400 animate-spin backdrop-blur-md shadow-[0_0_15px_rgba(52,211,153,0.3)]" />
-      </div>
-
-      <div className="text-center space-y-1">
-        <p className="text-gray-200 text-sm font-mono tracking-wide flex items-center justify-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-          {activeText}
-        </p>
-      </div>
+    <div className="flex flex-col items-center justify-center gap-4 p-8" role="status">
+      <div
+        aria-hidden="true"
+        className="h-10 w-10 rounded-full border-2 border-gw-stone border-t-gw-rain motion-safe:animate-spin"
+      />
+      <p className="text-center text-body-s text-gw-ink-soft">{activeText}</p>
     </div>
   );
 };

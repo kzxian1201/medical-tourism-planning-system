@@ -1,8 +1,10 @@
-// frontend/components/layouts/ServiceModeBanner.tsx
 //
 // E-5B B1: application-wide disclosure of the planning service's mode, on every
 // page. Driven only by the backend's /health, never by the data on screen, so it
 // stays visible even if an item's own synthetic-data metadata is missing.
+// Restyled for "Rain & Paper": only className values changed; role, data-service-mode,
+// sticky placement and SERVICE_MODE_TEXT are contracts (E04 TC-12, TC-29).
+// Phase 4 adds one effect that publishes the banner height (the view is unchanged).
 import React, { useEffect, useState } from 'react';
 import { fetchServiceMode, SERVICE_MODE_TEXT, type ServiceMode } from '../../lib/serviceMode';
 
@@ -14,15 +16,15 @@ export const ServiceModeBannerView: React.FC<{ mode: ServiceMode }> = ({ mode })
   if (mode.state === 'demo') {
     return (
       <div role="status" data-service-mode="demo"
-           className="sticky top-0 z-[60] w-full bg-amber-500 text-black text-center text-xs md:text-sm font-bold px-4 py-2 shadow-lg">
+           className="sticky top-0 z-[60] w-full border-b border-gw-incomplete-fg/30 bg-gw-incomplete-bg px-4 py-2 text-center text-body-s font-semibold text-gw-incomplete-fg">
         {SERVICE_MODE_TEXT.demo}
-        {mode.scenarioId && <span className="font-mono font-normal ml-2">({mode.scenarioId})</span>}
+        {mode.scenarioId && <span className="ml-2 font-normal">({mode.scenarioId})</span>}
       </div>
     );
   }
   return (
     <div role="status" data-service-mode={mode.state}
-         className="sticky top-0 z-[60] w-full bg-gray-800 text-gray-200 text-center text-xs px-4 py-1.5 border-b border-white/10">
+         className="sticky top-0 z-[60] w-full border-b border-gw-info-fg/20 bg-gw-info-bg px-4 py-1.5 text-center text-body-s text-gw-info-fg">
       {SERVICE_MODE_TEXT[mode.state]}
     </div>
   );
@@ -44,6 +46,22 @@ const ServiceModeBanner: React.FC<{ backendUrl: string }> = ({ backendUrl }) => 
       window.removeEventListener('focus', check);
     };
   }, [backendUrl]);
+
+  // Phase 4: publish the banner's real height as --gw-top-stack, so overlays (the
+  // concierge sheet and drawer) and scroll padding stop below it however it wraps.
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = document.querySelector<HTMLElement>('[data-service-mode]');
+    if (!el) {
+      root.style.setProperty('--gw-top-stack', '0px');
+      return undefined;
+    }
+    const publish = () => root.style.setProperty('--gw-top-stack', `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    publish();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(publish) : null;
+    ro?.observe(el);
+    return () => ro?.disconnect();
+  }, [mode]);
 
   return <ServiceModeBannerView mode={mode} />;
 };

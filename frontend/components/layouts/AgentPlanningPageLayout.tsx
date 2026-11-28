@@ -5,12 +5,11 @@ interface AgentLayoutProps {
   children: React.ReactNode;
 }
 
-const AgentPlanningPageLayout: React.FC<AgentLayoutProps> = ({ children }) => {
-  return (
-    <div className="flex-grow flex items-center justify-center w-full min-h-[calc(100vh-160px)] p-4 md:p-6 lg:p-8 overflow-hidden">
-      {children}
-    </div>
-  );
-};
+// Full-width container for the planning workspace; no fixed viewport height (UX-31).
+const AgentPlanningPageLayout: React.FC<AgentLayoutProps> = ({ children }) => (
+  <div className="mx-auto w-full max-w-[1360px] flex-grow px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+    {children}
+  </div>
+);
 
 export default AgentPlanningPageLayout;

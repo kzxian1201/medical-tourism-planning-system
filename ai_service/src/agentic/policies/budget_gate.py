@@ -113,7 +113,7 @@ APPROVAL_TAIL = (f"That is more than {BUDGET_TOLERANCE:.0%} over, so this plan g
 def currency_mismatch_message(budget_currency: str, cost_currency: str) -> str:
     return (f"Your budget is in {budget_currency}, but the estimated treatment cost is in {cost_currency}. "
             "GoWell MY does not convert currencies, so the budget could not be checked and travel planning "
-            f"has stopped. Enter the budget in {cost_currency} on your Profile page, then send your request again.")
+            f"has stopped. Enter the budget in {cost_currency} on your Profile page, then start a new plan.")
 
 
 def currency_mismatch_note(budget_currency: str, cost_currency: str) -> str:
@@ -124,8 +124,8 @@ def currency_mismatch_note(budget_currency: str, cost_currency: str) -> str:
 def currency_unknown_message(budget_currency: str) -> str:
     return ("The estimated treatment cost did not say which currency it is in, so it could not be compared "
             f"with your budget in {budget_currency}. GoWell MY does not guess currencies, so travel planning has "
-            "stopped. Send your request again to get new hospital options, or clear the budget on your "
-            "Profile page.")
+            "stopped. Start a new plan to get new hospital options, or clear the budget on your Profile page "
+            "first and then start a new plan.")
 
 
 def currency_unknown_note(budget_currency: str) -> str:

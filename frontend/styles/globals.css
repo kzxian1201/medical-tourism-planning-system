@@ -1,67 +1,403 @@
-/* frontend/styles/globals.css */
-/*
- * frontend/styles/globals.css
- * This file contains global CSS styles for the Next.js application,
- * including Tailwind CSS directives, font imports, and base body styles.
+/* frontend/styles/globals.css
+ * GoWell MY global styles: "Rain & Paper" foundations, Phase 4 material and motion layer.
+ * Fonts are self-hosted through next/font (pages/_app.tsx); no runtime font CDN.
+ *
+ * Material hierarchy (one purpose each):
+ *   Canvas   bamboo-white environment, with a still "atmosphere" where glass sits
+ *   Paper    documents: the requirements slip, the final plan        (.gw-paper)
+ *   Surface  solid, readable work: the decision stage, forms          (bg-gw-rice + hairline)
+ *   Veil     glass for things that float over the work: concierge,
+ *            sheets, drawers, dialogs, the floating opener            (.gw-veil + data-veil)
+ *   Ink      structure: header band, type, strong contrast            (bg-gw-ink)
+ * Blur is never applied to ordinary content cards.
  */
-
-/* Import Tailwind CSS base styles, components, and utilities. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Import the 'Inter' font from Google Fonts for consistent typography. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-
-/* Base styles for the HTML and body elements. */
-html,
-body {
-  padding: 0;
-  margin: 0;
-  font-family: 'Inter', sans-serif; /* Apply the imported 'Inter' font */
-}
-
-/* Custom scrollbar styles for WebKit browsers (e.g., Chrome, Safari). */
-::-webkit-scrollbar {
-  width: 8px;  /* Width of the vertical scrollbar */
-  height: 8px; /* Height of the horizontal scrollbar */
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1); /* Transparent white for the scrollbar track */
-  border-radius: 10px; /* Rounded corners for the track */
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.3); /* Semi-transparent white for the scrollbar thumb */
-  border-radius: 10px; /* Rounded corners for the thumb */
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.5); /* Lighter on hover */
-}
-
-/* General-purpose transition class for smooth visual changes. */
-.transition-all-ease {
-  transition: all 0.3s ease-in-out; /* Apply a smooth transition to all properties */
-}
-
-/* Styles for text selection. */
-/* Uses Tailwind CSS generated CSS variables for theme consistency. */
-::selection {
-  background: var(--tw-colors-primary-light); /* Background color of selected text */
-  color: var(--tw-colors-primary-dark);    /* Text color of selected text */
-}
-::-moz-selection { /* For Firefox */
-  background: var(--tw-colors-primary-light);
-  color: var(--tw-colors-primary-dark);
-}
-
 :root {
-  --motion-fast: 0.18s;
-  --motion-ui: 0.2s;
-  --motion-page: 0.45s;
+  /* Motion tokens: mirror motion/system.ts and tailwind.config.js */
+  --motion-instant: 100ms;
+  --motion-quick: 160ms;
+  --motion-base: 240ms;
+  --motion-gentle: 320ms;
+  --motion-page: 420ms;
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-enter: cubic-bezier(0.2, 0.9, 0.2, 1);
+  --ease-settle: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --stagger: 45ms;
 
-  --blur-soft: 10px;
-  --blur-heavy: 24px;
+  /* Veil (glass) material */
+  --veil-tint: 245 248 246;          /* plate, very slightly cool */
+  --veil-alpha: 0.6;
+  --veil-blur: 24px;
+  --veil-blur-mobile: 14px;
+  --veil-saturate: 150%;
+  --veil-shadow:
+    0 1px 1px rgb(44 65 71 / 0.04),
+    0 10px 24px -14px rgb(44 65 71 / 0.20),
+    0 36px 72px -44px rgb(44 65 71 / 0.34);
+
+  /* Height of the top stack, used so focused elements and sheets never hide under it */
+  --gw-top-stack: 64px; /* sticky service-mode banner (2 lines on mobile) */
+}
+@media (min-width: 640px) {
+  :root { --gw-top-stack: 44px; }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: var(--gw-top-stack);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgb(74 110 117 / 0.12);
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #EEF1E8;
+    color: #2C4147;
+    font-family: var(--font-sans), 'Source Sans 3', system-ui, -apple-system, 'Segoe UI',
+      'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+
+  button, a, summary, [role="button"] { touch-action: manipulation; }
+
+  ::selection {
+    background: #C8D2C6;
+    color: #2C4147;
+  }
+
+  /* One visible focus treatment everywhere (WCAG 2.4.7). */
+  :focus-visible {
+    outline: 2px solid #3B5A60;
+    outline-offset: 2px;
+  }
+
+  /* Tabular numerals for money, dates and durations. */
+  .tabular {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Disclosures open smoothly where the browser can animate to auto height. */
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details.gw-disclosure::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition: block-size var(--motion-base) var(--ease-standard),
+      content-visibility var(--motion-base) allow-discrete;
+  }
+  details.gw-disclosure[open]::details-content { block-size: auto; }
+}
+
+@layer components {
+  /* ------------------------------------------------------------------ */
+  /* Veil: the glass material                                            */
+  /* ------------------------------------------------------------------ */
+  /* A tinted, saturated blur with three optical details:
+     - an edge that catches light at the top and falls into rain-blue at the bottom (::before),
+     - a soft specular sheen in the upper-left, behind the content (::after),
+     - a layered shadow that separates it from the paper and surfaces under it. */
+  .gw-veil {
+    position: relative;
+    isolation: isolate;
+    background-color: rgb(var(--veil-tint) / var(--veil-alpha));
+    box-shadow: var(--veil-shadow);
+    -webkit-backdrop-filter: blur(var(--veil-blur-mobile)) saturate(var(--veil-saturate));
+    backdrop-filter: blur(var(--veil-blur-mobile)) saturate(var(--veil-saturate));
+  }
+  .gw-veil::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(172deg,
+      rgb(255 255 255 / 0.85) 0%,
+      rgb(255 255 255 / 0.40) 22%,
+      rgb(201 206 199 / 0.50) 60%,
+      rgb(74 110 117 / 0.22) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .gw-veil::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background:
+      radial-gradient(110% 60% at 0% 0%, rgb(255 255 255 / 0.40), transparent 55%),
+      linear-gradient(180deg, rgb(157 178 199 / 0.00) 45%, rgb(157 178 199 / 0.10));
+    pointer-events: none;
+  }
+  @media (min-width: 1024px) {
+    .gw-veil {
+      -webkit-backdrop-filter: blur(var(--veil-blur)) saturate(var(--veil-saturate));
+      backdrop-filter: blur(var(--veil-blur)) saturate(var(--veil-saturate));
+    }
+  }
+  /* Variants: same material, different jobs. */
+  .gw-veil[data-veil="float"] {
+    --veil-alpha: 0.72;
+    box-shadow: 0 1px 1px rgb(44 65 71 / 0.05), 0 14px 30px -12px rgb(44 65 71 / 0.35);
+  }
+  .gw-veil[data-veil="dialog"] { --veil-alpha: 0.84; }
+  .gw-veil[data-veil="popover"] { --veil-alpha: 0.88; }
+
+  /* Inner plate: the solid part of a veil that carries reading or typing. */
+  .gw-plate {
+    background-color: rgb(250 250 246 / 0.92);
+    box-shadow: inset 0 0 0 1px rgb(201 206 199 / 0.7), 0 1px 0 rgb(255 255 255 / 0.8);
+  }
+
+  /* The floating Concierge opener (below 1024px) sits bottom-right; the footer leaves room
+     for it so it never covers the links or the copyright. */
+  @media (max-width: 1023.98px) {
+    html:has([data-concierge-opener]) [data-gw-footer] { padding-bottom: 88px; }
+  }
+
+  /* Profile: a field focused by keyboard is scrolled clear of the sticky save bar
+     (WCAG 2.4.11), and of the sticky service-mode banner at the top. */
+  html:has([data-gw-savebar]) {
+    scroll-padding-top: calc(var(--gw-top-stack) + 12px);
+    scroll-padding-bottom: 96px;
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Atmosphere: the still environment glass refracts                    */
+  /* ------------------------------------------------------------------ */
+  /* Static gradients of rain mist and sage, plus a faint bamboo shadow placed where the
+     concierge docks. Nothing moves; it only gives the glass something real to transmit. */
+  .gw-atmosphere {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(42rem 30rem at 100% 0%, rgb(157 178 199 / 0.34), transparent 70%),
+      radial-gradient(36rem 26rem at 88% 92%, rgb(200 210 198 / 0.55), transparent 70%),
+      radial-gradient(40rem 28rem at 0% 100%, rgb(200 210 198 / 0.35), transparent 70%);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Paper                                                               */
+  /* ------------------------------------------------------------------ */
+  .gw-paper {
+    background-color: #F3EFE6;
+    border-radius: 2px;
+    box-shadow: 0 1px 0 rgb(87 72 63 / 0.05), 0 18px 40px -28px rgb(87 72 63 / 0.35);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Concierge: one element, three placements                            */
+  /* ------------------------------------------------------------------ */
+  /* >= 1024px docked beside the work; 640-1023px a floating drawer; < 640px a bottom
+     sheet that stops below the top stack so the service-mode banner stays visible.
+     Closed placements slide out and become visibility:hidden (out of the tab order and
+     the accessibility tree) only after the slide has finished. */
+  .gw-concierge {
+    display: flex;
+    flex-direction: column;
+  }
+  @media (max-width: 1023.98px) {
+    /* Floating over the page's own text (not the still atmosphere), the veil is a solid
+       tinted plate: at 0.88-0.97 a heading, or the header's white button, still showed
+       through the conversation (checked in the browser, Phase 4.1 and 5). With nothing to
+       see through, the full-viewport backdrop blur is dropped too, which also spares mobile
+       GPUs. The edge ring, sheen and shadow keep it the same material as the docked panel. */
+    .gw-concierge {
+      --veil-alpha: 1;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      box-shadow: 0 -1px 0 rgb(255 255 255 / 0.7), 0 -18px 44px -24px rgb(44 65 71 / 0.38);
+      position: fixed;
+      z-index: 70;
+      inset-inline: 0;
+      bottom: 0;
+      height: calc(100vh - var(--gw-top-stack) - 10px);
+      height: calc(100dvh - var(--gw-top-stack) - 10px);
+      border-radius: 24px 24px 0 0;
+      transform: translate3d(0, 104%, 0);
+      visibility: hidden;
+      transition: transform var(--motion-gentle) var(--ease-settle),
+        visibility 0s linear var(--motion-gentle);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .gw-concierge[data-open="true"] {
+      transform: none;
+      visibility: visible;
+      transition: transform var(--motion-gentle) var(--ease-settle), visibility 0s;
+    }
+  }
+  @media (min-width: 640px) and (max-width: 1023.98px) {
+    .gw-concierge {
+      inset-inline: auto 12px;
+      top: calc(var(--gw-top-stack) + 12px);
+      bottom: 12px;
+      width: min(400px, calc(100vw - 24px));
+      height: auto;
+      border-radius: 24px;
+      transform: translate3d(calc(100% + 24px), 0, 0);
+      box-shadow: var(--veil-shadow);
+    }
+  }
+  .gw-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 69;
+    background: rgb(44 65 71 / 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-gentle) var(--ease-standard);
+  }
+  .gw-scrim[data-open="true"] { opacity: 1; pointer-events: auto; }
+  @media (min-width: 1024px) { .gw-scrim { display: none; } }
+
+  /* ------------------------------------------------------------------ */
+  /* Motion utilities                                                    */
+  /* ------------------------------------------------------------------ */
+  /* Staggered arrival of siblings that are new because the planner produced them.
+     Each child sets --i (its index). Opacity starts at 0.01 so content is never absent. */
+  .gw-stagger > * {
+    animation: gw-rise var(--motion-base) var(--ease-enter) both;
+    animation-delay: calc(var(--i, 0) * var(--stagger));
+  }
+
+  /* Loading placeholders: a slow light sweep, only while real work is in progress. */
+  .gw-shimmer {
+    background-color: rgb(220 231 232 / 0.45);
+    background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+    background-size: 220% 100%;
+    animation: gw-sweep 1.6s var(--ease-standard) infinite;
+  }
+
+  /* Visually hidden but available to assistive technology. */
+  .gw-sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Phase 5: mobile menu, homepage scroll reveal, journey spine               */
+/* ---------------------------------------------------------------------- */
+/* The mobile menu opens to its own height (grid rows 0fr -> 1fr) and becomes
+   visibility:hidden after it closes. */
+.gw-menu {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--motion-gentle) var(--ease-settle), visibility 0s linear var(--motion-gentle);
+}
+.gw-menu[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows var(--motion-gentle) var(--ease-settle), visibility 0s;
+}
+.gw-menu > div { min-height: 0; }
+
+/* Scroll reveal. Markup is visible by default (no JS, reduced motion, print). Only
+   motion/useReveal.ts marks a block "pending", and only when it starts below the fold
+   and motion is allowed; it becomes "shown" as it enters the viewport. Children with
+   .gw-reveal arrive in order of --i (heading, then description, then content). */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="pending"] .gw-reveal,
+  [data-reveal="pending"].gw-reveal { opacity: 0; transform: translate3d(0, 18px, 0); }
+  [data-reveal="shown"] .gw-reveal,
+  [data-reveal="shown"].gw-reveal {
+    animation: gw-reveal 560ms var(--ease-enter) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+  /* Journey: each step's segment of the spine draws down and its marker settles in. */
+  .gw-spine-seg { transform-origin: top; transition: transform 720ms var(--ease-settle) 80ms; }
+  [data-reveal="pending"] .gw-spine-seg { transform: scaleY(0); }
+  .gw-node { transition: transform var(--motion-gentle) var(--ease-enter), opacity var(--motion-base) var(--ease-standard),
+    background-color var(--motion-gentle) var(--ease-standard), color var(--motion-gentle) var(--ease-standard); }
+  [data-reveal="pending"] .gw-node { transform: scale(0.7); opacity: 0; }
+}
+@keyframes gw-reveal {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes gw-rise {
+  from { opacity: 0.01; transform: translate3d(0, 8px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes gw-sweep {
+  from { background-position: 120% 0; }
+  to { background-position: -120% 0; }
+}
+@keyframes gw-settle {
+  0% { box-shadow: 0 0 0 0 rgb(86 112 90 / 0.35); }
+  100% { box-shadow: 0 0 0 10px rgb(86 112 90 / 0); }
+}
+
+/* ---------------------------------------------------------------------- */
+/* Fallbacks                                                               */
+/* ---------------------------------------------------------------------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .gw-veil { background-color: #F5F7F4; }
+  .gw-veil::after { display: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .gw-veil {
+    background-color: #F5F7F4;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .gw-veil::after { display: none; }
+  .gw-atmosphere { display: none; }
+}
+@media (forced-colors: active) {
+  .gw-veil, .gw-paper, .gw-plate {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+  .gw-veil::before, .gw-veil::after, .gw-atmosphere { display: none; }
+}
+
+/* Reduced motion: remove non-essential movement everywhere (doc 04 §2.2). Sheets still
+   open and close, instantly. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print: the plan document only, with every disclosure kept (OD-P2-18). */
+@media print {
+  [data-reveal] .gw-reveal, [data-reveal].gw-reveal, .gw-node, .gw-spine-seg { opacity: 1 !important; transform: none !important; animation: none !important; }
+  @page { margin: 16mm; }
+  body { background: #FFFFFF !important; color: #000000; }
+  /* The service-mode banner is a disclosure and stays in print. */
+  [data-print-hide], .gw-atmosphere, .gw-scrim { display: none !important; }
+  [data-service-mode] { position: static !important; }
+  [data-print-root] { box-shadow: none !important; background: #FFFFFF !important; }
+  [data-print-root] * { color: #000000 !important; animation: none !important; }
+  [data-print-root] section { break-inside: avoid; }
+  a[href]::after { content: ""; }
 }

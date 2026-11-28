@@ -218,27 +218,27 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
         switch (error.code) {
             case 'auth/wrong-password':
             case 'auth/invalid-credential':
-                return 'Wrong email or password. Please try again!';
+                return "That email and password don't match. Check them and try again.";
             case 'auth/user-not-found':
-                return 'There is no account registered with this email address!';
+                return "We couldn't find an account with that email address.";
             case 'auth/email-already-in-use':
-                return 'This email address has already been registered. Please try logging in or using a different email address!';
+                return 'An account with this email address already exists. Log in instead, or use a different email.';
             case 'auth/invalid-email':
-                return 'The email address format is invalid. Please check and try again!';
+                return "That email address doesn't look right. Check it and try again.";
             case 'auth/weak-password':
-                return 'The password is too weak. Please use a password of at least 6 characters!';
+                return 'Choose a stronger password.';
             case 'auth/too-many-requests':
-                return 'Too many failed login attempts. Please try again later!';
+                return 'Too many attempts. Wait a few minutes, then try again.';
             case 'auth/requires-recent-login':
-                return 'This operation requires a recent login. Please log in again and try again!';
+                return 'For your security, please log in again before doing this.';
             default:
                 console.error("Unhandled Firebase Auth error:", error);
-                return 'An unexpected error occurred. Please try again later!';
+                return 'Something went wrong. Please try again in a moment.';
         }
     }, []);
 
     const register = useCallback(async (email: string, password: string) => {
-        if (!authInstance) return { success: false, error: "Firebase Auth not available." };
+        if (!authInstance) return { success: false, error: "Sign-in isn't available right now. Please try again later." };
         try {
             const userCredential = await createUserWithEmailAndPassword(authInstance, email, password);
             setFirebaseUserId(userCredential.user.uid);
@@ -250,7 +250,7 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
     }, [handleAuthError]);
 
     const signIn = useCallback(async (email: string, password: string) => {
-        if (!authInstance) return { success: false, error: "Firebase Auth not available." };
+        if (!authInstance) return { success: false, error: "Sign-in isn't available right now. Please try again later." };
         try {
             const userCredential = await signInWithEmailAndPassword(authInstance, email, password);
             setFirebaseUserId(userCredential.user.uid);
@@ -261,7 +261,7 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
     }, [handleAuthError]);
 
     const sendPasswordResetEmail = useCallback(async (email: string) => {
-        if (!authInstance) return { success: false, error: "Firebase Auth not available." };
+        if (!authInstance) return { success: false, error: "Sign-in isn't available right now. Please try again later." };
         try {
             await firebaseSendPasswordResetEmail(authInstance, email);
             return { success: true, message: 'A password reset link has been sent to your email!' };
@@ -481,7 +481,7 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
 
     const deleteAccount = useCallback(async (email: string, password: string) => {
         if (!authInstance || !dbInstance || !firebaseUserId) {
-            return { success: false, error: "Firebase services or user ID not available." };
+            return { success: false, error: "Please log in again, then try once more." };
         }
 
         try {

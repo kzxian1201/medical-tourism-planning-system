@@ -70,21 +70,21 @@ export const useMedicalAgent = (backendUrl: string) => {
       
       if (parsed.type === 'redo') {
         const deptNames: Record<string, string> = {
-          'medical_dept': 'Medical Options',
-          'travel_dept': 'Flight & Hotel Options',
-          'logistics_dept': 'Logistics Options'
+          'medical_dept': 'treatment options',
+          'travel_dept': 'flight and hotel options',
+          'logistics_dept': 'local logistics options'
         };
-        const deptName = deptNames[parsed.target_node] || 'Options';
+        const deptName = deptNames[parsed.target_node] || 'options';
         
         const content = parsed.supplemental_input
-          ? `I have updated my request: **"${parsed.supplemental_input}"**\n\n🔄 *Please regenerate the ${deptName} based on this new information.*`
-          : `🔄 *I want to regenerate the ${deptName}. Please search again.*`;
+          ? `I have updated my request: **"${parsed.supplemental_input}"**\n\n🔄 *Please look for ${deptName} again with this in mind.*`
+          : `🔄 *Please look for different ${deptName}.*`;
           
         setMessages(prev => [...prev, { id: Date.now(), sender: 'user', content }]);
       }
     } catch (e) {
       console.error('Error parsing resume action payload:', e);
-      setMessages(prev => [...prev, { id: Date.now(), sender: 'user', content: `Action triggered.` }]);
+      setMessages(prev => [...prev, { id: Date.now(), sender: 'user', content: `Choice sent.` }]);
     }
   }, []);
 
@@ -101,12 +101,12 @@ export const useMedicalAgent = (backendUrl: string) => {
       case 'interrupt': {
         const payload = parsed.data;
         setInterruptData(payload);
-        setAgentStatus('Waiting for your approval...');
+        setAgentStatus('Waiting for your choice…');
         if (payload.message) return currentText || payload.message;
         if (payload.output.length === 0) {
-          return currentText || 'I need a few more details to proceed. Please provide the missing information below:';
+          return currentText || 'I need a few more details before I can continue. Add them below.';
         }
-        return currentText || 'Here are the options I found. Please review them and pick one below:';
+        return currentText || 'Here are some options to compare. Choose the one that suits you, or ask me to look again.';
       }
 
       case 'interrupted':
@@ -192,7 +192,7 @@ export const useMedicalAgent = (backendUrl: string) => {
     setNeedsNewPlan(false);
     setInterruptedStep(null);
     setStreamingContent('');
-    setAgentStatus(isResume ? 'Processing your choice...' : 'Thinking...');
+    setAgentStatus(isResume ? 'Working on your choice…' : 'Working on your request…');
     setInterruptData(null);
     
     handleUserMessage(userInput, isResume);
@@ -231,7 +231,7 @@ export const useMedicalAgent = (backendUrl: string) => {
       }
     } finally {
       setIsLoading(false);
-      setAgentStatus(prev => prev === 'Waiting for your approval...' ? prev : '');
+      setAgentStatus(prev => prev === 'Waiting for your choice…' ? prev : '');
       setStreamingContent('');
     }
   }, [backendUrl, handleUserMessage, readResponseStream, getIdTokenFor, userId]);

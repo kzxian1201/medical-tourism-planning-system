@@ -82,7 +82,7 @@ SUPPORTED_BUDGET_CURRENCIES = frozenset({
     "AUD", "NZD", "EUR", "GBP", "CAD", "CHF", "AED", "SAR",
 })
 
-FIX_BUDGET = "Correct the budget on your Profile page (or clear it), then send your request again."
+FIX_BUDGET = "Correct the budget on your Profile page (or clear it), then start a new plan."
 
 
 class BudgetReading:

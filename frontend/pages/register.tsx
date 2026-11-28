@@ -5,21 +5,22 @@ import { useRouter } from 'next/router';
 import { SessionContext } from '../contexts/SessionContext';
 import AuthLayout from '../components/layouts/AuthLayout';
 import InputField from '../components/ui/InputField';
-import LiquidGlassButton from '../components/ui/LiquidGlassButton';
+import Button from '../components/ui/Button';
+import { Notice } from '../components/ui/Notice';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
 
 const validatePassword = (password: string): string => {
-    if (password.length < 8) return "Password must be at least 8 characters long!";
-    if (!/[A-Z]/.test(password)) return "Password must contain at least one uppercase letter!";
-    if (!/[a-z]/.test(password)) return "Password must contain at least one lowercase letter!";
-    if (!/\d/.test(password)) return "Password must contain at least one number!";
-    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) return "Password must contain at least one special character!";
+    if (password.length < 8) return "Use at least 8 characters.";
+    if (!/[A-Z]/.test(password)) return "Add at least one uppercase letter.";
+    if (!/[a-z]/.test(password)) return "Add at least one lowercase letter.";
+    if (!/\d/.test(password)) return "Add at least one number.";
+    if (!/[!@#$%^&*(),.?":{}|<>]/.test(password)) return "Add at least one symbol, such as ! or #.";
     return '';
 };
 
 const validateEmail = (email: string): string => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email) ? '' : 'Please enter a valid email address!';
+    return emailRegex.test(email) ? '' : "That email address doesn't look right. Check it and try again.";
 }
 
 const RegisterPage: React.FC = () => {
@@ -72,12 +73,12 @@ const RegisterPage: React.FC = () => {
     }
 
     if (formData.password !== formData.confirmPassword) {
-      newErrors.confirmPassword = 'Passwords do not match!';
+      newErrors.confirmPassword = "These passwords don't match.";
       hasError = true;
     }
     
     if (!formData.agreedToTerms) {
-        newErrors.agreedToTerms = 'You must agree to the Terms of Service and Privacy Policy to register.';
+        newErrors.agreedToTerms = 'To create an account, please agree to the Privacy Policy and Terms of Service.';
         hasError = true;
     }
 
@@ -92,11 +93,11 @@ const RegisterPage: React.FC = () => {
       if (result.success) {
         router.push('/profile');
       } else {
-        setFormErrors({ general: result.error || 'Failed to create account.' });
+        setFormErrors({ general: result.error || "We couldn't create your account. Please try again." });
       }
     } catch (err: any) {
       console.error('Registration error:', err);
-      setFormErrors({ general: 'An unexpected error occurred.' });
+      setFormErrors({ general: 'Something went wrong. Please try again in a moment.' });
     } finally {
       setLoading(false);
     }
@@ -105,62 +106,55 @@ const RegisterPage: React.FC = () => {
   if (!authReady || (authReady && userId)) {
     return (
       <AuthLayout>
-        <div className="flex justify-center items-center h-full">
-          <LoadingSpinner messageType="auth" />
-        </div>
+        <LoadingSpinner messageType="auth" />
       </AuthLayout>
     );
   }
 
   return (
     <AuthLayout>
-      <div className="w-full max-w-md mx-auto animate-in fade-in zoom-in-95 duration-500">
-        <div className="bg-gray-800 bg-opacity-40 backdrop-filter backdrop-blur-xl rounded-2xl border border-gray-700 shadow-2xl overflow-hidden relative">
-          <div className="p-8 sm:p-10">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-extrabold text-white">Create Account</h2>
-              <p className="text-gray-400 mt-2">Start your personalized medical journey.</p>
-            </div>
+      <h1 className="text-h1 font-semibold text-gw-ink">Create your account</h1>
+      <p className="mt-2 text-body text-gw-ink-soft">Plan a medical trip at your own pace.</p>
 
-            {formErrors.general && (
-              <div className="mb-6 p-4 bg-red-900/30 border border-red-500/50 rounded-xl text-red-400 text-sm text-center">
-                  {formErrors.general}
-              </div>
-            )}
+      {formErrors.general && (
+        <Notice tone="block" role="alert" className="mt-6">{formErrors.general}</Notice>
+      )}
 
-            {loading ? (
-                <div className="py-8"><LoadingSpinner messageType="auth" /></div>
-            ) : (
-                <form onSubmit={handleRegister} className="space-y-4">
-                  <InputField label="Email Address" type="email" name="email" value={formData.email} onChange={handleChange} placeholder="your-email@example.com" />
-                  {formErrors.email && <p className="text-red-400 text-left text-sm mt-1">{formErrors.email}</p>}
-                  
-                  <InputField label="Password" type="password" name="password" value={formData.password} onChange={handleChange} placeholder="••••••••" />
-                  {formErrors.password && <p className="text-red-400 text-left text-sm mt-1">{formErrors.password}</p>}
-                  
-                  <InputField label="Confirm Password" type="password" name="confirmPassword" value={formData.confirmPassword} onChange={handleChange} placeholder="••••••••" />
-                  {formErrors.confirmPassword && <p className="text-red-400 text-left text-sm mt-1">{formErrors.confirmPassword}</p>}
-                  
-                  <div className="flex items-start mt-4 bg-black/20 p-3 rounded-xl border border-gray-700/50">
-                    <input type="checkbox" id="agreedToTerms" name="agreedToTerms" checked={formData.agreedToTerms} onChange={handleChange} className="mt-1 mr-3 h-4 w-4 rounded border-gray-600 text-primary focus:ring-primary-dark bg-gray-700" />
-                    <label htmlFor="agreedToTerms" className="text-sm text-gray-300 select-none">
-                      I agree to the <Link href="/privacy-policy" passHref className="text-primary hover:underline transition-colors">Privacy Policy</Link> and <Link href="/terms-of-service" passHref className="text-primary hover:underline transition-colors">Terms of Service</Link>.
-                    </label>
-                  </div>
-                  {formErrors.agreedToTerms && <p className="text-red-400 text-left text-sm mt-1">{formErrors.agreedToTerms}</p>}
-                  
-                  <LiquidGlassButton type="submit" className="w-full mt-4" disabled={loading}>
-                    Register
-                  </LiquidGlassButton>
-                </form>
-            )}
+      <form onSubmit={handleRegister} noValidate className="mt-8">
+        <InputField label="Email address" type="email" name="email" value={formData.email} onChange={handleChange}
+                    placeholder="name@example.com" autoComplete="email" spellCheck={false} error={formErrors.email} />
+        <InputField label="Password" type="password" name="password" value={formData.password} onChange={handleChange}
+                    autoComplete="new-password" error={formErrors.password}
+                    hint="At least 8 characters, with an uppercase letter, a lowercase letter, a number and a symbol." />
+        <InputField label="Confirm password" type="password" name="confirmPassword" value={formData.confirmPassword}
+                    onChange={handleChange} autoComplete="new-password" error={formErrors.confirmPassword} />
 
-            <div className="border-t border-gray-600/40 mt-8 pt-4 text-center text-gray-300">
-              Already have an account? <Link href="/login" className="text-primary hover:text-primary-light transition-colors">Log In</Link>
-            </div>
-          </div>
+        <div className="mb-6">
+          <label htmlFor="agreedToTerms"
+                 className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-control border border-gw-control bg-gw-rice p-3 text-body-s text-gw-ink">
+            <input type="checkbox" id="agreedToTerms" name="agreedToTerms" checked={formData.agreedToTerms} onChange={handleChange}
+                   aria-invalid={formErrors.agreedToTerms ? true : undefined}
+                   aria-describedby={formErrors.agreedToTerms ? 'agreedToTerms-error' : undefined}
+                   className="mt-0.5 h-5 w-5 shrink-0 accent-gw-rain" />
+            <span>
+              I agree to the <Link href="/privacy-policy" className="font-semibold text-gw-rain underline underline-offset-2">Privacy Policy</Link> and{' '}
+              <Link href="/terms-of-service" className="font-semibold text-gw-rain underline underline-offset-2">Terms of Service</Link>.
+            </span>
+          </label>
+          {formErrors.agreedToTerms && (
+            <p id="agreedToTerms-error" className="mt-1.5 text-body-s text-gw-block-fg">{formErrors.agreedToTerms}</p>
+          )}
         </div>
-      </div>
+
+        <Button type="submit" fullWidth loading={loading}>
+          Create account
+        </Button>
+      </form>
+
+      <p className="mt-8 border-t border-gw-stone pt-5 text-center text-body-s text-gw-ink-soft">
+        Already have an account?{' '}
+        <Link href="/login" className="font-semibold text-gw-rain underline-offset-4 hover:underline">Log in</Link>
+      </p>
     </AuthLayout>
   );
 };

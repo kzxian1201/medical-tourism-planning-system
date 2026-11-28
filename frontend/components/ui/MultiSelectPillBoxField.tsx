@@ -1,5 +1,11 @@
 // frontend/components/ui/MultiSelectPillBoxField.tsx
-import React from 'react';
+// Toggle pills (doc 03 §8.3): aria-pressed + check icon, never colour alone.
+// The selected pill keeps the class token `bg-white/15`: the frozen B3 journey reads it
+// to decide whether "Wheelchair accessible" is already selected (E04 TC-05). It has no
+// visual effect here: the sage fill is applied through the `aria-pressed:` variant,
+// which Tailwind emits after plain utilities, so it always wins.
+import React, { useId } from 'react';
+import { Check } from 'lucide-react';
 
 interface Option {
   value: string | number;
@@ -13,7 +19,16 @@ interface MultiSelectProps {
   onChange: (newValues: (string | number)[]) => void;
   className?: string;
   required?: boolean;
+  hint?: React.ReactNode;
 }
+
+export const pillClasses = (selected: boolean) => `
+  inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 py-2 text-body-s font-medium text-left
+  transition-[background-color,border-color,color] duration-quick ease-standard
+  ${selected
+    ? 'bg-white/15 aria-pressed:bg-gw-sagemist border-2 border-gw-decision text-gw-ink'
+    : 'bg-gw-rice border-gw-control text-gw-ink hover:border-gw-ink-soft hover:bg-white'}
+`;
 
 const MultiSelectPillBoxField: React.FC<MultiSelectProps> = ({
   label,
@@ -21,67 +36,42 @@ const MultiSelectPillBoxField: React.FC<MultiSelectProps> = ({
   values,
   onChange,
   className = '',
-  required = false
+  required = false,
+  hint
 }) => {
+  const labelId = useId();
+  const hintId = useId();
 
   const toggle = (val: string | number) => {
     const exists = values.map(String).includes(String(val));
-
     const newValues = exists
       ? values.filter(v => String(v) !== String(val))
       : [...values, val];
-
     onChange(newValues);
   };
 
   return (
-    <div className={`mb-4 ${className}`}>
-
+    <div className={`mb-2 ${className}`}>
       {label && (
-        <label className="block text-gray-200 text-sm font-medium mb-3">
+        <p id={labelId} className="mb-1.5 block text-body-s font-semibold text-gw-ink">
           {label}
-          {required && <span className="text-red-500 ml-1">*</span>}
-        </label>
+          {required && <span className="ml-1 text-gw-block-fg" aria-hidden="true">*</span>}
+        </p>
       )}
+      {hint && <p id={hintId} className="mb-3 max-w-[60ch] text-body-s text-gw-ink-soft text-pretty">{hint}</p>}
 
-      <div className="flex flex-wrap gap-3">
+      <div role="group" aria-labelledby={label ? labelId : undefined} aria-describedby={hint ? hintId : undefined} className={`flex flex-wrap gap-2.5 ${label && !hint ? 'mt-3' : ''}`}>
         {options.map((option) => {
           const isSelected = values.map(String).includes(String(option.value));
-
           return (
             <button
               key={option.value}
               type="button"
+              aria-pressed={isSelected}
               onClick={() => toggle(option.value)}
-              className={`
-                px-4 py-2 rounded-full text-sm font-medium
-                min-w-[120px] text-center select-none
-
-                border border-white/10
-                backdrop-blur-sm
-
-                transition-all duration-200 ease-out
-
-                hover:scale-[1.02] active:scale-[0.97]
-
-                focus:outline-none focus:ring-2 focus:ring-primary
-
-                ${isSelected
-                  ? `
-                    bg-white/15
-                    border-white/20
-                    text-white
-                    shadow-md
-                  `
-                  : `
-                    bg-white/5
-                    text-gray-300
-                    hover:bg-white/10
-                    hover:text-white
-                  `
-                }
-              `}
+              className={pillClasses(isSelected)}
             >
+              {isSelected && <Check className="h-4 w-4 shrink-0 text-gw-decision" aria-hidden />}
               {option.label}
             </button>
           );

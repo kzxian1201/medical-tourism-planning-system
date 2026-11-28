@@ -1,97 +1,128 @@
 // frontend/components/displays/ChatHistory.tsx
-import React, { useRef, useEffect, useState } from 'react';
-import ReactMarkdown from 'react-markdown';
-import PlanSummaryDisplay from './PlanSummaryDisplay';
-import { ChatMessage, InterruptData } from '../../types/agent';
+// The Concierge thread (doc 06 §4). Lanes: assistant, you, decision record, working.
+// Phase 4: the assistant writes on the glass itself (no bubble, no repeated name label);
+// your messages sit on mist; decisions are marginal notes on a sage rule.
+// Option cards are not shown here: decisions live in the workspace. The hook's own
+// message texts are shown unchanged (e.g. "I have selected: X", E04 TC-10).
+import React, { useEffect, useRef, useState } from 'react';
+import { CircleCheck, RefreshCw, Copy, Check } from 'lucide-react';
+import { ChatMessage } from '../../types/agent';
+import { isDecisionRecord } from '../workspace/journey';
 
 interface ChatHistoryProps {
   messages: ChatMessage[];
   streamingContent: string;
   isLoading: boolean;
   agentStatus: string;
-  interruptData: InterruptData | null;
-  onDecision: (decision: any) => void;
+  children?: React.ReactNode;
 }
 
-const ChatHistory: React.FC<ChatHistoryProps> = ({ messages, streamingContent, isLoading, agentStatus, interruptData, onDecision }) => {
-  const messagesEndRef = useRef<HTMLDivElement>(null);
-  const [copiedId, setCopiedId] = useState<number | null>(null);
+// Raw tool lines ("Using <tool name>...") are folded into the last stage message.
+const useStageText = (status: string) => {
+  const last = useRef('');
+  if (status && !status.startsWith('Using ')) last.current = status;
+  if (!status) last.current = '';
+  return status.startsWith('Using ') ? last.current || 'Working on it…' : status;
+};
+
+const WorkingDots: React.FC = () => (
+  <span aria-hidden="true" className="inline-flex gap-1">
+    {[0, 1, 2].map((i) => (
+      <span key={i} className="h-1.5 w-1.5 rounded-full bg-gw-rain motion-safe:animate-gw-dot" style={{ animationDelay: `${i * 200}ms` }} />
+    ))}
+  </span>
+);
+
+// react-markdown is loaded on demand (only needed once the conversation starts). Until it
+// arrives the text is shown as plain text, so nothing is hidden meanwhile.
+type MarkdownComponent = React.ComponentType<{ children: string }>;
+let markdownModule: Promise<MarkdownComponent> | null = null;
+const loadMarkdown = () => (markdownModule ??= import('react-markdown').then((m) => m.default as MarkdownComponent));
+
+const Markdown: React.FC<{ text: string }> = ({ text }) => {
+  const [Md, setMd] = useState<MarkdownComponent | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadMarkdown().then((C) => { if (live) setMd(() => C); });
+    return () => { live = false; };
+  }, []);
+  return (
+    <div className="prose prose-gw prose-sm max-w-none text-body-s leading-relaxed text-gw-ink">
+      {Md ? <Md>{text}</Md> : <p className="whitespace-pre-wrap">{text}</p>}
+    </div>
+  );
+};
+
+const AssistantMessage: React.FC<{ msg: ChatMessage }> = ({ msg }) => {
+  const [copied, setCopied] = useState(false);
+  const text = typeof msg.content === 'string' ? msg.content : JSON.stringify(msg.content);
+  return (
+    <li className="group relative pr-8 motion-safe:animate-gw-rise">
+      <p className="sr-only">Concierge:</p>
+      <Markdown text={text} />
+      <button
+        type="button"
+        onClick={() => { navigator.clipboard?.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
+        aria-label={copied ? 'Copied' : 'Copy message'}
+        className="absolute right-0 top-0 flex h-8 w-8 items-center justify-center rounded-control text-gw-ink-soft opacity-0 transition-opacity duration-quick hover:text-gw-ink focus-visible:opacity-100 group-hover:opacity-100"
+      >
+        {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
+      </button>
+    </li>
+  );
+};
+
+const ChatHistory: React.FC<ChatHistoryProps> = ({ messages, streamingContent, isLoading, agentStatus, children }) => {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const stage = useStageText(agentStatus);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, streamingContent, agentStatus, interruptData]);
-
-  const handleCopy = (text: string, id: number) => {
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
-
-  const renderMessage = (msg: ChatMessage) => {
-    const isUser = msg.sender === 'user';
-    const msgText = typeof msg.content === 'string' ? msg.content : JSON.stringify(msg.content);
-    
-    return (
-      <div key={msg.id} className={`flex w-full mb-6 ${isUser ? 'justify-end' : 'justify-start'}`}>
-        <div className={`relative p-4 rounded-2xl shadow-lg backdrop-blur-md max-w-[85%] group
-          ${isUser ? 'bg-emerald-600/20 border border-emerald-500/30 text-white rounded-tr-sm' : 'bg-gray-800/60 border border-gray-700/50 text-gray-200 rounded-tl-sm'}`}>
-            
-            <div className="prose prose-invert prose-sm max-w-none leading-relaxed pr-6">
-              <ReactMarkdown>{msgText}</ReactMarkdown>
-            </div>
-
-            <button
-              onClick={() => handleCopy(msgText, msg.id)}
-              className="absolute top-2 right-2 p-1.5 rounded-lg bg-black/40 backdrop-blur-md border border-white/10 text-gray-400 hover:text-white hover:bg-black/60 opacity-0 group-hover:opacity-100 transition-all duration-200"
-              title="Copy message"
-            >
-              {copiedId === msg.id ? (
-                <span className="text-emerald-400">✓</span>
-              ) : (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
-              )}
-            </button>
-        </div>
-      </div>
-    );
-  };
+    const el = scrollRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [messages, streamingContent, agentStatus]);
 
   return (
-    <div className="flex-1 overflow-y-auto p-4 md:p-6 custom-scrollbar scroll-smooth">
-      {messages.map(msg => renderMessage(msg))}
+    <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain scroll-smooth px-5 py-5">
+      {children}
+      <ol role="log" aria-live="off" aria-label="Conversation" className="space-y-6">
+        {messages.map((msg) => {
+          const text = typeof msg.content === 'string' ? msg.content : JSON.stringify(msg.content);
+          if (msg.sender === 'user' && isDecisionRecord(text)) {
+            const isRedo = text.includes('🔄') || text.startsWith('I have updated my request');
+            return (
+              <li key={msg.id} className="flex gap-2.5 border-l-2 border-gw-decision py-0.5 pl-3 motion-safe:animate-gw-rise">
+                {isRedo ? <RefreshCw className="mt-1 h-4 w-4 shrink-0 text-gw-decision" aria-hidden />
+                  : <CircleCheck className="mt-1 h-4 w-4 shrink-0 text-gw-decision" aria-hidden />}
+                <div className="min-w-0">
+                  <Markdown text={text} />
+                  <p className="text-caption text-gw-decision">Recorded in this tab</p>
+                </div>
+              </li>
+            );
+          }
+          if (msg.sender === 'user') {
+            return (
+              <li key={msg.id} className="ml-auto max-w-[85%] rounded-[16px] rounded-br-[6px] bg-gw-mist/90 px-3.5 py-2.5 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.6)] motion-safe:animate-gw-rise">
+                <p className="sr-only">You:</p>
+                <p className="whitespace-pre-wrap text-body-s text-gw-ink">{text}</p>
+              </li>
+            );
+          }
+          return <AssistantMessage key={msg.id} msg={msg} />;
+        })}
 
-      {(isLoading || streamingContent) && (
-        <div className="flex w-full mb-6 justify-start">
-          <div className="p-4 rounded-2xl rounded-tl-sm shadow-[0_0_15px_rgba(52,211,153,0.1)] backdrop-blur-md max-w-[85%] bg-gray-900/80 border border-emerald-500/30 text-gray-100 relative overflow-hidden">
-            
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent opacity-50 animate-[scan_2s_ease-in-out_infinite]" />
-
-            {agentStatus && (
-              <div className="flex items-center text-emerald-400 text-[11px] font-mono mb-3 uppercase tracking-widest border-b border-emerald-500/20 pb-2">
-                <span className="relative flex h-2 w-2 mr-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                {agentStatus}
-              </div>
+        {(isLoading || streamingContent) && (
+          <li aria-busy={isLoading || undefined}>
+            <p className="sr-only">Concierge:</p>
+            {stage && (
+              <p className="mb-2 flex items-center gap-2 text-body-s font-semibold text-gw-rain-deep">
+                <WorkingDots /> {stage}
+              </p>
             )}
-            <div className="prose prose-invert prose-sm max-w-none text-gray-300">
-              <ReactMarkdown>{streamingContent}</ReactMarkdown>
-              <span className="inline-block w-2 h-4 bg-emerald-400 animate-pulse ml-1 align-middle"></span>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {interruptData && (
-        <div className="mt-6 animate-in fade-in slide-in-from-bottom-8 duration-700">
-            <PlanSummaryDisplay
-                content={{ planning_type: interruptData.planning_type, payload: interruptData }}
-                onSelect={(decision) => onDecision(decision)}
-            />
-        </div>
-      )}
-      <div ref={messagesEndRef} className="h-4" />
+            {streamingContent && <Markdown text={`${streamingContent} ▍`} />}
+          </li>
+        )}
+      </ol>
     </div>
   );
 };

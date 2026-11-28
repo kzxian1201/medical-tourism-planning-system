@@ -408,7 +408,7 @@ def _pending_step(state: Dict[str, Any], next_nodes: Tuple[str, ...]) -> Optiona
 # ---------------------------------------------------------------------------
 
 REDO_AT_BUDGET_STOP = ("The budget check stopped this plan, so this step can't be redone. "
-                       "Fix the budget on your Profile page and send your request again, "
+                       "Fix the budget on your Profile page and start a new plan, "
                        "or regenerate the hospital options.")
 REDO_AT_BUDGET_REVIEW = ("This plan is waiting for your budget decision. Choose a hospital option to continue "
                          "with it, or regenerate the hospital options.")

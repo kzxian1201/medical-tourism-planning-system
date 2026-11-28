@@ -4,11 +4,11 @@ import { useRouter } from 'next/router';
 import { SessionContext } from '../../contexts/SessionContext';
 import LoadingSpinner from '../../components/ui/LoadingSpinner';
 import InputField from '../../components/ui/InputField';
-import LiquidGlassButton from '../../components/ui/LiquidGlassButton';
+import Button from '../../components/ui/Button';
+import { Notice } from '../../components/ui/Notice';
 import SingleSelectPillBoxField from '../../components/ui/SingleSelectPillBoxField';
 import MultiSelectPillBoxField from '../../components/ui/MultiSelectPillBoxField';
-import LiquidGlassModal from '../../components/ui/LiquidGlassModal';
-import { FaPlusCircle, FaCamera, FaToggleOn, FaToggleOff } from 'react-icons/fa';
+import Dialog from '../../components/ui/Dialog';
 import { deleteField } from 'firebase/firestore';
 
 import treatmentsData from '../../../ai_service/src/data/treatments.json';
@@ -22,6 +22,24 @@ const DIETARY_OPTIONS = [
   { value: 'No Seafood', label: 'No Seafood' },
   { value: 'No Restrictions', label: 'No Restrictions' }
 ];
+
+// One profile section: heading and a short purpose line beside the fields on wide screens,
+// stacked above them on narrow ones. Both columns are min-w-0 so long content wraps instead of
+// squeezing its neighbour.
+const ProfileSection: React.FC<{ id: string; title: string; intro?: React.ReactNode; optional?: boolean; children: React.ReactNode }> = ({
+  id, title, intro, optional = false, children,
+}) => (
+  <section aria-labelledby={id} className="grid grid-cols-1 gap-x-12 gap-y-5 px-5 py-7 sm:px-8 lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:py-9">
+    <div className="min-w-0">
+      <h2 id={id} className="font-display text-[28px] font-semibold leading-tight text-gw-ink text-balance">
+        {title}
+        {optional && <span className="ml-2 align-middle font-sans text-body-s font-normal text-gw-ink-soft">(Optional)</span>}
+      </h2>
+      {intro && <p className="mt-2 max-w-[48ch] text-body-s text-gw-ink-soft text-pretty">{intro}</p>}
+    </div>
+    <div className="min-w-0">{children}</div>
+  </section>
+);
 
 const ProfilePage: React.FC = () => {
   const {
@@ -60,7 +78,12 @@ const ProfilePage: React.FC = () => {
   const [modalOpen, setModalOpen] = useState<boolean>(false);
   const [modalAction, setModalAction] = useState<'updateProfile' | 'profile' | 'account' | null>(null);
   const [message, setMessage] = useState<string>('');
+  // The tone is set with the message, never guessed from its wording.
+  const [messageTone, setMessageTone] = useState<'pass' | 'info' | 'block'>('info');
+  const [justSaved, setJustSaved] = useState<boolean>(false);
+  const say = (text: string, tone: 'pass' | 'info' | 'block') => { setMessage(text); setMessageTone(tone); };
   const [initialLoad, setInitialLoad] = useState<boolean>(true);
+  const [showRequired, setShowRequired] = useState<boolean>(false);
 
   const specialties = Array.from(
     new Set(treatmentsData.flatMap(t => t.associated_specialties))
@@ -119,7 +142,7 @@ const ProfilePage: React.FC = () => {
           setOriginalProfileData(safeData);
         } catch (err: any) {
           console.error("Failed to load profile:", err);
-          setMessage('Error fetching profile: ' + err.message);
+          say("We couldn't load your saved profile. Refresh the page to try again.", 'block');
         } finally {
           setLoading(false);
           setInitialLoad(false);
@@ -152,8 +175,8 @@ const ProfilePage: React.FC = () => {
     if (!file) return;
 
     const validTypes = ['image/jpeg', 'image/png', 'image/webp'];
-    if (!validTypes.includes(file.type)) return setMessage('Invalid file type.');
-    if (file.size > 5 * 1024 * 1024) return setMessage('File too large.');
+    if (!validTypes.includes(file.type)) return say('Choose a JPG, PNG or WebP image.', 'block');
+    if (file.size > 5 * 1024 * 1024) return say('Choose an image smaller than 5 MB.', 'block');
 
     setLoading(true);
     try {
@@ -161,13 +184,13 @@ const ProfilePage: React.FC = () => {
       // B2: only a usable URL is a successful upload (Storage is disabled in the demo).
       if (url) {
         setProfileData((prev: any) => ({ ...prev, profilePhotoUrl: url }));
-        setMessage('Profile photo updated.');
+        say('Profile photo updated.', 'pass');
       } else {
-        setMessage('Profile photo upload is not available in this demo.');
+        say("Photo uploads aren't available in this demo.", 'info');
       }
     } catch (err: any) {
       console.error("Image upload failed:", err);
-      setMessage('Error uploading photo: ' + err.message);
+      say("We couldn't upload your photo. Please try again.", 'block');
     } finally {
       setLoading(false);
     }
@@ -180,10 +203,18 @@ const ProfilePage: React.FC = () => {
     return isValid;
   };
 
+  // Show what's missing and move focus to the first field that needs it.
+  const flagMissing = () => {
+    setShowRequired(true);
+    say("Add your nationality and the city you're travelling from, then save again.", 'block');
+    const first = !profileData.nationality ? 'nationality' : 'originCity';
+    window.setTimeout(() => document.getElementById(first)?.focus(), 0);
+  };
+
   const handleSaveProfile = async () => {
     if (!userId) return;
     if (!validateForm()) {
-      setMessage('Please fill in required fields (Nationality, Departure City).');
+      flagMissing();
       return;
     }
     try {
@@ -201,13 +232,14 @@ const ProfilePage: React.FC = () => {
       const success = await saveUserProfile(userId, payloadToSave);
       if (success) {
         setOriginalProfileData(profileData);
-        setMessage('Profile updated successfully! System context synced.');
+        setJustSaved(true);
+        say('Profile updated successfully. New plans will use these details.', 'pass');
       } else {
-        setMessage('Failed to update profile.');
+        say("We couldn't save your profile. Please try again.", 'block');
       }
     } catch (err: any) {
       console.error('Failed to save profile details:', err);
-      setMessage('Failed to update profile.');
+      say("We couldn't save your profile. Please try again.", 'block');
     } finally {
       setModalOpen(false);
     }
@@ -225,202 +257,199 @@ const ProfilePage: React.FC = () => {
 
   if (loading) return <LoadingSpinner messageType="profile-load" />;
 
-  return (
-    <div className="w-full max-w-5xl mx-auto p-4 sm:p-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="bg-gray-900/60 backdrop-filter backdrop-blur-xl
-          rounded-3xl p-8 sm:p-12 border border-white/10 shadow-2xl transition-all duration-300 w-full relative overflow-hidden">
-        
-        <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-[80px] -mr-20 -mt-20 pointer-events-none"></div>
+  const initials = (userEmail || '?').slice(0, 1).toUpperCase();
+  const saveStatus = isDirty
+    ? 'You have unsaved changes.'
+    : justSaved ? 'All changes saved.' : 'No unsaved changes.';
 
-        <div className="text-center mb-10 relative z-10">
-          <h2 className="text-3xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200 tracking-tight leading-tight">Master Profile</h2>
-          <p className="text-gray-400 mt-3 text-sm sm:text-base font-light tracking-wide uppercase">Core Context for Agentic Planning</p>
+  return (
+    <div className="mx-auto w-full max-w-[1040px] px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pt-12">
+      <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-[58ch]">
+          <h1 className="font-display text-display-l font-medium text-gw-ink text-balance">Your travel profile</h1>
+          <p className="mt-3 text-body text-gw-ink-soft text-pretty">
+            Keep your travel details and preferences in one place. You can update them whenever your plans change.
+          </p>
+        </div>
+        <div className="flex min-w-0 items-center gap-3 md:max-w-[320px]">
+          <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-gw-stone bg-gw-mist">
+            {profileData.profilePhotoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={profileData.profilePhotoUrl} alt="" className="h-full w-full object-cover" />
+            ) : (
+              <span aria-hidden="true" className="flex h-full w-full items-center justify-center text-h2 font-semibold text-gw-ink">{initials}</span>
+            )}
+          </div>
+          <div className="min-w-0 text-body-s">
+            <p className="text-gw-ink-soft">Signed in as</p>
+            <p className="truncate font-semibold text-gw-ink" title={userEmail || undefined}>{userEmail}</p>
+            <input id="profile-photo-upload" type="file" ref={fileInputRef} className="peer sr-only" onChange={handleImageUpload} accept="image/jpeg,image/png,image/webp" />
+            <label htmlFor="profile-photo-upload"
+                   className="cursor-pointer rounded-sm text-gw-rain underline-offset-4 hover:underline peer-focus-visible:underline peer-focus-visible:ring-2 peer-focus-visible:ring-gw-rain-deep/40">
+              Change photo
+            </label>
+          </div>
+        </div>
+      </header>
+
+      {message && (
+        <Notice tone={messageTone} role={messageTone === 'block' ? 'alert' : 'status'} className="mt-8">{message}</Notice>
+      )}
+
+      <form className="mt-10 rounded-surface border border-gw-stone/80 bg-gw-rice shadow-elev-1" onSubmit={(e) => e.preventDefault()} noValidate>
+        <div className="divide-y divide-gw-stone/70">
+          <ProfileSection id="profile-about" title="About you" intro="Where you're travelling from shapes the travel options we suggest.">
+            <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+              <InputField label="Nationality" name="nationality" value={profileData.nationality} onChange={handleChange} placeholder="e.g. Malaysian" required
+                          className="mb-0" autoComplete="off"
+                          error={!profileData.nationality && showRequired ? 'Add your nationality.' : null}
+                          hint="We don't check visa rules, so please confirm entry requirements yourself." />
+              <InputField label="Travelling From" name="originCity" value={profileData.originCity} onChange={handleChange} placeholder="e.g. Kota Kinabalu" required
+                          className="mb-0" autoComplete="off"
+                          error={!profileData.originCity && showRequired ? "Add the city you're travelling from." : null}
+                          hint="The city your trip starts from." />
+            </div>
+          </ProfileSection>
+
+          <ProfileSection id="profile-treatment" title="Treatment" intro="Pick the treatment or specialty you're looking into. You can change it at any time.">
+            <SingleSelectPillBoxField
+              label="Treatment or Specialty"
+              options={medicalPurposeOptions}
+              value={profileData.medicalPurpose}
+              onChange={(val) => handleSingleSelectChange('medicalPurpose', val)}
+            />
+          </ProfileSection>
+
+          <ProfileSection id="profile-dates" title="Dates" intro="Add the dates you know. Leave the others blank until they're settled.">
+            <div className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
+              <InputField label="Departure Date (Optional)" type="date" name="departureDate" value={profileData.departureDate || ''} onChange={handleChange} className="mb-0" />
+              <InputField label="Return Date (Optional)" type="date" name="returnDate" value={profileData.returnDate || ''} onChange={handleChange} className="mb-0" />
+              <div className="sm:col-span-2">
+                <InputField label="Treatment Date (Optional)" type="date" name="treatmentDate" value={profileData.treatmentDate || ''} onChange={handleChange}
+                            className="mb-0" inputClassName="sm:max-w-[calc(50%-12px)]"
+                            hint="Use the date your hospital has given you. Without it, the recovery check on your plan stays incomplete." />
+              </div>
+            </div>
+          </ProfileSection>
+
+          <ProfileSection id="profile-budget" title="Budget" intro="A rough figure is enough. It helps us point out costs that need a closer look.">
+            <InputField label="Budget in US Dollars (Optional)" type="number" name="estimatedBudget" value={profileData.estimatedBudget.toString()} onChange={handleChange} placeholder="e.g. 5000"
+                        inputMode="numeric" min={0} className="mb-0" inputClassName="sm:max-w-[calc(50%-12px)]"
+                        hint="Your total for treatment and travel. Only US dollars for now. If the first suggested treatment is more than 20% over this amount, planning pauses so you can review it." />
+          </ProfileSection>
+
+          <ProfileSection id="profile-needs" title="Food and access" intro="Add any needs and we'll include local transport and dining suggestions that take them into account. With none selected, those suggestions are left out.">
+            <div className="space-y-6">
+              <MultiSelectPillBoxField
+                label="Dietary and Cultural Needs"
+                options={DIETARY_OPTIONS}
+                values={profileData.dietaryNeeds}
+                onChange={(vals) => handleMultiSelectChange('dietaryNeeds', vals)}
+              />
+              <MultiSelectPillBoxField
+                label="Accessibility Needs"
+                options={dynamicAccessibilityOptions}
+                values={profileData.accessibilityNeeds}
+                onChange={(vals) => handleMultiSelectChange('accessibilityNeeds', vals)}
+              />
+            </div>
+          </ProfileSection>
+
+          <ProfileSection id="profile-health" title="Health notes" optional
+                          intro="Only add what you're comfortable keeping in your account.">
+            <InputField label="Medical History (Optional)" name="medicalHistory" value={profileData.medicalHistory || ''} onChange={handleChange}
+                        placeholder="e.g. asthma, high blood pressure" autoComplete="off" className="mb-0"
+                        hint="Plans may use these notes as background. GoWell MY doesn't assess your health, and these notes aren't shown on the planning screen." />
+          </ProfileSection>
         </div>
 
-        <form className="space-y-8 relative z-10" onSubmit={(e) => e.preventDefault()}>
-          <div className="flex flex-col items-center space-y-4">
-            <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-4 border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.2)] group">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={profileData.profilePhotoUrl || "https://placehold.co/128x128/052e16/10b981?text=AI"}
-                alt="Profile"
-                className="w-full h-full object-cover transition-transform duration-500 transform group-hover:scale-110"
-              />
-              <label
-                htmlFor="profile-photo-upload"
-                className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer"
-              >
-                <FaCamera className="text-white text-2xl" />
-              </label>
-              <input
-                id="profile-photo-upload"
-                type="file"
-                ref={fileInputRef}
-                style={{ display: 'none' }}
-                onChange={handleImageUpload}
-                accept="image/*"
-              />
-              <div className="absolute bottom-0 right-0 transform translate-x-1/4 translate-y-1/4 text-emerald-400 text-2xl pointer-events-none">
-                <FaPlusCircle />
-              </div>
-            </div>
-            <p className="text-gray-300 text-sm font-mono bg-black/30 px-4 py-1 rounded-full border border-white/5">{userEmail}</p>
+        <div className="sticky bottom-0 z-20 flex items-center justify-between gap-4 rounded-b-surface border-t border-gw-stone bg-gw-rice px-5 py-3 shadow-[0_-8px_20px_-16px_rgba(44,65,71,0.45)] pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-8 sm:py-4 sm:pb-[max(1rem,env(safe-area-inset-bottom))]" data-gw-savebar data-print-hide>
+          <p id="save-hint" className="min-w-0 text-body-s text-gw-ink-soft">{saveStatus}</p>
+          <Button
+            onClick={() => {
+              if (!validateForm()) { flagMissing(); return; }
+              setModalAction('updateProfile'); setModalOpen(true);
+            }}
+            disabled={!isDirty || isSaving || !userId}
+            aria-describedby="save-hint"
+          >
+            Sync profile data
+          </Button>
+        </div>
+      </form>
 
-            <div className="flex items-center space-x-3 mt-4 bg-gray-800/80 px-6 py-2 rounded-full border border-emerald-500/20 shadow-inner">
-              <span className="text-xs tracking-wider text-gray-300 uppercase font-bold">Auto-Personalization</span>
-              <button
-                type="button"
-                onClick={() => setProfileData((prev: any) => ({...prev, isPersonalizationEnabled: !prev.isPersonalizationEnabled}))}
-                className={`text-2xl transition-colors duration-300 ${profileData.isPersonalizationEnabled ? 'text-emerald-400 drop-shadow-[0_0_5px_rgba(16,185,129,0.8)]' : 'text-gray-600'}`}
-              >
-                {profileData.isPersonalizationEnabled ? <FaToggleOn /> : <FaToggleOff />}
-              </button>
-            </div>
+      <details className="gw-disclosure mt-10 rounded-surface border border-gw-stone/80 bg-gw-rice/70 px-5 py-4 sm:px-8">
+        <summary className="cursor-pointer text-h3 font-semibold text-gw-ink">Manage account</summary>
+        <div className="mt-5 space-y-5">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-[55ch] text-body-s text-gw-ink-soft">Remove your saved travel details. New plans will start without them.</p>
+            <Button variant="destructive" onClick={handleClearProfile}>Delete saved profile</Button>
           </div>
-
-          <div className={`transition-all duration-500 ${profileData.isPersonalizationEnabled ? 'opacity-100' : 'opacity-40 grayscale-[50%] pointer-events-none'}`}>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-black/20 p-6 rounded-2xl border border-white/5">
-              <InputField label="Nationality (this planner does not check visa rules; confirm them yourself)" name="nationality" value={profileData.nationality} onChange={handleChange} placeholder="e.g., Malaysian" />
-              <InputField label="Departure City (For Flights)" name="originCity" value={profileData.originCity} onChange={handleChange} placeholder="e.g., Kuala Lumpur" />
-              <InputField label="Departure Date (Optional)" type="date" name="departureDate" value={profileData.departureDate || ''} onChange={handleChange} />
-              <InputField label="Return Date (Optional)" type="date" name="returnDate" value={profileData.returnDate || ''} onChange={handleChange} />
-              <InputField label="Treatment Date (Optional, as confirmed by your hospital)" type="date" name="treatmentDate" value={profileData.treatmentDate || ''} onChange={handleChange} />
-              <InputField label="Target Budget (USD) (Optional)" type="number" name="estimatedBudget" value={profileData.estimatedBudget.toString()} onChange={handleChange} placeholder="e.g., 5000" />
-              <InputField label="General Medical History" name="medicalHistory" value={profileData.medicalHistory || ''} onChange={handleChange} placeholder="e.g., Asthma, Hypertension" />
-            </div>
-
-            <div className="mt-8 space-y-6">
-              <div className="bg-black/20 p-6 rounded-2xl border border-white/5">
-                <h3 className="block text-emerald-400 text-sm font-black tracking-widest uppercase mb-4">Dietary & Cultural Needs</h3>
-                <div className="max-h-48 overflow-y-auto pr-2 custom-scrollbar">
-                  <MultiSelectPillBoxField
-                    options={DIETARY_OPTIONS}
-                    values={profileData.dietaryNeeds}
-                    onChange={(vals) => handleMultiSelectChange('dietaryNeeds', vals)}
-                  />
-                </div>
-              </div>
-
-              <div className="bg-black/20 p-6 rounded-2xl border border-white/5">
-                <h3 className="block text-emerald-400 text-sm font-black tracking-widest uppercase mb-4">Physical & Accessibility Needs</h3>
-                <div className="max-h-48 overflow-y-auto pr-2 custom-scrollbar">
-                  <MultiSelectPillBoxField
-                    options={dynamicAccessibilityOptions} 
-                    values={profileData.accessibilityNeeds}
-                    onChange={(vals) => handleMultiSelectChange('accessibilityNeeds', vals)}
-                  />
-                </div>
-              </div>
-
-              <div className="bg-black/20 p-6 rounded-2xl border border-white/5">
-                <h3 className="block text-blue-400 text-sm font-black tracking-widest uppercase mb-4">Preferred Medical Purpose</h3>
-                <div className="max-h-48 overflow-y-auto pr-2 custom-scrollbar">
-                  <SingleSelectPillBoxField
-                    options={medicalPurposeOptions}
-                    value={profileData.medicalPurpose}
-                    onChange={(val) => handleSingleSelectChange('medicalPurpose', val)}
-                  />
-                </div>
-              </div>
-            </div>
+          <div className="flex flex-col gap-3 border-t border-gw-stone pt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-[55ch] text-body-s text-gw-ink-soft">Close your account. This also deletes your saved profile and your plan records.</p>
+            <Button variant="destructive" onClick={handleDeleteAccount}>Delete account</Button>
           </div>
+        </div>
+      </details>
 
-          <div className="flex flex-col sm:flex-row gap-4 pt-6 mt-8 border-t border-white/10">
-            <LiquidGlassButton
-              type="button"
-              onClick={() => { setModalAction('updateProfile'); setModalOpen(true); }}
-              className={`flex-1 font-bold tracking-widest uppercase py-4 ${isDirty && userId ? 'bg-emerald-600/80 hover:bg-emerald-500/80 text-white border-emerald-400/50' : 'bg-gray-800 text-gray-500 cursor-not-allowed border-gray-700'}`}
-              disabled={!isDirty || isSaving || !userId}
-            >
-              Sync Profile Data
-            </LiquidGlassButton>
+      <Dialog
+        isOpen={modalOpen && modalAction === 'updateProfile'}
+        onCancel={() => setModalOpen(false)}
+        onConfirm={async () => {
+          try { await handleSaveProfile(); } finally { setModalOpen(false); }
+        }}
+        pending={!!isSaving}
+        title="Use these details for new plans?"
+        message="New plans will start from these details. Plans you've already started keep the details they began with."
+        confirmLabel="Sync Data"
+      />
 
-            <LiquidGlassButton
-              type="button"
-              onClick={handleClearProfile}
-              className="flex-1 bg-red-900/40 hover:bg-red-800/60 text-red-200 border-red-500/30 font-bold tracking-widest uppercase py-4 transition-all"
-            >
-              Wipe Memory
-            </LiquidGlassButton>
-          </div>
-          
-          <div className="mt-4">
-            <LiquidGlassButton
-              type="button"
-              onClick={handleDeleteAccount}
-              className="w-full bg-red-950/20 hover:bg-red-900/40 text-red-500/80 border border-red-900/30 font-bold tracking-widest uppercase py-3 transition-all"
-            >
-              Terminate Account
-            </LiquidGlassButton>
-          </div>
+      <Dialog
+        isOpen={modalOpen && modalAction === 'profile'}
+        tone="danger"
+        onCancel={() => setModalOpen(false)}
+        onConfirm={async () => {
+          try {
+            const success = await deleteUserProfile(userId);
+            if (success) {
+              setProfileData({
+                profilePhotoUrl: '', isPersonalizationEnabled: true, nationality: '', originCity: '', departureDate: '', returnDate: '', treatmentDate: '',
+                estimatedBudget: '', medicalPurpose: '', medicalHistory: '', dietaryNeeds: [], accessibilityNeeds: [], medicalAllergies: []
+              });
+              setOriginalProfileData({});
+              setJustSaved(false);
+              say('Saved profile deleted.', 'pass');
+            } else {
+              say("We couldn't delete your saved profile. Please try again.", 'block');
+            }
+          } catch (err: any) {
+            console.error("Profile clear error:", err);
+            say("We couldn't delete your saved profile. Please try again.", 'block');
+          } finally { setModalOpen(false); }
+        }}
+        title="Delete your saved profile?"
+        message="New plans will start without these details. Plans you've already started keep the details they began with. You can't undo this."
+        confirmLabel="Delete profile"
+      />
 
-        </form>
-
-        {message && (
-          <div className={`mt-6 p-4 rounded-xl text-center text-sm font-bold tracking-wide animate-in zoom-in duration-300 border ${message.includes('success') ? 'bg-emerald-900/30 text-emerald-400 border-emerald-500/30' : 'bg-red-900/30 text-red-400 border-red-500/30'}`}>
-            {message}
-          </div>
-        )}
-
-        <LiquidGlassModal
-          isOpen={modalOpen && modalAction === 'updateProfile'}
-          onCancel={() => setModalOpen(false)}
-          onConfirm={async () => {
-            try { await handleSaveProfile(); } finally { setModalOpen(false); }
-          }}
-          title="Sync Profile to AI Engine"
-          message="Updating this profile will permanently alter how the AI generates future travel, medical, and logistics plans for you. Proceed?"
-          variant="warning"
-          confirmLabel="Sync Data"
-        />
-
-        <LiquidGlassModal
-          isOpen={modalOpen && modalAction === 'profile'}
-          onCancel={() => setModalOpen(false)}
-          onConfirm={async () => {
-            try {
-              const success = await deleteUserProfile(userId);
-              if (success) {
-                setProfileData({
-                  profilePhotoUrl: '', isPersonalizationEnabled: true, nationality: '', originCity: '', departureDate: '', returnDate: '', treatmentDate: '',
-                  estimatedBudget: '', medicalPurpose: '', medicalHistory: '', dietaryNeeds: [], accessibilityNeeds: [], medicalAllergies: []
-                });
-                setOriginalProfileData({});
-                setMessage('System memory wiped successfully.');
-              } else {
-                setMessage('Failed to clear profile.');
-              }
-            } catch (err: any) {
-              console.error("Profile clear error:", err);
-              setMessage('Failed to clear profile.');
-            } finally { setModalOpen(false); }
-          }}
-          title="Wipe System Memory"
-          message="This deletes your saved profile. New plans start without it; plans already started keep the details they were given. This cannot be undone."
-          variant="danger"
-          confirmLabel="Wipe"
-        />
-
-        <LiquidGlassModal
-          isOpen={modalOpen && modalAction === 'account'}
-          onCancel={() => setModalOpen(false)}
-          onConfirm={async () => {
-            try {
-              const res = await deleteAccount();
-              if (res.success) router.push('/login');
-              else setMessage(res.error || 'Failed to delete account.');
-            } catch (err: any) {
-              console.error("Account deletion error:", err);
-              setMessage('Failed to delete account.');
-            } finally { setModalOpen(false); }
-          }}
-          title="Terminate Account"
-          message="This deletes your sign-in account, your saved profile and the plan-session records stored for your account, and discards any plan open in this browser tab. Planning data held by the planning service is not deleted by this action; it is kept in memory until the service restarts. This cannot be undone."
-          variant="danger"
-          confirmLabel="Terminate"
-        />
-      </div>
+      <Dialog
+        isOpen={modalOpen && modalAction === 'account'}
+        tone="danger"
+        onCancel={() => setModalOpen(false)}
+        onConfirm={async () => {
+          try {
+            const res = await deleteAccount();
+            if (res.success) router.push('/login');
+            else say(res.error || "We couldn't delete your account. Please try again.", 'block');
+          } catch (err: any) {
+            console.error("Account deletion error:", err);
+            say("We couldn't delete your account. Please try again.", 'block');
+          } finally { setModalOpen(false); }
+        }}
+        title="Delete your account?"
+        message="This deletes your sign-in account, your saved profile and the plan records stored with your account. Any plan open in this tab is discarded. Planning data held by the planning service isn't deleted by this; it's kept in memory until the service restarts. You can't undo this."
+        confirmLabel="Delete account"
+      />
     </div>
   );
 };
