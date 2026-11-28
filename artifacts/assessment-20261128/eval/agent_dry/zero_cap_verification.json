@@ -1,0 +1,26 @@
+{
+ "built_models": [
+  "gemini-3.7-flash",
+  "gemini-3.7-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.7-flash"
+ ],
+ "refusals": [
+  {
+   "reason": "global_cap",
+   "path": "medical_dept/planner/model"
+  }
+ ],
+ "counted_calls": 0,
+ "socket_attempts": [],
+ "http_attempts": [],
+ "closing_type": "result",
+ "closing_status": "failed",
+ "report_outcome": "result:failed",
+ "report_totals": {
+  "model_calls": 0,
+  "tool_calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0
+ }
+}

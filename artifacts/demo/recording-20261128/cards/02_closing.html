@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>GoWell MY — closing</title><link rel="stylesheet" href="style.css"></head><body><main>
+<span class="k">What was shown, and what is proven</span>
+<h2>Agentic engineering in this build</h2>
+<ul>
+<li>A code-orchestrated LangGraph workflow: input guard → medical → travel → logistics → finalize, with LLM planners inside each step.</li>
+<li>The user approves at each pause. Free text at a pause never resumes the run, and an unknown choice is refused.</li>
+<li>Deterministic gates: a budget gate with 20% tolerance (no currency conversion; an unknown cost is never shown as 0), strict recovery evidence (no treatment date or no approved evidence means INCOMPLETE), and finalization only for a verified flight and hotel.</li>
+</ul>
+<h2>Evidence status</h2>
+<ul>
+<li><strong>Offline, today:</strong> backend 2,903 passed / 16 skipped / 0 failed; frontend 340/340; Agent DRY L01–L10: 18 PASS, 0 FAIL, 2 LIVE_ONLY.</li>
+<li><strong>Not yet verified:</strong> live-model quality, cost and latency; signed-in browser E2E (B3); formal RAG evaluation (synthetic or developer-written data only); durable persistence (sessions are in memory).</li>
+</ul>
+<div class="box">Ready as a portfolio demonstration, with these limitations disclosed. Not ready for a pilot or for production. Full details: <code>docs/assessment/</code>.</div>
+</main></body></html>

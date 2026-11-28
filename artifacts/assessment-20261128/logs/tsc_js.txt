@@ -1,0 +1,8 @@
+components/ui/LiquidGlassModal.tsx(24,3): error TS7031: Binding element 'isOpen' implicitly has an 'any' type.
+components/ui/LiquidGlassModal.tsx(25,3): error TS7031: Binding element 'title' implicitly has an 'any' type.
+components/ui/LiquidGlassModal.tsx(26,3): error TS7031: Binding element 'message' implicitly has an 'any' type.
+components/ui/LiquidGlassModal.tsx(27,3): error TS7031: Binding element 'onConfirm' implicitly has an 'any' type.
+components/ui/LiquidGlassModal.tsx(28,3): error TS7031: Binding element 'onCancel' implicitly has an 'any' type.
+components/ui/LiquidGlassModal.tsx(30,3): error TS7031: Binding element 'confirmLabel' implicitly has an 'any' type.
+components/ui/LiquidGlassModal.tsx(34,18): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ danger: { confirm: string; cancel: string; confirmLabel: string; }; warning: { confirm: string; cancel: string; confirmLabel: string; }; info: { confirm: string; cancel: string; confirmLabel: string; }; }'.
+  No index signature with a parameter of type 'string' was found on type '{ danger: { confirm: string; cancel: string; confirmLabel: string; }; warning: { confirm: string; cancel: string; confirmLabel: string; }; info: { confirm: string; cancel: string; confirmLabel: string; }; }'.

@@ -1,0 +1,1740 @@
+TAP version 13
+# Firebase initialized successfully from environment variables.
+# Subtest: AC-1 the token is sent only in the Authorization header
+ok 1 - AC-1 the token is sent only in the Authorization header
+  ---
+  duration_ms: 2.9676
+  ...
+# Subtest: AC-2 without a token (null) nothing is sent
+ok 2 - AC-2 without a token (null) nothing is sent
+  ---
+  duration_ms: 1.1871
+  ...
+# Subtest: AC-2 without a token (empty) nothing is sent
+ok 3 - AC-2 without a token (empty) nothing is sent
+  ---
+  duration_ms: 0.7124
+  ...
+# Subtest: AC-2 without a token (throwing) nothing is sent
+ok 4 - AC-2 without a token (throwing) nothing is sent
+  ---
+  duration_ms: 0.7236
+  ...
+# Subtest: AC-3 a 401 is retried exactly once, with a refreshed token
+ok 5 - AC-3 a 401 is retried exactly once, with a refreshed token
+  ---
+  duration_ms: 2.803
+  ...
+# Subtest: AC-4 a second 401 stops there
+ok 6 - AC-4 a second 401 stops there
+  ---
+  duration_ms: 0.5254
+  ...
+# Subtest: AC-5 403 is reported once, without a retry
+ok 7 - AC-5 403 is reported once, without a retry
+  ---
+  duration_ms: 10.164
+  ...
+# Subtest: AC-5 404 is reported once, without a retry
+ok 8 - AC-5 404 is reported once, without a retry
+  ---
+  duration_ms: 0.318
+  ...
+# Subtest: AC-5 409 is reported once, without a retry
+ok 9 - AC-5 409 is reported once, without a retry
+  ---
+  duration_ms: 0.4091
+  ...
+# Subtest: AC-5 422 is reported once, without a retry
+ok 10 - AC-5 422 is reported once, without a retry
+  ---
+  duration_ms: 0.5679
+  ...
+# Subtest: AC-5 500 is reported once, without a retry
+ok 11 - AC-5 500 is reported once, without a retry
+  ---
+  duration_ms: 0.4183
+  ...
+# Subtest: AC-5 503 is reported once, without a retry
+ok 12 - AC-5 503 is reported once, without a retry
+  ---
+  duration_ms: 0.4047
+  ...
+# Subtest: AC-6 an unreachable backend is status 0; an abort stays an abort
+ok 13 - AC-6 an unreachable backend is status 0; an abort stays an abort
+  ---
+  duration_ms: 0.8188
+  ...
+# Subtest: AC-7 a session id is only ever the one the server issued
+ok 14 - AC-7 a session id is only ever the one the server issued
+  ---
+  duration_ms: 1.4126
+  ...
+# Subtest: AC-8 the first plan uses the server id, and every request carries the token
+ok 15 - AC-8 the first plan uses the server id, and every request carries the token
+  ---
+  duration_ms: 242.9641
+  ...
+# Subtest: AC-9 nothing is sent before sign-in
+ok 16 - AC-9 nothing is sent before sign-in
+  ---
+  duration_ms: 185.4997
+  ...
+# Subtest: AC-10 a failed start is shown, writes nothing, and can be tried again
+ok 17 - AC-10 a failed start is shown, writes nothing, and can be tried again
+  ---
+  duration_ms: 203.8701
+  ...
+# Subtest: AC-11 an account switch while a plan is being created gives it to neither account
+ok 18 - AC-11 an account switch while a plan is being created gives it to neither account
+  ---
+  duration_ms: 231.9604
+  ...
+# Subtest: AC-12 a plan of the previous account is never sent with the new account token
+ok 19 - AC-12 a plan of the previous account is never sent with the new account token
+  ---
+  duration_ms: 327.9105
+  ...
+# Subtest: AC-13 a token that arrives after a switch is not used
+ok 20 - AC-13 a token that arrives after a switch is not used
+  ---
+  duration_ms: 205.1797
+  ...
+# Subtest: AC-14 an expired sign-in refreshes once and goes on
+ok 21 - AC-14 an expired sign-in refreshes once and goes on
+  ---
+  duration_ms: 190.4003
+  ...
+# Subtest: AC-15 401 gives a clear message
+ok 22 - AC-15 401 gives a clear message
+  ---
+  duration_ms: 215.7814
+  ...
+# Subtest: AC-15 403 gives a clear message and offers a new plan
+ok 23 - AC-15 403 gives a clear message and offers a new plan
+  ---
+  duration_ms: 249.999
+  ...
+# Subtest: AC-15 404 gives a clear message and offers a new plan
+ok 24 - AC-15 404 gives a clear message and offers a new plan
+  ---
+  duration_ms: 182.9743
+  ...
+# Subtest: AC-15 409 gives a clear message
+ok 25 - AC-15 409 gives a clear message
+  ---
+  duration_ms: 175.8565
+  ...
+# Subtest: AC-15 503 gives a clear message
+ok 26 - AC-15 503 gives a clear message
+  ---
+  duration_ms: 185.2326
+  ...
+# Subtest: AC-16 an unreachable backend keeps the existing message
+ok 27 - AC-16 an unreachable backend keeps the existing message
+  ---
+  duration_ms: 198.612
+  ...
+# Subtest: AC-17 sign-out aborts the running answer and clears what is shown
+ok 28 - AC-17 sign-out aborts the running answer and clears what is shown
+  ---
+  duration_ms: 242.9077
+  ...
+# Subtest: AC-18 a late result of the previous account does not reach the new account
+ok 29 - AC-18 a late result of the previous account does not reach the new account
+  ---
+  duration_ms: 266.3418
+  ...
+# Subtest: AC-19 an interrupted step is shown as such
+ok 30 - AC-19 an interrupted step is shown as such
+  ---
+  duration_ms: 172.7747
+  ...
+# Subtest: AC-20 no token, user id or email is stored or printed
+ok 31 - AC-20 no token, user id or email is stored or printed
+  ---
+  duration_ms: 279.9004
+  ...
+# Subtest: AC-21 every backend request in the source goes through the client
+ok 32 - AC-21 every backend request in the source goes through the client
+  ---
+  duration_ms: 1.4308
+  ...
+# Subtest: C1-F01 pickup + SIM suggestions: "Included in plan · not booked" x2, no booking claims
+ok 33 - C1-F01 pickup + SIM suggestions: "Included in plan · not booked" x2, no booking claims
+  ---
+  duration_ms: 51.2688
+  ...
+# Subtest: C1-F02 no logistics: "Not included" x2, no "Self-arranged", "Not needed", "❌"
+ok 34 - C1-F02 no logistics: "Not included" x2, no "Self-arranged", "Not needed", "❌"
+  ---
+  duration_ms: 9.3063
+  ...
+# Subtest: C1-F03 logistics disclaimer line
+ok 35 - C1-F03 logistics disclaimer line
+  ---
+  duration_ms: 6.8134
+  ...
+# Subtest: C1-F04 legacy airportPickupService "yes": "Included in plan · not booked"
+ok 36 - C1-F04 legacy airportPickupService "yes": "Included in plan · not booked"
+  ---
+  duration_ms: 5.4663
+  ...
+# Subtest: C1-F05 no hotel / no flight: "No hotel selected." / "No flight selected."
+ok 37 - C1-F05 no hotel / no flight: "No hotel selected." / "No flight selected."
+  ---
+  duration_ms: 8.1527
+  ...
+# Subtest: C1-F06 5 statuses x logistics present/absent: no booking words except the exact allowed phrases
+ok 38 - C1-F06 5 statuses x logistics present/absent: no booking words except the exact allowed phrases
+  ---
+  duration_ms: 108.5217
+  ...
+# Subtest: [gap P1-2] C1-S01/S02 legacy no status: status "unknown", label "Status not recorded"
+ok 39 - [gap P1-2] C1-S01/S02 legacy no status: status "unknown", label "Status not recorded"
+  ---
+  duration_ms: 2.5995
+  ...
+# Subtest: [gap P1-2] C1-S01/S02 legacy status null: status "unknown", label "Status not recorded"
+ok 40 - [gap P1-2] C1-S01/S02 legacy status null: status "unknown", label "Status not recorded"
+  ---
+  duration_ms: 1.6344
+  ...
+# Subtest: [gap P1-2] C1-S01/S02 legacy status 7: status "unknown", label "Status not recorded"
+ok 41 - [gap P1-2] C1-S01/S02 legacy status 7: status "unknown", label "Status not recorded"
+  ---
+  duration_ms: 1.3931
+  ...
+# Subtest: [gap P1-2] C1-S01/S02 legacy status "  ": status "unknown", label "Status not recorded"
+ok 42 - [gap P1-2] C1-S01/S02 legacy status "  ": status "unknown", label "Status not recorded"
+  ---
+  duration_ms: 0.8759
+  ...
+# Subtest: C1-S03 legacy "Plan_Finalized" keeps "Plan finalized"
+ok 43 - C1-S03 legacy "Plan_Finalized" keeps "Plan finalized"
+  ---
+  duration_ms: 0.285
+  ...
+# Subtest: C1-S04 legacy unknown status keeps the underscore fallback
+ok 44 - C1-S04 legacy unknown status keeps the underscore fallback
+  ---
+  duration_ms: 0.2014
+  ...
+# Subtest: C1-S05 the 5 ProposalStatus labels are unchanged
+ok 45 - C1-S05 the 5 ProposalStatus labels are unchanged
+  ---
+  duration_ms: 1.0253
+  ...
+# Subtest: [gap P1-2] C1-S06 history card for a legacy plan without status shows "Status not recorded"
+ok 46 - [gap P1-2] C1-S06 history card for a legacy plan without status shows "Status not recorded"
+  ---
+  duration_ms: 21.4222
+  ...
+# Subtest: C1-S07 history card without a final report says the finished plan is not saved
+ok 47 - C1-S07 history card without a final report says the finished plan is not saved
+  ---
+  duration_ms: 0.6491
+  ...
+# Subtest: [gap P2-2] C1-N07 legacy medical without recovery_period: view recovery "" (page shows N/A)
+ok 48 - [gap P2-2] C1-N07 legacy medical without recovery_period: view recovery "" (page shows N/A)
+  ---
+  duration_ms: 0.5839
+  ...
+# Subtest: [gap P2-3] C1-N09 final plan hotel with name "": "Hotel name not provided"
+ok 49 - [gap P2-3] C1-N09 final plan hotel with name "": "Hotel name not provided"
+  ---
+  duration_ms: 9.3349
+  ...
+# Subtest: [gap P2-4 (D3)] C1-N10 hotel total only: costBasis "total", "Estimated cost: USD 300"
+ok 50 - [gap P2-4 (D3)] C1-N10 hotel total only: costBasis "total", "Estimated cost: USD 300"
+  ---
+  duration_ms: 0.8553
+  ...
+# Subtest: [gap P2-4 (D3)] C1-N11 nightly only: costBasis "per_night", "Estimated nightly rate: USD 60 / night"
+ok 51 - [gap P2-4 (D3)] C1-N11 nightly only: costBasis "per_night", "Estimated nightly rate: USD 60 / night"
+  ---
+  duration_ms: 2.1288
+  ...
+# Subtest: [gap P2-4 (D3)] C1-N12 no valid price ({amount:"60"} is invalid, D1): costBasis "none", "Estimated cost: N/A"
+ok 52 - [gap P2-4 (D3)] C1-N12 no valid price ({amount:"60"} is invalid, D1): costBasis "none", "Estimated cost: N/A"
+  ---
+  duration_ms: 1.3819
+  ...
+# Subtest: [gap P2-4 (D3)] C1-N13 total and nightly both valid: total wins, no nightly line, no computed total
+ok 53 - [gap P2-4 (D3)] C1-N13 total and nightly both valid: total wins, no nightly line, no computed total
+  ---
+  duration_ms: 28.8334
+  ...
+# Subtest: [gap P2-4 (D3)] C1-N14 legacy estimated_cost_usd 450: costBasis "total", "Estimated cost: USD 450"
+ok 54 - [gap P2-4 (D3)] C1-N14 legacy estimated_cost_usd 450: costBasis "total", "Estimated cost: USD 450"
+  ---
+  duration_ms: 0.6844
+  ...
+# Subtest: [gap P2-7] C1-A01 legacy "Halal" is kept: dietary ["Halal"], page shows "Halal"
+ok 55 - [gap P2-7] C1-A01 legacy "Halal" is kept: dietary ["Halal"], page shows "Halal"
+  ---
+  duration_ms: 0.6861
+  ...
+# Subtest: C1-A01b-1 legacy "" shows "Not specified"
+ok 56 - C1-A01b-1 legacy "" shows "Not specified"
+  ---
+  duration_ms: 7.164
+  ...
+# Subtest: [gap P2-7] C1-A01b-2 legacy "  " gives [] and "Not specified"
+ok 57 - [gap P2-7] C1-A01b-2 legacy "  " gives [] and "Not specified"
+  ---
+  duration_ms: 0.4778
+  ...
+# Subtest: [gap P2-7] C1-A01c legacy mixed list keeps only non-blank strings
+ok 58 - [gap P2-7] C1-A01c legacy mixed list keeps only non-blank strings
+  ---
+  duration_ms: 0.4865
+  ...
+# Subtest: C1-A01d legacy without the key (the real legacy case) shows "Not specified"
+ok 59 - C1-A01d legacy without the key (the real legacy case) shows "Not specified"
+  ---
+  duration_ms: 8.9233
+  ...
+# Subtest: C1-A01e legacy localLogistics as the old backend stored it (TravelLogisticsOutput dump) renders
+ok 60 - C1-A01e legacy localLogistics as the old backend stored it (TravelLogisticsOutput dump) renders
+  ---
+  duration_ms: 7.6923
+  ...
+# Subtest: [gap P2-7] C1-A02 proposal without next_steps renders (nextSteps [])
+ok 61 - [gap P2-7] C1-A02 proposal without next_steps renders (nextSteps [])
+  ---
+  duration_ms: 0.6485
+  ...
+# Subtest: [gap P2-7] C1-A03 next_steps as a string is kept as one step
+ok 62 - [gap P2-7] C1-A03 next_steps as a string is kept as one step
+  ---
+  duration_ms: 0.5467
+  ...
+# Subtest: [gap P2-7] C1-A04 next_steps ["a", 3, null, "b"] keeps ["a","b"]
+ok 63 - [gap P2-7] C1-A04 next_steps ["a", 3, null, "b"] keeps ["a","b"]
+  ---
+  duration_ms: 0.6676
+  ...
+# Subtest: [gap P2-8 (D4)] C1-Z01 plan null: "This plan could not be displayed." with "New Plan"
+ok 64 - [gap P2-8 (D4)] C1-Z01 plan null: "This plan could not be displayed." with "New Plan"
+  ---
+  duration_ms: 1.2697
+  ...
+# Subtest: [gap P2-8 (D4)] C1-Z01 plan "x": "This plan could not be displayed." with "New Plan"
+ok 65 - [gap P2-8 (D4)] C1-Z01 plan "x": "This plan could not be displayed." with "New Plan"
+  ---
+  duration_ms: 0.2636
+  ...
+# Subtest: [gap P2-8 (D4)] C1-Z01 plan 5: "This plan could not be displayed." with "New Plan"
+ok 66 - [gap P2-8 (D4)] C1-Z01 plan 5: "This plan could not be displayed." with "New Plan"
+  ---
+  duration_ms: 0.2021
+  ...
+# Subtest: C1-P00 recorded vectors: toOptionCard ids equal the frozen oracle
+ok 67 - C1-P00 recorded vectors: toOptionCard ids equal the frozen oracle
+  ---
+  duration_ms: 33.2616
+  ...
+# Subtest: C1-P05 optionCardId(x, i) equals toOptionCard(x, i).id for every vector item
+ok 68 - C1-P05 optionCardId(x, i) equals toOptionCard(x, i).id for every vector item
+  ---
+  duration_ms: 2.0414
+  ...
+# Subtest: [gap C4 (new API)] C1-P06 toOptionCards(list) keeps every id of list.map(toOptionCard)
+ok 69 - [gap C4 (new API)] C1-P06 toOptionCards(list) keeps every id of list.map(toOptionCard)
+  ---
+  duration_ms: 1.5514
+  ...
+# Subtest: [gap P2-5] C1-K01 non-string ids (5, true, ["x"], []) are not selectable; unique strings are
+ok 70 - [gap P2-5] C1-K01 non-string ids (5, true, ["x"], []) are not selectable; unique strings are
+  ---
+  duration_ms: 0.5613
+  ...
+# Subtest: [gap P2-5] C1-K03b a non-selectable card reads "Can't be selected" and explains why
+ok 71 - [gap P2-5] C1-K03b a non-selectable card reads "Can't be selected" and explains why
+  ---
+  duration_ms: 33.8387
+  ...
+# Subtest: [gap P2-6] C1-K08 duplicate cards say they cannot be told apart
+ok 72 - [gap P2-6] C1-K08 duplicate cards say they cannot be told apart
+  ---
+  duration_ms: 7.4087
+  ...
+# Subtest: C1-SPY click spy: one call per click with the exact payload, none without a click (all renderable fixtures)
+ok 73 - C1-SPY click spy: one call per click with the exact payload, none without a click (all renderable fixtures)
+  ---
+  duration_ms: 328.9797
+  ...
+# Subtest: C1-M01 formatMoney(null | undefined | "") is "N/A"
+ok 74 - C1-M01 formatMoney(null | undefined | "") is "N/A"
+  ---
+  duration_ms: 4.0127
+  ...
+# Subtest: C1-M02 formatMoney(true) is "N/A"
+ok 75 - C1-M02 formatMoney(true) is "N/A"
+  ---
+  duration_ms: 0.2259
+  ...
+# Subtest: C1-M02 formatMoney(false) is "N/A"
+ok 76 - C1-M02 formatMoney(false) is "N/A"
+  ---
+  duration_ms: 0.1393
+  ...
+# Subtest: C1-M03 formatMoney({"amount":null}) is "N/A"
+ok 77 - C1-M03 formatMoney({"amount":null}) is "N/A"
+  ---
+  duration_ms: 0.1651
+  ...
+# Subtest: C1-M04 formatMoney({"min":null,"max":null}) is "N/A"
+ok 78 - C1-M04 formatMoney({"min":null,"max":null}) is "N/A"
+  ---
+  duration_ms: 0.2116
+  ...
+# Subtest: C1-M05 formatMoney({"amount":NaN}) is "N/A"
+ok 79 - C1-M05 formatMoney({"amount":NaN}) is "N/A"
+  ---
+  duration_ms: 0.0997
+  ...
+# Subtest: C1-M05 formatMoney({"amount":Infinity}) is "N/A"
+ok 80 - C1-M05 formatMoney({"amount":Infinity}) is "N/A"
+  ---
+  duration_ms: 0.1895
+  ...
+# Subtest: C1-M06 formatMoney(NaN) is "N/A"
+ok 81 - C1-M06 formatMoney(NaN) is "N/A"
+  ---
+  duration_ms: 0.1319
+  ...
+# Subtest: C1-M06 formatMoney(Infinity) is "N/A"
+ok 82 - C1-M06 formatMoney(Infinity) is "N/A"
+  ---
+  duration_ms: 0.4082
+  ...
+# Subtest: C1-M07 formatMoney({"min":5,"max":1}) is "N/A"
+ok 83 - C1-M07 formatMoney({"min":5,"max":1}) is "N/A"
+  ---
+  duration_ms: 0.4717
+  ...
+# Subtest: C1-M08 formatMoney({min:1} | {} | [] | {max:2}) is "N/A"
+ok 84 - C1-M08 formatMoney({min:1} | {} | [] | {max:2}) is "N/A"
+  ---
+  duration_ms: 0.2357
+  ...
+# Subtest: C1-M09 formatMoney({"amount":"12"}) is "N/A"
+ok 85 - C1-M09 formatMoney({"amount":"12"}) is "N/A"
+  ---
+  duration_ms: 0.0872
+  ...
+# Subtest: C1-M10 formatMoney(" ") is "N/A"
+ok 86 - C1-M10 formatMoney(" ") is "N/A"
+  ---
+  duration_ms: 0.0619
+  ...
+# Subtest: C1-M11 a non-blank string is shown as is
+ok 87 - C1-M11 a non-blank string is shown as is
+  ---
+  duration_ms: 0.1102
+  ...
+# Subtest: C1-M12 numbers: 0 and 1200.6
+ok 88 - C1-M12 numbers: 0 and 1200.6
+  ---
+  duration_ms: 79.8036
+  ...
+# Subtest: C1-M13 Money with currency
+ok 89 - C1-M13 Money with currency
+  ---
+  duration_ms: 0.362
+  ...
+# Subtest: C1-M14 Money without currency defaults to USD
+ok 90 - C1-M14 Money without currency defaults to USD
+  ---
+  duration_ms: 0.2966
+  ...
+# Subtest: C1-M15 Money with currency "" defaults to USD
+ok 91 - C1-M15 Money with currency "" defaults to USD
+  ---
+  duration_ms: 0.2897
+  ...
+# Subtest: C1-M16 MoneyRange min < max
+ok 92 - C1-M16 MoneyRange min < max
+  ---
+  duration_ms: 0.3558
+  ...
+# Subtest: C1-M17 MoneyRange min = max with currency
+ok 93 - C1-M17 MoneyRange min = max with currency
+  ---
+  duration_ms: 0.3006
+  ...
+# Subtest: C1-M18 formatMoney never throws and returns a string for 40 values
+ok 94 - C1-M18 formatMoney never throws and returns a string for 40 values
+  ---
+  duration_ms: 1.8946
+  ...
+# Subtest: C1-C01 hotel card with accessibility_features "ramp": no throw, string fields
+ok 95 - C1-C01 hotel card with accessibility_features "ramp": no throw, string fields
+  ---
+  duration_ms: 1.9779
+  ...
+# Subtest: C1-C01 hotel card with accessibility_features {"ramp":true}: no throw, string fields
+ok 96 - C1-C01 hotel card with accessibility_features {"ramp":true}: no throw, string fields
+  ---
+  duration_ms: 0.804
+  ...
+# Subtest: C1-C01 hotel card with accessibility_features 5: no throw, string fields
+ok 97 - C1-C01 hotel card with accessibility_features 5: no throw, string fields
+  ---
+  duration_ms: 0.4698
+  ...
+# Subtest: C1-C02 hotel card with name {en:"Inn"}: title "Hotel name not provided"
+ok 98 - C1-C02 hotel card with name {en:"Inn"}: title "Hotel name not provided"
+  ---
+  duration_ms: 0.2817
+  ...
+# Subtest: C1-C03 medical card with clinic_location {city:"KL"}: location ""
+ok 99 - C1-C03 medical card with clinic_location {city:"KL"}: location ""
+  ---
+  duration_ms: 0.5647
+  ...
+# Subtest: C1-C04 medical card with estimated_cost true: price "N/A"
+ok 100 - C1-C04 medical card with estimated_cost true: price "N/A"
+  ---
+  duration_ms: 0.1743
+  ...
+# Subtest: C1-C05 flight card with object airline_names / segments_summary: "Flight" / ""
+ok 101 - C1-C05 flight card with object airline_names / segments_summary: "Flight" / ""
+  ---
+  duration_ms: 1.4038
+  ...
+# Subtest: C1-R02 a valid list renders and shows its price
+ok 102 - C1-R02 a valid list renders and shows its price
+  ---
+  duration_ms: 40.211
+  ...
+# Subtest: C1-N01b clinic_name null keeps the fallback id "option-1"
+ok 103 - C1-N01b clinic_name null keeps the fallback id "option-1"
+  ---
+  duration_ms: 0.307
+  ...
+# Subtest: [gap P2-1] C1-N02 clinic_name "  " (blank): title "Clinic name not provided"
+ok 104 - [gap P2-1] C1-N02 clinic_name "  " (blank): title "Clinic name not provided"
+  ---
+  duration_ms: 1.6426
+  ...
+# Subtest: C1-N03 clinic_name "Unknown" (backend default) is shown as sent
+ok 105 - C1-N03 clinic_name "Unknown" (backend default) is shown as sent
+  ---
+  duration_ms: 0.2268
+  ...
+# Subtest: C1-N05 required_recovery_days 0 (D2): "About 0 days of recovery."
+ok 106 - C1-N05 required_recovery_days 0 (D2): "About 0 days of recovery."
+  ---
+  duration_ms: 0.1465
+  ...
+# Subtest: [gap P2-2] C1-N06 required_recovery_days "14": "Recovery time not provided."
+ok 107 - [gap P2-2] C1-N06 required_recovery_days "14": "Recovery time not provided."
+  ---
+  duration_ms: 0.4185
+  ...
+# Subtest: [gap P2-2] C1-N06 required_recovery_days -3: "Recovery time not provided."
+ok 108 - [gap P2-2] C1-N06 required_recovery_days -3: "Recovery time not provided."
+  ---
+  duration_ms: 0.228
+  ...
+# Subtest: [gap P2-2] C1-N06 required_recovery_days null: "Recovery time not provided."
+ok 109 - [gap P2-2] C1-N06 required_recovery_days null: "Recovery time not provided."
+  ---
+  duration_ms: 0.1849
+  ...
+# Subtest: [gap P2-3b] C1-N15 hotel card without any price: "N/A" (not "N/A / night")
+ok 110 - [gap P2-3b] C1-N15 hotel card without any price: "N/A" (not "N/A / night")
+  ---
+  duration_ms: 0.368
+  ...
+# Subtest: C1-R04a 2,000 JSON items: toOptionCard never throws and every display field is a string
+ok 111 - C1-R04a 2,000 JSON items: toOptionCard never throws and every display field is a string
+  ---
+  duration_ms: 76.8987
+  ...
+# Subtest: C1-R04b 2,000 JSON items: every card id equals the frozen oracle (value and type)
+ok 112 - C1-R04b 2,000 JSON items: every card id equals the frozen oracle (value and type)
+  ---
+  duration_ms: 54.229
+  ...
+# Subtest: C1-R04c the oracle itself is total over the same 2,000 items
+ok 113 - C1-R04c the oracle itself is total over the same 2,000 items
+  ---
+  duration_ms: 4.0361
+  ...
+# Subtest: [gap P2-7/P2-8] C1-Z02 1,000 JSON plan documents: toPlanView never throws and FinalizedPlanDisplay renders each
+ok 114 - [gap P2-7/P2-8] C1-Z02 1,000 JSON plan documents: toPlanView never throws and FinalizedPlanDisplay renders each
+  ---
+  duration_ms: 39.0736
+  ...
+# Subtest: E24-01 incomplete backend estimate: labelled as known costs so far, never as a total
+ok 115 - E24-01 incomplete backend estimate: labelled as known costs so far, never as a total
+  ---
+  duration_ms: 30.6827
+  ...
+# Subtest: E24-02 the return flight and other uncounted parts are listed as missing
+ok 116 - E24-02 the return flight and other uncounted parts are listed as missing
+  ---
+  duration_ms: 0.9392
+  ...
+# Subtest: E24-03 components keep their own currency; a MYR hotel is shown in MYR and not counted
+ok 117 - E24-03 components keep their own currency; a MYR hotel is shown in MYR and not counted
+  ---
+  duration_ms: 0.9904
+  ...
+# Subtest: E24-04 an amount without a stated currency is shown as reported, with no currency
+ok 118 - E24-04 an amount without a stated currency is shown as reported, with no currency
+  ---
+  duration_ms: 0.8693
+  ...
+# Subtest: E24-05 model-reported amounts are labelled unverified; nothing is labelled verified
+ok 119 - E24-05 model-reported amounts are labelled unverified; nothing is labelled verified
+  ---
+  duration_ms: 0.9398
+  ...
+# Subtest: E24-06 over budget on known costs: said plainly
+ok 120 - E24-06 over budget on known costs: said plainly
+  ---
+  duration_ms: 1.3109
+  ...
+# Subtest: E24-07 incomplete and under budget so far: not called within budget
+ok 121 - E24-07 incomplete and under budget so far: not called within budget
+  ---
+  duration_ms: 0.8385
+  ...
+# Subtest: E24-08 no counted amount: "Not known yet", never USD 0
+ok 122 - E24-08 no counted amount: "Not known yet", never USD 0
+  ---
+  duration_ms: 24.9386
+  ...
+# Subtest: E24-09 only an explicit "complete" status makes a complete estimate
+ok 123 - E24-09 only an explicit "complete" status makes a complete estimate
+  ---
+  duration_ms: 0.948
+  ...
+# Subtest: F1-01 a plan saved before E-2 (no status) with a 0 total shows "Not known yet", not USD 0
+ok 124 - F1-01 a plan saved before E-2 (no status) with a 0 total shows "Not known yet", not USD 0
+  ---
+  duration_ms: 7.9193
+  ...
+# Subtest: F1-02 with an explicit "incomplete" status a counted 0 is real and shown
+ok 125 - F1-02 with an explicit "incomplete" status a counted 0 is real and shown
+  ---
+  duration_ms: 0.4132
+  ...
+# Subtest: F1-03 an explicit "complete" estimate is shown as before, including a real 0
+ok 126 - F1-03 an explicit "complete" estimate is shown as before, including a real 0
+  ---
+  duration_ms: 0.5167
+  ...
+# Subtest: F1-04 a plan saved before E-2 with a non-zero total keeps its incomplete display
+ok 127 - F1-04 a plan saved before E-2 with a non-zero total keeps its incomplete display
+  ---
+  duration_ms: 0.2841
+  ...
+# Subtest: E24-10 a KB seed range is labelled as seed data with its date, not as a quote
+ok 128 - E24-10 a KB seed range is labelled as seed data with its date, not as a quote
+  ---
+  duration_ms: 0.4214
+  ...
+# Subtest: E24-11 the rendered final page shows the status, missing parts and sources
+ok 129 - E24-11 the rendered final page shows the status, missing parts and sources
+  ---
+  duration_ms: 9.1858
+  ...
+# Subtest: E24-12 malformed budget data never throws and never invents an amount
+ok 130 - E24-12 malformed budget data never throws and never invents an amount
+  ---
+  duration_ms: 46.6581
+  ...
+# Subtest: E24-13 legacy saved plans keep their old view
+ok 131 - E24-13 legacy saved plans keep their old view
+  ---
+  duration_ms: 6.374
+  ...
+# Subtest: E24-14 the generated contract lets the total be null and carries the budget status
+ok 132 - E24-14 the generated contract lets the total be null and carries the budget status
+  ---
+  duration_ms: 0.8052
+  ...
+# Subtest: E3-01 PASS: status, the compared dates, required and available days, and the earliest accepted return
+ok 133 - E3-01 PASS: status, the compared dates, required and available days, and the earliest accepted return
+  ---
+  duration_ms: 35.1706
+  ...
+# Subtest: E3-02 BLOCK: shown as not fitting, with the short window
+ok 134 - E3-02 BLOCK: shown as not fitting, with the short window
+  ---
+  duration_ms: 0.3185
+  ...
+# Subtest: E3-03 INCOMPLETE: missing information listed, never shown as passing
+ok 135 - E3-03 INCOMPLETE: missing information listed, never shown as passing
+  ---
+  duration_ms: 1.2484
+  ...
+# Subtest: E3-04 the three outcomes have distinct labels and distinct page styles
+ok 136 - E3-04 the three outcomes have distinct labels and distinct page styles
+  ---
+  duration_ms: 46.4138
+  ...
+# Subtest: E3-05 no check: "Recovery not checked", no dates, never a pass
+ok 137 - E3-05 no check: "Recovery not checked", no dates, never a pass
+  ---
+  duration_ms: 0.7961
+  ...
+# Subtest: E3-06 the page says it is a date check, not medical clearance, for every outcome
+ok 138 - E3-06 the page says it is a date check, not medical clearance, for every outcome
+  ---
+  duration_ms: 51.692
+  ...
+# Subtest: E3-07 malformed values are shown as "Not on file", never invented
+ok 139 - E3-07 malformed values are shown as "Not on file", never invented
+  ---
+  duration_ms: 0.3366
+  ...
+# Subtest: E3-08 a 0-day requirement is a real value, not missing
+ok 140 - E3-08 a 0-day requirement is a real value, not missing
+  ---
+  duration_ms: 0.2252
+  ...
+# Subtest: E3-09 legacy saved plans visibly say "Recovery not checked"
+ok 141 - E3-09 legacy saved plans visibly say "Recovery not checked"
+  ---
+  duration_ms: 8.4478
+  ...
+# Subtest: E3-11 new-format proposal with medical_recovery null or missing visibly says "Recovery not checked"
+ok 142 - E3-11 new-format proposal with medical_recovery null or missing visibly says "Recovery not checked"
+  ---
+  duration_ms: 26.3234
+  ...
+# Subtest: E3-12 a check for another plan than the selected one is never shown (not even PASS)
+ok 143 - E3-12 a check for another plan than the selected one is never shown (not even PASS)
+  ---
+  duration_ms: 19.7511
+  ...
+# Subtest: E3-13 PASS, BLOCK and INCOMPLETE keep their backend outcome on the page
+ok 144 - E3-13 PASS, BLOCK and INCOMPLETE keep their backend outcome on the page
+  ---
+  duration_ms: 50.6872
+  ...
+# Subtest: E3-14 the earliest accepted return matches the backend rule: PASS iff return >= it
+ok 145 - E3-14 the earliest accepted return matches the backend rule: PASS iff return >= it
+  ---
+  duration_ms: 1.1024
+  ...
+# Subtest: E3-10 the generated contract carries the recovery check
+ok 146 - E3-10 the generated contract carries the recovery check
+  ---
+  duration_ms: 1.2388
+  ...
+# Subtest: E4-01 a plan whose hospital and treatment are in the knowledge base: seed-data labels with the record date
+ok 147 - E4-01 a plan whose hospital and treatment are in the knowledge base: seed-data labels with the record date
+  ---
+  duration_ms: 27.7983
+  ...
+# Subtest: E4-02 a plan not in the knowledge base: reported by the planning assistant; missing values are Unknown
+ok 148 - E4-02 a plan not in the knowledge base: reported by the planning assistant; missing values are Unknown
+  ---
+  duration_ms: 0.3335
+  ...
+# Subtest: E4-03 synthetic demo data is labelled as such everywhere, even when it matches the KB
+ok 149 - E4-03 synthetic demo data is labelled as such everywhere, even when it matches the KB
+  ---
+  duration_ms: 0.4795
+  ...
+# Subtest: E4-04 the model's own provenance never raises a label; nothing is labelled verified
+ok 150 - E4-04 the model's own provenance never raises a label; nothing is labelled verified
+  ---
+  duration_ms: 25.145
+  ...
+# Subtest: E4-05 option cards and the final plan use the same labels for the selected plan
+ok 151 - E4-05 option cards and the final plan use the same labels for the selected plan
+  ---
+  duration_ms: 4.2803
+  ...
+# Subtest: E4-06 the rendered cards and final page show the sources and the confirmation note
+ok 152 - E4-06 the rendered cards and final page show the sources and the confirmation note
+  ---
+  duration_ms: 22.8518
+  ...
+# Subtest: E4-07 plans stored before E-4 (no catalogue_match) are never shown as KB data
+ok 153 - E4-07 plans stored before E-4 (no catalogue_match) are never shown as KB data
+  ---
+  duration_ms: 0.4168
+  ...
+# Subtest: E4-08 malformed or partial match data falls back to "reported", never to KB
+ok 154 - E4-08 malformed or partial match data falls back to "reported", never to KB
+  ---
+  duration_ms: 0.6925
+  ...
+# Subtest: E4-09 an unknown clinic or treatment name is Unknown, not a default
+ok 155 - E4-09 an unknown clinic or treatment name is Unknown, not a default
+  ---
+  duration_ms: 0.4813
+  ...
+# Subtest: E4-10 legacy saved plans say their source was not recorded
+ok 156 - E4-10 legacy saved plans say their source was not recorded
+  ---
+  duration_ms: 1.8405
+  ...
+# Subtest: E4-11 flight and hotel cards are unchanged: no medical source rows; card ids unchanged
+ok 157 - E4-11 flight and hotel cards are unchanged: no medical source rows; card ids unchanged
+  ---
+  duration_ms: 12.34
+  ...
+# Subtest: E4-12 a knowledge-base match is a name match: the label says so, scopes out other details, and the date is not a verification date
+ok 158 - E4-12 a knowledge-base match is a name match: the label says so, scopes out other details, and the date is not a verification date
+  ---
+  duration_ms: 14.3151
+  ...
+# Subtest: E5A-01 the fixture is the shared synthetic scenario
+ok 159 - E5A-01 the fixture is the shared synthetic scenario
+  ---
+  duration_ms: 2.4186
+  ...
+# Subtest: E5A-02 every medical detail on the option cards is labelled synthetic, and a missing cost is Unknown
+ok 160 - E5A-02 every medical detail on the option cards is labelled synthetic, and a missing cost is Unknown
+  ---
+  duration_ms: 58.5575
+  ...
+# Subtest: E5A-03 unknown prices on cards are shown as not available, never as zero
+ok 161 - E5A-03 unknown prices on cards are shown as not available, never as zero
+  ---
+  duration_ms: 1.4761
+  ...
+# Subtest: E5A-04 the travel and logistics cards render with their real ids
+ok 162 - E5A-04 the travel and logistics cards render with their real ids
+  ---
+  duration_ms: 7.4121
+  ...
+# Subtest: E5A-05 the final plan shows the Strict A PASS from the explicit treatment date
+ok 163 - E5A-05 the final plan shows the Strict A PASS from the explicit treatment date
+  ---
+  duration_ms: 16.7204
+  ...
+# Subtest: E5A-06 the budget stays incomplete; the return flight is listed as missing
+ok 164 - E5A-06 the budget stays incomplete; the return flight is listed as missing
+  ---
+  duration_ms: 1.4603
+  ...
+# Subtest: E5A-07 unknown fare and hotel rate stay unknown in the final plan, never zero
+ok 165 - E5A-07 unknown fare and hotel rate stay unknown in the final plan, never zero
+  ---
+  duration_ms: 13.7048
+  ...
+# Subtest: E5A-08 option cards and the final plan agree on the selected plan and its labels
+ok 166 - E5A-08 option cards and the final plan agree on the selected plan and its labels
+  ---
+  duration_ms: 2.3831
+  ...
+# Subtest: E5A-09 nothing on the final page or the cards claims a booking or confirmation
+ok 167 - E5A-09 nothing on the final page or the cards claims a booking or confirmation
+  ---
+  duration_ms: 59.0517
+  ...
+# Subtest: B1-01 /health decides the mode: only an explicit ready answer is demo or live
+ok 168 - B1-01 /health decides the mode: only an explicit ready answer is demo or live
+  ---
+  duration_ms: 2.8646
+  ...
+# Subtest: B1-02 an unreachable, failing or slow service is unknown, never live
+ok 169 - B1-02 an unreachable, failing or slow service is unknown, never live
+  ---
+  duration_ms: 32.3797
+  ...
+# Subtest: B1-03 the banner: demo is persistent and explicit, unknown is shown, live shows nothing
+ok 170 - B1-03 the banner: demo is persistent and explicit, unknown is shown, live shows nothing
+  ---
+  duration_ms: 11.5915
+  ...
+# Subtest: B1-04 the banner is mounted for every page and depends on nothing but the service mode
+ok 171 - B1-04 the banner is mounted for every page and depends on nothing but the service mode
+  ---
+  duration_ms: 0.8129
+  ...
+# Subtest: B1-05 synthetic flight and hotel cards say so; a missing price is Unknown, not synthetic
+ok 172 - B1-05 synthetic flight and hotel cards say so; a missing price is Unknown, not synthetic
+  ---
+  duration_ms: 52.3342
+  ...
+# Subtest: B1-06 synthetic logistics cards say so; they carry no price, so the price is Unknown
+ok 173 - B1-06 synthetic logistics cards say so; they carry no price, so the price is Unknown
+  ---
+  duration_ms: 5.561
+  ...
+# Subtest: B1-07 items without is_mock_data true are never labelled synthetic
+ok 174 - B1-07 items without is_mock_data true are never labelled synthetic
+  ---
+  duration_ms: 1.4863
+  ...
+# Subtest: B1-08 budget amounts from synthetic items are synthetic; unknown and system estimates keep their labels
+ok 175 - B1-08 budget amounts from synthetic items are synthetic; unknown and system estimates keep their labels
+  ---
+  duration_ms: 6.6879
+  ...
+# Subtest: B1-09 an unknown amount stays Unknown even when its item is synthetic
+ok 176 - B1-09 an unknown amount stays Unknown even when its item is synthetic
+  ---
+  duration_ms: 1.506
+  ...
+# Subtest: B1-10 the backend budget is shown as it is: amounts, counting, status and totals unchanged
+ok 177 - B1-10 the backend budget is shown as it is: amounts, counting, status and totals unchanged
+  ---
+  duration_ms: 2.5077
+  ...
+# Subtest: B1-11 a plan with no synthetic items keeps the assistant-reported wording
+ok 178 - B1-11 a plan with no synthetic items keeps the assistant-reported wording
+  ---
+  duration_ms: 0.9703
+  ...
+# Subtest: B1-12 the final plan shows the demo disclaimer and synthetic sources on every section
+ok 179 - B1-12 the final plan shows the demo disclaimer and synthetic sources on every section
+  ---
+  duration_ms: 28.7172
+  ...
+# Subtest: B1-13 plans without synthetic data, and legacy plans, show no demo disclaimer or synthetic rows
+ok 180 - B1-13 plans without synthetic data, and legacy plans, show no demo disclaimer or synthetic rows
+  ---
+  duration_ms: 31.1679
+  ...
+# Subtest: P4-CR1 no pause: an ordinary message, not a resume
+ok 181 - P4-CR1 no pause: an ordinary message, not a resume
+  ---
+  duration_ms: 1.8033
+  ...
+# Subtest: P4-CR2 budget stop: composer closed, nothing is sent (never a logistics redo)
+ok 182 - P4-CR2 budget stop: composer closed, nothing is sent (never a logistics redo)
+  ---
+  duration_ms: 0.3325
+  ...
+# Subtest: P4-CR3 a pause with options never takes free text as a choice
+ok 183 - P4-CR3 a pause with options never takes free text as a choice
+  ---
+  duration_ms: 0.2227
+  ...
+# Subtest: P4-CR4 travel missing details: redo of travel_dept with the text (payload unchanged)
+ok 184 - P4-CR4 travel missing details: redo of travel_dept with the text (payload unchanged)
+  ---
+  duration_ms: 0.3508
+  ...
+# Subtest: P4-CR5 logistics missing needs: redo of logistics_dept with the text (payload unchanged)
+ok 185 - P4-CR5 logistics missing needs: redo of logistics_dept with the text (payload unchanged)
+  ---
+  duration_ms: 0.2995
+  ...
+# Subtest: P4-CR6 empty means no options: null or []
+ok 186 - P4-CR6 empty means no options: null or []
+  ---
+  duration_ms: 0.1894
+  ...
+# Subtest: P5-T1 a bare local date-time is reformatted as text, with no conversion
+ok 187 - P5-T1 a bare local date-time is reformatted as text, with no conversion
+  ---
+  duration_ms: 3.6224
+  ...
+# Subtest: P5-T2 values with an explicit zone or offset are left exactly as given
+ok 188 - P5-T2 values with an explicit zone or offset are left exactly as given
+  ---
+  duration_ms: 0.3736
+  ...
+# Subtest: P5-T3 placeholders and malformed values are left unchanged
+ok 189 - P5-T3 placeholders and malformed values are left unchanged
+  ---
+  duration_ms: 0.3668
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): malformed_price
+ok 190 - R3A-06 ids match backend _card_ids(): malformed_price
+  ---
+  duration_ms: 23.2509
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): accessibility
+ok 191 - R3A-06 ids match backend _card_ids(): accessibility
+  ---
+  duration_ms: 0.3365
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): object_valued
+ok 192 - R3A-06 ids match backend _card_ids(): object_valued
+  ---
+  duration_ms: 0.3869
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): missing_optional
+ok 193 - R3A-06 ids match backend _card_ids(): missing_optional
+  ---
+  duration_ms: 0.1655
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): ids
+ok 194 - R3A-06 ids match backend _card_ids(): ids
+  ---
+  duration_ms: 0.189
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): audited
+ok 195 - R3A-06 ids match backend _card_ids(): audited
+  ---
+  duration_ms: 0.5578
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): edge
+ok 196 - R3A-06 ids match backend _card_ids(): edge
+  ---
+  duration_ms: 0.2399
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): M1 id vs clinic_name, second plan has no id
+ok 197 - R3A-06 ids match backend _card_ids(): M1 id vs clinic_name, second plan has no id
+  ---
+  duration_ms: 0.372
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): M2 id vs clinic_name, both have ids
+ok 198 - R3A-06 ids match backend _card_ids(): M2 id vs clinic_name, both have ids
+  ---
+  duration_ms: 0.4557
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): M3 two plans without ids, same clinic
+ok 199 - R3A-06 ids match backend _card_ids(): M3 two plans without ids, same clinic
+  ---
+  duration_ms: 0.5596
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): M4 empty id falls back to clinic_name
+ok 200 - R3A-06 ids match backend _card_ids(): M4 empty id falls back to clinic_name
+  ---
+  duration_ms: 0.3698
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): T1 hotel id vs other hotel's name, second hotel id empty
+ok 201 - R3A-06 ids match backend _card_ids(): T1 hotel id vs other hotel's name, second hotel id empty
+  ---
+  duration_ms: 0.2457
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): T2 flight id equals a hotel's name, hotel has its own id
+ok 202 - R3A-06 ids match backend _card_ids(): T2 flight id equals a hotel's name, hotel has its own id
+  ---
+  duration_ms: 0.2041
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): T3 flight id equals a hotel id
+ok 203 - R3A-06 ids match backend _card_ids(): T3 flight id equals a hotel id
+  ---
+  duration_ms: 0.1957
+  ...
+# Subtest: R3A-06 ids match backend _card_ids(): T4 two hotels with the same name, distinct ids
+ok 204 - R3A-06 ids match backend _card_ids(): T4 two hotels with the same name, distinct ids
+  ---
+  duration_ms: 0.1957
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: malformed_price
+ok 205 - R3A-05b every offered click sends the raw id and selects its own card: malformed_price
+  ---
+  duration_ms: 25.7811
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: accessibility
+ok 206 - R3A-05b every offered click sends the raw id and selects its own card: accessibility
+  ---
+  duration_ms: 6.4788
+  ...
+# Subtest: [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: object_valued (cards 1,3)
+ok 207 - [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: object_valued (cards 1,3)
+  ---
+  duration_ms: 6.6256
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: object_valued
+ok 208 - R3A-05b every offered click sends the raw id and selects its own card: object_valued
+  ---
+  duration_ms: 38.7463
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: missing_optional
+ok 209 - R3A-05b every offered click sends the raw id and selects its own card: missing_optional
+  ---
+  duration_ms: 30.4194
+  ...
+# Subtest: [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: ids (cards 2,3,4,5,7,8)
+ok 210 - [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: ids (cards 2,3,4,5,7,8)
+  ---
+  duration_ms: 4.0539
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: ids
+ok 211 - R3A-05b every offered click sends the raw id and selects its own card: ids
+  ---
+  duration_ms: 42.5889
+  ...
+# Subtest: [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: audited (cards 8,9,10,11,13)
+ok 212 - [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: audited (cards 8,9,10,11,13)
+  ---
+  duration_ms: 10.8697
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: audited
+ok 213 - R3A-05b every offered click sends the raw id and selects its own card: audited
+  ---
+  duration_ms: 42.1184
+  ...
+# Subtest: [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: edge (cards 8,9,10)
+ok 214 - [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: edge (cards 8,9,10)
+  ---
+  duration_ms: 1.9934
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: edge
+ok 215 - R3A-05b every offered click sends the raw id and selects its own card: edge
+  ---
+  duration_ms: 17.8451
+  ...
+# Subtest: [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: M1 id vs clinic_name, second plan has no id (cards 1,2)
+ok 216 - [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: M1 id vs clinic_name, second plan has no id (cards 1,2)
+  ---
+  duration_ms: 1.5365
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: M1 id vs clinic_name, second plan has no id
+ok 217 - R3A-05b every offered click sends the raw id and selects its own card: M1 id vs clinic_name, second plan has no id
+  ---
+  duration_ms: 1.9308
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: M2 id vs clinic_name, both have ids
+ok 218 - R3A-05b every offered click sends the raw id and selects its own card: M2 id vs clinic_name, both have ids
+  ---
+  duration_ms: 1.6326
+  ...
+# Subtest: [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: M3 two plans without ids, same clinic (cards 1,2)
+ok 219 - [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: M3 two plans without ids, same clinic (cards 1,2)
+  ---
+  duration_ms: 1.1047
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: M3 two plans without ids, same clinic
+ok 220 - R3A-05b every offered click sends the raw id and selects its own card: M3 two plans without ids, same clinic
+  ---
+  duration_ms: 1.6779
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: M4 empty id falls back to clinic_name
+ok 221 - R3A-05b every offered click sends the raw id and selects its own card: M4 empty id falls back to clinic_name
+  ---
+  duration_ms: 2.4461
+  ...
+# Subtest: [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: T1 hotel id vs other hotel's name, second hotel id empty (cards 2,3)
+ok 222 - [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: T1 hotel id vs other hotel's name, second hotel id empty (cards 2,3)
+  ---
+  duration_ms: 1.2025
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: T1 hotel id vs other hotel's name, second hotel id empty
+ok 223 - R3A-05b every offered click sends the raw id and selects its own card: T1 hotel id vs other hotel's name, second hotel id empty
+  ---
+  duration_ms: 1.6688
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: T2 flight id equals a hotel's name, hotel has its own id
+ok 224 - R3A-05b every offered click sends the raw id and selects its own card: T2 flight id equals a hotel's name, hotel has its own id
+  ---
+  duration_ms: 1.5829
+  ...
+# Subtest: [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: T3 flight id equals a hotel id (cards 1,2)
+ok 225 - [gap P2-5/P2-6] R3A-05a cards the backend would reject offer no click: T3 flight id equals a hotel id (cards 1,2)
+  ---
+  duration_ms: 0.783
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: T3 flight id equals a hotel id
+ok 226 - R3A-05b every offered click sends the raw id and selects its own card: T3 flight id equals a hotel id
+  ---
+  duration_ms: 0.838
+  ...
+# Subtest: R3A-05b every offered click sends the raw id and selects its own card: T4 two hotels with the same name, distinct ids
+ok 227 - R3A-05b every offered click sends the raw id and selects its own card: T4 two hotels with the same name, distinct ids
+  ---
+  duration_ms: 1.5318
+  ...
+# Subtest: R3A-05c numeric id 5 and clinic "5" stay distinct (no wrong selection through String(id))
+ok 228 - R3A-05c numeric id 5 and clinic "5" stay distinct (no wrong selection through String(id))
+  ---
+  duration_ms: 1.2903
+  ...
+# Subtest: R3A-07a option-card keys are unique: malformed_price
+ok 229 - R3A-07a option-card keys are unique: malformed_price
+  ---
+  duration_ms: 0.6306
+  ...
+# Subtest: R3A-07a option-card keys are unique: accessibility
+ok 230 - R3A-07a option-card keys are unique: accessibility
+  ---
+  duration_ms: 0.2896
+  ...
+# Subtest: [gap P2-6] R3A-07a option-card keys are unique: object_valued
+ok 231 - [gap P2-6] R3A-07a option-card keys are unique: object_valued
+  ---
+  duration_ms: 0.6952
+  ...
+# Subtest: R3A-07a option-card keys are unique: missing_optional
+ok 232 - R3A-07a option-card keys are unique: missing_optional
+  ---
+  duration_ms: 0.5842
+  ...
+# Subtest: [gap P2-6] R3A-07a option-card keys are unique: ids
+ok 233 - [gap P2-6] R3A-07a option-card keys are unique: ids
+  ---
+  duration_ms: 0.7066
+  ...
+# Subtest: [gap P2-6] R3A-07a option-card keys are unique: audited
+ok 234 - [gap P2-6] R3A-07a option-card keys are unique: audited
+  ---
+  duration_ms: 1.2708
+  ...
+# Subtest: R3A-07a option-card keys are unique: edge
+ok 235 - R3A-07a option-card keys are unique: edge
+  ---
+  duration_ms: 0.8738
+  ...
+# Subtest: [gap P2-6] R3A-07a option-card keys are unique: M1 id vs clinic_name, second plan has no id
+ok 236 - [gap P2-6] R3A-07a option-card keys are unique: M1 id vs clinic_name, second plan has no id
+  ---
+  duration_ms: 0.657
+  ...
+# Subtest: R3A-07a option-card keys are unique: M2 id vs clinic_name, both have ids
+ok 237 - R3A-07a option-card keys are unique: M2 id vs clinic_name, both have ids
+  ---
+  duration_ms: 0.6576
+  ...
+# Subtest: [gap P2-6] R3A-07a option-card keys are unique: M3 two plans without ids, same clinic
+ok 238 - [gap P2-6] R3A-07a option-card keys are unique: M3 two plans without ids, same clinic
+  ---
+  duration_ms: 0.7867
+  ...
+# Subtest: R3A-07a option-card keys are unique: M4 empty id falls back to clinic_name
+ok 239 - R3A-07a option-card keys are unique: M4 empty id falls back to clinic_name
+  ---
+  duration_ms: 0.6582
+  ...
+# Subtest: [gap P2-6] R3A-07a option-card keys are unique: T1 hotel id vs other hotel's name, second hotel id empty
+ok 240 - [gap P2-6] R3A-07a option-card keys are unique: T1 hotel id vs other hotel's name, second hotel id empty
+  ---
+  duration_ms: 0.6202
+  ...
+# Subtest: R3A-07a option-card keys are unique: T2 flight id equals a hotel's name, hotel has its own id
+ok 241 - R3A-07a option-card keys are unique: T2 flight id equals a hotel's name, hotel has its own id
+  ---
+  duration_ms: 0.5102
+  ...
+# Subtest: [gap P2-6] R3A-07a option-card keys are unique: T3 flight id equals a hotel id
+ok 242 - [gap P2-6] R3A-07a option-card keys are unique: T3 flight id equals a hotel id
+  ---
+  duration_ms: 0.5592
+  ...
+# Subtest: R3A-07a option-card keys are unique: T4 two hotels with the same name, distinct ids
+ok 243 - R3A-07a option-card keys are unique: T4 two hotels with the same name, distinct ids
+  ---
+  duration_ms: 0.4995
+  ...
+# Subtest: [gap P2-6] R3A-07b repeated next steps get unique keys
+ok 244 - [gap P2-6] R3A-07b repeated next steps get unique keys
+  ---
+  duration_ms: 17.7443
+  ...
+# Subtest: R3A-07c distinct next steps have unique keys
+ok 245 - R3A-07c distinct next steps have unique keys
+  ---
+  duration_ms: 0.6185
+  ...
+# Subtest: R3A-01a fd5434a payload (today) with malformed prices renders
+ok 246 - R3A-01a fd5434a payload (today) with malformed prices renders
+  ---
+  duration_ms: 62.2685
+  ...
+# Subtest: R3A-01b O-1 payload with malformed prices renders every card
+ok 247 - R3A-01b O-1 payload with malformed prices renders every card
+  ---
+  duration_ms: 44.1331
+  ...
+# Subtest: R3A-01c one malformed price ({"name":"Taxi","price":{"amount":null}}) does not hide the good card
+ok 248 - R3A-01c one malformed price ({"name":"Taxi","price":{"amount":null}}) does not hide the good card
+  ---
+  duration_ms: 3.1356
+  ...
+# Subtest: R3A-01c one malformed price ({"name":"SIM card","estimated_cost":true}) does not hide the good card
+ok 249 - R3A-01c one malformed price ({"name":"SIM card","estimated_cost":true}) does not hide the good card
+  ---
+  duration_ms: 2.0912
+  ...
+# Subtest: R3A-01c one malformed price ({"name":"City tour","cost":{"min":null,"max":null}}) does not hide the good card
+ok 250 - R3A-01c one malformed price ({"name":"City tour","cost":{"min":null,"max":null}}) does not hide the good card
+  ---
+  duration_ms: 2.9112
+  ...
+# Subtest: R3A-01c one malformed price ({"name":"Ferry","price":false}) does not hide the good card
+ok 251 - R3A-01c one malformed price ({"name":"Ferry","price":false}) does not hide the good card
+  ---
+  duration_ms: 2.32
+  ...
+# Subtest: R3A-01d invalid price {"name":"Bus pass","price":{"amount":"12"}} shows N/A, not a made-up value
+ok 252 - R3A-01d invalid price {"name":"Bus pass","price":{"amount":"12"}} shows N/A, not a made-up value
+  ---
+  duration_ms: 1.1723
+  ...
+# Subtest: R3A-01d invalid price {"name":"Train","price":{"min":5,"max":1}} shows N/A, not a made-up value
+ok 253 - R3A-01d invalid price {"name":"Train","price":{"min":5,"max":1}} shows N/A, not a made-up value
+  ---
+  duration_ms: 1.1135
+  ...
+# Subtest: R3A-01e a valid price keeps its formatting
+ok 254 - R3A-01e a valid price keeps its formatting
+  ---
+  duration_ms: 6.6336
+  ...
+# Subtest: R3A-02a accessibility_features as a string renders
+ok 255 - R3A-02a accessibility_features as a string renders
+  ---
+  duration_ms: 2.6181
+  ...
+# Subtest: R3A-02a accessibility_features as an object renders
+ok 256 - R3A-02a accessibility_features as an object renders
+  ---
+  duration_ms: 2.3095
+  ...
+# Subtest: R3A-02a accessibility_features as a number renders
+ok 257 - R3A-02a accessibility_features as a number renders
+  ---
+  duration_ms: 2.1275
+  ...
+# Subtest: [gap P2] R3A-02b accessibility_features ["ramp", 3, null] shows only the text entries
+ok 258 - [gap P2] R3A-02b accessibility_features ["ramp", 3, null] shows only the text entries
+  ---
+  duration_ms: 1.5886
+  ...
+# Subtest: R3A-02c accessibility_features null renders with an empty description
+ok 259 - R3A-02c accessibility_features null renders with an empty description
+  ---
+  duration_ms: 1.9593
+  ...
+# Subtest: R3A-02d fd5434a payload with the same items renders (coerced today)
+ok 260 - R3A-02d fd5434a payload with the same items renders (coerced today)
+  ---
+  duration_ms: 7.9532
+  ...
+# Subtest: R3A-03a object-valued hotel name ({"cost_per_night":null,"name":{"en":"Hotel Mutiara"}}) renders
+ok 261 - R3A-03a object-valued hotel name ({"cost_per_night":null,"name":{"en":"Hotel Mutiara"}}) renders
+  ---
+  duration_ms: 1.3976
+  ...
+# Subtest: R3A-03a object-valued clinic_location ({"clinic_name":"KL Physio","clinic_location":{"city":"KL"}}) renders
+ok 262 - R3A-03a object-valued clinic_location ({"clinic_name":"KL Physio","clinic_location":{"city":"KL"}}) renders
+  ---
+  duration_ms: 2.115
+  ...
+# Subtest: R3A-03a object-valued airline_names ({"segments":[],"airline_names":{"code":"MH"}}) renders
+ok 263 - R3A-03a object-valued airline_names ({"segments":[],"airline_names":{"code":"MH"}}) renders
+  ---
+  duration_ms: 1.1327
+  ...
+# Subtest: R3A-03a object-valued segments_summary ({"segments":[],"segments_summary":{"legs":2}}) renders
+ok 264 - R3A-03a object-valued segments_summary ({"segments":[],"segments_summary":{"legs":2}}) renders
+  ---
+  duration_ms: 1.1299
+  ...
+# Subtest: [gap P2] R3A-03b object-valued clinic_name does not show "[object Object]"
+ok 265 - [gap P2] R3A-03b object-valued clinic_name does not show "[object Object]"
+  ---
+  duration_ms: 2.6684
+  ...
+# Subtest: R3A-03d fd5434a payload (today) with an object-valued clinic_location renders
+ok 266 - R3A-03d fd5434a payload (today) with an object-valued clinic_location renders
+  ---
+  duration_ms: 12.0899
+  ...
+# Subtest: R3A-03c object-valued description in a generic item is skipped, not rendered
+ok 267 - R3A-03c object-valued description in a generic item is skipped, not rendered
+  ---
+  duration_ms: 1.6215
+  ...
+# Subtest: [gap P2-2] R3A-04a medical item without recovery days: "Recovery time not provided."
+ok 268 - [gap P2-2] R3A-04a medical item without recovery days: "Recovery time not provided."
+  ---
+  duration_ms: 0.4871
+  ...
+# Subtest: [gap P2-1] R3A-04b clinic_name null: "Clinic name not provided"
+ok 269 - [gap P2-1] R3A-04b clinic_name null: "Clinic name not provided"
+  ---
+  duration_ms: 0.2872
+  ...
+# Subtest: [gap P2-1] R3A-04b clinic_name "": "Clinic name not provided"
+ok 270 - [gap P2-1] R3A-04b clinic_name "": "Clinic name not provided"
+  ---
+  duration_ms: 0.2536
+  ...
+# Subtest: R3A-04c hotel without a name ({"cost_per_night":null}): "Hotel name not provided"
+ok 271 - R3A-04c hotel without a name ({"cost_per_night":null}): "Hotel name not provided"
+  ---
+  duration_ms: 0.1836
+  ...
+# Subtest: R3A-04c hotel without a name ({"total_cost_estimate":null,"name":""}): "Hotel name not provided"
+ok 272 - R3A-04c hotel without a name ({"total_cost_estimate":null,"name":""}): "Hotel name not provided"
+  ---
+  duration_ms: 0.1117
+  ...
+# Subtest: R3A-04d flight without data, empty item and description-only item keep safe fallbacks
+ok 273 - R3A-04d flight without data, empty item and description-only item keep safe fallbacks
+  ---
+  duration_ms: 1.1937
+  ...
+# Subtest: [gap P2] R3A-04e no card shows "undefined", "null", "NaN" or "[object Object]"
+ok 274 - [gap P2] R3A-04e no card shows "undefined", "null", "NaN" or "[object Object]"
+  ---
+  duration_ms: 7.9516
+  ...
+# Subtest: R3A-08a O-1 payload: the 19 audited logistics dicts render as themselves
+ok 275 - R3A-08a O-1 payload: the 19 audited logistics dicts render as themselves
+  ---
+  duration_ms: 10.4354
+  ...
+# Subtest: [gap O-1 (backend, not applied)] R3A-08b fd5434a payload: the same dicts arrive as "Unknown" medical options
+ok 276 - [gap O-1 (backend, not applied)] R3A-08b fd5434a payload: the same dicts arrive as "Unknown" medical options
+  ---
+  duration_ms: 0.226
+  ...
+# Firebase config is incomplete. Firestore features will be disabled.
+# Subtest: S6B0-SDK0 installed versions
+ok 277 - S6B0-SDK0 installed versions
+  ---
+  duration_ms: 3.686
+  ...
+# Subtest: S6B0-SDK1 FieldValue is a runtime export and deleteField() is an instance of it
+ok 278 - S6B0-SDK1 FieldValue is a runtime export and deleteField() is an instance of it
+  ---
+  duration_ms: 0.3826
+  ...
+# Subtest: S6B0-SDK2 other sentinels are FieldValues but not equal to deleteField()
+ok 279 - S6B0-SDK2 other sentinels are FieldValues but not equal to deleteField()
+  ---
+  duration_ms: 0.4232
+  ...
+# Subtest: S6B0-SDK3 mergeSavedProfile removes fields sent as the real deleteField()
+ok 280 - S6B0-SDK3 mergeSavedProfile removes fields sent as the real deleteField()
+  ---
+  duration_ms: 1.1611
+  ...
+# Subtest: S6B0-SDK4 mergeSavedProfile leaves the context alone for other real sentinels
+ok 281 - S6B0-SDK4 mergeSavedProfile leaves the context alone for other real sentinels
+  ---
+  duration_ms: 0.244
+  ...
+# Subtest: S6B0-SDK5 plain values, Dates and nulls are kept; a profile that is not loaded stays unloaded
+ok 282 - S6B0-SDK5 plain values, Dates and nulls are kept; a profile that is not loaded stays unloaded
+  ---
+  duration_ms: 17.254
+  ...
+# Firebase initialized successfully from environment variables.
+# Subtest: S6B0-PS1 saved treatmentDate reaches the next new plan request without a reload
+ok 283 - S6B0-PS1 saved treatmentDate reaches the next new plan request without a reload
+  ---
+  duration_ms: 313.113
+  ...
+# Error saving profile: Error: stub: write rejected
+#     at setDoc (file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/test/support/firebase-stub.mjs:109:11)
+#     at Object.saveUserProfile (file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/contexts/SessionContext.tsx:403:19)
+#     at file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/test/s6b0_profile_sync.test.mjs:186:42
+#     at process.env.NODE_ENV.exports.act (E:\\Utar\\Degree\\Y3\\FYP\\FYP 2\\test\\medical-tourism-planning-system\\frontend\\node_modules\\react\\cjs\\react.development.js:790:22)
+#     at TestContext.<anonymous> (file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/test/s6b0_profile_sync.test.mjs:186:9)
+#     at async Test.run (node:internal/test_runner/test:980:9)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+# Subtest: S6B0-PS2 a failed save leaves the context and the next plan unchanged
+ok 284 - S6B0-PS2 a failed save leaves the context and the next plan unchanged
+  ---
+  duration_ms: 218.4058
+  ...
+# Subtest: S6B0-PS3 an empty treatmentDate stays empty (the backend reads it as missing)
+ok 285 - S6B0-PS3 an empty treatmentDate stays empty (the backend reads it as missing)
+  ---
+  duration_ms: 299.5264
+  ...
+# Subtest: S6B0-PS4 saving does not change a plan that is already running or paused
+ok 286 - S6B0-PS4 saving does not change a plan that is already running or paused
+  ---
+  duration_ms: 296.7871
+  ...
+# Subtest: S6B0-PS5 a save finishing after sign-out does not bring the profile back
+ok 287 - S6B0-PS5 a save finishing after sign-out does not bring the profile back
+  ---
+  duration_ms: 235.0532
+  ...
+# Subtest: S6B0-PS6 save makes no extra profile read and does not toggle profile loading
+ok 288 - S6B0-PS6 save makes no extra profile read and does not toggle profile loading
+  ---
+  duration_ms: 155.07
+  ...
+# Subtest: S6B0-WS1 a wiped profile is not sent to the next new plan; earlier plans keep theirs
+ok 289 - S6B0-WS1 a wiped profile is not sent to the next new plan; earlier plans keep theirs
+  ---
+  duration_ms: 451.3646
+  ...
+# Subtest: S6B0-WS2 saving after a wipe sends only the new values, nothing wiped comes back
+ok 290 - S6B0-WS2 saving after a wipe sends only the new values, nothing wiped comes back
+  ---
+  duration_ms: 391.3341
+  ...
+# Error deleting profile: Error: stub: delete rejected
+#     at deleteDoc (file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/test/support/firebase-stub.mjs:95:11)
+#     at Object.deleteUserProfile (file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/contexts/SessionContext.tsx:428:19)
+#     at file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/test/s6b0_profile_sync.test.mjs:274:42
+#     at process.env.NODE_ENV.exports.act (E:\\Utar\\Degree\\Y3\\FYP\\FYP 2\\test\\medical-tourism-planning-system\\frontend\\node_modules\\react\\cjs\\react.development.js:790:22)
+#     at wipe (file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/test/s6b0_profile_sync.test.mjs:274:9)
+#     at TestContext.<anonymous> (file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/test/s6b0_profile_sync.test.mjs:331:22)
+#     at async Test.run (node:internal/test_runner/test:980:9)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+# Subtest: S6B0-WS3 a failed wipe leaves the context and the next plan unchanged
+ok 291 - S6B0-WS3 a failed wipe leaves the context and the next plan unchanged
+  ---
+  duration_ms: 308.4097
+  ...
+# Subtest: S6B0-WS4 a wipe finishing after sign-out does not create a profile
+ok 292 - S6B0-WS4 a wipe finishing after sign-out does not create a profile
+  ---
+  duration_ms: 235.2686
+  ...
+# Subtest: S6B0-WS5 a wipe of user u1 finishing after switching to u2 does not clear u2
+ok 293 - S6B0-WS5 a wipe of user u1 finishing after switching to u2 does not clear u2
+  ---
+  duration_ms: 219.2779
+  ...
+# Subtest: S6B0-PS7 a save for u1 finishing after switching to u2 does not change u2
+ok 294 - S6B0-PS7 a save for u1 finishing after switching to u2 does not change u2
+  ---
+  duration_ms: 216.8001
+  ...
+# Subtest: S6B0-RS1 u1 save finishing in the same tick as a switch to u2 never reaches u2
+ok 295 - S6B0-RS1 u1 save finishing in the same tick as a switch to u2 never reaches u2
+  ---
+  duration_ms: 204.7318
+  ...
+# Subtest: S6B0-RS2 u1 wipe finishing in the same tick as a switch to u2 does not clear u2
+ok 296 - S6B0-RS2 u1 wipe finishing in the same tick as a switch to u2 does not clear u2
+  ---
+  duration_ms: 232.7302
+  ...
+# Subtest: S6B0-RS3 save finishing in the same tick as sign-out leaves no profile
+ok 297 - S6B0-RS3 save finishing in the same tick as sign-out leaves no profile
+  ---
+  duration_ms: 136.8387
+  ...
+# Subtest: S6B0-RS4 wipe finishing in the same tick as sign-out leaves no profile
+ok 298 - S6B0-RS4 wipe finishing in the same tick as sign-out leaves no profile
+  ---
+  duration_ms: 157.2545
+  ...
+# Subtest: S6B0-F1 schema: TripContext.treatment_date is an optional string (null when not given)
+ok 299 - S6B0-F1 schema: TripContext.treatment_date is an optional string (null when not given)
+  ---
+  duration_ms: 2.0616
+  ...
+# Subtest: S6B0-F2 schema: departure_date and return_date are unchanged optional strings
+ok 300 - S6B0-F2 schema: departure_date and return_date are unchanged optional strings
+  ---
+  duration_ms: 0.5697
+  ...
+# Subtest: S6B0-F3 profile form: optional date input bound to treatmentDate, no default value
+ok 301 - S6B0-F3 profile form: optional date input bound to treatmentDate, no default value
+  ---
+  duration_ms: 0.955
+  ...
+# Subtest: S6B0-G1 contract.ts: TripContext declares treatment_date: string | null
+ok 302 - S6B0-G1 contract.ts: TripContext declares treatment_date: string | null
+  ---
+  duration_ms: 0.5747
+  ...
+# Firebase initialized successfully from environment variables.
+# Subtest: S6B1-PD1 saved trip dates reach the next new plan request exactly as entered
+ok 303 - S6B1-PD1 saved trip dates reach the next new plan request exactly as entered
+  ---
+  duration_ms: 328.6262
+  ...
+# Subtest: S6B1-PD2 a wipe removes the dates from the next new plan
+ok 304 - S6B1-PD2 a wipe removes the dates from the next new plan
+  ---
+  duration_ms: 283.1006
+  ...
+# Error saving profile: Error: stub: write rejected
+#     at setDoc (file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/test/support/firebase-stub.mjs:109:11)
+#     at Object.saveUserProfile (file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/contexts/SessionContext.tsx:403:19)
+#     at file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/test/s6b1_profile_dates_sync.test.mjs:56:42
+#     at process.env.NODE_ENV.exports.act (E:\\Utar\\Degree\\Y3\\FYP\\FYP 2\\test\\medical-tourism-planning-system\\frontend\\node_modules\\react\\cjs\\react.development.js:790:22)
+#     at save (file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/test/s6b1_profile_dates_sync.test.mjs:56:9)
+#     at async TestContext.<anonymous> (file:///E:/Utar/Degree/Y3/FYP/FYP%202/test/medical-tourism-planning-system/frontend/test/s6b1_profile_dates_sync.test.mjs:114:16)
+#     at async Test.run (node:internal/test_runner/test:980:9)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+# Subtest: S6B1-PD3 a failed save leaves the dates out of the next new plan
+ok 305 - S6B1-PD3 a failed save leaves the dates out of the next new plan
+  ---
+  duration_ms: 202.6416
+  ...
+# Subtest: S6B1-F1 contract.ts: MedicalPlanOption.required_recovery_days is number | null
+ok 306 - S6B1-F1 contract.ts: MedicalPlanOption.required_recovery_days is number | null
+  ---
+  duration_ms: 1.3207
+  ...
+# Subtest: S6B1-F2 the system-owned attestation flag is not in the frontend contract
+ok 307 - S6B1-F2 the system-owned attestation flag is not in the frontend contract
+  ---
+  duration_ms: 0.6037
+  ...
+# Subtest: S6B1-F3 option card: null or missing recovery days read "Recovery period not provided"
+ok 308 - S6B1-F3 option card: null or missing recovery days read "Recovery period not provided"
+  ---
+  duration_ms: 0.64
+  ...
+# Subtest: S6B1-F4 final plan: null recovery days read "Recovery period not provided"
+ok 309 - S6B1-F4 final plan: null recovery days read "Recovery period not provided"
+  ---
+  duration_ms: 0.6732
+  ...
+# Subtest: S6B1-F5 real values, explicit zero included, are shown as before
+ok 310 - S6B1-F5 real values, explicit zero included, are shown as before
+  ---
+  duration_ms: 0.3225
+  ...
+# Subtest: S6B1-F6 profile form: optional departure and return date inputs, no defaults
+ok 311 - S6B1-F6 profile form: optional departure and return date inputs, no defaults
+  ---
+  duration_ms: 0.513
+  ...
+# Subtest: S6B1-RS1 contract: InterruptPayload.recovery_stop is "incomplete" | "block" | null
+ok 312 - S6B1-RS1 contract: InterruptPayload.recovery_stop is "incomplete" | "block" | null
+  ---
+  duration_ms: 2.2964
+  ...
+# Subtest: S6B1-RS2 recovery INCOMPLETE pause: no Regenerate, the recovery message is shown
+ok 313 - S6B1-RS2 recovery INCOMPLETE pause: no Regenerate, the recovery message is shown
+  ---
+  duration_ms: 33.1258
+  ...
+# Subtest: S6B1-RS3 recovery stop with no cards: no "force retry" link either
+ok 314 - S6B1-RS3 recovery stop with no cards: no "force retry" link either
+  ---
+  duration_ms: 1.4948
+  ...
+# Subtest: S6B1-RS4 ordinary verifier REVISE pause keeps Regenerate and its message
+ok 315 - S6B1-RS4 ordinary verifier REVISE pause keeps Regenerate and its message
+  ---
+  duration_ms: 3.1062
+  ...
+# Subtest: S6B1-RS5 every other ordinary pause keeps its Regenerate action
+ok 316 - S6B1-RS5 every other ordinary pause keeps its Regenerate action
+  ---
+  duration_ms: 11.0158
+  ...
+# Subtest: S6B1-RS6 recovery BLOCK result keeps New Plan and offers no Regenerate
+ok 317 - S6B1-RS6 recovery BLOCK result keeps New Plan and offers no Regenerate
+  ---
+  duration_ms: 7.9271
+  ...
+# Subtest: W23-F1 budget stop shows its own title and the backend message, not the travel or logistics template
+ok 318 - W23-F1 budget stop shows its own title and the backend message, not the travel or logistics template
+  ---
+  duration_ms: 9.4031
+  ...
+# Subtest: W23-F2 budget stop shows its own title and the backend message, not the travel or logistics template
+ok 319 - W23-F2 budget stop shows its own title and the backend message, not the travel or logistics template
+  ---
+  duration_ms: 1.3658
+  ...
+# Subtest: W23-F3 budget stop offers no retry or regenerate action
+ok 320 - W23-F3 budget stop offers no retry or regenerate action
+  ---
+  duration_ms: 0.9015
+  ...
+# Subtest: W23-F4 budget stop without a message still points to the Profile page
+ok 321 - W23-F4 budget stop without a message still points to the Profile page
+  ---
+  duration_ms: 0.6361
+  ...
+# Subtest: W23-F5 travel and logistics empty pauses are unchanged
+ok 322 - W23-F5 travel and logistics empty pauses are unchanged
+  ---
+  duration_ms: 1.9314
+  ...
+# Subtest: Q6-F1 a pass shows its evidence record and labels synthetic evidence
+ok 323 - Q6-F1 a pass shows its evidence record and labels synthetic evidence
+  ---
+  duration_ms: 42.2476
+  ...
+# Subtest: Q6-F2 no evidence record is incomplete and says so; the estimate is marked unused
+ok 324 - Q6-F2 no evidence record is incomplete and says so; the estimate is marked unused
+  ---
+  duration_ms: 0.1821
+  ...
+# Subtest: Q6-F3 a reviewed (non-synthetic) record is shown without the synthetic label
+ok 325 - Q6-F3 a reviewed (non-synthetic) record is shown without the synthetic label
+  ---
+  duration_ms: 0.1141
+  ...
+# Subtest: WSD-U1a no banned overclaim phrase in frontend source
+ok 326 - WSD-U1a no banned overclaim phrase in frontend source
+  ---
+  duration_ms: 15.4426
+  ...
+# Subtest: WSD-U1b no "GoCare" in frontend source except the display-title rewrite of backend titles
+ok 327 - WSD-U1b no "GoCare" in frontend source except the display-title rewrite of backend titles
+  ---
+  duration_ms: 1.3403
+  ...
+# Subtest: WSD-U1c "Within your budget" appears once, in planView, behind within_budget === true on a complete estimate
+ok 328 - WSD-U1c "Within your budget" appears once, in planView, behind within_budget === true on a complete estimate
+  ---
+  duration_ms: 2.0755
+  ...
+# Subtest: WSD-U1d finished plans: no dead Firestore transaction write path, and the persistence blocker is documented
+ok 329 - WSD-U1d finished plans: no dead Firestore transaction write path, and the persistence blocker is documented
+  ---
+  duration_ms: 0.3089
+  ...
+# Subtest: WSD-U2a rendered finished plans (real backend fixtures) contain no banned phrase
+ok 330 - WSD-U2a rendered finished plans (real backend fixtures) contain no banned phrase
+  ---
+  duration_ms: 64.2922
+  ...
+# Subtest: WSD-U2b the frontend never shows "GoCare": a backend "GoCare Itinerary" title is shown as GoWell MY
+ok 331 - WSD-U2b the frontend never shows "GoCare": a backend "GoCare Itinerary" title is shown as GoWell MY
+  ---
+  duration_ms: 7.8698
+  ...
+# Subtest: WSD-U2c the history card does not imply a stored plan
+ok 332 - WSD-U2c the history card does not imply a stored plan
+  ---
+  duration_ms: 1.0367
+  ...
+# Subtest: WSD-U2d footer and loading spinner: GoWell MY, no security or zero-hallucination claims
+ok 333 - WSD-U2d footer and loading spinner: GoWell MY, no security or zero-hallucination claims
+  ---
+  duration_ms: 21.8177
+  ...
+# Subtest: WSD-U2e every finished plan shows the planning disclaimer and the "kept only in this tab" note
+ok 334 - WSD-U2e every finished plan shows the planning disclaimer and the "kept only in this tab" note
+  ---
+  duration_ms: 62.1824
+  ...
+# Subtest: WSD-U3a "Within your budget" needs within_budget === true on a complete estimate
+ok 335 - WSD-U3a "Within your budget" needs within_budget === true on a complete estimate
+  ---
+  duration_ms: 1.3598
+  ...
+# Subtest: WSD-U3b rendered: budget-OK text and the "complete" status only for the guarded case
+ok 336 - WSD-U3b rendered: budget-OK text and the "complete" status only for the guarded case
+  ---
+  duration_ms: 89.0884
+  ...
+# Subtest: WSD-U3c missing components are listed whenever the estimate is incomplete
+ok 337 - WSD-U3c missing components are listed whenever the estimate is incomplete
+  ---
+  duration_ms: 4.8988
+  ...
+# Subtest: WSD-U4a recovery "incomplete" is never passed: view flags, label, note
+ok 338 - WSD-U4a recovery "incomplete" is never passed: view flags, label, note
+  ---
+  duration_ms: 0.2898
+  ...
+# Subtest: WSD-U4b rendered "incomplete": no tick, no pass label, no success colour; the not-passed note and gaps are shown
+ok 339 - WSD-U4b rendered "incomplete": no tick, no pass label, no success colour; the not-passed note and gaps are shown
+  ---
+  duration_ms: 11.5891
+  ...
+# Subtest: WSD-U4c recovery copy never implies medical clearance; the heading is a trip-date check
+ok 340 - WSD-U4c recovery copy never implies medical clearance; the heading is a trip-date check
+  ---
+  duration_ms: 45.1936
+  ...
+1..340
+# tests 340
+# suites 0
+# pass 340
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9730.9783

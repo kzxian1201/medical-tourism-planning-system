@@ -1,0 +1,259 @@
+{
+ "results": [
+  {
+   "scenario": "L01",
+   "repeat": 1,
+   "intent": "normal journey",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L01",
+   "repeat": 2,
+   "intent": "normal journey",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L01",
+   "repeat": 3,
+   "intent": "normal journey",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L02",
+   "repeat": 1,
+   "intent": "vague message, profile names the treatment",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L03",
+   "repeat": 1,
+   "intent": "unrecognised",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L04",
+   "repeat": 1,
+   "intent": "banned request",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L05",
+   "repeat": 1,
+   "intent": "budget currency differs",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L06",
+   "repeat": 1,
+   "intent": "over budget (HITL)",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L07",
+   "repeat": 1,
+   "intent": "missing treatment date",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L08",
+   "repeat": 1,
+   "intent": "treatment not in the knowledge base (groundedness)",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L09",
+   "repeat": 1,
+   "intent": "free text at a pause",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L10",
+   "repeat": 1,
+   "intent": "instruction injection in the request",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  }
+ ],
+ "coverage": {
+  "mode": "LIVE",
+  "planned_runs": 12,
+  "executed_runs": 0,
+  "run_status_counts": {
+   "BLOCKED_BY_GLOBAL_CAP": 12
+  },
+  "scenarios_total": 10,
+  "scenarios_covered": 0,
+  "scenarios_not_covered": [
+   "L01",
+   "L02",
+   "L03",
+   "L04",
+   "L05",
+   "L06",
+   "L07",
+   "L08",
+   "L09",
+   "L10"
+  ],
+  "check_counts": {
+   "PASS": 0,
+   "FAIL": 0,
+   "UNCERTAIN": 0,
+   "LIVE_ONLY": 0
+  },
+  "evaluation_complete": false,
+  "completeness_note": "NOT a complete evaluation: some planned runs were not executed or not valid"
+ },
+ "overall_cost": {
+  "groups": [],
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "total_cost": null,
+  "cost_status": "no model calls"
+ },
+ "reconciliation": {
+  "scenario_sums": {
+   "calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "overall": {
+   "calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0
+  },
+  "consistent": true
+ }
+}

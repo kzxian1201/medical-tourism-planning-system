@@ -1,0 +1,55 @@
+
+> frontend@0.1.0 build
+> next build
+
+   ▲ Next.js 15.5.29
+   - Environments: .env.local
+
+   Linting and checking validity of types ...
+   Creating an optimized production build ...
+Browserslist: browsers data (caniuse-lite) is 6 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ Compiled successfully in 5.0s
+   Collecting page data ...
+Firebase initialized successfully from environment variables.
+Firebase initialized successfully from environment variables.
+Firebase initialized successfully from environment variables.
+Firebase initialized successfully from environment variables.
+Firebase initialized successfully from environment variables.
+Firebase initialized successfully from environment variables.
+Firebase initialized successfully from environment variables.
+Firebase initialized successfully from environment variables.
+Firebase initialized successfully from environment variables.
+Firebase initialized successfully from environment variables.
+Firebase initialized successfully from environment variables.
+   Generating static pages (0/11) ...
+Firebase initialized successfully from environment variables.
+   Generating static pages (2/11) 
+   Generating static pages (5/11) 
+   Generating static pages (8/11) 
+ ✓ Generating static pages (11/11)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (pages)                                 Size  First Load JS
+┌ ○ / (541 ms)                             5.74 kB         238 kB
+├   /_app                                      0 B         225 kB
+├ ○ /404                                   2.28 kB         228 kB
+├ ○ /forgot-password (542 ms)              1.15 kB         231 kB
+├ ○ /login (541 ms)                        1.24 kB         231 kB
+├ ○ /plan (542 ms)                         18.4 kB         288 kB
+├ ○ /plan/history (540 ms)                 2.65 kB         275 kB
+├ ○ /privacy-policy (541 ms)               3.26 kB         229 kB
+├ ○ /profile (647 ms)                       9.3 kB         275 kB
+├ ○ /register (541 ms)                     1.83 kB         231 kB
+└ ○ /terms-of-service                      2.99 kB         228 kB
++ First Load JS shared by all               240 kB
+  ├ chunks/framework-b1e5f14688f9ffe6.js   57.7 kB
+  ├ chunks/main-b904ab77c417258d.js        35.3 kB
+  ├ chunks/pages/_app-d05abd9fc17c7265.js   131 kB
+  ├ css/ad497af933545338.css               14.8 kB
+  └ other shared chunks (total)            1.77 kB
+
+○  (Static)  prerendered as static content
+

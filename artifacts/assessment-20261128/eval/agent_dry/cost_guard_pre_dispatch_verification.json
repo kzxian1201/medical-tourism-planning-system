@@ -1,0 +1,52 @@
+{
+ "built_models": [
+  "gemini-3.7-flash",
+  "gemini-3.7-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.7-flash"
+ ],
+ "ledger": [
+  {
+   "run_id": "01a22181-e8a9-74ef-860b-55810e8047e3",
+   "event": "refused",
+   "reason": "worst-case cost 0.047710 exceeds the remaining budget 0.000001",
+   "model": "gemini-3.7-flash",
+   "in_token_bound": 22653,
+   "out_token_bound": 8192,
+   "messages": 2,
+   "param_keys": [
+    "_type",
+    "image_config",
+    "include_thoughts",
+    "max_output_tokens",
+    "media_resolution",
+    "model",
+    "n",
+    "response_format",
+    "response_modalities",
+    "safety_settings",
+    "stop",
+    "temperature",
+    "thinking_budget",
+    "thinking_level",
+    "tools",
+    "top_k",
+    "top_p"
+   ],
+   "tool_count": 2
+  }
+ ],
+ "spent": 0.0,
+ "reserved_total": 0.0,
+ "refusals": [
+  {
+   "reason": "cost_guard",
+   "path": "medical_dept/planner/model"
+  }
+ ],
+ "counted_calls": 0,
+ "socket_attempts": [],
+ "http_attempts": [],
+ "closing_status": "failed",
+ "note": "test prices are placeholders for the offline check, not approved prices"
+}

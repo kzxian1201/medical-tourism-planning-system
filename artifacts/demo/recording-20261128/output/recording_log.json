@@ -1,0 +1,73 @@
+{
+ "started": "2026-11-28T17:47:09+0800",
+ "blocked_requests": [],
+ "allowed_hosts": [
+  "http://127.0.0.1:3100",
+  "http://127.0.0.1:8000/health",
+  "file://"
+ ],
+ "scenes": [
+  {
+   "scene": "1 title card",
+   "t_seconds": 0.0
+  },
+  {
+   "scene": "2 homepage (real frontend, production build)",
+   "t_seconds": 14.1
+  },
+  {
+   "scene": "3 sign-in, register (consent checkbox), plan page signed out",
+   "t_seconds": 74.0
+  },
+  {
+   "scene": "4 replay header (what it is)",
+   "t_seconds": 106.3
+  },
+  {
+   "scene": "5.1 replay scenario 1",
+   "t_seconds": 117.1
+  },
+  {
+   "scene": "5.2 replay scenario 2",
+   "t_seconds": 168.8
+  },
+  {
+   "scene": "5.3 replay scenario 3",
+   "t_seconds": 199.2
+  },
+  {
+   "scene": "5.4 replay scenario 4",
+   "t_seconds": 233.0
+  },
+  {
+   "scene": "5.5 replay scenario 5",
+   "t_seconds": 251.7
+  },
+  {
+   "scene": "5.6 replay scenario 6",
+   "t_seconds": 270.4
+  },
+  {
+   "scene": "6 closing card",
+   "t_seconds": 293.4
+  }
+ ],
+ "service_banner": "DEMO MODE \u00b7 synthetic data \u00b7 nothing here is a real hospital, price, booking or availability(gocare-demo-jakarta-kl-knee-v1)\nSkip to main content\nGoWell\nMY\nMedi",
+ "homepage_sections": [
+  {
+   "t": "How planning works",
+   "y": 1051.828125
+  },
+  {
+   "t": "A plan that says what it doesn't know",
+   "y": 2356.484375
+  },
+  {
+   "t": "What GoWell MY does, and doesn't",
+   "y": 2977.484375
+  }
+ ],
+ "duration_seconds": 310.4,
+ "video": "GoWell_MY_Portfolio_Walkthrough_20261128.webm",
+ "finished": "2026-11-28T17:52:24+0800"
+}

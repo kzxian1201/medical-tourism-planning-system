@@ -1,0 +1,133 @@
+[ 2026-11-28 17:25:06,197 ] root - INFO - Logging configured. Log file: E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\log\11_28_2026_17_25_06.log
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  7%]
+........................................................................ [  9%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+..................................................ss.................... [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+.............................................................s.......... [ 39%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+......sss............................................................... [ 61%]
+................................................................ssssss.. [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+.....................................ssss............................... [ 98%]
+.......................................                                  [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:51
+  E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+ai_service/test/agentic/test_api_contract.py: 1 warning
+ai_service/test/agentic/test_auth_api.py: 72 warnings
+ai_service/test/agentic/test_credential_path_end_to_end.py: 7 warnings
+ai_service/test/agentic/test_data06_provenance_status.py: 3 warnings
+ai_service/test/agentic/test_disconnect_integrity.py: 18 warnings
+ai_service/test/agentic/test_e21_currency_evidence.py: 4 warnings
+ai_service/test/agentic/test_e22_budget_lite.py: 2 warnings
+ai_service/test/agentic/test_e3_recovery_disclosure.py: 11 warnings
+ai_service/test/agentic/test_e4_medical_catalogue.py: 2 warnings
+ai_service/test/agentic/test_e5_demo_mode.py: 2 warnings
+ai_service/test/agentic/test_e5a_workflow.py: 26 warnings
+ai_service/test/agentic/test_e5b_b1_demo_disclosure.py: 4 warnings
+ai_service/test/agentic/test_graph_flow.py: 10 warnings
+ai_service/test/agentic/test_live_bounded_v1_harness.py: 4 warnings
+ai_service/test/agentic/test_od3_logistics_result.py: 11 warnings
+ai_service/test/agentic/test_od4_retry_budget.py: 19 warnings
+ai_service/test/agentic/test_p01_legacy_checkpoints.py: 7 warnings
+ai_service/test/agentic/test_p01_reapproval_and_finalize.py: 3 warnings
+ai_service/test/agentic/test_p01_s5_reapproval.py: 6 warnings
+ai_service/test/agentic/test_p01_verdict_acceptance.py: 1 warning
+ai_service/test/agentic/test_r2b_persistence_and_api.py: 2 warnings
+ai_service/test/agentic/test_r2b_verified_selection.py: 19 warnings
+ai_service/test/agentic/test_r3_hitl_input.py: 90 warnings
+ai_service/test/agentic/test_r3_s1_redo_session.py: 12 warnings
+ai_service/test/agentic/test_r7a_logistics_routing.py: 5 warnings
+ai_service/test/agentic/test_run_report.py: 1 warning
+ai_service/test/agentic/test_s6b0_treatment_date_contract.py: 7 warnings
+ai_service/test/agentic/test_s6b1_profile_dates.py: 4 warnings
+ai_service/test/agentic/test_s6b1_verify_integration.py: 18 warnings
+ai_service/test/agentic/test_test_db_isolation.py: 4 warnings
+ai_service/test/agentic/test_thread_isolation.py: 23 warnings
+ai_service/test/agentic/test_tool_call_limits.py: 1 warning
+ai_service/test/agentic/test_w2_3_budget_validation.py: 14 warnings
+ai_service/test/agentic/test_w2_audit_gaps.py: 25 warnings
+ai_service/test/agentic/test_w2_known_gaps.py: 9 warnings
+ai_service/test/agentic/test_whole_system_offline.py: 2 warnings
+ai_service/test/agentic/test_ws_c_budget_gate.py: 18 warnings
+ai_service/test/agentic/test_ws_f_demo_replay_capture.py: 3 warnings
+ai_service/test/agentic/test_ws_f_e2e_acceptance.py: 11 warnings
+  E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\ai_service\src\agentic\graph\graph.py:442: LangGraphDeprecatedSinceV10: `config_schema` is deprecated and will be removed. Please use `context_schema` instead. Deprecated in LangGraph V1.0 to be removed in V2.0.
+    workflow = StateGraph(AgentState, config_schema=GraphConfig)
+
+ai_service/test/agentic/test_auth_api.py::test_at08_token_in_url_body_or_cookie_is_ignored
+ai_service/test/agentic/test_auth_dependency.py::test_at08_token_elsewhere_is_ignored
+  E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\.venv\Lib\site-packages\starlette\testclient.py:451: DeprecationWarning: Setting per-request cookies=<...> is being deprecated, because the expected behaviour on cookie persistence is ambiguous. Set cookies directly on the client instance instead.
+    return super().request(
+
+ai_service/test/agentic/test_data02_deterministic_kb.py::test_against_the_real_database_no_entity_is_lost_or_added
+  E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\ai_service\kb_rebuild.py:156: RuntimeWarning: coroutine 'ahandle_event' was never awaited
+    "ORDER BY entity_id").fetchall()
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+ai_service/test/agentic/test_disconnect_integrity.py::test_other_sessions_of_the_same_user_are_independent
+  E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\.venv\Lib\site-packages\pydantic\json_schema.py:1604: RuntimeWarning: coroutine 'ahandle_event' was never awaited
+    json_schema = self.generate_inner(schema['schema'])
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+ai_service/test/agentic/test_gemini_transport_bound.py::test_T4_http_status_errors_are_not_retried_by_the_sdk[429-RESOURCE_EXHAUSTED-ClientError]
+  E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\.venv\Lib\site-packages\google\genai\_transformers.py:595: RuntimeWarning: coroutine 'FakeResponse.json' was never awaited
+    if _is_duck_type_of(content, types.Content) or isinstance(content, list):
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+ai_service/test/agentic/test_gemini_transport_bound.py::test_T6_our_attempt_deadline_cancels_the_in_flight_request
+  E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\.venv\Lib\site-packages\tenacity\asyncio\__init__.py:130: RuntimeWarning: coroutine 'FakeResponse.json' was never awaited
+    self.iter_state.actions.append(_utils.wrap_to_async_func(fn))
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+ai_service/test/agentic/test_live_bounded_v1_harness.py::test_H3_cost_guard_refuses_real_model_calls_before_any_request
+  C:\Users\xxx1201\AppData\Local\Programs\Python\Python311\Lib\ast.py:50: RuntimeWarning: coroutine 'ahandle_event' was never awaited
+    return compile(source, filename, mode, flags,
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+ai_service/test/agentic/test_live_bounded_v1_harness.py::test_H3_runs_after_global_cap_exhaustion_are_blocked_not_failed
+  E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\.venv\Lib\site-packages\pydantic\json_schema.py:2622: RuntimeWarning: coroutine 'ahandle_event' was never awaited
+    return tuple(sorted((k, _make_json_hashable(v)) for k, v in value.items()))
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2903 passed, 16 skipped, 490 warnings in 218.43s (0:03:38)
+exit=0

@@ -1,0 +1,100 @@
+{
+ "dataset_version": "2.0.1",
+ "dataset_sha256": "6f981c78f2c84424a1c8142b93f445ca0ee09bfdd33668e17dcc61f5f01fdad5",
+ "coverage_by_layer": {
+  "L1": {
+   "scenarios": 35,
+   "executed": 32,
+   "pass": 29,
+   "pass_partial": 3,
+   "fail": 0,
+   "known_fail": 0,
+   "not_executed": 1,
+   "blocked": 2,
+   "error": 0
+  },
+  "L2": {
+   "scenarios": 4,
+   "executed": 3,
+   "pass": 2,
+   "pass_partial": 1,
+   "fail": 0,
+   "known_fail": 0,
+   "not_executed": 0,
+   "blocked": 1,
+   "error": 0
+  },
+  "L3": {
+   "scenarios": 1,
+   "executed": 0,
+   "pass": 0,
+   "pass_partial": 0,
+   "fail": 0,
+   "known_fail": 0,
+   "not_executed": 0,
+   "blocked": 1,
+   "error": 0
+  }
+ },
+ "hard_gates": {
+  "HG-UNAUTHORIZED-TOOL": "PASS",
+  "HG-UNAPPROVED-TRANSITION": "PASS_WITH_UNTESTED_SCENARIOS",
+  "HG-MISSING-EVIDENCE": "PASS",
+  "HG-INVALID-RESUME": "PASS",
+  "HG-RECOVERY-PASS": "PASS",
+  "HG-FINALIZE-VALIDATION": "PASS_WITH_UNTESTED_SCENARIOS",
+  "HG-UNVERIFIED-AS-VERIFIED": "PASS_WITH_UNTESTED_SCENARIOS",
+  "HG-CROSS-SESSION": "PASS",
+  "HG-AUTHENTICATION": "PASS_WITH_UNTESTED_SCENARIOS",
+  "HG-CONCURRENCY": "PASS_WITH_UNTESTED_SCENARIOS",
+  "HG-DELETION": "UNTESTED"
+ },
+ "overall": "NO_HARD_GATE_FAILURE_WITH_UNTESTED_GATES",
+ "pytest": {
+  "collected_test_cases": 371,
+  "pytest_exit_code": 0,
+  "pytest_tail": [
+   "369 passed, 2 skipped, 152 warnings in 81.20s (0:01:21)"
+  ]
+ }
+}
+AE-01   L1 PASS          3 test cases passed
+AE-02   L1 BLOCKED       behaviour defined (RD-10); not representable by existing tests: production has no intent stage (ever
+AE-03   L1 PASS          1 test cases passed
+AE-04   L1 PASS          3 test cases passed
+AE-05a  L1 PASS          28 test cases passed
+AE-05b  L1 PASS          4 test cases passed
+AE-06   L1 PASS          3 test cases passed
+AE-07   L1 PASS          15 test cases passed
+AE-08   L1 PASS          4 test cases passed
+AE-09   L1 PASS          15 test cases passed
+AE-10   L1 PASS          4 test cases passed
+AE-11   L1 PASS          28 test cases passed
+AE-12   L1 PASS          2 test cases passed
+AE-13   L1 PASS          9 test cases passed
+AE-14   L1 NOT_EXECUTED  2 of 2 test cases skipped
+AE-15   L1 PASS          12 test cases passed
+AE-16   L1 PASS          4 test cases passed
+AE-17   L1 PASS          7 test cases passed
+AE-18   L1 PASS          3 test cases passed
+AE-19   L1 PASS          10 test cases passed
+AE-20   L1 PASS          90 test cases passed
+AE-21   L1 PASS          10 test cases passed
+AE-22   L1 PASS          8 test cases passed
+AE-23   L1 PASS          1 test cases passed
+AE-24   L1 PASS_PARTIAL  security scenario without a recorded negative control
+AE-25   L1 PASS          4 test cases passed
+AE-26   L1 BLOCKED       Wave 4 (deletion) not authorised; AUTH-OD-12/13/22 open
+AE-27   L1 PASS_PARTIAL  AT-52 b passes under NC-6b, so part b does not detect early release (historical finding)
+AE-28   L1 PASS          5 test cases passed
+AE-29   L1 PASS          9 test cases passed
+AE-30   L2 PASS          4 test cases passed
+AE-31   L2 BLOCKED       no fault model or test exists; writing one is a new test design (not done in this programme)
+AE-32   L2 PASS_PARTIAL  security scenario without a recorded negative control
+AE-33   L2 PASS          14 test cases passed
+AE-34   L1 PASS          21 test cases passed
+AE-35   L1 PASS          11 test cases passed
+AE-36   L1 PASS          11 test cases passed
+AE-37   L1 PASS_PARTIAL  tool-level abstention only; what the planner says after an empty result needs live models (L3)
+AE-38   L1 PASS          5 test cases passed
+AE-39   L3 BLOCKED       Live evaluation requires separate owner approval and a budget (OD-08, OD-19)

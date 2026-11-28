@@ -1,0 +1,25 @@
+[ 2026-11-28 17:34:42,978 ] root - INFO - Logging configured. Log file: E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\log\11_28_2026_17_34_42.log
+...s.                                                                    [100%]E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\.venv\Lib\site-packages\_pytest\unraisableexception.py:33: RuntimeWarning: coroutine 'ahandle_event' was never awaited
+  gc.collect()
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:51
+  E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\.venv\Lib\site-packages\starlette\testclient.py:51: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+ai_service/test/agentic/test_live_bounded_v1_harness.py::test_H3_dry_pass_runs_all_ten_scenarios
+ai_service/test/agentic/test_live_bounded_v1_harness.py::test_H3_zero_cap_refuses_real_model_calls_before_any_request
+ai_service/test/agentic/test_live_bounded_v1_harness.py::test_H3_cost_guard_refuses_real_model_calls_before_any_request
+ai_service/test/agentic/test_live_bounded_v1_harness.py::test_H3_runs_after_global_cap_exhaustion_are_blocked_not_failed
+  E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\ai_service\src\agentic\graph\graph.py:442: LangGraphDeprecatedSinceV10: `config_schema` is deprecated and will be removed. Please use `context_schema` instead. Deprecated in LangGraph V1.0 to be removed in V2.0.
+    workflow = StateGraph(AgentState, config_schema=GraphConfig)
+
+ai_service/test/agentic/test_live_bounded_v1_harness.py::test_H3_runs_after_global_cap_exhaustion_are_blocked_not_failed
+  C:\Users\xxx1201\AppData\Local\Programs\Python\Python311\Lib\ast.py:260: RuntimeWarning: coroutine 'ahandle_event' was never awaited
+    for field in node._fields:
+  Enable tracemalloc to get traceback where the object was allocated.
+  See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+4 passed, 1 skipped, 6 warnings in 8.42s
