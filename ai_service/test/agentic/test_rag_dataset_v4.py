@@ -136,6 +136,9 @@ def test_V08_migration_is_deterministic_and_never_overwrites(tmp_path):
         M.migrate(V3 / "v4_inside_v3")
 
 
+# The Active KB is git-ignored and not reproducible from tracked data; skip only when it is absent.
+@pytest.mark.skipif(not KB.is_file(),
+                    reason="Active KB fixture absent: ai_service/src/db/medical_knowledge.db (git-ignored, not reproducible from tracked data)")
 def test_V09_v3_and_active_kb_are_unchanged_and_rollback_is_removing_the_candidate(tmp_path):
     v3_before, kb_before = _hashes(V3), hashlib.sha256(KB.read_bytes()).hexdigest()
     out = tmp_path / "candidate"

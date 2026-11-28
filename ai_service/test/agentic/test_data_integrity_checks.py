@@ -167,6 +167,13 @@ def test_Q5_not_in_kb_queries_need_no_gold_but_get_a_trap_reminder():
 
 # --- existing assets (read-only; Active KB via a copy) ----------------------------------------
 
+# The Active KB is git-ignored and cannot be rebuilt from tracked data (the seed-faithful
+# rebuild is a different dataset), so a clean CI checkout does not have it. Skip only then.
+ACTIVE_KB = ROOT / "ai_service/src/db/medical_knowledge.db"
+
+
+@pytest.mark.skipif(not ACTIVE_KB.is_file(),
+                    reason="Active KB fixture absent: ai_service/src/db/medical_knowledge.db (git-ignored, not reproducible from tracked data)")
 def test_A1_the_existing_assets_are_assessed_honestly_and_the_kb_is_untouched():
     db = ROOT / "ai_service/src/db/medical_knowledge.db"
     before = hashlib.sha256(db.read_bytes()).hexdigest()

@@ -38,6 +38,9 @@ def _facts(registers, integrity, **kw):
     return ug.facts_from_folder(registers, integrity, **base)
 
 
+# The Active KB is git-ignored and not reproducible from tracked data; skip only when it is absent.
+@pytest.mark.skipif(not KB.is_file(),
+                    reason="Active KB fixture absent: ai_service/src/db/medical_knowledge.db (git-ignored, not reproducible from tracked data)")
 def test_Q1_build_is_deterministic_and_reads_only(registers, tmp_path):
     assert KB.exists()
     kb_before = hashlib.sha256(KB.read_bytes()).hexdigest()

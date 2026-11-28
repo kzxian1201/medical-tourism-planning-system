@@ -68,3 +68,27 @@ None. No defect was found in the executed suites. See `REMEDIATION_CHANGE_LOG.md
 ## 7. Raw evidence
 
 `artifacts/assessment-20261128/logs/` holds the backend, frontend, tsc, lint and build logs (saved as `.txt`, because `*.log` is git-ignored) and the per-file collection counts (`per_file.txt`). Evaluation outputs are in `artifacts/assessment-20261128/eval/`.
+
+## 8. Addendum (2026-11-28, CI baseline closure; the run of record above is unchanged)
+
+**Active KB tests in clean CI.** Three tests need the Active KB, `ai_service/src/db/medical_knowledge.db`. That file is git-ignored (`.gitignore:169`) and can't be reproduced from tracked data: `kb_rebuild.py` produces the seed-faithful KB, which is a different dataset.
+
+The affected tests:
+- `test_data_integrity_checks.py::test_A1_the_existing_assets_are_assessed_honestly_and_the_kb_is_untouched`
+- `test_qualification_and_unified_gate.py::test_Q1_build_is_deterministic_and_reads_only`
+- `test_rag_dataset_v4.py::test_V09_v3_and_active_kb_are_unchanged_and_rollback_is_removing_the_candidate`
+
+**How they behave now:**
+- Each one is skipped **only** when that exact file is absent, with the reason "Active KB fixture absent: …".
+- Their assertions are unchanged. No substitute or synthetic database is created.
+- Where the file exists (the developer machine), all three run; they passed on 2026-11-28.
+- **In clean CI they are skipped, not passed.** What they guard is therefore not verified by CI until an approved Active KB fixture exists.
+
+**Line endings of frozen evidence.** These pins are hashes of CRLF bytes:
+- `agent_eval_v2*`
+- `rag_method_eval_v2`
+- `data_provenance_v1`
+
+`.gitattributes` keeps those 7 files `eol=crlf` on every checkout, and `test_evidence_line_endings.py` guards that. No pinned hash was changed.
+
+**Frontend type check in CI.** CI now runs `npx tsc --noEmit -p tsconfig.json --strict` as a blocking step. The former step copied `jsconfig.json` over `tsconfig.json`, which type-checked Next's bundled `.d.ts` files and reported 15 upstream errors, none in application code.
