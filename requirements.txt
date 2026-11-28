@@ -28,6 +28,10 @@ aiosqlite==0.22.1
 
 # Google SDK pieces imported directly
 google-genai==1.59.0
+# google-genai uses aiohttp as its async transport only when it is installed; the retry
+# bound (test_gemini_transport_bound.py) is defined for that transport. Highest release
+# inside google-genai 1.59.0's declared aiohttp range (<3.13.3).
+aiohttp==3.13.2
 proto-plus==1.26.1
 firebase-admin==7.4.0
 

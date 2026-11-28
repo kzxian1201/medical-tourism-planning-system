@@ -20,6 +20,20 @@ const VARIANT_STYLES = {
   },
 };
 
+type LiquidGlassVariant = keyof typeof VARIANT_STYLES;
+
+interface LiquidGlassModalProps {
+  isOpen: boolean;
+  title?: React.ReactNode;
+  message?: React.ReactNode;
+  onConfirm: () => void;
+  onCancel?: () => void;
+  variant?: LiquidGlassVariant;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  showCancel?: boolean;
+}
+
 const LiquidGlassModal = ({
   isOpen,
   title,
@@ -30,7 +44,7 @@ const LiquidGlassModal = ({
   confirmLabel,
   cancelLabel = "Cancel",
   showCancel = true,
-}) => {
+}: LiquidGlassModalProps) => {
   const styles = VARIANT_STYLES[variant] || VARIANT_STYLES.info;
 
   return (

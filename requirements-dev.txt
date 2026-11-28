@@ -5,3 +5,5 @@ pytest-asyncio==1.1.0
 pytest-mock==3.14.1
 # FastAPI's TestClient
 httpx==0.28.1
+# Evaluation tooling only (ai_service/evaluation/rag_method_v2, imported by its tests)
+numpy==2.4.6
