@@ -38,6 +38,24 @@ It is a planning and coordination tool, not a medical one:
 - **The user chooses the healthcare service.** The application never chooses or recommends clinical treatment. If a request names no medical purpose, it asks the user for one instead of guessing.
 - **It does not** diagnose, judge medical necessity, assess fitness to travel, guarantee provider availability or prices, or make bookings and payments.
 
+### Why not use a general-purpose AI assistant?
+
+Assistants such as ChatGPT or Gemini can already suggest hospitals, compare travel options and draft an itinerary. GoWell MY doesn't use a smarter model or claim better accuracy. The difference is who carries the coordination work. In a chat, the user has to:
+- track their own requirements;
+- carry decisions between conversations;
+- notice when a later suggestion contradicts an earlier choice;
+- judge when enough is known.
+
+GoWell MY moves that work into the application:
+- planning happens in fixed stages;
+- budgets, currencies, dates and recovery evidence are checked in code;
+- the user confirms each stage;
+- details carry source and uncertainty labels;
+- the run stops when a required condition can't be established;
+- verification is tied to the exact flight and hotel selected.
+
+The aim is a more structured, traceable process with less left to the user. This is a design difference, not proven gains in accuracy, plan quality, cost or speed. A comparison is proposed in [`docs/evaluation/evaluation-plan-v1.md`](docs/evaluation/evaluation-plan-v1.md) but hasn't been run.
+
 ### Who it is for
 
 | Group | Status in v1.0 |
