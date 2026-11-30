@@ -1,6 +1,6 @@
 # docs: index
 
-This index was added during the repository consolidation of 2026-11-26 and updated for **Portfolio v1.0 (2026-11-28)**.
+This index was added during the repository consolidation of 2026-11-26, updated for **Portfolio v1.0 (2026-11-28)**, and extended on 2026-11-30 with the product, charter and evaluation-plan documents.
 
 **Rules:**
 - Historical records are kept as written. They describe the repository *at their own date*. Some carry a short status note at the top that points to the current document.
@@ -10,7 +10,11 @@ This index was added during the repository consolidation of 2026-11-26 and updat
 
 | Document | Content |
 |---|---|
-| [`assessment/EXECUTIVE_SUMMARY.md`](assessment/EXECUTIVE_SUMMARY.md) | Final summary and readiness decisions |
+| [`project/project-charter.md`](project/project-charter.md) | Project charter: purpose, users, objectives, boundaries, constraints, scope and priorities, methodology, evolution (2026-11-30) |
+| [`product/product-positioning.md`](product/product-positioning.md) | Product definition, user journey, AI vs code responsibilities, general-AI comparison, operating profiles, data governance (2026-11-30) |
+| [`evaluation/evaluation-plan-v1.md`](evaluation/evaluation-plan-v1.md) | Evidence layers, synthetic scenario categories, the proposed comparative evaluation (2026-11-30) |
+| [`assessment/FINAL_PROJECT_CLOSURE_EVALUATION.md`](assessment/FINAL_PROJECT_CLOSURE_EVALUATION.md) | **Final project closure evaluation (2026-12-01): Decision A, scope closed**; readiness per level |
+| [`assessment/EXECUTIVE_SUMMARY.md`](assessment/EXECUTIVE_SUMMARY.md) | Final summary and readiness decisions (2026-11-28) |
 | [`technical-overview.md`](technical-overview.md) | Technical overview |
 | [`architecture/architecture-overview.md`](architecture/architecture-overview.md) | Architecture and component status |
 | [`assessment/01_ARCHITECTURE_AND_BUSINESS_RULE_TRACEABILITY.md`](assessment/01_ARCHITECTURE_AND_BUSINESS_RULE_TRACEABILITY.md) | Requirement → code → test traceability |

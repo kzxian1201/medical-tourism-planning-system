@@ -8,12 +8,14 @@
 
 ## 1. Problem and intended users
 
-**Users:** people planning medical travel in Malaysia. There are two groups:
-- Malaysians travelling within the country for treatment;
-- international patients travelling to Malaysia (the demo scenario is Jakarta to Kuala Lumpur).
+**Users:** people planning healthcare-related travel with Malaysia as the destination. There are two primary groups, plus family members or caregivers who help organise a trip:
+- Malaysians travelling between states for a healthcare service;
+- international travellers coming to Malaysia (the demo scenario is Jakarta to Kuala Lumpur).
+
+The user chooses the healthcare service or procedure category. The system does not recommend one. Product positioning: `docs/product/product-positioning.md`.
 
 **What they need to plan:**
-- which hospital and treatment;
+- which facility, for the service they chose;
 - when to travel;
 - where to stay;
 - how long to stay for recovery;
@@ -148,7 +150,7 @@ The main limitations:
 - **Budgets:** no MYR budgets.
 - **Data:** no verified real provider data, and an empty recovery-evidence registry.
 - **Saving:** finished plans aren't saved.
-- **Sessions:** in memory in one process. PostgreSQL durability isn't verified on the current code.
+- **Sessions:** in memory in one process. A reachable `POSTGRES_URI` makes start-up fail, because `create_session_registry` rejects non-memory checkpointers. Production requires PostgreSQL, so a production start currently fails.
 - **Not verified:** the live model and the signed-in browser journey.
 
 Full register: `docs/assessment/09_GAP_REGISTER_AND_READINESS.md`.

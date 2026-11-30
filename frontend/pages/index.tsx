@@ -63,10 +63,10 @@ const Home: React.FC = () => {
       <section className="relative isolate mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-10 px-4 pb-16 pt-12 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-24 lg:pt-20">
         <div className="gw-stagger [--stagger:70ms] lg:col-span-7">
           <h1 style={at(0)} className="font-display text-display-xl font-medium text-gw-ink text-balance">
-            Plan a medical trip to Malaysia you can explain to your doctor.
+            Plan a healthcare trip in or to Malaysia that you can explain to your doctor.
           </h1>
           <p style={at(1)} className="mt-6 max-w-[56ch] text-lead text-gw-ink-soft text-pretty">
-            Tell us what you need. We&apos;ll suggest treatments, travel and places to stay for you to compare, then
+            Tell us the healthcare service you&apos;ve chosen. We&apos;ll suggest hospitals, travel and places to stay for you to compare, then
             bring it all into one plan you can go through with your doctor and the hospital. Every choice is yours.
           </p>
           <div style={at(2)} className="mt-8 flex flex-wrap items-center gap-4">

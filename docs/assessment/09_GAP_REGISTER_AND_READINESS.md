@@ -81,3 +81,14 @@ Everything in Stage 2, plus G-P2-01, 02 and 03 (multi-instance, operations, gove
 | New (CI scope) | The 3 Active Knowledge Base tests are **skipped, not passed**, in clean CI, because the database is git-ignored (`02` §8). What they guard is verified only where the file exists. |
 
 **Readiness decisions:** unchanged. Portfolio: READY WITH DOCUMENTED LIMITATIONS. Controlled pilot: NOT READY. Production: NOT READY. Condition 3 of Stage 1 (commit the work) is now met.
+
+## 6. Addendum (2026-11-30, product and project positioning refinement; uncommitted; the register above is unchanged)
+
+| ID | Change |
+|---|---|
+| G-P1-04 | **Fixed in the working tree, pending owner review.** The homepage hero (`frontend/pages/index.tsx`) now reads "Plan a healthcare trip in or to Malaysia that you can explain to your doctor." Its lead line says "Tell us the healthcare service you've chosen. We'll suggest hospitals, …" instead of "We'll suggest treatments, …". No other UI string was changed. |
+| New G-P2-11 | **Accessibility is not enforced by code, and not evaluated.** Accessibility needs are passed to the travel and logistics planners and to the verifier. `policies/accessibility.py` (`AccessibilityPolicy`) is unit-tested, but `PolicyRunner` has no runtime consumer (the same finding as AG-01 in `architecture/architecture-overview.md`). No scenario asserts on accessibility handling. Future work: wire the policy into the travel and logistics stages, and add a DRY scenario for it. Severity: Should, for a pilot. |
+| New P1-N1 (2026-12-01) | **PostgreSQL persistence can't be enabled.** `create_session_registry` (`graph/server.py`) rejects non-memory checkpointers, so a reachable `POSTGRES_URI` makes start-up fail. Production requires PostgreSQL, so a production start fails. This extends G-P1-12. See `FINAL_PROJECT_CLOSURE_EVALUATION.md` §6.5. |
+| Documentation | The product, charter and evaluation documents were added under `docs/product/`, `docs/project/` and `docs/evaluation/evaluation-plan-v1.md`, and the README was reorganised. The four-state decision lifecycle (USER_SELECTED, AGENT_SUGGESTED, SYSTEM_VERIFIED, USER_CONFIRMED) is documented as **designed, not implemented** (`progress/w2-destination-trust-contract.md`). |
+
+**Readiness decisions:** unchanged.
