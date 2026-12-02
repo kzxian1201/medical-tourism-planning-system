@@ -1,0 +1,416 @@
+{
+ "run": "rkb-pq-20261202T044045Z.json",
+ "run_sha256": "41fe5c20e4356caea36e8f890ceb1993069bf1a91495c9f3c5b49babad8597ba",
+ "dataset_sha256": "c3a5f398001b81029fbc297a17a2f5566fdee4a6575877fb6e17e4e9a17e3b69",
+ "kb_sha256": "0784932f63534f09ab27072d2d2e70657b32b5609dfa4e586dbf7a2e4e591534",
+ "rankings_identical_to_closure_run": true,
+ "closure_run": "rkb-pq-20261202T040112Z.json",
+ "primary_endpoint": {
+  "definition": "nDCG@3, held_out ANSWERABLE",
+  "n": 40,
+  "values": {
+   "keyword": 0.6682,
+   "bm25": 0.9428,
+   "dense": 0.9368,
+   "hybrid": 0.9883
+  },
+  "comparisons": {
+   "mean_diff (first - second)": {
+    "keyword vs bm25": -0.2747,
+    "keyword vs dense": -0.2687,
+    "keyword vs hybrid": -0.3201,
+    "bm25 vs dense": 0.006,
+    "bm25 vs hybrid": -0.0454,
+    "dense vs hybrid": -0.0515
+   },
+   "raw_p": {
+    "keyword vs bm25": 0.0002,
+    "keyword vs dense": 0.0021,
+    "keyword vs hybrid": 0.0001,
+    "bm25 vs dense": 0.8887,
+    "bm25 vs hybrid": 0.1187,
+    "dense vs hybrid": 0.0173
+   },
+   "holm_p": {
+    "keyword vs hybrid": 0.0006,
+    "keyword vs bm25": 0.001,
+    "keyword vs dense": 0.0084,
+    "dense vs hybrid": 0.0519,
+    "bm25 vs hybrid": 0.2374,
+    "bm25 vs dense": 0.8887
+   }
+  }
+ },
+ "held_out_answerable": {
+  "keyword": {
+   "n": 40,
+   "hit@1": 0.675,
+   "hit@3": 0.7,
+   "mrr@3": 0.6833,
+   "ndcg@3": 0.6682,
+   "recall@3_capped": 0.675,
+   "precision@3": 0.325,
+   "ndcg@3_ci95": [
+    0.5238,
+    0.8057
+   ],
+   "hit@3_ci95": [
+    0.55,
+    0.825
+   ]
+  },
+  "bm25": {
+   "n": 40,
+   "hit@1": 0.95,
+   "hit@3": 0.975,
+   "mrr@3": 0.9625,
+   "ndcg@3": 0.9428,
+   "recall@3_capped": 0.9458,
+   "precision@3": 0.45,
+   "ndcg@3_ci95": [
+    0.8744,
+    0.9908
+   ],
+   "hit@3_ci95": [
+    0.925,
+    1.0
+   ]
+  },
+  "dense": {
+   "n": 40,
+   "hit@1": 0.95,
+   "hit@3": 0.975,
+   "mrr@3": 0.9625,
+   "ndcg@3": 0.9368,
+   "recall@3_capped": 0.9458,
+   "precision@3": 0.4667,
+   "ndcg@3_ci95": [
+    0.8745,
+    0.9829
+   ],
+   "hit@3_ci95": [
+    0.925,
+    1.0
+   ]
+  },
+  "hybrid": {
+   "n": 40,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "mrr@3": 1.0,
+   "ndcg@3": 0.9883,
+   "recall@3_capped": 0.9833,
+   "precision@3": 0.4833,
+   "ndcg@3_ci95": [
+    0.9707,
+    1.0
+   ],
+   "hit@3_ci95": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "all_answerable": {
+  "keyword": {
+   "n": 59,
+   "hit@1": 0.6949,
+   "hit@3": 0.7119,
+   "mrr@3": 0.7006,
+   "ndcg@3": 0.6903,
+   "recall@3_capped": 0.6949,
+   "precision@3": 0.3277,
+   "ndcg@3_ci95": [
+    0.5716,
+    0.7985
+   ],
+   "hit@3_ci95": [
+    0.5932,
+    0.8305
+   ]
+  },
+  "bm25": {
+   "n": 59,
+   "hit@1": 0.9322,
+   "hit@3": 0.9831,
+   "mrr@3": 0.9576,
+   "ndcg@3": 0.9487,
+   "recall@3_capped": 0.9633,
+   "precision@3": 0.4463,
+   "ndcg@3_ci95": [
+    0.8995,
+    0.9872
+   ],
+   "hit@3_ci95": [
+    0.9492,
+    1.0
+   ]
+  },
+  "dense": {
+   "n": 59,
+   "hit@1": 0.9492,
+   "hit@3": 0.9831,
+   "mrr@3": 0.9633,
+   "ndcg@3": 0.9382,
+   "recall@3_capped": 0.9492,
+   "precision@3": 0.4463,
+   "ndcg@3_ci95": [
+    0.8904,
+    0.9753
+   ],
+   "hit@3_ci95": [
+    0.9492,
+    1.0
+   ]
+  },
+  "hybrid": {
+   "n": 59,
+   "hit@1": 0.9831,
+   "hit@3": 1.0,
+   "mrr@3": 0.9915,
+   "ndcg@3": 0.9844,
+   "recall@3_capped": 0.9887,
+   "precision@3": 0.4689,
+   "ndcg@3_ci95": [
+    0.9662,
+    0.9986
+   ],
+   "hit@3_ci95": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "abstention": {
+  "keyword": {
+   "n": 9,
+   "returned_any": 0,
+   "query_ids_returning_records": []
+  },
+  "bm25": {
+   "n": 9,
+   "returned_any": 4,
+   "query_ids_returning_records": [
+    "H17",
+    "H26",
+    "T16",
+    "A07"
+   ]
+  },
+  "dense": {
+   "n": 9,
+   "returned_any": 7,
+   "query_ids_returning_records": [
+    "H17",
+    "H18",
+    "H26",
+    "T14",
+    "T16",
+    "D07",
+    "A07"
+   ]
+  },
+  "hybrid": {
+   "n": 9,
+   "returned_any": 7,
+   "query_ids_returning_records": [
+    "H17",
+    "H18",
+    "H26",
+    "T14",
+    "T16",
+    "D07",
+    "A07"
+   ]
+  }
+ },
+ "tool_latency_ms": {
+  "keyword": {
+   "n": 340,
+   "p50": 17.031,
+   "p95": 26.639,
+   "max": 151.626,
+   "mean": 19.462
+  },
+  "bm25": {
+   "n": 340,
+   "p50": 18.122,
+   "p95": 28.319,
+   "max": 144.031,
+   "mean": 20.359
+  },
+  "dense": {
+   "n": 340,
+   "p50": 19.099,
+   "p95": 29.162,
+   "max": 165.68,
+   "mean": 21.435
+  },
+  "hybrid": {
+   "n": 340,
+   "p50": 18.708,
+   "p95": 28.348,
+   "max": 50.185,
+   "mean": 20.211
+  }
+ },
+ "error_counts": {
+  "keyword": {
+   "answerable_queries": 59,
+   "records_returned_answerable": 64,
+   "irrelevant_records": 6,
+   "unanswerable_queries": 9,
+   "unanswerable_queries_returning_records": 0,
+   "records_returned_unanswerable": 0,
+   "place_queries": 22,
+   "wrong_city_records": 1,
+   "records_returned_place_queries": 20,
+   "doctor_queries": 9,
+   "wrong_specialist_records": 0,
+   "records_returned_doctor_queries": 6,
+   "treatment_queries": 19,
+   "wrong_treatment_records": 0,
+   "records_returned_treatment_queries": 10
+  },
+  "bm25": {
+   "answerable_queries": 59,
+   "records_returned_answerable": 123,
+   "irrelevant_records": 44,
+   "unanswerable_queries": 9,
+   "unanswerable_queries_returning_records": 4,
+   "records_returned_unanswerable": 12,
+   "place_queries": 22,
+   "wrong_city_records": 18,
+   "records_returned_place_queries": 54,
+   "doctor_queries": 9,
+   "wrong_specialist_records": 10,
+   "records_returned_doctor_queries": 19,
+   "treatment_queries": 19,
+   "wrong_treatment_records": 0,
+   "records_returned_treatment_queries": 21
+  },
+  "dense": {
+   "answerable_queries": 59,
+   "records_returned_answerable": 159,
+   "irrelevant_records": 80,
+   "unanswerable_queries": 9,
+   "unanswerable_queries_returning_records": 7,
+   "records_returned_unanswerable": 20,
+   "place_queries": 22,
+   "wrong_city_records": 34,
+   "records_returned_place_queries": 66,
+   "doctor_queries": 9,
+   "wrong_specialist_records": 18,
+   "records_returned_doctor_queries": 27,
+   "treatment_queries": 19,
+   "wrong_treatment_records": 0,
+   "records_returned_treatment_queries": 32
+  },
+  "hybrid": {
+   "answerable_queries": 59,
+   "records_returned_answerable": 159,
+   "irrelevant_records": 76,
+   "unanswerable_queries": 9,
+   "unanswerable_queries_returning_records": 7,
+   "records_returned_unanswerable": 20,
+   "place_queries": 22,
+   "wrong_city_records": 29,
+   "records_returned_place_queries": 66,
+   "doctor_queries": 9,
+   "wrong_specialist_records": 18,
+   "records_returned_doctor_queries": 27,
+   "treatment_queries": 19,
+   "wrong_treatment_records": 0,
+   "records_returned_treatment_queries": 32
+  }
+ },
+ "effect_sizes_held_out": {
+  "bm25 - keyword": {
+   "n": 40,
+   "mean_diff_ndcg@3": 0.2747,
+   "ci95": [
+    0.1466,
+    0.4117
+   ],
+   "cohens_dz": 0.645,
+   "wins_ties_losses": [
+    14,
+    25,
+    1
+   ]
+  },
+  "hybrid - bm25": {
+   "n": 40,
+   "mean_diff_ndcg@3": 0.0454,
+   "ci95": [
+    0.0,
+    0.1021
+   ],
+   "cohens_dz": 0.271,
+   "wins_ties_losses": [
+    4,
+    35,
+    1
+   ]
+  },
+  "dense - bm25": {
+   "n": 40,
+   "mean_diff_ndcg@3": -0.006,
+   "ci95": [
+    -0.0873,
+    0.0714
+   ],
+   "cohens_dz": -0.024,
+   "wins_ties_losses": [
+    4,
+    29,
+    7
+   ]
+  },
+  "hybrid - dense": {
+   "n": 40,
+   "mean_diff_ndcg@3": 0.0515,
+   "ci95": [
+    0.0086,
+    0.1137
+   ],
+   "cohens_dz": 0.297,
+   "wins_ties_losses": [
+    7,
+    33,
+    0
+   ]
+  }
+ },
+ "runtime_probe": {
+  "python_env": "project .venv (application runtime)",
+  "dependencies_importable": {
+   "onnxruntime": false,
+   "tokenizers": false,
+   "sentence_transformers": false,
+   "torch": false,
+   "numpy": true
+  },
+  "registered_encoder_at_runtime": false,
+  "default_strategy_when_unset": "keyword",
+  "tool_executes": {
+   "keyword": {
+    "effective_strategy": "keyword",
+    "note": null
+   },
+   "bm25": {
+    "effective_strategy": "bm25",
+    "note": null
+   },
+   "dense": {
+    "effective_strategy": "bm25",
+    "note": "dense requested but no dense encoder is available; bm25 used instead"
+   },
+   "hybrid": {
+    "effective_strategy": "bm25",
+    "note": "hybrid requested but no dense encoder is available; bm25 used instead"
+   }
+  }
+ },
+ "evidence_class": "OFFLINE_BENCHMARK (real tool code path; dense = precomputed vectors)"
+}

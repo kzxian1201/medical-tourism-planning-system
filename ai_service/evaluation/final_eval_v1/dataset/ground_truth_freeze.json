@@ -1,0 +1,6 @@
+{
+ "frozen_at_utc": "2026-12-01T09:10:07Z",
+ "ground_truth_sha256": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+ "chunks_sha256": "5332413aac6e284e04a001147643477f7124beec524d3ac09f13fe7cc6be1378",
+ "note": "Recorded before any retrieval method was run on this query set. Any later change to ground_truth.json changes this hash."
+}

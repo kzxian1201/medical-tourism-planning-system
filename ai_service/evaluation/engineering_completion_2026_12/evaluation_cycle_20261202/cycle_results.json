@@ -1,0 +1,298 @@
+{
+ "evaluation_date": "2026-12-02",
+ "branch": "overhaul/2026-11",
+ "head": "c20b21c9f9552cb85c20249721d8fc8c2f10b8f5",
+ "inputs": {
+  "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/rkb/results/rkb-pq-20261202T034326Z.json": "98cc32766bae023693c7007f358f99a75d71dd81f68d4d7b84d1a1021cba46fa",
+  "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/rkb/results/rkb_vectors.meta.json": "a60a0e4b65929206167149800bd56fb9880c28b16cdd76035253b894a0774072",
+  "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/rkb/rkb_pq_v1_0.json": "c3a5f398001b81029fbc297a17a2f5566fdee4a6575877fb6e17e4e9a17e3b69",
+  "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/agent/results/transitions.jsonl": "ddc90eb56263de949a179e716069db6fa85448e2285bb31e8c22a854679820f2",
+  "ai_service/evaluation/engineering_completion_2026_12/rag_eval/results/rag-rigorous-20261201T150742Z.json": "cf8eb3a6a1f41842884080938d7832c8ed8c557dc3bb3058fd4446f8719ec47a",
+  "ai_service/evaluation/engineering_completion_2026_12/rag_eval/results/rag-perf-20261201T150821Z.json": "474327795d47895a8d5f0816c3d22571346a55858ab3f4dccd69b5d20491861b",
+  "ai_service/evaluation/engineering_completion_2026_12/rag_eval/results/rag-answerability-20261201T150929Z.json": "d2fea68fa32626a43286a8ce03a448076d6536778aa00d060c1816465273f28c",
+  "ai_service/evaluation/engineering_completion_2026_12/agent/results/planner-replay-20261201T143606Z.json": "391b15f9462a6cd151f6a09212624cef561c252cd4c16a68c521232436c0d0bc",
+  "ai_service/evaluation/final_closure_2026_12/live/results/live_rag_summary.json": "5d8c289df7c4a9a86d49dc4cde36c0b85a958c70f9f8066d097af9e28d045ed0",
+  "ai_service/evaluation/final_closure_2026_12/live/results/agent_live/live_pass_results.json": "bdff2543b9ced3ca84269598bd4ed40b19dfeb41fa12be1d8a7170df0a4c667a",
+  "ai_service/evaluation/final_eval_v1/dataset/ground_truth.json": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+  "ai_service/evaluation/engineering_completion_2026_12/gt_v1_1/ground_truth_v1_1.json": "e87b557223cbd67e4efe5b6f96906804877843cc2f44f6e4e5403da90672fd0b"
+ },
+ "rkb_primary_endpoint": {
+  "definition": "nDCG@3, held_out ANSWERABLE",
+  "n": 40,
+  "values": {
+   "keyword": 0.6682,
+   "bm25": 0.9303,
+   "dense": 0.9368,
+   "hybrid": 0.979
+  },
+  "comparisons": {
+   "mean_diff (first - second)": {
+    "keyword vs bm25": -0.2622,
+    "keyword vs dense": -0.2687,
+    "keyword vs hybrid": -0.3109,
+    "bm25 vs dense": -0.0065,
+    "bm25 vs hybrid": -0.0487,
+    "dense vs hybrid": -0.0422
+   },
+   "raw_p": {
+    "keyword vs bm25": 0.0002,
+    "keyword vs dense": 0.0021,
+    "keyword vs hybrid": 0.0001,
+    "bm25 vs dense": 0.8938,
+    "bm25 vs hybrid": 0.0884,
+    "dense vs hybrid": 0.1383
+   },
+   "holm_p": {
+    "keyword vs hybrid": 0.0006,
+    "keyword vs bm25": 0.001,
+    "keyword vs dense": 0.0084,
+    "bm25 vs hybrid": 0.2652,
+    "dense vs hybrid": 0.2766,
+    "bm25 vs dense": 0.8938
+   }
+  }
+ },
+ "rkb_abstention": {
+  "keyword": {
+   "n": 9,
+   "returned_any": 0,
+   "query_ids_returning_records": []
+  },
+  "bm25": {
+   "n": 9,
+   "returned_any": 6,
+   "query_ids_returning_records": [
+    "H17",
+    "H26",
+    "T12",
+    "T14",
+    "T16",
+    "A07"
+   ]
+  },
+  "dense": {
+   "n": 9,
+   "returned_any": 9,
+   "query_ids_returning_records": [
+    "H17",
+    "H18",
+    "H26",
+    "T12",
+    "T13",
+    "T14",
+    "T16",
+    "D07",
+    "A07"
+   ]
+  },
+  "hybrid": {
+   "n": 9,
+   "returned_any": 9,
+   "query_ids_returning_records": [
+    "H17",
+    "H18",
+    "H26",
+    "T12",
+    "T13",
+    "T14",
+    "T16",
+    "D07",
+    "A07"
+   ]
+  }
+ },
+ "rkb_tool_latency_ms": {
+  "keyword": {
+   "n": 340,
+   "p50": 10.965,
+   "p95": 13.51,
+   "max": 64.38,
+   "mean": 11.152
+  },
+  "bm25": {
+   "n": 340,
+   "p50": 11.605,
+   "p95": 14.248,
+   "max": 66.009,
+   "mean": 11.962
+  },
+  "dense": {
+   "n": 340,
+   "p50": 11.663,
+   "p95": 14.873,
+   "max": 24.414,
+   "mean": 11.843
+  },
+  "hybrid": {
+   "n": 340,
+   "p50": 11.937,
+   "p95": 15.638,
+   "max": 88.043,
+   "mean": 12.586
+  }
+ },
+ "dense_encoder_costs": {
+  "model_load_ms": 146.9,
+  "query_encode_ms": {
+   "n": 65,
+   "p50": 3.4,
+   "p95": 5.66,
+   "max": 6.65,
+   "mean": 3.67
+  },
+  "category_doc_encode_ms (one call, as kb_retrieval.rank does per lookup)": {
+   "hospital": {
+    "n_docs": 8,
+    "median_ms": 579.99
+   },
+   "treatment": {
+    "n_docs": 5,
+    "median_ms": 87.79
+   },
+   "doctor": {
+    "n_docs": 7,
+    "median_ms": 188.86
+   },
+   "accommodation": {
+    "n_docs": 8,
+    "median_ms": 417.38
+   },
+   "visa": {
+    "n_docs": 5,
+    "median_ms": 106.23
+   }
+  },
+  "memory_mib": {
+   "peak_working_set_before_model": 40.4,
+   "peak_after_model_load": 188.4,
+   "peak_after_all_encoding": 306.7,
+   "working_set_end": 304.7
+  }
+ },
+ "benchmark_primary_endpoint_test": {
+  "endpoint": "Recall@3, natural-language queries",
+  "raw_p_sign_flip": {
+   "keyword vs bm25": 0.0001,
+   "keyword vs dense_offline": 0.0001,
+   "keyword vs hybrid_offline": 0.0001,
+   "bm25 vs dense_offline": 0.2148,
+   "bm25 vs hybrid_offline": 0.0616,
+   "dense_offline vs hybrid_offline": 0.7411
+  },
+  "holm_adjusted_p": {
+   "keyword vs bm25": 0.0006,
+   "keyword vs dense_offline": 0.0006,
+   "keyword vs hybrid_offline": 0.0006,
+   "bm25 vs hybrid_offline": 0.1848,
+   "bm25 vs dense_offline": 0.4296,
+   "dense_offline vs hybrid_offline": 0.7411
+  },
+  "alpha": 0.05
+ },
+ "transitions": {
+  "n": 12,
+  "matched": 12,
+  "junit": {
+   "tests": 12,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "passed": 12,
+   "time_s": 3.1
+  }
+ },
+ "historical_live_model_latency_derived": {
+  "n_calls_with_ms": 33,
+  "p50": 1335,
+  "p95": 1891,
+  "max": 2713,
+  "mean": 1158.6,
+  "input_tokens_per_call_p50": 2914,
+  "input_tokens_per_call_max": 3301,
+  "output_tokens_per_call_max": 73
+ },
+ "live_budget_proposal": {
+  "status": "PROPOSED - NOT APPROVED. No live call was made in this cycle.",
+  "provider": "Google Gemini API (google-genai), key GOWELL_TEST_GOOGLE_API_KEY in isolated mode (free tier on 2026-12-01)",
+  "model": "gemini-3.5-flash-lite pinned for planner and verifier (the configured planner gemini-3.7-flash is not on the official pricing page; it is NOT proposed unless the owner supplies a price and approves it)",
+  "list_price_usd_per_1M": {
+   "input": 0.3,
+   "output_incl_thinking": 2.5,
+   "source": "official pricing page as read on 2026-12-01 (final_closure_2026_12); re-read before any run"
+  },
+  "runs": [
+   {
+    "part": "LC-1 planner query provenance",
+    "what": "L01, L02, L05, L06, L07, L08, L10 once each under GOWELL_KB_RETRIEVAL=keyword and once under bm25, GOWELL_KB_TRACE=terms (synthetic inputs only)",
+    "journeys": 14
+   },
+   {
+    "part": "LC-2 repeat consistency",
+    "what": "L01 x3 more under bm25",
+    "journeys": 3
+   },
+   {
+    "part": "LC-3 HITL journey",
+    "what": "L06 and L09 resumed through all pauses under bm25 (if LC-1 reaches a pause)",
+    "journeys": 2
+   }
+  ],
+  "calls_cap": 260,
+  "per_call_bound_usd_from_cost_guard": 0.0303,
+  "expected_usage_cost_usd": 0.422,
+  "worst_case_if_every_call_fails_and_is_charged_its_bound_usd": 7.89,
+  "proposed_hard_limit_usd": 3.0,
+  "enforcement": "the app's pre-dispatch cost_guard (max_cost) + model pin + calls cap; the run stops when the next reservation would exceed the limit; nothing is retried automatically",
+  "expected_billed_usd": "0.00 if the key is still free tier (to be re-checked); free-tier terms allow provider use of prompts, so only synthetic, non-personal inputs are sent",
+  "needs_owner": [
+   "approve or change the hard limit",
+   "approve gemini-3.5-flash-lite (or price another model)",
+   "authorise GOWELL_KB_TRACE=terms for these synthetic runs",
+   "confirm the free-tier key may be used again"
+  ]
+ },
+ "backend_regression": {
+  "tests": 3092,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 16,
+  "passed": 3076,
+  "time_s": 234.9
+ },
+ "ram_gate_log": [
+  {
+   "at": "2026-12-02T03:47:01.731291+00:00",
+   "gate_gb": 3.0,
+   "command": "E:\\Utar\\Degree\\Y3\\FYP\\FYP 2\\test\\medical-tourism-planning-system\\.venv\\Scripts\\python.exe -m pytest -q -p no:cacheprovider --junitxml=ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/regression/backend_junit.xml",
+   "first_gb": 3.632,
+   "final_gb": 3.632,
+   "decision": "STARTED"
+  },
+  {
+   "at": "2026-12-02T03:51:00.454924+00:00",
+   "command": "E:\\Utar\\Degree\\Y3\\FYP\\FYP 2\\test\\medical-tourism-planning-system\\.venv\\Scripts\\python.exe -m pytest -q -p no:cacheprovider --junitxml=ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/regression/backend_junit.xml",
+   "decision": "FINISHED",
+   "exit_code": 0
+  },
+  {
+   "at": "2026-12-02T03:51:01.662517+00:00",
+   "decision": "WATCH_END",
+   "min_free_gb_during_run": 3.251,
+   "exit_code": 0
+  }
+ ],
+ "verdicts": {
+  "Ground Truth": "PASS WITH LIMITATIONS",
+  "Offline Retrieval": "PASS WITH LIMITATIONS",
+  "Runtime Retrieval": "PASS WITH LIMITATIONS",
+  "Dense Runtime": "NOT IMPLEMENTED",
+  "Hybrid Runtime": "NOT IMPLEMENTED",
+  "Planner Query Provenance": "BLOCKED",
+  "Live LLM": "NOT EVALUATED (this cycle; budget gate) - historical 1 Dec results PASS WITH LIMITATIONS",
+  "Agent Workflow": "PASS WITH LIMITATIONS",
+  "End-to-End": "BLOCKED (signed-in journeys; no synthetic credentials) - signed-out/demo PASS WITH LIMITATIONS",
+  "Safety": "PASS WITH LIMITATIONS",
+  "Cost and Performance": "PASS WITH LIMITATIONS (retrieval measured; live per-call latency historical only)",
+  "Production Readiness": "NOT READY"
+ }
+}

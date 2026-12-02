@@ -131,6 +131,9 @@ def test_each_department_replaces_only_its_own_part():
 def _travel_with_unstated_hotel():
     out = travel_output()                       # flight states USD (E-2.3 fixture)
     out.accommodation_suggestions[0].cost_per_night = Money(amount=60)   # left to the default
+    # IC-2 (2026-12-02): with the wheelchair need below, a hotel without any accessibility evidence now stops at
+    # verification (unknown is never support). The hotel states the feature so logistics still runs here.
+    out.accommodation_suggestions[0].accessibility_features = ["Wheelchair accessible"]
     return out
 
 

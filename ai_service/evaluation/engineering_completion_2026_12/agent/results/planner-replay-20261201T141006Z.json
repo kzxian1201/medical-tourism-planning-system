@@ -1,0 +1,758 @@
+{
+ "run_id": "planner-replay-20261201T141006Z",
+ "inputs": {
+  "log": "log/12_01_2026_18_40_30.log",
+  "log_sha256": "a5b2201c7517f83749fc697f32a49809fcb2042dbc4959883839c8f76c0a5e4b",
+  "live_results_sha256": "bdff2543b9ced3ca84269598bd4ed40b19dfeb41fa12be1d8a7170df0a4c667a",
+  "kb_sha256": "0784932f63534f09ab27072d2d2e70657b32b5609dfa4e586dbf7a2e4e591534",
+  "categories_logged": [
+   "hospitals",
+   "hospitals",
+   "hospitals",
+   "treatments",
+   "hospitals",
+   "hospitals",
+   "orthopedics",
+   "hospitals",
+   "hospitals",
+   "orthopedics",
+   "hospitals",
+   "hospitals",
+   "treatments",
+   "hospitals",
+   "hospitals",
+   "hospitals",
+   "treatments",
+   "treatments"
+  ],
+  "query_used": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+  "query_note": "RECONSTRUCTED: the live tool query strings were not logged; the scenario user input is used for every lookup. Categories are exact."
+ },
+ "summary": {
+  "before": {
+   "lookups": 18,
+   "with_results": 0,
+   "zero_results": 18,
+   "unknown_category_messages": 0
+  },
+  "after_kw": {
+   "lookups": 18,
+   "with_results": 0,
+   "zero_results": 18,
+   "unknown_category_messages": 2
+  },
+  "after_bm25": {
+   "lookups": 18,
+   "with_results": 16,
+   "zero_results": 2,
+   "unknown_category_messages": 2
+  }
+ },
+ "rows": [
+  {
+   "lookup": 1,
+   "category_logged": "hospitals",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospitals",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 2,
+   "category_logged": "hospitals",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospitals",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 3,
+   "category_logged": "hospitals",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospitals",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 4,
+   "category_logged": "treatments",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "treatments",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "treatment",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "treatment_ortho_01",
+     "treatment_fertility_01",
+     "treatment_cardiac_01"
+    ],
+    "category_used": "treatment",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 5,
+   "category_logged": "hospitals",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospitals",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 6,
+   "category_logged": "hospitals",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospitals",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 7,
+   "category_logged": "orthopedics",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "orthopedics",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": null,
+    "unknown_category": true,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": null,
+    "unknown_category": true,
+    "strategy": "bm25",
+    "verification": []
+   }
+  },
+  {
+   "lookup": 8,
+   "category_logged": "hospitals",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospitals",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 9,
+   "category_logged": "hospitals",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospitals",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 10,
+   "category_logged": "orthopedics",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "orthopedics",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": null,
+    "unknown_category": true,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": null,
+    "unknown_category": true,
+    "strategy": "bm25",
+    "verification": []
+   }
+  },
+  {
+   "lookup": 11,
+   "category_logged": "hospitals",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospitals",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 12,
+   "category_logged": "hospitals",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospitals",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 13,
+   "category_logged": "treatments",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "treatments",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "treatment",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "treatment_ortho_01",
+     "treatment_fertility_01",
+     "treatment_cardiac_01"
+    ],
+    "category_used": "treatment",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 14,
+   "category_logged": "hospitals",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospitals",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 15,
+   "category_logged": "hospitals",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospitals",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 16,
+   "category_logged": "hospitals",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospitals",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "category_used": "hospital",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 17,
+   "category_logged": "treatments",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "treatments",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "treatment",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "treatment_ortho_01",
+     "treatment_fertility_01",
+     "treatment_cardiac_01"
+    ],
+    "category_used": "treatment",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  },
+  {
+   "lookup": 18,
+   "category_logged": "treatments",
+   "query_reconstructed": "I need a knee replacement in Kuala Lumpur. I use a wheelchair.",
+   "before": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "treatments",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_kw": {
+    "status": "partial",
+    "n": 0,
+    "ids": [],
+    "category_used": "treatment",
+    "unknown_category": false,
+    "strategy": "keyword",
+    "verification": []
+   },
+   "after_bm25": {
+    "status": "success",
+    "n": 3,
+    "ids": [
+     "treatment_ortho_01",
+     "treatment_fertility_01",
+     "treatment_cardiac_01"
+    ],
+    "category_used": "treatment",
+    "unknown_category": false,
+    "strategy": "bm25",
+    "verification": [
+     "unknown",
+     "unknown",
+     "unknown"
+    ]
+   }
+  }
+ ],
+ "result_kind": "DETERMINISTIC_REPLAY (no model call)"
+}

@@ -19,6 +19,19 @@
           "hospital": null,
           "treatment": null
         },
+        "location_check": {
+          "policy": "intent_sovereignty 1.0",
+          "requested_city": "Kuala Lumpur",
+          "requested_status": "USER_SELECTED",
+          "option_status": "AGENT_SUGGESTED",
+          "kb_entity_id": null,
+          "kb_place": null,
+          "agent_place": "Kuala Lumpur",
+          "evidence": "agent_claimed",
+          "outcome": "match",
+          "reason": "in Kuala Lumpur",
+          "requested_source": "profile.medical_destination_city"
+        },
         "visa_notes": null,
         "brief_description": "Synthetic demo option. The facility is fictional; the price and recovery time are invented for the demo.",
         "full_hospital_details": {
@@ -50,6 +63,19 @@
         "catalogue_match": {
           "hospital": null,
           "treatment": null
+        },
+        "location_check": {
+          "policy": "intent_sovereignty 1.0",
+          "requested_city": "Kuala Lumpur",
+          "requested_status": "USER_SELECTED",
+          "option_status": "AGENT_SUGGESTED",
+          "kb_entity_id": null,
+          "kb_place": null,
+          "agent_place": "Kuala Lumpur",
+          "evidence": "agent_claimed",
+          "outcome": "match",
+          "reason": "in Kuala Lumpur",
+          "requested_source": "profile.medical_destination_city"
         },
         "visa_notes": null,
         "brief_description": "Synthetic demo option with no price. The facility is fictional; the recovery time is invented for the demo.",
@@ -156,7 +182,7 @@
         "availability": "Unknown",
         "contact_info": null,
         "booking_link": null,
-        "notes": "Synthetic demo hotel. Not a real property, rate or reservation.",
+        "notes": "Accessibility (Wheelchair access) is stated only by the planning assistant and is not confirmed; check with the hotel. Synthetic demo hotel. Not a real property, rate or reservation.",
         "nearby_landmarks": [],
         "image_url": null,
         "star_rating": null,
@@ -186,7 +212,7 @@
         "availability": "Unknown",
         "contact_info": null,
         "booking_link": null,
-        "notes": "Synthetic demo hotel with no rate. Not a real property or reservation.",
+        "notes": "No evidence that this hotel offers: Wheelchair access. It is not treated as accessible. Synthetic demo hotel with no rate. Not a real property or reservation.",
         "nearby_landmarks": [],
         "image_url": null,
         "star_rating": null,
@@ -245,6 +271,19 @@
           "hospital": null,
           "treatment": null
         },
+        "location_check": {
+          "policy": "intent_sovereignty 1.0",
+          "requested_city": "Kuala Lumpur",
+          "requested_status": "USER_SELECTED",
+          "option_status": "AGENT_SUGGESTED",
+          "kb_entity_id": null,
+          "kb_place": null,
+          "agent_place": "Kuala Lumpur",
+          "evidence": "agent_claimed",
+          "outcome": "match",
+          "reason": "in Kuala Lumpur",
+          "requested_source": "profile.medical_destination_city"
+        },
         "visa_notes": null,
         "brief_description": "Synthetic demo option. The facility is fictional; the price and recovery time are invented for the demo.",
         "full_hospital_details": {
@@ -282,6 +321,19 @@
             "hospital": null,
             "treatment": null
           },
+          "location_check": {
+            "policy": "intent_sovereignty 1.0",
+            "requested_city": "Kuala Lumpur",
+            "requested_status": "USER_SELECTED",
+            "option_status": "AGENT_SUGGESTED",
+            "kb_entity_id": null,
+            "kb_place": null,
+            "agent_place": "Kuala Lumpur",
+            "evidence": "agent_claimed",
+            "outcome": "match",
+            "reason": "in Kuala Lumpur",
+            "requested_source": "profile.medical_destination_city"
+          },
           "visa_notes": null,
           "brief_description": "Synthetic demo option. The facility is fictional; the price and recovery time are invented for the demo.",
           "full_hospital_details": {
@@ -313,6 +365,19 @@
           "catalogue_match": {
             "hospital": null,
             "treatment": null
+          },
+          "location_check": {
+            "policy": "intent_sovereignty 1.0",
+            "requested_city": "Kuala Lumpur",
+            "requested_status": "USER_SELECTED",
+            "option_status": "AGENT_SUGGESTED",
+            "kb_entity_id": null,
+            "kb_place": null,
+            "agent_place": "Kuala Lumpur",
+            "evidence": "agent_claimed",
+            "outcome": "match",
+            "reason": "in Kuala Lumpur",
+            "requested_source": "profile.medical_destination_city"
           },
           "visa_notes": null,
           "brief_description": "Synthetic demo option with no price. The facility is fictional; the recovery time is invented for the demo.",
@@ -451,7 +516,7 @@
         "availability": "Unknown",
         "contact_info": null,
         "booking_link": null,
-        "notes": "Synthetic demo hotel. Not a real property, rate or reservation.",
+        "notes": "Accessibility (Wheelchair access) is stated only by the planning assistant and is not confirmed; check with the hotel. Synthetic demo hotel. Not a real property, rate or reservation.",
         "nearby_landmarks": [],
         "image_url": null,
         "star_rating": null,
@@ -485,7 +550,7 @@
           "availability": "Unknown",
           "contact_info": null,
           "booking_link": null,
-          "notes": "Synthetic demo hotel. Not a real property, rate or reservation.",
+          "notes": "Accessibility (Wheelchair access) is stated only by the planning assistant and is not confirmed; check with the hotel. Synthetic demo hotel. Not a real property, rate or reservation.",
           "nearby_landmarks": [],
           "image_url": null,
           "star_rating": null,
@@ -515,7 +580,7 @@
           "availability": "Unknown",
           "contact_info": null,
           "booking_link": null,
-          "notes": "Synthetic demo hotel with no rate. Not a real property or reservation.",
+          "notes": "No evidence that this hotel offers: Wheelchair access. It is not treated as accessible. Synthetic demo hotel with no rate. Not a real property or reservation.",
           "nearby_landmarks": [],
           "image_url": null,
           "star_rating": null,
@@ -744,6 +809,19 @@
           "hospital": null,
           "treatment": null
         },
+        "location_check": {
+          "policy": "intent_sovereignty 1.0",
+          "requested_city": "Kuala Lumpur",
+          "requested_status": "USER_SELECTED",
+          "option_status": "AGENT_SUGGESTED",
+          "kb_entity_id": null,
+          "kb_place": null,
+          "agent_place": "Kuala Lumpur",
+          "evidence": "agent_claimed",
+          "outcome": "match",
+          "reason": "in Kuala Lumpur",
+          "requested_source": "profile.medical_destination_city"
+        },
         "visa_notes": null,
         "brief_description": "Synthetic demo option. The facility is fictional; the price and recovery time are invented for the demo.",
         "full_hospital_details": {
@@ -781,6 +859,19 @@
             "hospital": null,
             "treatment": null
           },
+          "location_check": {
+            "policy": "intent_sovereignty 1.0",
+            "requested_city": "Kuala Lumpur",
+            "requested_status": "USER_SELECTED",
+            "option_status": "AGENT_SUGGESTED",
+            "kb_entity_id": null,
+            "kb_place": null,
+            "agent_place": "Kuala Lumpur",
+            "evidence": "agent_claimed",
+            "outcome": "match",
+            "reason": "in Kuala Lumpur",
+            "requested_source": "profile.medical_destination_city"
+          },
           "visa_notes": null,
           "brief_description": "Synthetic demo option. The facility is fictional; the price and recovery time are invented for the demo.",
           "full_hospital_details": {
@@ -812,6 +903,19 @@
           "catalogue_match": {
             "hospital": null,
             "treatment": null
+          },
+          "location_check": {
+            "policy": "intent_sovereignty 1.0",
+            "requested_city": "Kuala Lumpur",
+            "requested_status": "USER_SELECTED",
+            "option_status": "AGENT_SUGGESTED",
+            "kb_entity_id": null,
+            "kb_place": null,
+            "agent_place": "Kuala Lumpur",
+            "evidence": "agent_claimed",
+            "outcome": "match",
+            "reason": "in Kuala Lumpur",
+            "requested_source": "profile.medical_destination_city"
           },
           "visa_notes": null,
           "brief_description": "Synthetic demo option with no price. The facility is fictional; the recovery time is invented for the demo.",
@@ -944,7 +1048,7 @@
         "availability": "Unknown",
         "contact_info": null,
         "booking_link": null,
-        "notes": "Synthetic demo hotel with no rate. Not a real property or reservation.",
+        "notes": "No evidence that this hotel offers: Wheelchair access. It is not treated as accessible. Synthetic demo hotel with no rate. Not a real property or reservation.",
         "nearby_landmarks": [],
         "image_url": null,
         "star_rating": null,
@@ -978,7 +1082,7 @@
           "availability": "Unknown",
           "contact_info": null,
           "booking_link": null,
-          "notes": "Synthetic demo hotel. Not a real property, rate or reservation.",
+          "notes": "Accessibility (Wheelchair access) is stated only by the planning assistant and is not confirmed; check with the hotel. Synthetic demo hotel. Not a real property, rate or reservation.",
           "nearby_landmarks": [],
           "image_url": null,
           "star_rating": null,
@@ -1008,7 +1112,7 @@
           "availability": "Unknown",
           "contact_info": null,
           "booking_link": null,
-          "notes": "Synthetic demo hotel with no rate. Not a real property or reservation.",
+          "notes": "No evidence that this hotel offers: Wheelchair access. It is not treated as accessible. Synthetic demo hotel with no rate. Not a real property or reservation.",
           "nearby_landmarks": [],
           "image_url": null,
           "star_rating": null,

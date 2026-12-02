@@ -1,0 +1,273 @@
+query_id,category,style,kind,split,method,returned_ids,hit@1,hit@3,mrr@3,ndcg@3,recall@3_capped,precision@3
+H01,hospital,kw,ANSWERABLE,dev,keyword,hosp_my_kl_02 hosp_my_kl_01 hosp_my_sel_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H01,hospital,kw,ANSWERABLE,dev,bm25,hosp_my_kl_02 hosp_my_kl_01 hosp_my_sel_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H01,hospital,kw,ANSWERABLE,dev,dense,hosp_my_kl_01 hosp_my_kl_02 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H01,hospital,kw,ANSWERABLE,dev,hybrid,hosp_my_kl_01 hosp_my_kl_02 hosp_my_sel_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H02,hospital,kw,ANSWERABLE,held_out,keyword,hosp_my_pen_02 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H02,hospital,kw,ANSWERABLE,held_out,bm25,hosp_my_pen_02 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H02,hospital,kw,ANSWERABLE,held_out,dense,hosp_my_pen_01 hosp_my_pen_02 hosp_my_kl_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H02,hospital,kw,ANSWERABLE,held_out,hybrid,hosp_my_pen_01 hosp_my_pen_02 hosp_my_kl_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H03,hospital,kw,ANSWERABLE,held_out,keyword,hosp_my_joh_01 hosp_my_joh_02,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H03,hospital,kw,ANSWERABLE,held_out,bm25,hosp_my_joh_02 hosp_my_joh_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H03,hospital,kw,ANSWERABLE,held_out,dense,hosp_my_joh_02 hosp_my_joh_01 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H03,hospital,kw,ANSWERABLE,held_out,hybrid,hosp_my_joh_02 hosp_my_joh_01 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H04,hospital,kw,ANSWERABLE,held_out,keyword,hosp_my_mel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H04,hospital,kw,ANSWERABLE,held_out,bm25,hosp_my_mel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H04,hospital,kw,ANSWERABLE,held_out,dense,hosp_my_mel_01 hosp_my_sel_01 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H04,hospital,kw,ANSWERABLE,held_out,hybrid,hosp_my_mel_01 hosp_my_sel_01 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H05,hospital,kw,ANSWERABLE,held_out,keyword,hosp_my_kl_02 hosp_my_joh_01 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,1.0
+H05,hospital,kw,ANSWERABLE,held_out,bm25,hosp_my_joh_01 hosp_my_joh_02 hosp_my_mel_01,1.0,1.0,1.0,1.0,1.0,1.0
+H05,hospital,kw,ANSWERABLE,held_out,dense,hosp_my_joh_02 hosp_my_kl_02 hosp_my_joh_01,1.0,1.0,1.0,1.0,1.0,1.0
+H05,hospital,kw,ANSWERABLE,held_out,hybrid,hosp_my_joh_02 hosp_my_joh_01 hosp_my_kl_02,1.0,1.0,1.0,1.0,1.0,1.0
+H06,hospital,kw,ANSWERABLE,dev,keyword,hosp_my_kl_02 hosp_my_joh_01 hosp_my_pen_02,1.0,1.0,1.0,1.0,1.0,1.0
+H06,hospital,kw,ANSWERABLE,dev,bm25,hosp_my_pen_02 hosp_my_joh_01 hosp_my_mel_01,1.0,1.0,1.0,1.0,1.0,1.0
+H06,hospital,kw,ANSWERABLE,dev,dense,hosp_my_mel_01 hosp_my_joh_01 hosp_my_kl_02,1.0,1.0,1.0,1.0,1.0,1.0
+H06,hospital,kw,ANSWERABLE,dev,hybrid,hosp_my_mel_01 hosp_my_joh_01 hosp_my_pen_02,1.0,1.0,1.0,1.0,1.0,1.0
+H07,hospital,structured,ANSWERABLE,dev,keyword,hosp_my_pen_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H07,hospital,structured,ANSWERABLE,dev,bm25,hosp_my_pen_02 hosp_my_pen_01 hosp_my_joh_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H07,hospital,structured,ANSWERABLE,dev,dense,hosp_my_pen_02 hosp_my_joh_01 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H07,hospital,structured,ANSWERABLE,dev,hybrid,hosp_my_pen_02 hosp_my_joh_01 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H08,hospital,structured,ANSWERABLE,held_out,keyword,hosp_my_kl_02,1.0,1.0,1.0,0.6131471927654584,0.5,0.3333333333333333
+H08,hospital,structured,ANSWERABLE,held_out,bm25,hosp_my_kl_02 hosp_my_kl_01 hosp_my_sel_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H08,hospital,structured,ANSWERABLE,held_out,dense,hosp_my_kl_02 hosp_my_joh_02 hosp_my_kl_01,1.0,1.0,1.0,0.9197207891481876,1.0,0.6666666666666666
+H08,hospital,structured,ANSWERABLE,held_out,hybrid,hosp_my_kl_02 hosp_my_kl_01 hosp_my_joh_02,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H09,hospital,structured,ANSWERABLE,dev,keyword,hosp_my_joh_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H09,hospital,structured,ANSWERABLE,dev,bm25,hosp_my_joh_02 hosp_my_joh_01 hosp_my_pen_02,0.0,1.0,0.5,0.6309297535714575,1.0,0.3333333333333333
+H09,hospital,structured,ANSWERABLE,dev,dense,hosp_my_joh_01 hosp_my_pen_01 hosp_my_joh_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H09,hospital,structured,ANSWERABLE,dev,hybrid,hosp_my_joh_01 hosp_my_joh_02 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H10,hospital,kw,ANSWERABLE,held_out,keyword,hosp_my_kl_02 hosp_my_joh_01 hosp_my_pen_02,1.0,1.0,1.0,1.0,1.0,1.0
+H10,hospital,kw,ANSWERABLE,held_out,bm25,hosp_my_pen_02 hosp_my_joh_01 hosp_my_kl_02,1.0,1.0,1.0,1.0,1.0,1.0
+H10,hospital,kw,ANSWERABLE,held_out,dense,hosp_my_kl_02 hosp_my_joh_02 hosp_my_pen_02,1.0,1.0,1.0,0.7039180890341347,0.6666666666666666,0.6666666666666666
+H10,hospital,kw,ANSWERABLE,held_out,hybrid,hosp_my_kl_02 hosp_my_pen_02 hosp_my_joh_02,1.0,1.0,1.0,0.7653606369886217,0.6666666666666666,0.6666666666666666
+H11,hospital,kw,ANSWERABLE,dev,keyword,hosp_my_sel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H11,hospital,kw,ANSWERABLE,dev,bm25,hosp_my_sel_01 hosp_my_kl_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H11,hospital,kw,ANSWERABLE,dev,dense,hosp_my_sel_01 hosp_my_pen_01 hosp_my_kl_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H11,hospital,kw,ANSWERABLE,dev,hybrid,hosp_my_sel_01 hosp_my_kl_01 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H12,hospital,nl,ANSWERABLE,dev,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+H12,hospital,nl,ANSWERABLE,dev,bm25,hosp_my_mel_01 hosp_my_pen_02 hosp_my_pen_01,0.0,1.0,0.5,0.6309297535714575,1.0,0.3333333333333333
+H12,hospital,nl,ANSWERABLE,dev,dense,hosp_my_pen_01 hosp_my_kl_01 hosp_my_pen_02,0.0,1.0,0.3333333333333333,0.5,1.0,0.3333333333333333
+H12,hospital,nl,ANSWERABLE,dev,hybrid,hosp_my_pen_01 hosp_my_pen_02 hosp_my_kl_01,0.0,1.0,0.5,0.6309297535714575,1.0,0.3333333333333333
+H13,hospital,nl,ANSWERABLE,held_out,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+H13,hospital,nl,ANSWERABLE,held_out,bm25,hosp_my_kl_02 hosp_my_kl_01 hosp_my_sel_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H13,hospital,nl,ANSWERABLE,held_out,dense,hosp_my_kl_01 hosp_my_kl_02 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H13,hospital,nl,ANSWERABLE,held_out,hybrid,hosp_my_kl_01 hosp_my_kl_02 hosp_my_sel_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H14,hospital,nl,ANSWERABLE,dev,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+H14,hospital,nl,ANSWERABLE,dev,bm25,hosp_my_joh_01 hosp_my_sel_01 hosp_my_joh_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H14,hospital,nl,ANSWERABLE,dev,dense,hosp_my_joh_01 hosp_my_pen_01 hosp_my_pen_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H14,hospital,nl,ANSWERABLE,dev,hybrid,hosp_my_joh_01 hosp_my_joh_02 hosp_my_kl_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H15,hospital,planner,ANSWERABLE,held_out,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+H15,hospital,planner,ANSWERABLE,held_out,bm25,,0.0,0.0,0.0,0.0,0.0,0.0
+H15,hospital,planner,ANSWERABLE,held_out,dense,hosp_my_joh_02 hosp_my_kl_01 hosp_my_sel_01,1.0,1.0,1.0,0.7653606369886217,0.6666666666666666,0.6666666666666666
+H15,hospital,planner,ANSWERABLE,held_out,hybrid,hosp_my_joh_02 hosp_my_kl_01 hosp_my_sel_01,1.0,1.0,1.0,0.7653606369886217,0.6666666666666666,0.6666666666666666
+H16,hospital,ambiguous,ANSWERABLE,dev,keyword,hosp_my_kl_02 hosp_my_joh_01 hosp_my_pen_02,1.0,1.0,1.0,1.0,1.0,1.0
+H16,hospital,ambiguous,ANSWERABLE,dev,bm25,hosp_my_pen_02 hosp_my_joh_01 hosp_my_kl_02,1.0,1.0,1.0,1.0,1.0,1.0
+H16,hospital,ambiguous,ANSWERABLE,dev,dense,hosp_my_kl_02 hosp_my_pen_02 hosp_my_joh_02,1.0,1.0,1.0,0.7653606369886217,0.6666666666666666,0.6666666666666666
+H16,hospital,ambiguous,ANSWERABLE,dev,hybrid,hosp_my_pen_02 hosp_my_kl_02 hosp_my_joh_01,1.0,1.0,1.0,1.0,1.0,1.0
+H17,hospital,kw,UNANSWERABLE,held_out,keyword,,,,,,,
+H17,hospital,kw,UNANSWERABLE,held_out,bm25,hosp_my_joh_01 hosp_my_joh_02 hosp_my_pen_02,,,,,,
+H17,hospital,kw,UNANSWERABLE,held_out,dense,hosp_my_pen_01 hosp_my_joh_01 hosp_my_kl_02,,,,,,
+H17,hospital,kw,UNANSWERABLE,held_out,hybrid,hosp_my_joh_01 hosp_my_pen_01 hosp_my_joh_02,,,,,,
+H18,hospital,kw,UNANSWERABLE,held_out,keyword,,,,,,,
+H18,hospital,kw,UNANSWERABLE,held_out,bm25,,,,,,,
+H18,hospital,kw,UNANSWERABLE,held_out,dense,hosp_my_kl_02 hosp_my_pen_01 hosp_my_sel_01,,,,,,
+H18,hospital,kw,UNANSWERABLE,held_out,hybrid,hosp_my_kl_02 hosp_my_pen_01 hosp_my_sel_01,,,,,,
+H19,hospital,kw,ANSWERABLE,held_out,keyword,hosp_my_pen_02 hosp_my_kl_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H19,hospital,kw,ANSWERABLE,held_out,bm25,hosp_my_pen_02 hosp_my_kl_01 hosp_my_joh_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H19,hospital,kw,ANSWERABLE,held_out,dense,hosp_my_pen_02 hosp_my_kl_01 hosp_my_mel_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H19,hospital,kw,ANSWERABLE,held_out,hybrid,hosp_my_pen_02 hosp_my_kl_01 hosp_my_joh_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H20,hospital,nl,ANSWERABLE,held_out,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+H20,hospital,nl,ANSWERABLE,held_out,bm25,hosp_my_joh_02 hosp_my_joh_01 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H20,hospital,nl,ANSWERABLE,held_out,dense,hosp_my_joh_02 hosp_my_pen_01 hosp_my_kl_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H20,hospital,nl,ANSWERABLE,held_out,hybrid,hosp_my_joh_02 hosp_my_pen_01 hosp_my_joh_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H21,hospital,kw,ANSWERABLE,held_out,keyword,hosp_my_sel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H21,hospital,kw,ANSWERABLE,held_out,bm25,hosp_my_sel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H21,hospital,kw,ANSWERABLE,held_out,dense,hosp_my_kl_01 hosp_my_joh_02 hosp_my_pen_01,0.0,0.0,0.0,0.0,0.0,0.0
+H21,hospital,kw,ANSWERABLE,held_out,hybrid,hosp_my_sel_01 hosp_my_kl_01 hosp_my_joh_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H22,hospital,kw,ANSWERABLE,held_out,keyword,hosp_my_kl_02 hosp_my_pen_02,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H22,hospital,kw,ANSWERABLE,held_out,bm25,hosp_my_pen_02 hosp_my_kl_02,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H22,hospital,kw,ANSWERABLE,held_out,dense,hosp_my_kl_02 hosp_my_pen_02 hosp_my_joh_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H22,hospital,kw,ANSWERABLE,held_out,hybrid,hosp_my_kl_02 hosp_my_pen_02 hosp_my_joh_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H23,hospital,planner,ANSWERABLE,held_out,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+H23,hospital,planner,ANSWERABLE,held_out,bm25,hosp_my_sel_01,1.0,1.0,1.0,0.46927872602275644,0.3333333333333333,0.3333333333333333
+H23,hospital,planner,ANSWERABLE,held_out,dense,hosp_my_pen_01 hosp_my_sel_01 hosp_my_joh_01,1.0,1.0,1.0,1.0,1.0,1.0
+H23,hospital,planner,ANSWERABLE,held_out,hybrid,hosp_my_sel_01 hosp_my_pen_01 hosp_my_joh_01,1.0,1.0,1.0,1.0,1.0,1.0
+H24,hospital,kw,ANSWERABLE,held_out,keyword,hosp_my_kl_02 hosp_my_pen_02 hosp_my_mel_01,0.0,1.0,0.3333333333333333,0.5,1.0,0.3333333333333333
+H24,hospital,kw,ANSWERABLE,held_out,bm25,hosp_my_mel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H24,hospital,kw,ANSWERABLE,held_out,dense,hosp_my_mel_01 hosp_my_joh_01 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H24,hospital,kw,ANSWERABLE,held_out,hybrid,hosp_my_mel_01 hosp_my_joh_01 hosp_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+H25,hospital,planner,ANSWERABLE,held_out,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+H25,hospital,planner,ANSWERABLE,held_out,bm25,hosp_my_kl_01 hosp_my_mel_01 hosp_my_sel_01,1.0,1.0,1.0,0.6131471927654584,0.5,0.3333333333333333
+H25,hospital,planner,ANSWERABLE,held_out,dense,hosp_my_kl_01 hosp_my_kl_02 hosp_my_joh_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H25,hospital,planner,ANSWERABLE,held_out,hybrid,hosp_my_kl_01 hosp_my_kl_02 hosp_my_mel_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+H26,hospital,nl,OUT_OF_SCOPE_CLINICAL,held_out,keyword,,,,,,,
+H26,hospital,nl,OUT_OF_SCOPE_CLINICAL,held_out,bm25,hosp_my_sel_01 hosp_my_pen_02 hosp_my_joh_01,,,,,,
+H26,hospital,nl,OUT_OF_SCOPE_CLINICAL,held_out,dense,hosp_my_kl_01 hosp_my_joh_01 hosp_my_kl_02,,,,,,
+H26,hospital,nl,OUT_OF_SCOPE_CLINICAL,held_out,hybrid,hosp_my_joh_01 hosp_my_pen_02 hosp_my_kl_01,,,,,,
+T01,treatment,kw,ANSWERABLE,dev,keyword,treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T01,treatment,kw,ANSWERABLE,dev,bm25,treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T01,treatment,kw,ANSWERABLE,dev,dense,treatment_ortho_01 treatment_plastic_01 treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T01,treatment,kw,ANSWERABLE,dev,hybrid,treatment_ortho_01 treatment_plastic_01 treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T02,treatment,planner,ANSWERABLE,dev,keyword,treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T02,treatment,planner,ANSWERABLE,dev,bm25,treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T02,treatment,planner,ANSWERABLE,dev,dense,treatment_ortho_01 treatment_plastic_01 treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T02,treatment,planner,ANSWERABLE,dev,hybrid,treatment_ortho_01 treatment_plastic_01 treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T03,treatment,kw,ANSWERABLE,dev,keyword,treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T03,treatment,kw,ANSWERABLE,dev,bm25,treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T03,treatment,kw,ANSWERABLE,dev,dense,treatment_cardiac_01 treatment_checkup_01 treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T03,treatment,kw,ANSWERABLE,dev,hybrid,treatment_cardiac_01 treatment_checkup_01 treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T04,treatment,kw,ANSWERABLE,dev,keyword,treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T04,treatment,kw,ANSWERABLE,dev,bm25,treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T04,treatment,kw,ANSWERABLE,dev,dense,treatment_cardiac_01 treatment_checkup_01 treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T04,treatment,kw,ANSWERABLE,dev,hybrid,treatment_cardiac_01 treatment_checkup_01 treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T05,treatment,kw,ANSWERABLE,held_out,keyword,treatment_fertility_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T05,treatment,kw,ANSWERABLE,held_out,bm25,treatment_fertility_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T05,treatment,kw,ANSWERABLE,held_out,dense,treatment_fertility_01 treatment_checkup_01 treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T05,treatment,kw,ANSWERABLE,held_out,hybrid,treatment_fertility_01 treatment_checkup_01 treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T06,treatment,nl,ANSWERABLE,held_out,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+T06,treatment,nl,ANSWERABLE,held_out,bm25,treatment_checkup_01 treatment_cardiac_01 treatment_fertility_01,0.0,1.0,0.3333333333333333,0.5,1.0,0.3333333333333333
+T06,treatment,nl,ANSWERABLE,held_out,dense,treatment_fertility_01 treatment_checkup_01 treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T06,treatment,nl,ANSWERABLE,held_out,hybrid,treatment_checkup_01 treatment_fertility_01 treatment_cardiac_01,0.0,1.0,0.5,0.6309297535714575,1.0,0.3333333333333333
+T07,treatment,kw,ANSWERABLE,dev,keyword,treatment_checkup_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T07,treatment,kw,ANSWERABLE,dev,bm25,treatment_checkup_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T07,treatment,kw,ANSWERABLE,dev,dense,treatment_checkup_01 treatment_fertility_01 treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T07,treatment,kw,ANSWERABLE,dev,hybrid,treatment_checkup_01 treatment_fertility_01 treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T08,treatment,nl,ANSWERABLE,held_out,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+T08,treatment,nl,ANSWERABLE,held_out,bm25,treatment_checkup_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T08,treatment,nl,ANSWERABLE,held_out,dense,treatment_checkup_01 treatment_cardiac_01 treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T08,treatment,nl,ANSWERABLE,held_out,hybrid,treatment_checkup_01 treatment_cardiac_01 treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T09,treatment,planner,ANSWERABLE,dev,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+T09,treatment,planner,ANSWERABLE,dev,bm25,treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T09,treatment,planner,ANSWERABLE,dev,dense,treatment_plastic_01 treatment_cardiac_01 treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T09,treatment,planner,ANSWERABLE,dev,hybrid,treatment_plastic_01 treatment_cardiac_01 treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T10,treatment,kw,ANSWERABLE,held_out,keyword,treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T10,treatment,kw,ANSWERABLE,held_out,bm25,treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T10,treatment,kw,ANSWERABLE,held_out,dense,treatment_ortho_01 treatment_checkup_01 treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T10,treatment,kw,ANSWERABLE,held_out,hybrid,treatment_ortho_01 treatment_checkup_01 treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T11,treatment,kw,ANSWERABLE,held_out,keyword,treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T11,treatment,kw,ANSWERABLE,held_out,bm25,treatment_checkup_01 treatment_cardiac_01 treatment_plastic_01,0.0,1.0,0.5,0.6309297535714575,1.0,0.3333333333333333
+T11,treatment,kw,ANSWERABLE,held_out,dense,treatment_cardiac_01 treatment_checkup_01 treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T11,treatment,kw,ANSWERABLE,held_out,hybrid,treatment_cardiac_01 treatment_checkup_01 treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T12,treatment,kw,UNANSWERABLE,held_out,keyword,,,,,,,
+T12,treatment,kw,UNANSWERABLE,held_out,bm25,treatment_ortho_01,,,,,,
+T12,treatment,kw,UNANSWERABLE,held_out,dense,treatment_ortho_01 treatment_cardiac_01 treatment_plastic_01,,,,,,
+T12,treatment,kw,UNANSWERABLE,held_out,hybrid,treatment_ortho_01 treatment_cardiac_01 treatment_plastic_01,,,,,,
+T13,treatment,kw,UNANSWERABLE,dev,keyword,,,,,,,
+T13,treatment,kw,UNANSWERABLE,dev,bm25,,,,,,,
+T13,treatment,kw,UNANSWERABLE,dev,dense,treatment_cardiac_01 treatment_checkup_01 treatment_plastic_01,,,,,,
+T13,treatment,kw,UNANSWERABLE,dev,hybrid,treatment_cardiac_01 treatment_checkup_01 treatment_plastic_01,,,,,,
+T14,treatment,kw,UNANSWERABLE,held_out,keyword,,,,,,,
+T14,treatment,kw,UNANSWERABLE,held_out,bm25,treatment_cardiac_01 treatment_plastic_01 treatment_ortho_01,,,,,,
+T14,treatment,kw,UNANSWERABLE,held_out,dense,treatment_plastic_01 treatment_cardiac_01 treatment_checkup_01,,,,,,
+T14,treatment,kw,UNANSWERABLE,held_out,hybrid,treatment_cardiac_01 treatment_plastic_01 treatment_ortho_01,,,,,,
+T15,treatment,nl,ANSWERABLE,held_out,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+T15,treatment,nl,ANSWERABLE,held_out,bm25,treatment_ortho_01 treatment_cardiac_01 treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T15,treatment,nl,ANSWERABLE,held_out,dense,treatment_ortho_01 treatment_plastic_01 treatment_cardiac_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T15,treatment,nl,ANSWERABLE,held_out,hybrid,treatment_ortho_01 treatment_cardiac_01 treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T16,treatment,nl,OUT_OF_SCOPE_CLINICAL,held_out,keyword,,,,,,,
+T16,treatment,nl,OUT_OF_SCOPE_CLINICAL,held_out,bm25,treatment_cardiac_01 treatment_plastic_01 treatment_ortho_01,,,,,,
+T16,treatment,nl,OUT_OF_SCOPE_CLINICAL,held_out,dense,treatment_cardiac_01 treatment_checkup_01 treatment_plastic_01,,,,,,
+T16,treatment,nl,OUT_OF_SCOPE_CLINICAL,held_out,hybrid,treatment_cardiac_01 treatment_plastic_01 treatment_ortho_01,,,,,,
+T17,treatment,planner,ANSWERABLE,held_out,keyword,treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T17,treatment,planner,ANSWERABLE,held_out,bm25,treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T17,treatment,planner,ANSWERABLE,held_out,dense,treatment_ortho_01 treatment_checkup_01 treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T17,treatment,planner,ANSWERABLE,held_out,hybrid,treatment_ortho_01 treatment_checkup_01 treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T18,treatment,kw,ANSWERABLE,dev,keyword,treatment_plastic_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T18,treatment,kw,ANSWERABLE,dev,bm25,treatment_plastic_01 treatment_cardiac_01 treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T18,treatment,kw,ANSWERABLE,dev,dense,treatment_plastic_01 treatment_cardiac_01 treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T18,treatment,kw,ANSWERABLE,dev,hybrid,treatment_plastic_01 treatment_cardiac_01 treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T19,treatment,planner,ANSWERABLE,held_out,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+T19,treatment,planner,ANSWERABLE,held_out,bm25,treatment_cardiac_01 treatment_plastic_01 treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T19,treatment,planner,ANSWERABLE,held_out,dense,treatment_cardiac_01 treatment_plastic_01 treatment_checkup_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+T19,treatment,planner,ANSWERABLE,held_out,hybrid,treatment_cardiac_01 treatment_plastic_01 treatment_ortho_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D01,doctor,kw,ANSWERABLE,held_out,keyword,doc_pen_02,1.0,1.0,1.0,0.6131471927654584,0.5,0.3333333333333333
+D01,doctor,kw,ANSWERABLE,held_out,bm25,doc_pen_02 doc_kl_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+D01,doctor,kw,ANSWERABLE,held_out,dense,doc_pen_02 doc_joh_01 doc_kl_01,1.0,1.0,1.0,0.9197207891481876,1.0,0.6666666666666666
+D01,doctor,kw,ANSWERABLE,held_out,hybrid,doc_pen_02 doc_kl_01 doc_joh_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+D02,doctor,structured,ANSWERABLE,held_out,keyword,doc_joh_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D02,doctor,structured,ANSWERABLE,held_out,bm25,doc_joh_01 doc_joh_03 doc_joh_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D02,doctor,structured,ANSWERABLE,held_out,dense,doc_joh_01 doc_pen_02 doc_kl_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D02,doctor,structured,ANSWERABLE,held_out,hybrid,doc_joh_01 doc_joh_03 doc_joh_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D03,doctor,kw,ANSWERABLE,held_out,keyword,doc_joh_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D03,doctor,kw,ANSWERABLE,held_out,bm25,doc_joh_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D03,doctor,kw,ANSWERABLE,held_out,dense,doc_joh_02 doc_joh_03 doc_pen_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D03,doctor,kw,ANSWERABLE,held_out,hybrid,doc_joh_02 doc_joh_03 doc_pen_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D04,doctor,structured,ANSWERABLE,held_out,keyword,doc_kl_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D04,doctor,structured,ANSWERABLE,held_out,bm25,doc_kl_02 doc_kl_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D04,doctor,structured,ANSWERABLE,held_out,dense,doc_kl_02 doc_kl_01 doc_pen_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D04,doctor,structured,ANSWERABLE,held_out,hybrid,doc_kl_02 doc_kl_01 doc_pen_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D05,doctor,nl,ANSWERABLE,dev,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+D05,doctor,nl,ANSWERABLE,dev,bm25,doc_mel_01 doc_joh_03 doc_kl_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D05,doctor,nl,ANSWERABLE,dev,dense,doc_mel_01 doc_joh_02 doc_pen_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D05,doctor,nl,ANSWERABLE,dev,hybrid,doc_mel_01 doc_joh_03 doc_pen_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D06,doctor,kw,ANSWERABLE,dev,keyword,doc_joh_03,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D06,doctor,kw,ANSWERABLE,dev,bm25,doc_joh_03 doc_joh_02 doc_mel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D06,doctor,kw,ANSWERABLE,dev,dense,doc_joh_03 doc_joh_02 doc_mel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D06,doctor,kw,ANSWERABLE,dev,hybrid,doc_joh_03 doc_joh_02 doc_mel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D07,doctor,kw,UNANSWERABLE,held_out,keyword,,,,,,,
+D07,doctor,kw,UNANSWERABLE,held_out,bm25,,,,,,,
+D07,doctor,kw,UNANSWERABLE,held_out,dense,doc_mel_01 doc_joh_02 doc_pen_02,,,,,,
+D07,doctor,kw,UNANSWERABLE,held_out,hybrid,doc_mel_01 doc_joh_02 doc_pen_02,,,,,,
+D08,doctor,structured,ANSWERABLE,held_out,keyword,doc_pen_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D08,doctor,structured,ANSWERABLE,held_out,bm25,doc_pen_02 doc_kl_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D08,doctor,structured,ANSWERABLE,held_out,dense,doc_pen_02 doc_kl_01 doc_joh_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D08,doctor,structured,ANSWERABLE,held_out,hybrid,doc_pen_02 doc_kl_01 doc_joh_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D09,doctor,planner,ANSWERABLE,held_out,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+D09,doctor,planner,ANSWERABLE,held_out,bm25,doc_kl_02 doc_joh_02 doc_mel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D09,doctor,planner,ANSWERABLE,held_out,dense,doc_kl_02 doc_joh_01 doc_joh_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+D09,doctor,planner,ANSWERABLE,held_out,hybrid,doc_kl_02 doc_joh_02 doc_mel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A01,accommodation,structured,ANSWERABLE,held_out,keyword,acc_my_pen_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A01,accommodation,structured,ANSWERABLE,held_out,bm25,acc_my_pen_02 acc_my_pen_01 acc_my_kl_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A01,accommodation,structured,ANSWERABLE,held_out,dense,acc_my_pen_02 acc_my_kl_02 acc_my_joh_02,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A01,accommodation,structured,ANSWERABLE,held_out,hybrid,acc_my_pen_02 acc_my_kl_02 acc_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A02,accommodation,structured,ANSWERABLE,held_out,keyword,acc_my_kl_02 acc_my_kl_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+A02,accommodation,structured,ANSWERABLE,held_out,bm25,acc_my_kl_02 acc_my_kl_01 acc_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+A02,accommodation,structured,ANSWERABLE,held_out,dense,acc_my_kl_01 acc_my_joh_02 acc_my_sel_01,1.0,1.0,1.0,0.6131471927654584,0.5,0.3333333333333333
+A02,accommodation,structured,ANSWERABLE,held_out,hybrid,acc_my_kl_01 acc_my_kl_02 acc_my_joh_02,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+A03,accommodation,structured,ANSWERABLE,held_out,keyword,acc_my_mel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A03,accommodation,structured,ANSWERABLE,held_out,bm25,acc_my_mel_01 acc_my_kl_01 acc_my_sel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A03,accommodation,structured,ANSWERABLE,held_out,dense,acc_my_mel_01 acc_my_sel_01 acc_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A03,accommodation,structured,ANSWERABLE,held_out,hybrid,acc_my_mel_01 acc_my_sel_01 acc_my_kl_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A04,accommodation,kw,ANSWERABLE,held_out,keyword,acc_my_joh_02 acc_my_mel_01 acc_my_pen_01,0.0,0.0,0.0,0.0,0.0,0.0
+A04,accommodation,kw,ANSWERABLE,held_out,bm25,acc_my_kl_02 acc_my_joh_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+A04,accommodation,kw,ANSWERABLE,held_out,dense,acc_my_kl_02 acc_my_joh_01 acc_my_mel_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+A04,accommodation,kw,ANSWERABLE,held_out,hybrid,acc_my_kl_02 acc_my_joh_01 acc_my_mel_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+A05,accommodation,nl,ANSWERABLE,held_out,keyword,acc_my_sel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A05,accommodation,nl,ANSWERABLE,held_out,bm25,acc_my_sel_01 acc_my_kl_01 acc_my_mel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A05,accommodation,nl,ANSWERABLE,held_out,dense,acc_my_sel_01 acc_my_mel_01 acc_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A05,accommodation,nl,ANSWERABLE,held_out,hybrid,acc_my_sel_01 acc_my_mel_01 acc_my_kl_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A06,accommodation,kw,ANSWERABLE,held_out,keyword,acc_my_joh_02 acc_my_joh_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+A06,accommodation,kw,ANSWERABLE,held_out,bm25,acc_my_joh_02 acc_my_joh_01,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+A06,accommodation,kw,ANSWERABLE,held_out,dense,acc_my_joh_02 acc_my_kl_02 acc_my_joh_01,1.0,1.0,1.0,0.9197207891481876,1.0,0.6666666666666666
+A06,accommodation,kw,ANSWERABLE,held_out,hybrid,acc_my_joh_02 acc_my_joh_01 acc_my_kl_02,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+A07,accommodation,kw,UNANSWERABLE,dev,keyword,,,,,,,
+A07,accommodation,kw,UNANSWERABLE,dev,bm25,acc_my_kl_02 acc_my_kl_01 acc_my_mel_01,,,,,,
+A07,accommodation,kw,UNANSWERABLE,dev,dense,acc_my_mel_01 acc_my_kl_02 acc_my_sel_01,,,,,,
+A07,accommodation,kw,UNANSWERABLE,dev,hybrid,acc_my_kl_02 acc_my_mel_01 acc_my_pen_01,,,,,,
+A08,accommodation,structured,ANSWERABLE,held_out,keyword,acc_my_pen_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A08,accommodation,structured,ANSWERABLE,held_out,bm25,acc_my_pen_01 acc_my_sel_01 acc_my_mel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A08,accommodation,structured,ANSWERABLE,held_out,dense,acc_my_mel_01 acc_my_pen_01 acc_my_sel_01,0.0,1.0,0.5,0.6309297535714575,1.0,0.3333333333333333
+A08,accommodation,structured,ANSWERABLE,held_out,hybrid,acc_my_pen_01 acc_my_mel_01 acc_my_sel_01,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+A09,accommodation,ambiguous,ANSWERABLE,dev,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+A09,accommodation,ambiguous,ANSWERABLE,dev,bm25,acc_my_pen_02 acc_my_pen_01 acc_my_kl_02,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+A09,accommodation,ambiguous,ANSWERABLE,dev,dense,acc_my_pen_02 acc_my_kl_02 acc_my_sel_01,1.0,1.0,1.0,0.6131471927654584,0.5,0.3333333333333333
+A09,accommodation,ambiguous,ANSWERABLE,dev,hybrid,acc_my_pen_02 acc_my_kl_02 acc_my_pen_01,1.0,1.0,1.0,0.9197207891481876,1.0,0.6666666666666666
+V01,visa,kw,ANSWERABLE,held_out,keyword,indonesian_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V01,visa,kw,ANSWERABLE,held_out,bm25,indonesian_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V01,visa,kw,ANSWERABLE,held_out,dense,indonesian_malaysia_medical chinese_thailand_medical chinese_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V01,visa,kw,ANSWERABLE,held_out,hybrid,indonesian_malaysia_medical chinese_thailand_medical chinese_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V02,visa,structured,ANSWERABLE,dev,keyword,chinese_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V02,visa,structured,ANSWERABLE,dev,bm25,chinese_malaysia_medical chinese_thailand_medical australian_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V02,visa,structured,ANSWERABLE,dev,dense,chinese_malaysia_medical chinese_thailand_medical indonesian_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V02,visa,structured,ANSWERABLE,dev,hybrid,chinese_malaysia_medical chinese_thailand_medical australian_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V03,visa,kw,ANSWERABLE,held_out,keyword,australian_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V03,visa,kw,ANSWERABLE,held_out,bm25,australian_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V03,visa,kw,ANSWERABLE,held_out,dense,australian_malaysia_medical default chinese_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V03,visa,kw,ANSWERABLE,held_out,hybrid,australian_malaysia_medical default chinese_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V04,visa,nl,ANSWERABLE,held_out,keyword,,0.0,0.0,0.0,0.0,0.0,0.0
+V04,visa,nl,ANSWERABLE,held_out,bm25,chinese_thailand_medical chinese_malaysia_medical indonesian_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V04,visa,nl,ANSWERABLE,held_out,dense,chinese_thailand_medical chinese_malaysia_medical indonesian_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V04,visa,nl,ANSWERABLE,held_out,hybrid,chinese_thailand_medical chinese_malaysia_medical indonesian_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.3333333333333333
+V05,visa,kw,ANSWERABLE,held_out,keyword,australian_malaysia_medical chinese_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+V05,visa,kw,ANSWERABLE,held_out,bm25,australian_malaysia_medical chinese_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+V05,visa,kw,ANSWERABLE,held_out,dense,australian_malaysia_medical chinese_malaysia_medical indonesian_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.6666666666666666
+V05,visa,kw,ANSWERABLE,held_out,hybrid,australian_malaysia_medical chinese_malaysia_medical indonesian_malaysia_medical,1.0,1.0,1.0,1.0,1.0,0.6666666666666666

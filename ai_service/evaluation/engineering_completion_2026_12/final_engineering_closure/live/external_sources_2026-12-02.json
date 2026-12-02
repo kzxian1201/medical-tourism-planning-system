@@ -1,0 +1,26 @@
+{
+ "record_type": "TRANSCRIPTION of public official pages (read-only web fetch; no API call, no credential, no project data sent)",
+ "read_on": "2026-12-02",
+ "sources": [
+  {"requested": "https://ai.google.dev/gemini-api/docs/pricing", "served": "https://aistudio.google.com/docs/pricing",
+   "coverage": "first 39,947 of 108,782 characters read verbatim; remainder only model-summarised (not relied on)"},
+  {"requested": "https://ai.google.dev/gemini-api/docs/models", "served": "https://aistudio.google.com/docs/models",
+   "coverage": "read in full (25,064 characters)"}
+ ],
+ "models": {
+  "gemini-3.7-flash": {"listed_on_models_page": false, "listed_on_pricing_page_read_part": false,
+                        "note": "the configured planner default (config.py planner_primary) is NOT an officially listed model id"},
+  "gemini-3.6-flash": {"listed": true, "status": "Stable",
+                        "paid_usd_per_1M": {"input": 0.75, "output_incl_thinking": 3.75,
+                                            "valid": "through 2026-12-31; 1.50 / 7.50 from 2027-01-01"},
+                        "free_tier": true},
+  "gemini-3.5-flash-lite": {"listed": true, "status": "Stable",
+                             "paid_usd_per_1M": {"input": 0.30, "output_incl_thinking": 2.50},
+                             "free_tier": true},
+  "gemini-3.8-flash": {"listed": true, "status": "Stable",
+                        "paid_usd_per_1M": {"input": 0.75, "output_incl_thinking": 3.75, "valid": "through 2026-12-31"},
+                        "free_tier": true, "note": "newest Flash on the page; not configured in the project"}
+ },
+ "output_price_includes_thinking": "yes: the output row is labelled 'Output price (including thinking tokens)'",
+ "last_updated_shown": "not shown on the pages read"
+}

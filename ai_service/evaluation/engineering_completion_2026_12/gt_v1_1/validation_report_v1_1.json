@@ -1,0 +1,79 @@
+{
+ "v1_0_path": "ai_service/evaluation/final_eval_v1/dataset/ground_truth.json",
+ "v1_0_sha256": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+ "v1_0_sha256_expected": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+ "v1_1_path": "ai_service/evaluation/engineering_completion_2026_12/gt_v1_1/ground_truth_v1_1.json",
+ "v1_1_sha256": "e87b557223cbd67e4efe5b6f96906804877843cc2f44f6e4e5403da90672fd0b",
+ "n_queries": 41,
+ "by_answerability": {
+  "ANSWERABLE": 32,
+  "CONFLICTING_EVIDENCE": 4,
+  "OUT_OF_SCOPE_CLINICAL": 1,
+  "UNANSWERABLE": 4
+ },
+ "role_counts": {
+  "ALTERNATIVE_OR_EQUIVALENT_EVIDENCE": 0,
+  "CORE_EVIDENCE": 42,
+  "SUPPORTING_EVIDENCE": 16
+ },
+ "n_core_groups": 42,
+ "queries_with_partial_limitation": [
+  "FAC-06",
+  "FAC-07",
+  "FAC-08",
+  "FAC-10",
+  "FRS-01",
+  "FRS-02",
+  "FRS-03",
+  "TRN-01",
+  "TRN-02",
+  "TRN-03",
+  "TRN-04",
+  "TRN-05",
+  "TRV-01",
+  "TRV-02",
+  "TRV-03",
+  "TRV-04",
+  "TRV-06"
+ ],
+ "queries_requiring_domain_review": [
+  "FAC-06",
+  "FAC-10",
+  "FRS-01",
+  "TRV-01",
+  "TRV-02",
+  "TRV-04",
+  "TRV-06",
+  "UNA-01",
+  "UNA-03",
+  "UNA-05"
+ ],
+ "queries_requiring_primary_source_verification": [
+  "FAC-06",
+  "FAC-07",
+  "FAC-08",
+  "FAC-10",
+  "FRS-01",
+  "FRS-02",
+  "FRS-03",
+  "TRN-01",
+  "TRN-02",
+  "TRN-03",
+  "TRN-04",
+  "TRN-05",
+  "TRV-01",
+  "TRV-02",
+  "TRV-03",
+  "TRV-04",
+  "TRV-06"
+ ],
+ "conflicts_retained": [
+  "FRS-01",
+  "FRS-02",
+  "FRS-03",
+  "FRS-04"
+ ],
+ "checks": "G1-G6 + V1-V10",
+ "errors": [],
+ "status": "PASS"
+}

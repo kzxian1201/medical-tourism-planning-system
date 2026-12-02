@@ -1,0 +1,48 @@
+{
+ "method": "C_DENSE",
+ "model": "sentence-transformers/all-MiniLM-L6-v2 (ONNX export, local cache)",
+ "model_licence": "Apache-2.0",
+ "model_onnx_sha256": "4f148ba8ae9c2c7fbee4af2b132db8d06c6a6545b47fc83bbb98c3d22b8393e6",
+ "tokenizer_sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+ "dimensions": 384,
+ "pooling": "attention-masked mean, L2-normalised",
+ "similarity": "cosine (dot product of unit vectors)",
+ "index": "exact (brute force), no approximate index",
+ "max_seq_len": 256,
+ "embedded_text": "title + newline + chunk text",
+ "truncated_chunks": [
+  "DGM-BEDS-SARAWAK#c1",
+  "DGM-STAFF-META#c1",
+  "DGM-ARR-2025-NAT#c1",
+  "DGM-RID-META#c3",
+  "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+  "WIKI-MINISTRYOFHEALTHMALAYSIA#c2",
+  "WIKI-MINISTRYOFHEALTHMALAYSIA#c3"
+ ],
+ "chunk_index_seconds": 14.58,
+ "query_encode_latency_ms": {
+  "nl": {
+   "n": 41,
+   "p50_ms": 12.366,
+   "p95_ms": 16.711
+  },
+  "kw": {
+   "n": 41,
+   "p50_ms": 6.668,
+   "p95_ms": 11.867
+  }
+ },
+ "reencode_max_abs_diff": 0.0,
+ "chunks_sha256": "5332413aac6e284e04a001147643477f7124beec524d3ac09f13fe7cc6be1378",
+ "ground_truth_sha256": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+ "environment": {
+  "python": "3.11.9",
+  "onnxruntime": "1.20.1",
+  "tokenizers": "0.21.0",
+  "numpy": "2.2.1",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "threads": 1
+ },
+ "network": "none (model read from local files)",
+ "npz_sha256": "9b94d1f316bf9f559397172b8ccaa2b25eb5bb8bffb82a73bfe62f7d5c01293e"
+}

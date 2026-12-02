@@ -76,8 +76,10 @@ def test_S2_verification_verdict_inherits_from_model_verdict():
     assert set(ModelVerdict.model_fields) == MODEL_OWNED                    # nothing system-owned
     assert "medical_recovery" not in ModelVerdict.model_fields              # S6-B1: never model output
     # S6-B1 D4 (approved 2026-11-11): the medical recovery check is system-owned too.
+    # IC-2 (2026-12-02): the deterministic intent checks are system-owned too, never model output.
+    assert "intent_checks" not in ModelVerdict.model_fields
     assert set(VerificationVerdict.model_fields) - MODEL_OWNED == (
-        set(SYSTEM_FIELDS) | set(PAIR_FIELDS) | {"medical_recovery"})
+        set(SYSTEM_FIELDS) | set(PAIR_FIELDS) | {"medical_recovery", "intent_checks"})
 
 
 def test_S2_approved_reason_and_rule_names():

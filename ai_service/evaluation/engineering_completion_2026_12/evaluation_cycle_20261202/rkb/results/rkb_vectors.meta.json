@@ -1,0 +1,49 @@
+{
+ "model_dir_files_sha256": {
+  "model.onnx": "4f148ba8ae9c2c7fbee4af2b132db8d06c6a6545b47fc83bbb98c3d22b8393e6",
+  "tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+ },
+ "n_texts": 98,
+ "dim": 384,
+ "norms_min_max": [
+  0.9999998807907104,
+  1.0
+ ],
+ "model_load_ms": 146.9,
+ "query_encode_ms": {
+  "n": 65,
+  "p50": 3.4,
+  "p95": 5.66,
+  "max": 6.65,
+  "mean": 3.67
+ },
+ "category_doc_encode_ms (one call, as kb_retrieval.rank does per lookup)": {
+  "hospital": {
+   "n_docs": 8,
+   "median_ms": 579.99
+  },
+  "treatment": {
+   "n_docs": 5,
+   "median_ms": 87.79
+  },
+  "doctor": {
+   "n_docs": 7,
+   "median_ms": 188.86
+  },
+  "accommodation": {
+   "n_docs": 8,
+   "median_ms": 417.38
+  },
+  "visa": {
+   "n_docs": 5,
+   "median_ms": 106.23
+  }
+ },
+ "memory_mib": {
+  "peak_working_set_before_model": 40.4,
+  "peak_after_model_load": 188.4,
+  "peak_after_all_encoding": 306.7,
+  "working_set_end": 304.7
+ },
+ "threads": "intra_op=1, inter_op=1 (dense_embed.Encoder)"
+}

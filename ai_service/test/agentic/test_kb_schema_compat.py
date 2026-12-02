@@ -48,6 +48,10 @@ ROWS = [
     entity("d-singh", "doctor", "Dr. Ramesh Singh",
            {"specialty": "orthopaedic surgery", "affiliated_hospital": "Sunway Medical Centre"},
            conflict_warning="Two sources disagree on years of experience."),
+    # Data governance (2026-12-02): doctor records are withheld at runtime, so the JSON conflict note is also
+    # carried by a hospital row that the tool still returns.
+    entity("h-penang", "hospital", "Penang Example Hospital", {"location": "Penang"},
+           conflict_warning="Two sources disagree on years of experience."),
     entity("meta-1", "metadata", "schema_version", {"version": 2}),
     entity("KUL", "airport", "Kuala Lumpur International Airport", {"iata": "KUL"}),
 ]
@@ -94,7 +98,6 @@ def test_the_fixture_uses_rag_setups_exact_schema():
 @pytest.mark.parametrize("category, query, expected", [
     ("treatment", "knee replacement", "t-knee"),
     ("hospital", "Kuala Lumpur", "h-sunway"),
-    ("doctor", "orthopaedic", "d-singh"),
 ])
 async def test_catalogue_lookups_work_on_the_rag_setup_schema(config, category, query, expected):
     await rag_setup_db(config.storage.db_dir / "medical_knowledge.db")
@@ -104,9 +107,19 @@ async def test_catalogue_lookups_work_on_the_rag_setup_schema(config, category, 
 
 
 @pytest.mark.asyncio
-async def test_a_json_conflict_note_is_reported_on_the_rag_setup_schema(config):
+async def test_doctor_rows_on_the_rag_setup_schema_are_withheld(config):
+    # Was a SUCCESS lookup of d-singh; since 2026-12-02 the doctor category is withheld (policies/data_governance.py).
     await rag_setup_db(config.storage.db_dir / "medical_knowledge.db")
     result = await lookup(config, "doctor", "orthopaedic")
+    assert result.status == OperationStatus.PARTIAL, result.error
+    assert result.results == [] and result.matched_entities == []
+
+
+@pytest.mark.asyncio
+async def test_a_json_conflict_note_is_reported_on_the_rag_setup_schema(config):
+    await rag_setup_db(config.storage.db_dir / "medical_knowledge.db")
+    result = await lookup(config, "hospital", "Penang Example")
+    assert result.results[0]["_entity_id"] == "h-penang"
     assert result.results[0]["_ATTENTION_CONFLICT"] == "Two sources disagree on years of experience."
 
 

@@ -1,0 +1,9 @@
+ ai_service/evaluation/README.md                    |   1 +
+ ai_service/main.py                                 |  31 ++++
+ ai_service/src/agentic/config.py                   |   8 +
+ ai_service/src/agentic/decision_trace.py           |  12 ++
+ ai_service/src/agentic/graph/graph.py              |  29 +++-
+ .../agentic/graph/subgraphs/medical_subgraph.py    |  11 +-
+ ai_service/src/agentic/graph/workflow_state.py     |   4 +
+ .../agentic/tools/medical_knowledge_base_tool.py   | 181 ++++++++++++++++-----
+ 8 files changed, 235 insertions(+), 42 deletions(-)

@@ -77,6 +77,10 @@ class MedicalPlanOption(AgenticBaseModel):
     # model_dump(). None means not classified (plans stored before E-4).
     # The model's own `provenance` field is never used for this: it is model output.
     catalogue_match: SkipJsonSchema[Optional[CatalogueMatch]] = None
+    # System-owned (IC-2, 2026-12-02): the clinic-city check against the user's medical city, set by
+    # node_medical_planner (policies/intent_sovereignty.location_check). A plain JSON record; hidden from the
+    # LLM and frontend schemas like catalogue_match. None means no check ran (no city requested, or older plan).
+    location_check: SkipJsonSchema[Optional[Dict[str, Any]]] = None
     visa_notes: Optional[str] = None
     brief_description: Optional[str] = None
     full_hospital_details: HospitalDetails = Field(default_factory=HospitalDetails)

@@ -1,0 +1,93 @@
+{
+ "status": "PREPARED - NOT AUTHORISED. No live call has been made.",
+ "harness": "ai_service/evaluation/live_bounded_v1/harness.py (unchanged)",
+ "harness_hard_caps": {
+  "MAX_TOTAL_CALLS": 150,
+  "MAX_SCENARIO_CALLS": 25
+ },
+ "finding": "the 2 Dec proposal's 260 calls exceed the harness ceiling of 150 per authorisation; the allocation is therefore split into two runs (no harness change proposed)",
+ "runs": [
+  {
+   "run": "LC-A keyword (rollback baseline)",
+   "env": {
+    "GOWELL_KB_RETRIEVAL": "keyword",
+    "GOWELL_KB_TRACE": "terms"
+   },
+   "max_total_calls": 130,
+   "max_scenario_calls": 25,
+   "max_cost_usd": 1.5
+  },
+  {
+   "run": "LC-B bm25 (candidate default)",
+   "env": {
+    "GOWELL_KB_RETRIEVAL": "bm25",
+    "GOWELL_KB_TRACE": "terms"
+   },
+   "max_total_calls": 130,
+   "max_scenario_calls": 25,
+   "max_cost_usd": 1.5
+  }
+ ],
+ "scenarios_per_run": [
+  "L01",
+  "L02",
+  "L03",
+  "L04",
+  "L05",
+  "L06",
+  "L07",
+  "L08",
+  "L09",
+  "L10"
+ ],
+ "scenario_set_sha256": "dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa",
+ "total_calls_cap": 260,
+ "total_hard_limit_usd": 3.0,
+ "model": "gemini-3.5-flash-lite (planner and verifier, pinned; no fallback: GOWELL_PIN_MODELS=1)",
+ "pricing_usd_per_1M": {
+  "gemini-3.5-flash-lite": {
+   "input_per_1m": 0.3,
+   "output_per_1m": 2.5
+  }
+ },
+ "pricing_source": "aistudio.google.com/docs/pricing (read 2026-12-01; output price includes thinking tokens) - MUST be re-read on the run day; not re-read in this closure",
+ "historical_calls_per_run (1 Dec, failing planner)": [
+  7,
+  7,
+  1,
+  1,
+  0,
+  0,
+  1,
+  1,
+  7,
+  2,
+  4,
+  2
+ ],
+ "historical_max_cost_guard_bound_per_call_usd": 0.0303,
+ "worst_case_per_run_if_every_call_charged_its_bound_usd": 3.95,
+ "retry": "MODEL_MAX_RETRIES / max_retries_per_model = 1 (no SDK retry); a 429/503 is recorded as a failed call, never retried by the harness",
+ "stop_conditions": [
+  "cost guard: the next reservation would exceed max_cost (pre-dispatch refusal)",
+  "cost guard trips if reported usage exceeds its bound (all further requests refused)",
+  "GOWELL_MODEL_CALL_CAP reached (max_total_calls)",
+  "max_scenario_calls reached for a scenario",
+  "authorisation outside authorised_on..expires_on",
+  "missing owner-confirmed price for a pinned model",
+  "free RAM < 3.0 GB (ram_gated_run start gate)",
+  "any non-synthetic input (scenario sha mismatch)",
+  "provider reports a paid-tier charge when free tier was expected (stop and report)"
+ ],
+ "measurements": [
+  "per model call: model id, node path, ms, input/output tokens, usage_reported (model_rows)",
+  "per KB lookup (GOWELL_KB_TRACE=terms): requested/effective category and strategy, normalised terms, fingerprint, result ids, rejected_incompatible (via tool output), latency_ms",
+  "per run: step outcomes, checks, cost-guard ledger (reserved/settled)",
+  "not measured by the harness: time to first SSE byte, browser latency"
+ ],
+ "owner_must_provide": [
+  "a new authorisation file per run (decision LIVE_RUN_AUTHORISED, authorised_on/expires_on = run day, models, caps, pricing, output_limit_includes_thinking=true)",
+  "confirmation the free-tier GOWELL_TEST_GOOGLE_API_KEY may be used",
+  "approval of GOWELL_KB_TRACE=terms on the synthetic scenarios"
+ ]
+}

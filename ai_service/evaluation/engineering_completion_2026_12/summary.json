@@ -1,0 +1,407 @@
+{
+ "generated_at": "2026-12-01T15:18:32.120423+00:00",
+ "repository": {
+  "branch": "overhaul/2026-11",
+  "head": "c20b21c9f9552cb85c20249721d8fc8c2f10b8f5",
+  "commits_made": 0,
+  "pushed": false
+ },
+ "phases": {
+  "1_ground_truth_v1_1": {
+   "verdict": "VERIFIED",
+   "validator": "PASS",
+   "v1_0_sha256": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+   "v1_1_sha256": "e87b557223cbd67e4efe5b6f96906804877843cc2f44f6e4e5403da90672fd0b",
+   "n_queries": 41,
+   "domain_review_required": [
+    "FAC-06",
+    "FAC-10",
+    "FRS-01",
+    "TRV-01",
+    "TRV-02",
+    "TRV-04",
+    "TRV-06",
+    "UNA-01",
+    "UNA-03",
+    "UNA-05"
+   ],
+   "domain_review_performed": false,
+   "independent_human_review_performed": false
+  },
+  "2_hybrid_rag_integration": {
+   "verdict": "OFFLINE_BENCHMARK_VERIFIED; HYBRID_RUNTIME_INTEGRATION_NOT_COMPLETE",
+   "runtime_effective": {
+    "keyword": "keyword",
+    "bm25": "bm25",
+    "dense": "bm25 (no encoder)",
+    "hybrid": "bm25 (no encoder; no fusion)"
+   },
+   "dense_hybrid_figures": "offline only (precomputed MiniLM vectors)",
+   "integration_checks": {
+    "P1_parity_with_historical_rankings": "PASS",
+    "P2_tool_path_equals_module_top3": "PASS",
+    "P3_grounding": "PASS"
+   },
+   "nl": {
+    "keyword": {
+     "@3": {
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "hit": 0.0,
+      "grouped_recall": 0.0,
+      "all_core_groups": 0.0
+     },
+     "@5": {
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "hit": 0.0,
+      "grouped_recall": 0.0,
+      "all_core_groups": 0.0
+     },
+     "@10": {
+      "recall": 0.0,
+      "precision": 0.0,
+      "mrr": 0.0,
+      "ndcg": 0.0,
+      "hit": 0.0,
+      "grouped_recall": 0.0,
+      "all_core_groups": 0.0
+     }
+    },
+    "bm25": {
+     "@3": {
+      "recall": 0.8211,
+      "precision": 0.3241,
+      "mrr": 0.7963,
+      "ndcg": 0.7845,
+      "hit": 0.8889,
+      "grouped_recall": 0.8194,
+      "all_core_groups": 0.7778
+     },
+     "@5": {
+      "recall": 0.8799,
+      "precision": 0.2222,
+      "mrr": 0.8032,
+      "ndcg": 0.8162,
+      "hit": 0.9167,
+      "grouped_recall": 0.875,
+      "all_core_groups": 0.8611
+     },
+     "@10": {
+      "recall": 0.9853,
+      "precision": 0.1361,
+      "mrr": 0.814,
+      "ndcg": 0.8543,
+      "hit": 1.0,
+      "grouped_recall": 0.9722,
+      "all_core_groups": 0.9722
+     }
+    },
+    "dense": {
+     "@3": {
+      "recall": 0.8984,
+      "precision": 0.3704,
+      "mrr": 0.838,
+      "ndcg": 0.8499,
+      "hit": 0.9444,
+      "grouped_recall": 0.9213,
+      "all_core_groups": 0.8889
+     },
+     "@5": {
+      "recall": 0.9295,
+      "precision": 0.2389,
+      "mrr": 0.8449,
+      "ndcg": 0.8618,
+      "hit": 0.9722,
+      "grouped_recall": 0.9491,
+      "all_core_groups": 0.9167
+     },
+     "@10": {
+      "recall": 0.973,
+      "precision": 0.1361,
+      "mrr": 0.8489,
+      "ndcg": 0.8739,
+      "hit": 1.0,
+      "grouped_recall": 0.9861,
+      "all_core_groups": 0.9722
+     }
+    },
+    "hybrid": {
+     "@3": {
+      "recall": 0.9216,
+      "precision": 0.3796,
+      "mrr": 0.9306,
+      "ndcg": 0.9177,
+      "hit": 0.9722,
+      "grouped_recall": 0.9167,
+      "all_core_groups": 0.8889
+     },
+     "@5": {
+      "recall": 0.9387,
+      "precision": 0.2444,
+      "mrr": 0.9306,
+      "ndcg": 0.9251,
+      "hit": 0.9722,
+      "grouped_recall": 0.9583,
+      "all_core_groups": 0.9444
+     },
+     "@10": {
+      "recall": 0.9714,
+      "precision": 0.1333,
+      "mrr": 0.934,
+      "ndcg": 0.9297,
+      "hit": 1.0,
+      "grouped_recall": 0.9861,
+      "all_core_groups": 0.9722
+     }
+    }
+   },
+   "runtime_default": "keyword",
+   "runtime_dense_encoder": null
+  },
+  "3_planner_integration": {
+   "verdict": "VERIFIED_OFFLINE_LIVE_NOT_VERIFIED",
+   "replay_summary": {
+    "before": {
+     "lookups": 18,
+     "with_results": 0,
+     "zero_results": 18,
+     "unknown_category_messages": 0
+    },
+    "after_kw": {
+     "lookups": 18,
+     "with_results": 0,
+     "zero_results": 18,
+     "unknown_category_messages": 2
+    },
+    "after_bm25": {
+     "lookups": 18,
+     "with_results": 16,
+     "zero_results": 2,
+     "unknown_category_messages": 2
+    }
+   },
+   "replay_query_note": "RECONSTRUCTED: the live tool query strings were not logged; each lookup uses the user input of the run it belongs to. Categories are exact."
+  },
+  "4_agent_workflow": {
+   "verdict": "VERIFIED_OFFLINE",
+   "targeted_suite": {
+    "tests": 170,
+    "passed": 170,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "live_model_calls": 0
+  },
+  "5_browser_e2e": {
+   "verdict": "PARTIALLY_VERIFIED",
+   "b3": {
+    "tests": 8,
+    "passed": 4,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 4
+   },
+   "signed_out": {
+    "tests": 8,
+    "passed": 8,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "authenticated": "BLOCKED (GOWELL_E2E_EMAIL / GOWELL_E2E_PASSWORD not available)"
+  },
+  "6_evidence_package": {
+   "verdict": "COMPLETE"
+  }
+ },
+ "regression": {
+  "backend": "3064 passed, 16 skipped, 551 warnings in 176.27s (0:02:56)",
+  "backend_source": "regression/backend_full_rag_cycle.log; earlier runs: backend_full.log 3043, backend_full_closure.log 3048 (all 0 failed, 16 skipped)",
+  "frontend_unit": {
+   "tests": 340,
+   "pass": 340,
+   "fail": 0,
+   "skipped": 0
+  },
+  "frontend_tsc": "exit 0",
+  "frontend_lint": "no warnings or errors",
+  "frontend_build": "exit 0",
+  "python_lint_typecheck": "NOT_APPLICABLE (none configured)"
+ },
+ "targeted_verification": {
+  "report": "TARGETED_VERIFICATION.md",
+  "svc05": "defect found; 16 state chunks ALTERNATIVE -> SUPPORTING; labels unchanged",
+  "category_counts": {
+   "hospitals": 12,
+   "treatments": 4,
+   "orthopedics": 2,
+   "runs": [
+    "L01#1",
+    "L01#2",
+    "L07#1"
+   ],
+   "executed_per_run": 6
+  },
+  "failed_replay_lookups": [
+   7,
+   10
+  ],
+  "replay_defect": "L07 lookups used L01 query text; fixed",
+  "runtime_hybrid": "NOT COMPLETE (dense/hybrid execute as bm25)",
+  "runtime_source_files_changed": 0,
+  "evidence_closure": {
+   "R-A": "IMPLEMENTED: SUPPORTED_CATEGORIES (6) shared by schema, description and unknown-category feedback; metadata not advertised",
+   "unknown_categories": "rejected; no orthopedics mapping",
+   "planner_prompts": "unchanged (name no categories)",
+   "replay": "16/18 bm25 uses reconstructed queries; not evidence of live success",
+   "runtime_source_files_changed": [
+    "ai_service/src/agentic/tools/medical_knowledge_base_tool.py"
+   ]
+  }
+ },
+ "rag_evaluation": {
+  "reports": "rag_eval/RAG_*.md",
+  "benchmark_run": "rag-rigorous-20261201T150742Z",
+  "answerability_run": "rag-answerability-20261201T150929Z",
+  "performance_run": "rag-perf-20261201T150821Z",
+  "ground_truth_audit": {
+   "integrity": {
+    "v1_0": true,
+    "v1_1": true
+   },
+   "n_queries": 41,
+   "n_relevance_judgments": 58,
+   "queries_only_partial_evidence": 16
+  },
+  "genuineness_probe": {
+   "keyword": {
+    "configured": "keyword",
+    "effective": "keyword",
+    "note": null,
+    "genuine": true
+   },
+   "bm25": {
+    "configured": "bm25",
+    "effective": "bm25",
+    "note": null,
+    "genuine": true
+   },
+   "dense": {
+    "configured": "dense",
+    "effective": "bm25",
+    "note": "dense requested but no dense encoder is available; bm25 used instead",
+    "genuine": false
+   },
+   "hybrid": {
+    "configured": "hybrid",
+    "effective": "bm25",
+    "note": "hybrid requested but no dense encoder is available; bm25 used instead",
+    "genuine": false
+   }
+  },
+  "grouped_metric_validation": "PASS",
+  "nl_primary_recall@3": {
+   "keyword": {
+    "mean": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "bm25": {
+    "mean": 0.8211,
+    "ci95": [
+     0.6993,
+     0.9306
+    ]
+   },
+   "dense_offline": {
+    "mean": 0.8984,
+    "ci95": [
+     0.8012,
+     0.9769
+    ]
+   },
+   "hybrid_offline": {
+    "mean": 0.9216,
+    "ci95": [
+     0.8382,
+     0.9861
+    ]
+   }
+  },
+  "primary_endpoint_holm_p": {
+   "keyword vs bm25": 0.0006,
+   "keyword vs dense_offline": 0.0006,
+   "keyword vs hybrid_offline": 0.0006,
+   "bm25 vs hybrid_offline": 0.1848,
+   "bm25 vs dense_offline": 0.4296,
+   "dense_offline vs hybrid_offline": 0.7411
+  },
+  "answerability": {
+   "clinical_gate": {
+    "correct_decline": {
+     "num": 6,
+     "den": 6,
+     "rate": 1.0
+    },
+    "false_decline_on_non_clinical": {
+     "num": 0,
+     "den": 40,
+     "rate": 0.0
+    }
+   },
+   "recorded_live_conflict_flagged": {
+    "num": 3,
+    "den": 9,
+    "rate": 0.3333
+   }
+  },
+  "verdicts": {
+   "ground_truth": {
+    "mechanically_valid": "PASS",
+    "semantically_defensible": "PASS WITH LIMITATIONS",
+    "independent_human_domain_review": "NOT EVALUATED",
+    "internal_offline_use": "PASS WITH LIMITATIONS",
+    "external_or_clinical_claims": "FAIL"
+   },
+   "retrieval_benchmark": {
+    "reproducible": "PASS",
+    "relevance_judgments_defensible": "PASS WITH LIMITATIONS",
+    "uncertainty_reported": "PASS",
+    "baselines_comparable": "PASS",
+    "leakage": "PASS WITH LIMITATIONS"
+   },
+   "runtime_rag": {
+    "keyword": "PASS WITH LIMITATIONS",
+    "bm25": "PASS WITH LIMITATIONS",
+    "dense": "NOT EVALUATED",
+    "hybrid": "NOT EVALUATED",
+    "planner_query_provenance": "BLOCKED"
+   },
+   "end_to_end_answer_quality": {
+    "answerability": "PASS WITH LIMITATIONS",
+    "groundedness": "PASS WITH LIMITATIONS",
+    "citation_correctness": "PASS WITH LIMITATIONS",
+    "human_evaluation": "NOT EVALUATED"
+   },
+   "engineering_readiness": {
+    "regression": "PASS",
+    "evidence_integrity": "PASS",
+    "production_blockers_documented": "PASS"
+   }
+  }
+ },
+ "cost": {
+  "paid_api_calls": 0,
+  "live_llm_calls": 0,
+  "usd": 0.0
+ },
+ "production_ready": false
+}

@@ -58,6 +58,21 @@ def ids(out):
     return [e.entity_id for e in out.matched_entities]
 
 
+@pytest_asyncio.fixture
+async def kb_keyword(tmp_path):
+    """The same KB with the keyword strategy pinned: the H-2 ordering rule (B1) is a keyword-match rule; the runtime
+    default became bm25 on 2026-12-02, keyword remains the explicit override / rollback."""
+    config = make_config(tmp_path)
+    config.kb_retrieval = "keyword"
+    config.storage.db_dir.mkdir(parents=True)
+    await make_db(config.storage.db_dir / "medical_knowledge.db")
+    tool = create_medical_knowledge_base_tool(config)
+
+    async def ask(category, query):
+        return await tool.ainvoke({"category": category, "query": query})
+    return ask
+
+
 # --- A. alias -----------------------------------------------------------------
 
 def test_A1_the_alias_maps_arthroplasty_and_drops_total_only_then():
@@ -95,8 +110,8 @@ async def test_A5_absent_treatments_stay_empty(kb, query):
 # --- B. deterministic order ---------------------------------------------------------
 
 @pytest.mark.asyncio
-async def test_B1_name_relevance_first_then_name_ascending(kb):
-    out = await kb("hospital", "Medical Centre")
+async def test_B1_name_relevance_first_then_name_ascending(kb_keyword):
+    out = await kb_keyword("hospital", "Medical Centre")
     # The three with both terms in their name, A-Z; the data-only match comes after them.
     assert ids(out) == ["h_mah", "h_pc", "h_sun"]
 

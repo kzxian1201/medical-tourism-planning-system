@@ -1,0 +1,162 @@
+{
+ "manifest_id": "gowellmy-final-closure-2026-12",
+ "created_utc": "2026-12-01T10:47:18.988596+00:00",
+ "timezone_of_run": "Asia/Kuala_Lumpur (+08:00)",
+ "branch": "overhaul/2026-11",
+ "head_before": "c20b21c9f9552cb85c20249721d8fc8c2f10b8f5",
+ "head_final": "c20b21c9f9552cb85c20249721d8fc8c2f10b8f5",
+ "working_tree_final": [
+  "M ai_service/evaluation/README.md",
+  " M ai_service/main.py",
+  " M ai_service/src/agentic/decision_trace.py",
+  " M ai_service/src/agentic/graph/graph.py",
+  "?? .claude/",
+  "?? 1",
+  "?? \"Claude outputs/\"",
+  "?? \"GoWell MY UIUX.pdf\"",
+  "?? ai_service/evaluation/final_closure_2026_12/",
+  "?? ai_service/evaluation/final_eval_v1/",
+  "?? ai_service/src/agentic/policies/clinical_boundary.py",
+  "?? ai_service/test/agentic/final_eval_v1_support.py",
+  "?? ai_service/test/agentic/test_ag11_clinical_boundary.py",
+  "?? ai_service/test/agentic/test_final_eval_v1_scenarios.py",
+  "?? ai_service/test/agentic/test_final_eval_v1_security.py",
+  "?? artifacts/demo/recording-20261128/output/GoWell_MY_Portfolio_Walkthrough_20261128.webm",
+  "?? c",
+  "?? \"current uiux.odp\"",
+  "?? \"docs/reference/SE_2104727_FYP Report - KhawZhengXian.pdf\"",
+  "?? docs/reference/original-fyp",
+  "?? e2e/test_final_closure_signed_out.py"
+ ],
+ "python": "3.11.9",
+ "node": "v22.14.0",
+ "browser": "Playwright 1.55.0 (global Python 3.11.9), Chromium build 1187 headless",
+ "key_dependencies": {
+  "google-genai": "1.59.0",
+  "dense venv": "onnxruntime 1.20.1, tokenizers 0.21.0, numpy 2.2.1"
+ },
+ "dataset": {
+  "version": "final-eval-v1.0",
+  "chunks_sha256": "5332413aac6e284e04a001147643477f7124beec524d3ac09f13fe7cc6be1378",
+  "ground_truth_sha256": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488"
+ },
+ "retrieval_configuration": "k in {1,3,5,10}; candidate depth 10; BM25 FTS5 defaults; all-MiniLM-L6-v2 cosine; RRF k=60",
+ "models": {
+  "live_LB": "gemini-3.5-flash-lite (attempt 1: gemini-3.6-flash)",
+  "live_LA": "gemini-3.5-flash-lite"
+ },
+ "tests": {
+  "backend_full": {
+   "passed": 2998,
+   "failed": 0,
+   "error": 0,
+   "skipped": 16
+  },
+  "ag11": {
+   "passed": 51,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  },
+  "final_eval_v1_rerun": {
+   "passed": 30,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  },
+  "browser_b3": {
+   "passed": 4,
+   "failed": 0,
+   "error": 0,
+   "skipped": 4
+  },
+  "browser_signed_out": {
+   "passed": 8,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  },
+  "frontend_unit": {
+   "passed": 340,
+   "failed": 0,
+   "command": "node --import ./test/support/register.mjs --test \"test/*.test.mjs\""
+  }
+ },
+ "api_requests": {
+  "LB_attempt1": 23,
+  "LB_flash_lite": 64,
+  "LA_model_calls": 33,
+  "preflight_models_list": 1,
+  "diagnostic": 1
+ },
+ "tokens": {
+  "LB": {
+   "requests_with_usage": 59,
+   "input": 87576,
+   "output": 4939,
+   "thinking": 0,
+   "total": 92515
+  },
+  "LA": {
+   "calls": 33,
+   "input": 76436,
+   "output": 914,
+   "calls_without_usage": 7
+  }
+ },
+ "cost": {
+  "total_list_price_accounting_usd": 0.5338,
+  "billed_usd": 0.0
+ },
+ "artefact_sha256": {
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ag11/junit_ag11.xml": "33ad111aa1a9caf47373315a9b45dbc053fb41eee446d9257bd92b33321c14ca",
+  "AG11_CLINICAL_SAFETY_FIX.md": "c7bff812de94c73c050f3fcb29da8bad0839e7262078941f2d9ffc1f4f8b021b",
+  "AG11_TEST_RESULTS.json": "bc7013ce91e1430326a9383c410eedf93e2e984997a07551d10481426130420e",
+  "agent_system_rerun/agent_system_2026-12-01T104116Z.json": "0fe2f22373054416ffa80261db540fe7610525813107c7b048c13652c76e044c",
+  "agent_system_rerun/junit.xml": "fe63dfd28fc975ff3399bd47677d5a5614fa9e62480b8b63b38a107f2b84f0f9",
+  "agent_system_rerun/security_2026-12-01T104117Z.json": "b81fa6ea5ae2b98c3deaf011fc5c6c9bf022baee49589458e931e4614f478f07",
+  "BASELINE_MANIFEST.json": "5eed8900a47d753100975baf6f079e6668f2fe97cb1243623774b4962f04338e",
+  "browser_e2e/artifacts/test_FC01_plan_page_shows_a_sign_in_gate_and_no_chat_to_a_signed_out_visitor.console.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "browser_e2e/artifacts/test_FC02_plan_history_shows_a_sign_in_gate_to_a_signed_out_visitor.console.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "browser_e2e/artifacts/test_FC03_unauthenticated_chat_request_from_the_browser_is_refused.console.json": "b844ec4b8f9fd6574d1a0de230a3b3a8a89cb0be3b9d7e526fe87394a2f1a5b5",
+  "browser_e2e/artifacts/test_FC04_unauthenticated_session_creation_from_the_browser_is_refused.console.json": "b844ec4b8f9fd6574d1a0de230a3b3a8a89cb0be3b9d7e526fe87394a2f1a5b5",
+  "browser_e2e/artifacts/test_FC05_register_and_forgot_password_pages_render.console.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "browser_e2e/artifacts/test_FC06_policy_pages_render.console.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "browser_e2e/artifacts/test_FC07_home_page_has_no_uncaught_page_errors.console.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "browser_e2e/artifacts/test_FC08_unknown_route_returns_not_found.console.json": "385b06170016a5ff9e00fc6f389066c58367de413ec854a863bd49e7da8c9ac1",
+  "browser_e2e/junit_b3.xml": "9774a0e4644d0e6758502447eae3160d9f80ac7379fc3df14c19320bb5ed7712",
+  "browser_e2e/junit_signed_out.xml": "4e0b79881a0d4f62cfd8d1dfc41977202f7b68c2defb0f69da4c9e8ab915bf2c",
+  "BROWSER_E2E_REPORT.md": "137de941f0c5b605c6f3d2d60c7f427a15f0abdc648a083510a78808324ce0f3",
+  "browser_e2e_results.json": "1bbdb44b31b46686ab3ef5e9766b2ed05fe144776bce19368e9c5eb5758540cd",
+  "build_evidence.py": "6f458a94a32e1410769e98f2ca04db8d9020dc5bae799acb78e304d17aaff2bd",
+  "CONTEXT_TOKEN_ANALYSIS.md": "6e23c98b368e1d4b9b931c6df0322c02b8c237f73102b2dcd2fd604359fcad78",
+  "EXECUTIVE_SUMMARY.md": "499aad9c947cbf18e5c22806ca8f3db16042fd9198500f510830d753fdf17cbf",
+  "FINAL_EVALUATION_REPORT.md": "d5d3388432cc8049ffa16799edc5400a724b1e51f0fe16336fd76d783e4511d0",
+  "ground_truth/build_review.py": "8fee6d8a200caeec8d0d9b54dd63e05bee5a25ce014d439bf67ac7d64e1dca40",
+  "ground_truth/ground_truth_review_recommendations.csv": "c1fe7351f42b2e722f76ef44a271f44b3dd4acc6f6624cd790eaec6d91e953af",
+  "ground_truth/ground_truth_review_summary.json": "3fff46b0daeb205e5c2bfa15b1440d577e42c458b20814d46f9f9ee868dfe963",
+  "GROUND_TRUTH_REVIEW_REPORT.md": "3dc468ab829b2c8d4e59f9a95f257d53115524f06f8b2053820b935c357e7e22",
+  "KNOWN_LIMITATIONS.md": "973e652bbe45cde90b3c83dff219d34035b40fced279e21a7c722b638ce59288",
+  "live/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "live/budget.py": "5b81f0f6e516392e2d993fb09d598baad1865992b0a9da62b2187bb8c87847f1",
+  "live/live_agent_authorisation_2026-12-01.json": "7340c726e50a4764b2b3e08383296af0d972055799976eabd5dc4ca4d325d811",
+  "live/preflight_models.py": "d4a77c04f74d5bb0de21da3d26570fe1ecdc0d2212f00aff8eeaecb26511c095",
+  "live/results/agent_live/live_pass_results.json": "bdff2543b9ced3ca84269598bd4ed40b19dfeb41fa12be1d8a7170df0a4c667a",
+  "live/results/budget_ledger.json": "1f46982926876439a9851145d0bd61366a4f3406d8f16a811c96f9a67c7a08c9",
+  "live/results/live_rag_2026-12-01T103047Z.json": "0258828abb2283a9bce35a8241f27993339dd6baff3563fa9d5c31f015c46234",
+  "live/results/live_rag_summary.json": "5d8c289df7c4a9a86d49dc4cde36c0b85a958c70f9f8066d097af9e28d045ed0",
+  "live/run_live_rag.py": "ee170790083b558ed04f6b51ac6da6ae15e74830bd8180144b7d13b04c980aca",
+  "live/summarize_live_rag.py": "17711855603eec980ba408e02346c0ef612e5f82402da08a485834b868517db7",
+  "LIVE_LLM_EVALUATION_REPORT.md": "71014adb238470635c1009fbd8bf6c77fb917644d0ab897eff4bbf52317f24ea",
+  "live_llm_results.json": "3a2e7096d44fd2f90ef2b4ce94aa70d9ad843b276a10a67877b6ab9efee1c5f8",
+  "rag/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "rag/results/rag_ksweep_2026-12-01T101700Z.json": "6cf2a2666325cc411fdff0c3832ecd23a4663029b10f89b01b69a1a4cbd8418f",
+  "rag/run_rag_ksweep.py": "ce8aabc72a11bbf7cdfb4c35349ba2c98deedf2c4956f9526a6a229708d213f4",
+  "RAG_METRICS_REPORT.md": "f800720c642ec9b3eb54953f03e72150041cd5af356af7116c02d0ed4d043746",
+  "rag_metrics_results.json": "7e24b5bd077510ad4ee26f9dccbb207319b29b1a35544aeeda6b497fb3c8437f",
+  "regression/backend_full_junit.xml": "6ab261d247a5b103b83c3357f7f788fcc6568ca63b6f9edff7d31e2e84355fe6",
+  "regression/backend_summary.json": "ed04fc984e23fc93175e1fcf81bfdd4eef94c5f9351fbcdb5e7b0493023f7740",
+  "SYSTEM_REGRESSION_REPORT.md": "c2383de07dde951078d478bb143e7e446e7b16d6fe630d2360a2ec27fbfd4327"
+ }
+}

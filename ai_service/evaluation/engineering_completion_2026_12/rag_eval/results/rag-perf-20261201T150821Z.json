@@ -1,0 +1,124 @@
+{
+ "run_id": "rag-perf-20261201T150821Z",
+ "environment": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpu_count": 12,
+  "ram_total_gb": 15.73,
+  "ram_free_gb_at_start": 5.1,
+  "sqlite": "3.45.1",
+  "numpy": "2.4.6"
+ },
+ "procedure": {
+  "warm_up": "one full pass discarded",
+  "repetitions": 5,
+  "timer": "time.perf_counter",
+  "memory": "tracemalloc peak of the Python heap in a separate pass (SQLite C memory not included)"
+ },
+ "benchmark_corpus": {
+  "keyword_tool (full tool path)": {
+   "n": 205,
+   "mean_ms": 3.829,
+   "p50_ms": 3.68,
+   "p95_ms": 4.695,
+   "max_ms": 6.424,
+   "peak_python_heap_kib": 189.5
+  },
+  "bm25_tool (full tool path)": {
+   "n": 205,
+   "mean_ms": 5.773,
+   "p50_ms": 5.542,
+   "p95_ms": 6.798,
+   "max_ms": 20.423,
+   "peak_python_heap_kib": 623.9
+  },
+  "bm25_module (index build + query, as at runtime)": {
+   "n": 205,
+   "mean_ms": 1.458,
+   "p50_ms": 1.394,
+   "p95_ms": 1.743,
+   "max_ms": 2.675,
+   "peak_python_heap_kib": 3.9
+  },
+  "bm25 FTS5 index build only (per call at runtime)": {
+   "n": 205,
+   "mean_ms": 1.227,
+   "p50_ms": 1.156,
+   "p95_ms": 1.485,
+   "max_ms": 2.799
+  },
+  "dense_offline search only (precomputed query vectors)": {
+   "n": 205,
+   "mean_ms": 0.021,
+   "p50_ms": 0.02,
+   "p95_ms": 0.021,
+   "max_ms": 0.073,
+   "peak_python_heap_kib": 3.1,
+   "index_load_ms (npz)": 1.057,
+   "query_encoding": "NOT MEASURED here (offline; 12.4 ms p50 in final_eval_v1)"
+  },
+  "hybrid_offline (bm25 module + dense search + RRF)": {
+   "n": 205,
+   "mean_ms": 1.56,
+   "p50_ms": 1.453,
+   "p95_ms": 2.117,
+   "max_ms": 3.632,
+   "query_encoding": "excluded (precomputed)"
+  }
+ },
+ "runtime_kb_copy": {
+  "hospital (8 records) / keyword": {
+   "n": 10,
+   "mean_ms": 9.084,
+   "p50_ms": 7.764,
+   "p95_ms": 17.333,
+   "max_ms": 17.333,
+   "peak_python_heap_kib": 64.4
+  },
+  "hospital (8 records) / bm25": {
+   "n": 10,
+   "mean_ms": 11.422,
+   "p50_ms": 9.716,
+   "p95_ms": 23.77,
+   "max_ms": 23.77,
+   "peak_python_heap_kib": 97.6
+  },
+  "treatment (5 records) / keyword": {
+   "n": 10,
+   "mean_ms": 10.204,
+   "p50_ms": 9.156,
+   "p95_ms": 15.763,
+   "max_ms": 15.763,
+   "peak_python_heap_kib": 38.8
+  },
+  "treatment (5 records) / bm25": {
+   "n": 10,
+   "mean_ms": 7.953,
+   "p50_ms": 8.059,
+   "p95_ms": 9.13,
+   "max_ms": 9.13,
+   "peak_python_heap_kib": 52.6
+  },
+  "airport (6632 records) / keyword": {
+   "n": 10,
+   "mean_ms": 92.699,
+   "p50_ms": 89.264,
+   "p95_ms": 108.36,
+   "max_ms": 108.36,
+   "peak_python_heap_kib": 6615.4
+  },
+  "airport (6632 records) / bm25": {
+   "n": 10,
+   "mean_ms": 158.135,
+   "p50_ms": 160.749,
+   "p95_ms": 177.913,
+   "max_ms": 177.913,
+   "peak_python_heap_kib": 32926.6
+  }
+ },
+ "notes": [
+  "The bm25 strategy rebuilds an in-memory FTS5 index from the category's rows on every lookup; cost grows with category size (see the airport category).",
+  "Dense and hybrid figures are offline only; the runtime has no encoder."
+ ]
+}

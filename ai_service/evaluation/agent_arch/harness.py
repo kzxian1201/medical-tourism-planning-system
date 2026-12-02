@@ -64,7 +64,10 @@ class Trace:
 
 class Tools:
     def __init__(self, db_dir: Path):
-        self.config = SimpleNamespace(storage=SimpleNamespace(db_dir=db_dir))
+        # Historical architecture evaluation of the KEYWORD production tool (recorded results); pinned since the
+        # runtime default became bm25 on 2026-12-02. Its decision step treats any returned record as an answer and
+        # ignores the tool status, which is only valid for keyword (see rag_bm25_runtime_switch_2026_12).
+        self.config = SimpleNamespace(storage=SimpleNamespace(db_dir=db_dir), kb_retrieval="keyword")
         self.kb = create_medical_knowledge_base_tool(self.config)
 
     async def kb_search(self, trace: Trace, category: str, query: str) -> List[Dict[str, Any]]:

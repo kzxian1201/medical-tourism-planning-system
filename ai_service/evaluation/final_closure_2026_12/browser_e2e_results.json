@@ -1,0 +1,164 @@
+{
+ "execution_level": "Browser E2E: real headless Chromium (Playwright 1.55.0, chromium-1187) -> local Next.js dev server 127.0.0.1:3000 -> local uvicorn backend 127.0.0.1:8000 (demo mode, scripted agents, memory checkpoints, .env not loaded); B3 network allow-list enforced",
+ "b3_existing": {
+  "file": "ai_service/evaluation/final_closure_2026_12/browser_e2e/junit_b3.xml",
+  "sha256": "9774a0e4644d0e6758502447eae3160d9f80ac7379fc3df14c19320bb5ed7712",
+  "counts": {
+   "passed": 4,
+   "failed": 0,
+   "error": 0,
+   "skipped": 4
+  },
+  "cases": [
+   {
+    "name": "e2e.test_b3_demo_journey::test_backend_reports_demo_mode_with_the_synthetic_scenario",
+    "outcome": "passed",
+    "time_s": 0.003,
+    "reason": ""
+   },
+   {
+    "name": "e2e.test_b3_demo_journey::test_home_page_loads_with_the_demo_banner",
+    "outcome": "passed",
+    "time_s": 1.427,
+    "reason": ""
+   },
+   {
+    "name": "e2e.test_b3_demo_journey::test_login_page_renders_its_form",
+    "outcome": "passed",
+    "time_s": 0.72,
+    "reason": ""
+   },
+   {
+    "name": "e2e.test_b3_demo_journey::test_profile_page_sends_a_signed_out_visitor_to_login",
+    "outcome": "passed",
+    "time_s": 0.718,
+    "reason": ""
+   },
+   {
+    "name": "e2e.test_b3_demo_journey::test_wrong_password_is_rejected_and_stays_on_login",
+    "outcome": "skipped",
+    "time_s": 0.0,
+    "reason": "set GOWELL_E2E_EMAIL and GOWELL_E2E_PASSWORD (synthetic demo account)"
+   },
+   {
+    "name": "e2e.test_b3_demo_journey::test_signed_in_user_reaches_the_profile_and_plan_pages",
+    "outcome": "skipped",
+    "time_s": 0.0,
+    "reason": "set GOWELL_E2E_EMAIL and GOWELL_E2E_PASSWORD (synthetic demo account)"
+   },
+   {
+    "name": "e2e.test_b3_demo_journey::test_synthetic_hotel_selection_resumes_the_session_on_the_real_backend",
+    "outcome": "skipped",
+    "time_s": 0.0,
+    "reason": "set GOWELL_E2E_EMAIL and GOWELL_E2E_PASSWORD (synthetic demo account)"
+   },
+   {
+    "name": "e2e.test_b3_demo_journey::test_an_unreachable_backend_shows_a_connection_error",
+    "outcome": "skipped",
+    "time_s": 0.047,
+    "reason": "set GOWELL_E2E_EMAIL and GOWELL_E2E_PASSWORD (synthetic demo account)"
+   }
+  ]
+ },
+ "final_closure_signed_out": {
+  "file": "ai_service/evaluation/final_closure_2026_12/browser_e2e/junit_signed_out.xml",
+  "sha256": "4e0b79881a0d4f62cfd8d1dfc41977202f7b68c2defb0f69da4c9e8ab915bf2c",
+  "counts": {
+   "passed": 8,
+   "failed": 0,
+   "error": 0,
+   "skipped": 0
+  },
+  "cases": [
+   {
+    "name": "e2e.test_final_closure_signed_out::test_FC01_plan_page_shows_a_sign_in_gate_and_no_chat_to_a_signed_out_visitor",
+    "outcome": "passed",
+    "time_s": 1.49,
+    "reason": ""
+   },
+   {
+    "name": "e2e.test_final_closure_signed_out::test_FC02_plan_history_shows_a_sign_in_gate_to_a_signed_out_visitor",
+    "outcome": "passed",
+    "time_s": 0.827,
+    "reason": ""
+   },
+   {
+    "name": "e2e.test_final_closure_signed_out::test_FC03_unauthenticated_chat_request_from_the_browser_is_refused",
+    "outcome": "passed",
+    "time_s": 1.044,
+    "reason": ""
+   },
+   {
+    "name": "e2e.test_final_closure_signed_out::test_FC04_unauthenticated_session_creation_from_the_browser_is_refused",
+    "outcome": "passed",
+    "time_s": 1.033,
+    "reason": ""
+   },
+   {
+    "name": "e2e.test_final_closure_signed_out::test_FC05_register_and_forgot_password_pages_render",
+    "outcome": "passed",
+    "time_s": 1.443,
+    "reason": ""
+   },
+   {
+    "name": "e2e.test_final_closure_signed_out::test_FC06_policy_pages_render",
+    "outcome": "passed",
+    "time_s": 1.364,
+    "reason": ""
+   },
+   {
+    "name": "e2e.test_final_closure_signed_out::test_FC07_home_page_has_no_uncaught_page_errors",
+    "outcome": "passed",
+    "time_s": 2.63,
+    "reason": ""
+   },
+   {
+    "name": "e2e.test_final_closure_signed_out::test_FC08_unknown_route_returns_not_found",
+    "outcome": "passed",
+    "time_s": 0.937,
+    "reason": ""
+   }
+  ]
+ },
+ "totals": {
+  "passed": 12,
+  "failed": 0,
+  "error": 0,
+  "skipped": 4
+ },
+ "blocked": {
+  "reason": "GOWELL_E2E_EMAIL / GOWELL_E2E_PASSWORD (synthetic Firebase demo account) not available in this environment; no auth bypass or Firebase mock was introduced",
+  "blocked_scenarios": [
+   "sign-in",
+   "start planning session",
+   "submit planning request",
+   "agent progress",
+   "SSE updates in the UI",
+   "results render",
+   "change preference",
+   "confirm / reject option",
+   "HITL pause and resume in the UI",
+   "AG-11 block in the UI",
+   "backend outage message (signed in)"
+  ]
+ },
+ "first_run_corrections": "FC01/FC02 first expected a redirect to /login; screenshots showed an in-page sign-in gate (designed behaviour). Test expectation corrected; app unchanged.",
+ "artifacts": [
+  "browser_e2e/artifacts/test_FC01_plan_page_shows_a_sign_in_gate_and_no_chat_to_a_signed_out_visitor.console.json",
+  "browser_e2e/artifacts/test_FC01_plan_page_shows_a_sign_in_gate_and_no_chat_to_a_signed_out_visitor.png",
+  "browser_e2e/artifacts/test_FC02_plan_history_shows_a_sign_in_gate_to_a_signed_out_visitor.console.json",
+  "browser_e2e/artifacts/test_FC02_plan_history_shows_a_sign_in_gate_to_a_signed_out_visitor.png",
+  "browser_e2e/artifacts/test_FC03_unauthenticated_chat_request_from_the_browser_is_refused.console.json",
+  "browser_e2e/artifacts/test_FC03_unauthenticated_chat_request_from_the_browser_is_refused.png",
+  "browser_e2e/artifacts/test_FC04_unauthenticated_session_creation_from_the_browser_is_refused.console.json",
+  "browser_e2e/artifacts/test_FC04_unauthenticated_session_creation_from_the_browser_is_refused.png",
+  "browser_e2e/artifacts/test_FC05_register_and_forgot_password_pages_render.console.json",
+  "browser_e2e/artifacts/test_FC05_register_and_forgot_password_pages_render.png",
+  "browser_e2e/artifacts/test_FC06_policy_pages_render.console.json",
+  "browser_e2e/artifacts/test_FC06_policy_pages_render.png",
+  "browser_e2e/artifacts/test_FC07_home_page_has_no_uncaught_page_errors.console.json",
+  "browser_e2e/artifacts/test_FC07_home_page_has_no_uncaught_page_errors.png",
+  "browser_e2e/artifacts/test_FC08_unknown_route_returns_not_found.console.json",
+  "browser_e2e/artifacts/test_FC08_unknown_route_returns_not_found.png"
+ ]
+}

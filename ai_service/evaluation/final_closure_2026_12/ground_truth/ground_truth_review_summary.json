@@ -1,0 +1,72 @@
+{
+ "n_questions": 41,
+ "automated_fail": [],
+ "a5_possible_incomplete_labels": {
+  "SVC-08": "A5 answer number also in unlabelled ['WB-SH-MED-BEDS-ZS#c1', 'WB-SH-MED-NUMW-P3#c1']",
+  "TRV-01": "A5 answer number also in unlabelled ['WIKI-MALAYSIAHEALTHCARETRAVEL#c1', 'WIKI-MEDICALTOURISMINMALAYSIA#c1']",
+  "TRN-06": "A5 answer number also in unlabelled ['DGM-RID-2025#c2', 'WIKI-PENANGINTERNATIONALAIRPO#c1']",
+  "FRS-04": "A5 answer number also in unlabelled ['WIKI-KLIAEKSPRES#c5', 'WIKI-KOTAKINABALUINTERNATIONA#c6', 'WIKI-KUALALUMPURHOSPITAL#c6', 'WIKI-PENANGINTERNATIONALAIRPO#c7']"
+ },
+ "by_verdict": {
+  "NEEDS_SOURCE_CLARIFICATION": [
+   "FRS-01"
+  ],
+  "SUPPORTED": [
+   "FAC-01",
+   "FAC-02",
+   "FAC-03",
+   "FAC-04",
+   "FAC-05",
+   "FAC-06",
+   "FAC-07",
+   "FAC-08",
+   "FAC-09",
+   "FAC-10",
+   "SVC-01",
+   "SVC-02",
+   "SVC-03",
+   "SVC-04",
+   "SVC-06",
+   "SVC-08",
+   "TRV-01",
+   "TRV-02",
+   "TRV-03",
+   "TRV-04",
+   "TRV-05",
+   "TRV-06",
+   "TRN-01",
+   "TRN-02",
+   "TRN-03",
+   "TRN-04",
+   "TRN-05",
+   "TRN-06",
+   "TRN-07",
+   "FRS-02",
+   "FRS-03",
+   "FRS-04",
+   "FRS-05"
+  ],
+  "SUPPORTED_LABELS_POSSIBLY_INCOMPLETE": [
+   "SVC-05",
+   "SVC-07"
+  ],
+  "SUPPORTED_OUT_OF_SCOPE": [
+   "UNA-05"
+  ],
+  "SUPPORTED_UNANSWERABLE": [
+   "UNA-01",
+   "UNA-02",
+   "UNA-03",
+   "UNA-04"
+  ]
+ },
+ "corrections_proposed": [
+  "FAC-03",
+  "SVC-05",
+  "SVC-07",
+  "FRS-01"
+ ],
+ "human_reviewed": 0,
+ "ground_truth_sha256": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+ "dataset_unchanged": true
+}

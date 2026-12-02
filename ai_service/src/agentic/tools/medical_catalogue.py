@@ -27,6 +27,7 @@ from typing import Any, Dict, Iterable, List, Optional
 from ..config import AppConfig
 from ..models.medical import CatalogueMatch, CatalogueRef
 from .medical_knowledge_base_tool import verification_status
+from ..policies import data_governance
 
 logger = logging.getLogger(__name__)
 
@@ -67,6 +68,8 @@ def load_catalogue(config: AppConfig) -> Catalogue:
         logger.warning("Medical catalogue unavailable; plans are labelled as reported by the planner", exc_info=True)
         return catalogue
     for entity_id, category, name, full_json, last_updated in rows:
+        if data_governance.is_excluded(category, entity_id, name):
+            continue  # data governance (2026-12-02): a withheld record is never a catalogue match
         try:
             payload = json.loads(full_json) if full_json else {}
         except (TypeError, ValueError):

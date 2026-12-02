@@ -1,0 +1,31 @@
+ M ai_service/evaluation/README.md
+ M ai_service/main.py
+ M ai_service/src/agentic/config.py
+ M ai_service/src/agentic/decision_trace.py
+ M ai_service/src/agentic/graph/graph.py
+ M ai_service/src/agentic/graph/subgraphs/medical_subgraph.py
+ M ai_service/src/agentic/graph/workflow_state.py
+ M ai_service/src/agentic/tools/medical_knowledge_base_tool.py
+?? .claude/
+?? 1
+?? "Claude outputs/"
+?? "GoWell MY UIUX.pdf"
+?? ai_service/evaluation/engineering_completion_2026_12/
+?? ai_service/evaluation/final_closure_2026_12/
+?? ai_service/evaluation/final_eval_v1/
+?? ai_service/src/agentic/policies/clinical_boundary.py
+?? ai_service/src/agentic/tools/kb_retrieval.py
+?? ai_service/test/agentic/final_eval_v1_support.py
+?? ai_service/test/agentic/test_ag11_clinical_boundary.py
+?? ai_service/test/agentic/test_eval_cycle_20261202_transitions.py
+?? ai_service/test/agentic/test_final_eval_v1_scenarios.py
+?? ai_service/test/agentic/test_final_eval_v1_security.py
+?? ai_service/test/agentic/test_ground_truth_v1_1.py
+?? ai_service/test/agentic/test_kb_retrieval_integration.py
+?? ai_service/test/agentic/test_planner_retrieval_runtime_path.py
+?? artifacts/demo/recording-20261128/output/GoWell_MY_Portfolio_Walkthrough_20261128.webm
+?? c
+?? "current uiux.odp"
+?? "docs/reference/SE_2104727_FYP Report - KhawZhengXian.pdf"
+?? docs/reference/original-fyp
+?? e2e/test_final_closure_signed_out.py

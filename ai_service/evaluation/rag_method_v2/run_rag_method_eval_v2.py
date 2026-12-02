@@ -162,7 +162,10 @@ class Production:
                             [(r["entity_id"], r["category"], r["name"], json.dumps(r, ensure_ascii=False))
                              for r in records])
         con.close()
-        self.tool = create_medical_knowledge_base_tool(SimpleNamespace(storage=SimpleNamespace(db_dir=workdir)))
+        # "Production" = the keyword production tool this evaluation recorded; pinned since the runtime default
+        # became bm25 on 2026-12-02.
+        self.tool = create_medical_knowledge_base_tool(SimpleNamespace(storage=SimpleNamespace(db_dir=workdir),
+                                                                       kb_retrieval="keyword"))
         self.loop = asyncio.new_event_loop()
 
     def search(self, category: str, query: str) -> list[tuple[str, float]]:

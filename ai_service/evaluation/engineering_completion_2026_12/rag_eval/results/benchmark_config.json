@@ -1,0 +1,89 @@
+{
+ "corpus": {
+  "chunks_sha256": "5332413aac6e284e04a001147643477f7124beec524d3ac09f13fe7cc6be1378",
+  "documents_sha256": "dc57fa025317ad2be7b30eac17a5763ac636e68e1390293cae99c6271d14ba2c",
+  "n_chunks": 101,
+  "dataset_version": "final-eval-v1.0",
+  "chunking": {
+   "wikipedia_max_words_per_article": 900,
+   "target_chunk_words": 170,
+   "max_chunk_words": 230,
+   "packing": "greedy, paragraph-aligned; a paragraph longer than max is split at sentence ends",
+   "dropped_sections": [
+    "See also",
+    "References",
+    "External links",
+    "Notes",
+    "Further reading",
+    "Bibliography",
+    "Gallery",
+    "Airlines and destinations",
+    "Citations",
+    "Sources"
+   ],
+   "data_documents": "one rendered table per document, split only where noted in the renderer"
+  }
+ },
+ "queries": {
+  "ground_truth_v1_0_sha256": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+  "ground_truth_v1_1_sha256": "e87b557223cbd67e4efe5b6f96906804877843cc2f44f6e4e5403da90672fd0b",
+  "n_queries": 41,
+  "n_answerable_or_conflict": 36,
+  "n_unanswerable_or_out_of_scope": 5,
+  "n_relevance_judgments": 58
+ },
+ "indexed_text": "chunk title + ' ' + chunk text (all strategies)",
+ "keyword": "production tool, strict AND of whitespace terms (case-folded substring), H-2 alias, TOP_K = 3",
+ "bm25": {
+  "engine": "SQLite FTS5 bm25() k1=1.2 b=0.75 (sqlite 3.45.1)",
+  "tokenizer": "unicode61 remove_diacritics 2",
+  "query": "[0-9a-z]+ words after case folding, de-duplicated, OR-ed; no stop-words, no stemming"
+ },
+ "dense": {
+  "model": "sentence-transformers/all-MiniLM-L6-v2 (ONNX export, local cache)",
+  "licence": "Apache-2.0",
+  "onnx_sha256": "4f148ba8ae9c2c7fbee4af2b132db8d06c6a6545b47fc83bbb98c3d22b8393e6",
+  "dimensions": 384,
+  "pooling": "attention-masked mean, L2-normalised",
+  "similarity": "cosine (dot product of unit vectors)",
+  "index": "exact (brute force), no approximate index",
+  "max_seq_len": 256,
+  "embeddings_sha256": "9b94d1f316bf9f559397172b8ccaa2b25eb5bb8bffb82a73bfe62f7d5c01293e",
+  "computed": "offline in an isolated venv (final_eval_v1/rag/dense_embed.py); not runtime"
+ },
+ "fusion": {
+  "method": "Reciprocal Rank Fusion",
+  "k": 60,
+  "input_depth": 10,
+  "ties": "chunk id"
+ },
+ "reranking": null,
+ "ks": [
+  1,
+  3,
+  5,
+  10
+ ],
+ "candidate_depth": 10,
+ "bootstrap": {
+  "B": 10000,
+  "seed": 20261201,
+  "unit": "query, paired"
+ },
+ "permutation": {
+  "n": 10000,
+  "seed": 20261201,
+  "type": "paired sign-flip, two-sided",
+  "correction": "Holm, 6 pairs"
+ },
+ "primary_endpoint": "Recall@3 nl",
+ "environment": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpu_count": 12,
+  "sqlite": "3.45.1",
+  "numpy": "2.4.6"
+ },
+ "determinism": "all rankings deterministic (ties by id); bootstrap/permutation seeded"
+}

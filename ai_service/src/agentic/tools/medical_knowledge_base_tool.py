@@ -1,6 +1,7 @@
 # ai_service/src/agentic/tools/medical_knowledge_base_tool.py
 from __future__ import annotations
 import json
+import time
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -10,12 +11,22 @@ from pydantic import Field
 from ..config import AppConfig
 from ..logger import logging
 from ..models.common import AgenticBaseModel, KnowledgeEntity, OperationStatus, RecordProvenance
+from . import kb_retrieval
+from ..policies import data_governance, treatment_identity
+
+# The categories advertised to the planners (evidence closure, 2026-12-01). One constant feeds the
+# argument schema, the unknown-category feedback and (checked by a test) the tool description.
+# 'metadata' is stored in the KB but is internal (medical hubs, currency) and is not advertised.
+SUPPORTED_CATEGORIES = ("hospital", "treatment", "doctor", "accommodation", "visa", "airport")
+
 
 class KnowledgeBaseInput(AgenticBaseModel):
     category: str = Field(
         ...,
         min_length=1,
-        description="Medical knowledge category to search.",
+        description=(f"Knowledge category to search. One of: {', '.join(SUPPORTED_CATEGORIES)}. "
+                     "Specialties, places and needs (for example 'orthopedics', 'Kuala Lumpur', "
+                     "'wheelchair') belong in the query, not in the category."),
     )
     query: str = Field(
         ...,
@@ -36,11 +47,43 @@ class KnowledgeBaseOutput(AgenticBaseModel):
     truncated: bool = False
     # H-2: the terms actually searched for, after the reviewed alias step.
     query_terms: List[str] = Field(default_factory=list)
+    # Engineering completion (2026-12-01): which category and strategy were used.
+    requested_category: Optional[str] = None
+    category: Optional[str] = None
+    available_categories: List[str] = Field(default_factory=list)
+    retrieval_strategy: str = kb_retrieval.DEFAULT_STRATEGY
+    retrieval_note: Optional[str] = None
+    # IC-1 (2026-12-02): treatment records removed because their procedure identity differs from the query's.
+    rejected_incompatible: List[str] = Field(default_factory=list)
+    # Data governance (2026-12-02): record ids withheld before ranking (prohibited source); a withheld category.
+    withheld_by_governance: List[str] = Field(default_factory=list)
+    withheld_category: Optional[str] = None
 
 
-# Unchanged retrieval method (Q7: no method change without approval); only made
-# explicit and observable.
+# Default retrieval method unchanged (Q7: no method change without approval); only made
+# explicit and observable. GOWELL_KB_RETRIEVAL selects a measured alternative (kb_retrieval.py).
 TOP_K = 3
+
+# Category normalisation (engineering completion, 2026-12-01). Live runs showed the planner
+# asking for 'hospitals' / 'treatments' while the KB stores 'hospital' / 'treatment': the exact
+# category filter then matched no rows, whatever the query. Only these deterministic forms are
+# accepted: the stored name, its plural with a trailing 's', and the reviewed synonyms below.
+# Anything else is reported as an unknown category with the valid list; it is never guessed.
+CATEGORY_SYNONYMS: Dict[str, str] = {
+    "hotel": "accommodation",
+    "hotels": "accommodation",
+}
+
+
+def normalize_category(requested: str, available: List[str]) -> Optional[str]:
+    """The stored category the request names, or None when it names none of them."""
+    value = " ".join(str(requested or "").split()).casefold()
+    if value in available:
+        return value
+    if value.endswith("s") and value[:-1] in available:
+        return value[:-1]
+    synonym = CATEGORY_SYNONYMS.get(value)
+    return synonym if synonym in available else None
 
 def _build_db_path(config: AppConfig) -> Path:
     return config.storage.db_dir / "medical_knowledge.db"
@@ -165,37 +208,17 @@ def create_medical_knowledge_base_tool(config: AppConfig):
     """
 
     db_file = _build_db_path(config)
+    # One source of truth for the default (kb_retrieval.DEFAULT_STRATEGY, BM25 since 2026-12-02).
+    strategy_setting = getattr(config, "kb_retrieval", kb_retrieval.DEFAULT_STRATEGY)
+    if strategy_setting not in kb_retrieval.STRATEGIES:
+        logging.warning("[Medical KB] unknown retrieval strategy %r; using %s", strategy_setting,
+                        kb_retrieval.DEFAULT_STRATEGY)
+        strategy_setting = kb_retrieval.DEFAULT_STRATEGY
 
-    @tool(
-        "medical_knowledge_base",
-        args_schema=KnowledgeBaseInput,
-    )
-    async def medical_knowledge_base(category: str,query: str) -> KnowledgeBaseOutput:
-        """
-        Retrieve persisted medical tourism knowledge using deterministic
-        database matching.
+    trace_mode = kb_retrieval.trace_mode_from(getattr(config, "kb_trace", kb_retrieval.TRACE_OFF))
 
-        The tool searches the local medical knowledge database by category and
-        query terms and returns matching knowledge entities together with
-        provenance and conflict information.
-
-        It is a retrieval-only tool. It does not perform LLM reasoning,
-        diagnose patients, invent missing information, mutate AgentState, or
-        modify the knowledge database.
-
-        Args:
-            category: Medical knowledge category to search.
-            query: Search terms used to identify relevant knowledge entities.
-
-        Returns:
-            A KnowledgeBaseOutput containing matching knowledge entities,
-            normalized result data, provenance metadata, and conflict warnings.
-
-        Important:
-            An empty result means that no matching persisted evidence was found.
-            It must not be interpreted as proof that the requested entity does
-            not exist in the real world.
-        """
+    async def _lookup(category: str, query: str) -> KnowledgeBaseOutput:
+        """The retrieval itself (the tool below adds opt-in tracing around it)."""
         logging.info(
             "🔍 [Medical KB] category=%r db=%s",
             category,
@@ -210,9 +233,12 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                 results=[],
                 message="Knowledge retrieval failed.",
                 error=message,
+                retrieval_strategy=strategy_setting,  # the configured method, even when it failed
             )
 
         terms = _normalize_terms(query)
+        strategy = strategy_setting
+        requested_category = category
 
         try:
             async with aiosqlite.connect(str(db_file)) as db:
@@ -223,6 +249,42 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                 columns = await (await db.execute("PRAGMA table_info(knowledge_entities)")).fetchall()
                 conflict_column = ("conflict_warning" if any(col[1] == "conflict_warning" for col in columns)
                                    else "NULL AS conflict_warning")
+                available = sorted(str(r[0]) for r in await (await db.execute(
+                    "SELECT DISTINCT category FROM knowledge_entities")).fetchall() if r[0] is not None)
+                # An empty KB has no categories to compare with: that is "no match", not "unknown".
+                resolved = normalize_category(requested_category, available) if available else requested_category
+                if resolved is None:
+                    logging.warning("⚠️ [Medical KB] Unknown category %r", requested_category)
+                    # Advertise the supported categories this KB holds (schema order); a KB with
+                    # none of them (e.g. an evaluation corpus) lists what it has.
+                    advertised = [c for c in SUPPORTED_CATEGORIES if c in available] or available
+                    return KnowledgeBaseOutput(
+                        status=OperationStatus.PARTIAL,
+                        results=[],
+                        message=(f"Unknown category {requested_category!r}: no records were searched. "
+                                 f"Use one of: {', '.join(advertised)}. Put specialties, places and needs "
+                                 "in the query instead."),
+                        total_matches=0,
+                        query_terms=terms,
+                        requested_category=requested_category,
+                        available_categories=advertised,
+                        retrieval_strategy=strategy,
+                    )
+                category = resolved
+                if data_governance.withheld_category(category):
+                    # Data governance (R-3): the whole category is withheld; no record is read or returned.
+                    logging.info("[Medical KB] category=%r withheld by data governance", category)
+                    return KnowledgeBaseOutput(
+                        status=OperationStatus.PARTIAL,
+                        results=[],
+                        message=data_governance.WITHHELD_CATEGORY_MESSAGE,
+                        total_matches=0,
+                        query_terms=terms,
+                        requested_category=requested_category,
+                        category=category,
+                        retrieval_strategy=strategy,
+                        withheld_category=data_governance.withheld_category(category),
+                    )
                 # Read only the fields needed for deterministic retrieval
                 cursor = await db.execute(
                     f"""
@@ -236,7 +298,9 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                 rows = await cursor.fetchall()
 
             candidates: List[tuple[int, int, KnowledgeEntity, Dict[str, Any]]] = []
+            pool: List[tuple[KnowledgeEntity, Dict[str, Any]]] = []
             unsupported_by_id: Dict[str, List[str]] = {}
+            withheld: List[str] = []
 
             for (entity_id,row_category,name,full_json,last_updated,conflict_warning) in rows:
                 try:
@@ -248,9 +312,20 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                     )
                     continue
 
+                record_id = str(payload.get("entity_id", entity_id))
+                if data_governance.is_excluded(row_category, record_id, payload.get("name", name)):
+                    # Data governance (R-2): removed before matching or ranking; never a candidate in any strategy.
+                    withheld.append(record_id)
+                    continue
+
                 entity_data = payload.get("data", {})
                 if not isinstance(entity_data, dict):
                     entity_data = {"value": entity_data}
+                # Data governance: text in an allowed record that names a prohibited provider (e.g. a hotel's
+                # "nearby landmark") is replaced before matching, ranking and output; the stored record is unchanged.
+                entity_data, redacted = data_governance.redact(entity_data)
+                if redacted:
+                    logging.info("[Medical KB] data governance redacted %d value(s) in %s", redacted, record_id)
 
                 searchable = " ".join([str(name or ""),str(entity_data),str(payload.get("entity_id", "")),]).casefold()
 
@@ -280,35 +355,86 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                     "category": str(payload.get("category", row_category)),
                     "name": str(payload.get("name", name or "Unknown")),
                     "data": entity_data,
-                    "conflict_warning": (payload.get("conflict_warning") or conflict_warning),
+                    "conflict_warning": data_governance.redact(payload.get("conflict_warning") or conflict_warning)[0],
                     "provenance": provenance,
                 }
 
                 entity = KnowledgeEntity(**entity_payload)
 
-                if not terms or matched == len(terms):
+                if strategy != kb_retrieval.KEYWORD:
+                    pool.append((entity, entity_data))
+                elif not terms or matched == len(terms):
                     candidates.append((matched, _name_relevance(terms, entity.name), entity, entity_data))
 
-            # Deterministic relevance ordering, strongest match first. H-2: ties
-            # by name relevance, then name ascending (was reverse-alphabetical).
-            candidates.sort(key=_rank_key)
-            total = len(candidates)
+            note = None
+            if strategy == kb_retrieval.KEYWORD:
+                # Deterministic relevance ordering, strongest match first. H-2: ties
+                # by name relevance, then name ascending (was reverse-alphabetical).
+                candidates.sort(key=_rank_key)
+                total = len(candidates)
+            else:
+                # Ranked strategies index the same records (name + data values) and
+                # return only record ids from this category.
+                by_id = {e.entity_id: (e, d) for e, d in pool}
+                docs = [(e.entity_id, f"{e.name} {kb_retrieval.flatten(d)}") for e, d in pool]
+                ranking, strategy, note = kb_retrieval.rank(strategy, docs, " ".join(terms) or query,
+                                                            depth=max(TOP_K, kb_retrieval.DEPTH))
+                if note:
+                    logging.warning("⚠️ [Medical KB] %s", note)
+                candidates = [(0, 0, by_id[eid][0], by_id[eid][1]) for eid, _ in ranking if eid in by_id]
+                total = len(candidates)
+            # IC-1 (2026-12-02): a treatment record whose procedure identity differs from the one asked for
+            # (e.g. a knee record for a hip query, which ranked strategies return on a shared word) is removed
+            # before the top-K cut and is never reported as a match. Undetermined records are kept.
+            rejected: List[str] = []
+            if category == "treatment":
+                kept = []
+                for cand in candidates:
+                    if treatment_identity.compare(query, cand[2].name).outcome == treatment_identity.INCOMPATIBLE:
+                        rejected.append(cand[2].entity_id)
+                    else:
+                        kept.append(cand)
+                if rejected:
+                    logging.info("[Medical KB] IC-1 removed %d incompatible treatment record(s): %s",
+                                 len(rejected), rejected)
+                candidates = kept
+                total = len(candidates)
             candidates = candidates[:TOP_K]
-            logging.info("[Medical KB] %d match(es), returning top %d", total, len(candidates))
+            logging.info("[Medical KB] category=%r strategy=%s: %d match(es), returning top %d",
+                         category, strategy, total, len(candidates))
 
+            if withheld:
+                logging.info("[Medical KB] data governance withheld %d record(s): %s", len(withheld), withheld)
+            withheld_note = (" " + data_governance.EXCLUDED_RECORDS_NOTE.format(n=len(withheld))) if withheld else ""
+            rejected_note = withheld_note + (
+                f" {len(rejected)} treatment record(s) were left out because they are a different procedure "
+                f"from {query!r} ({', '.join(rejected)}); do not offer them as that treatment."
+                if rejected else "")
             if not candidates:
                 logging.warning("⚠️ [Medical KB] No exact entity match")
                 return KnowledgeBaseOutput(
                     status=OperationStatus.PARTIAL,
                     results=[],
                     message=(
-                        f"No matching knowledge entities found for: {query}"
+                        f"No matching knowledge entities found for: {query}. "
+                        "Do not invent the missing details; say they were not found."
+                        + rejected_note
                     ),
                     total_matches=0,
+                    rejected_incompatible=rejected,
+                    withheld_by_governance=withheld,
                     query_terms=terms,
+                    requested_category=requested_category,
+                    category=category,
+                    retrieval_strategy=strategy,
+                    retrieval_note=note,
                 )
 
             result_dicts: List[Dict[str, Any]] = []
+            # BM25 default (2026-12-02): a ranked lookup is resolved only when at least one returned record contains
+            # every query word. Otherwise the requested name, place or need may not be in the KB (e.g. a hospital the
+            # KB does not hold): the status is PARTIAL (unresolved), never SUCCESS, and the message says so.
+            full_match = strategy == kb_retrieval.KEYWORD
 
             for _, _, entity, entity_data in candidates:
                 result = dict(entity_data)
@@ -327,23 +453,45 @@ def create_medical_knowledge_base_tool(config: AppConfig):
 
                 if entity.conflict_warning:
                     result["_ATTENTION_CONFLICT"] = entity.conflict_warning
+                if strategy != kb_retrieval.KEYWORD:
+                    # IC-1: a ranked result is a candidate; say how much of the query it actually contains.
+                    text = f"{entity.name} {kb_retrieval.flatten(entity_data)}".casefold()
+                    found = sum(1 for t in terms if t in text)
+                    result["_query_terms_found"] = f"{found} of {len(terms)}"
+                    full_match = full_match or (bool(terms) and found == len(terms))
 
                 result_dicts.append(result)
 
+            unresolved_note = ("" if full_match else
+                               f"No record contains every query word ({', '.join(terms)}): the requested name, place "
+                               "or need may not be in the knowledge base. These are only related records; do not "
+                               "present any of them as the requested one. ")
             return KnowledgeBaseOutput(
-                status=OperationStatus.SUCCESS,
+                status=OperationStatus.SUCCESS if full_match else OperationStatus.PARTIAL,
                 results=result_dicts,
                 matched_entities=[entity for _, _, entity, _ in candidates],
-                message=(
-                    f"Retrieved {len(candidates)} matching "
-                    "knowledge entities."
+                message=unresolved_note + (
+                    (f"Retrieved {len(candidates)} matching "
+                     "knowledge entities."
+                     if strategy == kb_retrieval.KEYWORD else
+                     # IC-1: ranked strategies return candidates, not confirmed matches.
+                     f"Retrieved {len(candidates)} ranked candidate(s) ({strategy}); none is a confirmed match. "
+                     "Each shares words with, or resembles, the query. Use a record only if it is the treatment, "
+                     "place or need that was asked for; _query_terms_found shows how much of the query it contains.")
                     + (f" {total - len(candidates)} more matched but are not shown (top {TOP_K} only); "
                        "do not treat this list as complete." if total > len(candidates) else "")
+                    + rejected_note
                 ),
+                rejected_incompatible=rejected,
+                withheld_by_governance=withheld,
                 total_matches=total,
                 top_k=TOP_K,
                 truncated=total > len(candidates),
                 query_terms=terms,
+                requested_category=requested_category,
+                category=category,
+                retrieval_strategy=strategy,
+                retrieval_note=note,
             )
 
         except Exception as exc:
@@ -357,6 +505,46 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                 results=[],
                 message="Knowledge retrieval failed.",
                 error=str(exc),
+                retrieval_strategy=strategy_setting,  # the configured method, even when it failed
             )
+
+    @tool(
+        "medical_knowledge_base",
+        args_schema=KnowledgeBaseInput,
+    )
+    async def medical_knowledge_base(category: str,query: str) -> KnowledgeBaseOutput:
+        """
+        Retrieve persisted medical tourism knowledge using deterministic
+        database matching.
+
+        The tool searches the local medical knowledge database by category and
+        query terms and returns matching knowledge entities together with
+        provenance and conflict information.
+
+        It is a retrieval-only tool. It does not perform LLM reasoning,
+        diagnose patients, invent missing information, mutate AgentState, or
+        modify the knowledge database.
+
+        Args:
+            category: Knowledge category to search. One of: hospital, treatment, doctor, accommodation, visa, airport.
+                Specialties, places and needs belong in the query. Unknown categories are rejected.
+            query: Search terms used to identify relevant knowledge entities.
+
+        Returns:
+            A KnowledgeBaseOutput containing matching knowledge entities,
+            normalized result data, provenance metadata, and conflict warnings.
+
+        Important:
+            An empty result means that no matching persisted evidence was found.
+            It must not be interpreted as proof that the requested entity does
+            not exist in the real world.
+        """
+        started = time.perf_counter()
+        out = await _lookup(category, query)
+        if trace_mode != kb_retrieval.TRACE_OFF:
+            kb_retrieval.emit_trace(trace_mode, requested_category=category, configured_strategy=strategy_setting,
+                                    query_terms=_normalize_terms(query), output=out,
+                                    latency_ms=(time.perf_counter() - started) * 1000)
+        return out
 
     return medical_knowledge_base

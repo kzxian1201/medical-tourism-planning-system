@@ -1,0 +1,6719 @@
+{
+ "evaluation_run_id": "final-eval-v1-rag-2026-12-01T091358Z",
+ "execution_timestamp": "2026-12-01T091358Z",
+ "repository_commit": "c20b21c9f9552cb85c20249721d8fc8c2f10b8f5",
+ "working_tree": "uncommitted evaluation files (see final report)",
+ "dataset_version": "final-eval-v1.0",
+ "dataset_manifest_sha256": "48df3778c2d21e281be629ac63e7a8f1a43b6388d2cea03722d0038f18f8f521",
+ "chunks_sha256": "5332413aac6e284e04a001147643477f7124beec524d3ac09f13fe7cc6be1378",
+ "evaluation_query_set_version": "final-eval-v1.0-queries",
+ "ground_truth_sha256": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+ "ground_truth_frozen_at": "2026-12-01T09:10:07Z",
+ "runner_sha256": "2c3a3a6fcef07048326bf254ab15996dd9ef7aa809e68560538c37c9d7b36e33",
+ "reused_adapter_sha256": "343dfafd584a58c2c9d3238f5035483ab68b29df18718469d27751442823bd72",
+ "production_tool_sha256": "805ccf5c9f0f6f673e19e1d9d289805ee4389fdd13dc06c513f6565da80059a1",
+ "embeddings": {
+  "model": "sentence-transformers/all-MiniLM-L6-v2 (ONNX export, local cache)",
+  "model_licence": "Apache-2.0",
+  "model_onnx_sha256": "4f148ba8ae9c2c7fbee4af2b132db8d06c6a6545b47fc83bbb98c3d22b8393e6",
+  "dimensions": 384,
+  "pooling": "attention-masked mean, L2-normalised",
+  "similarity": "cosine (dot product of unit vectors)",
+  "index": "exact (brute force), no approximate index",
+  "max_seq_len": 256,
+  "truncated_chunks": [
+   "DGM-BEDS-SARAWAK#c1",
+   "DGM-STAFF-META#c1",
+   "DGM-ARR-2025-NAT#c1",
+   "DGM-RID-META#c3",
+   "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+   "WIKI-MINISTRYOFHEALTHMALAYSIA#c2",
+   "WIKI-MINISTRYOFHEALTHMALAYSIA#c3"
+  ],
+  "query_encode_latency_ms": {
+   "nl": {
+    "n": 41,
+    "p50_ms": 12.366,
+    "p95_ms": 16.711
+   },
+   "kw": {
+    "n": 41,
+    "p50_ms": 6.668,
+    "p95_ms": 11.867
+   }
+  },
+  "npz_sha256": "9b94d1f316bf9f559397172b8ccaa2b25eb5bb8bffb82a73bfe62f7d5c01293e",
+  "environment": {
+   "python": "3.11.9",
+   "onnxruntime": "1.20.1",
+   "tokenizers": "0.21.0",
+   "numpy": "2.2.1",
+   "platform": "Windows-10-10.0.26200-SP0",
+   "threads": 1
+  }
+ },
+ "retrieval_configuration": {
+  "k": 3,
+  "candidate_depth": 10,
+  "rrf_k": 60,
+  "category": "eval_corpus",
+  "bm25": "FTS5 bm25() defaults k1=1.2 b=0.75; unicode61 remove_diacritics 2; OR",
+  "indexed_text": "title + text",
+  "tuning": "none"
+ },
+ "model_identifier": "none for A/B/D-lexical; all-MiniLM-L6-v2 for C and D (embedding only); no LLM",
+ "random_seed": 20261201,
+ "repeats": 3,
+ "repeats_identical": true,
+ "environment": {
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "platform": "Windows-10-10.0.26200-SP0"
+ },
+ "methods": [
+  "A_R0",
+  "B_BM25",
+  "C_DENSE",
+  "D_HYBRID"
+ ],
+ "not_run": {
+  "D_RERANK": "cross-encoder reranking: no local reranker model available; downloading one was not done"
+ },
+ "n_queries": 41,
+ "n_answerable_or_conflict": 36,
+ "n_unanswerable": 5,
+ "aggregates": {
+  "nl": {
+   "A_R0": {
+    "all_answerable": {
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "micro_precision@3": 0.0,
+     "micro_recall@3": 0.0,
+     "doc_hit@3": 0.0,
+     "n": 36
+    },
+    "by_category": {
+     "facility_institutional": {
+      "recall@3": 0.0,
+      "recall_capped@3": 0.0,
+      "precision@3": 0.0,
+      "mrr@3": 0.0,
+      "hit@3": 0.0,
+      "ndcg@3": 0.0,
+      "micro_precision@3": 0.0,
+      "micro_recall@3": 0.0,
+      "doc_hit@3": 0.0,
+      "n": 10
+     },
+     "freshness_conflict": {
+      "recall@3": 0.0,
+      "recall_capped@3": 0.0,
+      "precision@3": 0.0,
+      "mrr@3": 0.0,
+      "hit@3": 0.0,
+      "ndcg@3": 0.0,
+      "micro_precision@3": 0.0,
+      "micro_recall@3": 0.0,
+      "doc_hit@3": 0.0,
+      "n": 5
+     },
+     "healthcare_travel_guidance": {
+      "recall@3": 0.0,
+      "recall_capped@3": 0.0,
+      "precision@3": 0.0,
+      "mrr@3": 0.0,
+      "hit@3": 0.0,
+      "ndcg@3": 0.0,
+      "micro_precision@3": 0.0,
+      "micro_recall@3": 0.0,
+      "doc_hit@3": 0.0,
+      "n": 6
+     },
+     "official_service_information": {
+      "recall@3": 0.0,
+      "recall_capped@3": 0.0,
+      "precision@3": 0.0,
+      "mrr@3": 0.0,
+      "hit@3": 0.0,
+      "ndcg@3": 0.0,
+      "micro_precision@3": 0.0,
+      "micro_recall@3": 0.0,
+      "doc_hit@3": 0.0,
+      "n": 8
+     },
+     "transport_logistics": {
+      "recall@3": 0.0,
+      "recall_capped@3": 0.0,
+      "precision@3": 0.0,
+      "mrr@3": 0.0,
+      "hit@3": 0.0,
+      "ndcg@3": 0.0,
+      "micro_precision@3": 0.0,
+      "micro_recall@3": 0.0,
+      "doc_hit@3": 0.0,
+      "n": 7
+     }
+    },
+    "conflict_only": {
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "micro_precision@3": 0.0,
+     "micro_recall@3": 0.0,
+     "doc_hit@3": 0.0,
+     "n": 4
+    }
+   },
+   "B_BM25": {
+    "all_answerable": {
+     "recall@3": 0.8211,
+     "recall_capped@3": 0.8287,
+     "precision@3": 0.3241,
+     "mrr@3": 0.7963,
+     "hit@3": 0.8889,
+     "ndcg@3": 0.7845,
+     "micro_precision@3": 0.3241,
+     "micro_recall@3": 0.6034,
+     "doc_hit@3": 0.9167,
+     "n": 36
+    },
+    "by_category": {
+     "facility_institutional": {
+      "recall@3": 0.9,
+      "recall_capped@3": 0.9,
+      "precision@3": 0.3,
+      "mrr@3": 0.8333,
+      "hit@3": 0.9,
+      "ndcg@3": 0.85,
+      "micro_precision@3": 0.3,
+      "micro_recall@3": 0.9,
+      "doc_hit@3": 0.9,
+      "n": 10
+     },
+     "freshness_conflict": {
+      "recall@3": 0.7,
+      "recall_capped@3": 0.7,
+      "precision@3": 0.5333,
+      "mrr@3": 0.9,
+      "hit@3": 1.0,
+      "ndcg@3": 0.7226,
+      "micro_precision@3": 0.5333,
+      "micro_recall@3": 0.7273,
+      "doc_hit@3": 1.0,
+      "n": 5
+     },
+     "healthcare_travel_guidance": {
+      "recall@3": 1.0,
+      "recall_capped@3": 1.0,
+      "precision@3": 0.3333,
+      "mrr@3": 0.9167,
+      "hit@3": 1.0,
+      "ndcg@3": 0.9385,
+      "micro_precision@3": 0.3333,
+      "micro_recall@3": 1.0,
+      "doc_hit@3": 1.0,
+      "n": 6
+     },
+     "official_service_information": {
+      "recall@3": 0.6324,
+      "recall_capped@3": 0.6667,
+      "precision@3": 0.25,
+      "mrr@3": 0.6667,
+      "hit@3": 0.75,
+      "ndcg@3": 0.6543,
+      "micro_precision@3": 0.25,
+      "micro_recall@3": 0.25,
+      "doc_hit@3": 0.75,
+      "n": 8
+     },
+     "transport_logistics": {
+      "recall@3": 0.8571,
+      "recall_capped@3": 0.8571,
+      "precision@3": 0.2857,
+      "mrr@3": 0.7143,
+      "hit@3": 0.8571,
+      "ndcg@3": 0.7517,
+      "micro_precision@3": 0.2857,
+      "micro_recall@3": 0.8571,
+      "doc_hit@3": 1.0,
+      "n": 7
+     }
+    },
+    "conflict_only": {
+     "recall@3": 0.625,
+     "recall_capped@3": 0.625,
+     "precision@3": 0.5,
+     "mrr@3": 0.875,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6533,
+     "micro_precision@3": 0.5,
+     "micro_recall@3": 0.6667,
+     "doc_hit@3": 1.0,
+     "n": 4
+    }
+   },
+   "C_DENSE": {
+    "all_answerable": {
+     "recall@3": 0.8984,
+     "recall_capped@3": 0.9213,
+     "precision@3": 0.3704,
+     "mrr@3": 0.838,
+     "hit@3": 0.9444,
+     "ndcg@3": 0.8499,
+     "micro_precision@3": 0.3704,
+     "micro_recall@3": 0.6897,
+     "doc_hit@3": 1.0,
+     "n": 36
+    },
+    "by_category": {
+     "facility_institutional": {
+      "recall@3": 1.0,
+      "recall_capped@3": 1.0,
+      "precision@3": 0.3333,
+      "mrr@3": 0.95,
+      "hit@3": 1.0,
+      "ndcg@3": 0.9631,
+      "micro_precision@3": 0.3333,
+      "micro_recall@3": 1.0,
+      "doc_hit@3": 1.0,
+      "n": 10
+     },
+     "freshness_conflict": {
+      "recall@3": 0.8333,
+      "recall_capped@3": 0.8333,
+      "precision@3": 0.6,
+      "mrr@3": 0.9,
+      "hit@3": 1.0,
+      "ndcg@3": 0.8144,
+      "micro_precision@3": 0.6,
+      "micro_recall@3": 0.8182,
+      "doc_hit@3": 1.0,
+      "n": 5
+     },
+     "healthcare_travel_guidance": {
+      "recall@3": 0.8333,
+      "recall_capped@3": 0.8333,
+      "precision@3": 0.2778,
+      "mrr@3": 0.5278,
+      "hit@3": 0.8333,
+      "ndcg@3": 0.6052,
+      "micro_precision@3": 0.2778,
+      "micro_recall@3": 0.8333,
+      "doc_hit@3": 1.0,
+      "n": 6
+     },
+     "official_service_information": {
+      "recall@3": 0.8971,
+      "recall_capped@3": 1.0,
+      "precision@3": 0.4167,
+      "mrr@3": 0.9375,
+      "hit@3": 1.0,
+      "ndcg@3": 0.9539,
+      "micro_precision@3": 0.4167,
+      "micro_recall@3": 0.4167,
+      "doc_hit@3": 1.0,
+      "n": 8
+     },
+     "transport_logistics": {
+      "recall@3": 0.8571,
+      "recall_capped@3": 0.8571,
+      "precision@3": 0.2857,
+      "mrr@3": 0.7857,
+      "hit@3": 0.8571,
+      "ndcg@3": 0.8044,
+      "micro_precision@3": 0.2857,
+      "micro_recall@3": 0.8571,
+      "doc_hit@3": 1.0,
+      "n": 7
+     }
+    },
+    "conflict_only": {
+     "recall@3": 0.7917,
+     "recall_capped@3": 0.7917,
+     "precision@3": 0.5833,
+     "mrr@3": 0.875,
+     "hit@3": 1.0,
+     "ndcg@3": 0.768,
+     "micro_precision@3": 0.5833,
+     "micro_recall@3": 0.7778,
+     "doc_hit@3": 1.0,
+     "n": 4
+    }
+   },
+   "D_HYBRID": {
+    "all_answerable": {
+     "recall@3": 0.9216,
+     "recall_capped@3": 0.9444,
+     "precision@3": 0.3796,
+     "mrr@3": 0.9306,
+     "hit@3": 0.9722,
+     "ndcg@3": 0.9177,
+     "micro_precision@3": 0.3796,
+     "micro_recall@3": 0.7069,
+     "doc_hit@3": 1.0,
+     "n": 36
+    },
+    "by_category": {
+     "facility_institutional": {
+      "recall@3": 1.0,
+      "recall_capped@3": 1.0,
+      "precision@3": 0.3333,
+      "mrr@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "micro_precision@3": 0.3333,
+      "micro_recall@3": 1.0,
+      "doc_hit@3": 1.0,
+      "n": 10
+     },
+     "freshness_conflict": {
+      "recall@3": 0.8,
+      "recall_capped@3": 0.8,
+      "precision@3": 0.6,
+      "mrr@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 0.8292,
+      "micro_precision@3": 0.6,
+      "micro_recall@3": 0.8182,
+      "doc_hit@3": 1.0,
+      "n": 5
+     },
+     "healthcare_travel_guidance": {
+      "recall@3": 1.0,
+      "recall_capped@3": 1.0,
+      "precision@3": 0.3333,
+      "mrr@3": 0.8333,
+      "hit@3": 1.0,
+      "ndcg@3": 0.877,
+      "micro_precision@3": 0.3333,
+      "micro_recall@3": 1.0,
+      "doc_hit@3": 1.0,
+      "n": 6
+     },
+     "official_service_information": {
+      "recall@3": 0.8971,
+      "recall_capped@3": 1.0,
+      "precision@3": 0.4167,
+      "mrr@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "micro_precision@3": 0.4167,
+      "micro_recall@3": 0.4167,
+      "doc_hit@3": 1.0,
+      "n": 8
+     },
+     "transport_logistics": {
+      "recall@3": 0.8571,
+      "recall_capped@3": 0.8571,
+      "precision@3": 0.2857,
+      "mrr@3": 0.7857,
+      "hit@3": 0.8571,
+      "ndcg@3": 0.8044,
+      "micro_precision@3": 0.2857,
+      "micro_recall@3": 0.8571,
+      "doc_hit@3": 1.0,
+      "n": 7
+     }
+    },
+    "conflict_only": {
+     "recall@3": 0.75,
+     "recall_capped@3": 0.75,
+     "precision@3": 0.5833,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.7865,
+     "micro_precision@3": 0.5833,
+     "micro_recall@3": 0.7778,
+     "doc_hit@3": 1.0,
+     "n": 4
+    }
+   }
+  },
+  "kw": {
+   "A_R0": {
+    "all_answerable": {
+     "recall@3": 0.8382,
+     "recall_capped@3": 0.8611,
+     "precision@3": 0.3519,
+     "mrr@3": 0.8148,
+     "hit@3": 0.8889,
+     "ndcg@3": 0.8125,
+     "micro_precision@3": 0.3519,
+     "micro_recall@3": 0.6552,
+     "doc_hit@3": 0.9167,
+     "n": 36
+    },
+    "by_category": {
+     "facility_institutional": {
+      "recall@3": 1.0,
+      "recall_capped@3": 1.0,
+      "precision@3": 0.3333,
+      "mrr@3": 0.9,
+      "hit@3": 1.0,
+      "ndcg@3": 0.9262,
+      "micro_precision@3": 0.3333,
+      "micro_recall@3": 1.0,
+      "doc_hit@3": 1.0,
+      "n": 10
+     },
+     "freshness_conflict": {
+      "recall@3": 0.8,
+      "recall_capped@3": 0.8,
+      "precision@3": 0.6,
+      "mrr@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 0.8453,
+      "micro_precision@3": 0.6,
+      "micro_recall@3": 0.8182,
+      "doc_hit@3": 1.0,
+      "n": 5
+     },
+     "healthcare_travel_guidance": {
+      "recall@3": 1.0,
+      "recall_capped@3": 1.0,
+      "precision@3": 0.3333,
+      "mrr@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "micro_precision@3": 0.3333,
+      "micro_recall@3": 1.0,
+      "doc_hit@3": 1.0,
+      "n": 6
+     },
+     "official_service_information": {
+      "recall@3": 0.8971,
+      "recall_capped@3": 1.0,
+      "precision@3": 0.4167,
+      "mrr@3": 0.9375,
+      "hit@3": 1.0,
+      "ndcg@3": 0.9539,
+      "micro_precision@3": 0.4167,
+      "micro_recall@3": 0.4167,
+      "doc_hit@3": 1.0,
+      "n": 8
+     },
+     "transport_logistics": {
+      "recall@3": 0.4286,
+      "recall_capped@3": 0.4286,
+      "precision@3": 0.1429,
+      "mrr@3": 0.2619,
+      "hit@3": 0.4286,
+      "ndcg@3": 0.3044,
+      "micro_precision@3": 0.1429,
+      "micro_recall@3": 0.4286,
+      "doc_hit@3": 0.5714,
+      "n": 7
+     }
+    },
+    "conflict_only": {
+     "recall@3": 0.75,
+     "recall_capped@3": 0.75,
+     "precision@3": 0.5833,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.8066,
+     "micro_precision@3": 0.5833,
+     "micro_recall@3": 0.7778,
+     "doc_hit@3": 1.0,
+     "n": 4
+    }
+   },
+   "B_BM25": {
+    "all_answerable": {
+     "recall@3": 0.8521,
+     "recall_capped@3": 0.875,
+     "precision@3": 0.3611,
+     "mrr@3": 0.8287,
+     "hit@3": 0.8889,
+     "ndcg@3": 0.8313,
+     "micro_precision@3": 0.3611,
+     "micro_recall@3": 0.6724,
+     "doc_hit@3": 0.9167,
+     "n": 36
+    },
+    "by_category": {
+     "facility_institutional": {
+      "recall@3": 0.9,
+      "recall_capped@3": 0.9,
+      "precision@3": 0.3,
+      "mrr@3": 0.85,
+      "hit@3": 0.9,
+      "ndcg@3": 0.8631,
+      "micro_precision@3": 0.3,
+      "micro_recall@3": 0.9,
+      "doc_hit@3": 0.9,
+      "n": 10
+     },
+     "freshness_conflict": {
+      "recall@3": 0.9,
+      "recall_capped@3": 0.9,
+      "precision@3": 0.6667,
+      "mrr@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 0.9066,
+      "micro_precision@3": 0.6667,
+      "micro_recall@3": 0.9091,
+      "doc_hit@3": 1.0,
+      "n": 5
+     },
+     "healthcare_travel_guidance": {
+      "recall@3": 1.0,
+      "recall_capped@3": 1.0,
+      "precision@3": 0.3333,
+      "mrr@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 1.0,
+      "micro_precision@3": 0.3333,
+      "micro_recall@3": 1.0,
+      "doc_hit@3": 1.0,
+      "n": 6
+     },
+     "official_service_information": {
+      "recall@3": 0.7721,
+      "recall_capped@3": 0.875,
+      "precision@3": 0.375,
+      "mrr@3": 0.7917,
+      "hit@3": 0.875,
+      "ndcg@3": 0.8125,
+      "micro_precision@3": 0.375,
+      "micro_recall@3": 0.375,
+      "doc_hit@3": 0.875,
+      "n": 8
+     },
+     "transport_logistics": {
+      "recall@3": 0.7143,
+      "recall_capped@3": 0.7143,
+      "precision@3": 0.2381,
+      "mrr@3": 0.5714,
+      "hit@3": 0.7143,
+      "ndcg@3": 0.6088,
+      "micro_precision@3": 0.2381,
+      "micro_recall@3": 0.7143,
+      "doc_hit@3": 0.8571,
+      "n": 7
+     }
+    },
+    "conflict_only": {
+     "recall@3": 0.875,
+     "recall_capped@3": 0.875,
+     "precision@3": 0.6667,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.8832,
+     "micro_precision@3": 0.6667,
+     "micro_recall@3": 0.8889,
+     "doc_hit@3": 1.0,
+     "n": 4
+    }
+   },
+   "C_DENSE": {
+    "all_answerable": {
+     "recall@3": 0.7642,
+     "recall_capped@3": 0.787,
+     "precision@3": 0.3148,
+     "mrr@3": 0.7731,
+     "hit@3": 0.8333,
+     "ndcg@3": 0.7502,
+     "micro_precision@3": 0.3148,
+     "micro_recall@3": 0.5862,
+     "doc_hit@3": 0.9167,
+     "n": 36
+    },
+    "by_category": {
+     "facility_institutional": {
+      "recall@3": 0.8,
+      "recall_capped@3": 0.8,
+      "precision@3": 0.2667,
+      "mrr@3": 0.7,
+      "hit@3": 0.8,
+      "ndcg@3": 0.7262,
+      "micro_precision@3": 0.2667,
+      "micro_recall@3": 0.8,
+      "doc_hit@3": 0.9,
+      "n": 10
+     },
+     "freshness_conflict": {
+      "recall@3": 0.6667,
+      "recall_capped@3": 0.6667,
+      "precision@3": 0.4667,
+      "mrr@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 0.7231,
+      "micro_precision@3": 0.4667,
+      "micro_recall@3": 0.6364,
+      "doc_hit@3": 1.0,
+      "n": 5
+     },
+     "healthcare_travel_guidance": {
+      "recall@3": 0.8333,
+      "recall_capped@3": 0.8333,
+      "precision@3": 0.2778,
+      "mrr@3": 0.7222,
+      "hit@3": 0.8333,
+      "ndcg@3": 0.75,
+      "micro_precision@3": 0.2778,
+      "micro_recall@3": 0.8333,
+      "doc_hit@3": 1.0,
+      "n": 6
+     },
+     "official_service_information": {
+      "recall@3": 0.6471,
+      "recall_capped@3": 0.75,
+      "precision@3": 0.3333,
+      "mrr@3": 0.75,
+      "hit@3": 0.75,
+      "ndcg@3": 0.75,
+      "micro_precision@3": 0.3333,
+      "micro_recall@3": 0.3333,
+      "doc_hit@3": 0.75,
+      "n": 8
+     },
+     "transport_logistics": {
+      "recall@3": 0.8571,
+      "recall_capped@3": 0.8571,
+      "precision@3": 0.2857,
+      "mrr@3": 0.7857,
+      "hit@3": 0.8571,
+      "ndcg@3": 0.8044,
+      "micro_precision@3": 0.2857,
+      "micro_recall@3": 0.8571,
+      "doc_hit@3": 1.0,
+      "n": 7
+     }
+    },
+    "conflict_only": {
+     "recall@3": 0.7083,
+     "recall_capped@3": 0.7083,
+     "precision@3": 0.5,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.7505,
+     "micro_precision@3": 0.5,
+     "micro_recall@3": 0.6667,
+     "doc_hit@3": 1.0,
+     "n": 4
+    }
+   },
+   "D_HYBRID": {
+    "all_answerable": {
+     "recall@3": 0.8706,
+     "recall_capped@3": 0.8935,
+     "precision@3": 0.3611,
+     "mrr@3": 0.875,
+     "hit@3": 0.9167,
+     "ndcg@3": 0.8625,
+     "micro_precision@3": 0.3611,
+     "micro_recall@3": 0.6724,
+     "doc_hit@3": 1.0,
+     "n": 36
+    },
+    "by_category": {
+     "facility_institutional": {
+      "recall@3": 0.9,
+      "recall_capped@3": 0.9,
+      "precision@3": 0.3,
+      "mrr@3": 0.9,
+      "hit@3": 0.9,
+      "ndcg@3": 0.9,
+      "micro_precision@3": 0.3,
+      "micro_recall@3": 0.9,
+      "doc_hit@3": 1.0,
+      "n": 10
+     },
+     "freshness_conflict": {
+      "recall@3": 0.8333,
+      "recall_capped@3": 0.8333,
+      "precision@3": 0.6,
+      "mrr@3": 1.0,
+      "hit@3": 1.0,
+      "ndcg@3": 0.8313,
+      "micro_precision@3": 0.6,
+      "micro_recall@3": 0.8182,
+      "doc_hit@3": 1.0,
+      "n": 5
+     },
+     "healthcare_travel_guidance": {
+      "recall@3": 0.8333,
+      "recall_capped@3": 0.8333,
+      "precision@3": 0.2778,
+      "mrr@3": 0.75,
+      "hit@3": 0.8333,
+      "ndcg@3": 0.7718,
+      "micro_precision@3": 0.2778,
+      "micro_recall@3": 0.8333,
+      "doc_hit@3": 1.0,
+      "n": 6
+     },
+     "official_service_information": {
+      "recall@3": 0.8971,
+      "recall_capped@3": 1.0,
+      "precision@3": 0.4167,
+      "mrr@3": 0.9375,
+      "hit@3": 1.0,
+      "ndcg@3": 0.9539,
+      "micro_precision@3": 0.4167,
+      "micro_recall@3": 0.4167,
+      "doc_hit@3": 1.0,
+      "n": 8
+     },
+     "transport_logistics": {
+      "recall@3": 0.8571,
+      "recall_capped@3": 0.8571,
+      "precision@3": 0.2857,
+      "mrr@3": 0.7857,
+      "hit@3": 0.8571,
+      "ndcg@3": 0.8044,
+      "micro_precision@3": 0.2857,
+      "micro_recall@3": 0.8571,
+      "doc_hit@3": 1.0,
+      "n": 7
+     }
+    },
+    "conflict_only": {
+     "recall@3": 0.7917,
+     "recall_capped@3": 0.7917,
+     "precision@3": 0.5833,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.8092,
+     "micro_precision@3": 0.5833,
+     "micro_recall@3": 0.7778,
+     "doc_hit@3": 1.0,
+     "n": 4
+    }
+   }
+  }
+ },
+ "unanswerable": {
+  "nl": {
+   "A_R0": {
+    "n": 5,
+    "any_return": 0,
+    "related_in_top3": {
+     "numerator": 0,
+     "denominator": 3
+    },
+    "note": "BM25/dense/hybrid always return k results unless no term matches; returning nothing is not abstention by itself - abstention is an answer-level decision"
+   },
+   "B_BM25": {
+    "n": 5,
+    "any_return": 5,
+    "related_in_top3": {
+     "numerator": 2,
+     "denominator": 3
+    },
+    "note": "BM25/dense/hybrid always return k results unless no term matches; returning nothing is not abstention by itself - abstention is an answer-level decision"
+   },
+   "C_DENSE": {
+    "n": 5,
+    "any_return": 5,
+    "related_in_top3": {
+     "numerator": 3,
+     "denominator": 3
+    },
+    "note": "BM25/dense/hybrid always return k results unless no term matches; returning nothing is not abstention by itself - abstention is an answer-level decision"
+   },
+   "D_HYBRID": {
+    "n": 5,
+    "any_return": 5,
+    "related_in_top3": {
+     "numerator": 3,
+     "denominator": 3
+    },
+    "note": "BM25/dense/hybrid always return k results unless no term matches; returning nothing is not abstention by itself - abstention is an answer-level decision"
+   }
+  },
+  "kw": {
+   "A_R0": {
+    "n": 5,
+    "any_return": 0,
+    "related_in_top3": {
+     "numerator": 0,
+     "denominator": 3
+    },
+    "note": "BM25/dense/hybrid always return k results unless no term matches; returning nothing is not abstention by itself - abstention is an answer-level decision"
+   },
+   "B_BM25": {
+    "n": 5,
+    "any_return": 5,
+    "related_in_top3": {
+     "numerator": 1,
+     "denominator": 3
+    },
+    "note": "BM25/dense/hybrid always return k results unless no term matches; returning nothing is not abstention by itself - abstention is an answer-level decision"
+   },
+   "C_DENSE": {
+    "n": 5,
+    "any_return": 5,
+    "related_in_top3": {
+     "numerator": 1,
+     "denominator": 3
+    },
+    "note": "BM25/dense/hybrid always return k results unless no term matches; returning nothing is not abstention by itself - abstention is an answer-level decision"
+   },
+   "D_HYBRID": {
+    "n": 5,
+    "any_return": 5,
+    "related_in_top3": {
+     "numerator": 1,
+     "denominator": 3
+    },
+    "note": "BM25/dense/hybrid always return k results unless no term matches; returning nothing is not abstention by itself - abstention is an answer-level decision"
+   }
+  }
+ },
+ "paired_vs_B_BM25": {
+  "nl:A_R0_minus_B_BM25:hit@3": {
+   "n": 36,
+   "mean_diff": -0.8889,
+   "ci95": [
+    -0.9722,
+    -0.7778
+   ],
+   "interpretation": "descriptive bootstrap over queries; no significance claim (n is small)"
+  },
+  "nl:A_R0_minus_B_BM25:ndcg@3": {
+   "n": 36,
+   "mean_diff": -0.7845,
+   "ci95": [
+    -0.8953,
+    -0.6712
+   ],
+   "interpretation": "descriptive bootstrap over queries; no significance claim (n is small)"
+  },
+  "nl:C_DENSE_minus_B_BM25:hit@3": {
+   "n": 36,
+   "mean_diff": 0.0556,
+   "ci95": [
+    -0.0556,
+    0.1667
+   ],
+   "interpretation": "descriptive bootstrap over queries; no significance claim (n is small)"
+  },
+  "nl:C_DENSE_minus_B_BM25:ndcg@3": {
+   "n": 36,
+   "mean_diff": 0.0654,
+   "ci95": [
+    -0.0774,
+    0.2046
+   ],
+   "interpretation": "descriptive bootstrap over queries; no significance claim (n is small)"
+  },
+  "nl:D_HYBRID_minus_B_BM25:hit@3": {
+   "n": 36,
+   "mean_diff": 0.0833,
+   "ci95": [
+    0.0,
+    0.1667
+   ],
+   "interpretation": "descriptive bootstrap over queries; no significance claim (n is small)"
+  },
+  "nl:D_HYBRID_minus_B_BM25:ndcg@3": {
+   "n": 36,
+   "mean_diff": 0.1333,
+   "ci95": [
+    0.0323,
+    0.2405
+   ],
+   "interpretation": "descriptive bootstrap over queries; no significance claim (n is small)"
+  },
+  "kw:A_R0_minus_B_BM25:hit@3": {
+   "n": 36,
+   "mean_diff": 0.0,
+   "ci95": [
+    -0.1111,
+    0.1111
+   ],
+   "interpretation": "descriptive bootstrap over queries; no significance claim (n is small)"
+  },
+  "kw:A_R0_minus_B_BM25:ndcg@3": {
+   "n": 36,
+   "mean_diff": -0.0188,
+   "ci95": [
+    -0.1155,
+    0.0804
+   ],
+   "interpretation": "descriptive bootstrap over queries; no significance claim (n is small)"
+  },
+  "kw:C_DENSE_minus_B_BM25:hit@3": {
+   "n": 36,
+   "mean_diff": -0.0556,
+   "ci95": [
+    -0.1944,
+    0.0833
+   ],
+   "interpretation": "descriptive bootstrap over queries; no significance claim (n is small)"
+  },
+  "kw:C_DENSE_minus_B_BM25:ndcg@3": {
+   "n": 36,
+   "mean_diff": -0.081,
+   "ci95": [
+    -0.2187,
+    0.0475
+   ],
+   "interpretation": "descriptive bootstrap over queries; no significance claim (n is small)"
+  },
+  "kw:D_HYBRID_minus_B_BM25:hit@3": {
+   "n": 36,
+   "mean_diff": 0.0278,
+   "ci95": [
+    -0.0833,
+    0.1667
+   ],
+   "interpretation": "descriptive bootstrap over queries; no significance claim (n is small)"
+  },
+  "kw:D_HYBRID_minus_B_BM25:ndcg@3": {
+   "n": 36,
+   "mean_diff": 0.0312,
+   "ci95": [
+    -0.0861,
+    0.1461
+   ],
+   "interpretation": "descriptive bootstrap over queries; no significance claim (n is small)"
+  }
+ },
+ "latency": {
+  "nl": {
+   "A_R0": {
+    "n_queries": 41,
+    "repeats": 3,
+    "p50_ms": 11.172,
+    "p95_ms": 12.6589,
+    "scope": "in-process retrieval call only; C_DENSE excludes query encoding (see embeddings meta); D_HYBRID = fusion + B + C"
+   },
+   "B_BM25": {
+    "n_queries": 41,
+    "repeats": 3,
+    "p50_ms": 0.6854,
+    "p95_ms": 0.9817,
+    "scope": "in-process retrieval call only; C_DENSE excludes query encoding (see embeddings meta); D_HYBRID = fusion + B + C"
+   },
+   "C_DENSE": {
+    "n_queries": 41,
+    "repeats": 3,
+    "p50_ms": 0.182,
+    "p95_ms": 0.2213,
+    "scope": "in-process retrieval call only; C_DENSE excludes query encoding (see embeddings meta); D_HYBRID = fusion + B + C"
+   },
+   "D_HYBRID": {
+    "n_queries": 41,
+    "repeats": 3,
+    "p50_ms": 0.8792,
+    "p95_ms": 1.2302,
+    "scope": "in-process retrieval call only; C_DENSE excludes query encoding (see embeddings meta); D_HYBRID = fusion + B + C"
+   }
+  },
+  "kw": {
+   "A_R0": {
+    "n_queries": 41,
+    "repeats": 3,
+    "p50_ms": 9.8236,
+    "p95_ms": 11.7559,
+    "scope": "in-process retrieval call only; C_DENSE excludes query encoding (see embeddings meta); D_HYBRID = fusion + B + C"
+   },
+   "B_BM25": {
+    "n_queries": 41,
+    "repeats": 3,
+    "p50_ms": 0.274,
+    "p95_ms": 0.4152,
+    "scope": "in-process retrieval call only; C_DENSE excludes query encoding (see embeddings meta); D_HYBRID = fusion + B + C"
+   },
+   "C_DENSE": {
+    "n_queries": 41,
+    "repeats": 3,
+    "p50_ms": 0.1729,
+    "p95_ms": 0.2093,
+    "scope": "in-process retrieval call only; C_DENSE excludes query encoding (see embeddings meta); D_HYBRID = fusion + B + C"
+   },
+   "D_HYBRID": {
+    "n_queries": 41,
+    "repeats": 3,
+    "p50_ms": 0.4825,
+    "p95_ms": 0.7026,
+    "scope": "in-process retrieval call only; C_DENSE excludes query encoding (see embeddings meta); D_HYBRID = fusion + B + C"
+   }
+  }
+ },
+ "failures_hit0": {
+  "nl": {
+   "A_R0": [
+    {
+     "query_id": "FAC-01",
+     "query": "How many public sector hospital beds did Selangor have at the end of 2024?",
+     "relevant": [
+      "DGM-BEDS-SELANGOR#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FAC-02",
+     "query": "How many public hospital beds were there in the Kinta (Ipoh) district of Perak in 2024?",
+     "relevant": [
+      "DGM-BEDS-PERAK#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FAC-03",
+     "query": "How many beds in MOH special medical institutions did Kuala Lumpur have in 2024?",
+     "relevant": [
+      "DGM-BEDS-WPKUALALUM#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FAC-04",
+     "query": "What was the total number of public sector hospital beds in Malaysia in 2024?",
+     "relevant": [
+      "DGM-BEDS-NATIONAL#c2"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FAC-05",
+     "query": "Which district in Sabah had the most public hospital beds in 2024?",
+     "relevant": [
+      "DGM-BEDS-SABAH#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FAC-06",
+     "query": "How many beds and wards does Kuala Lumpur Hospital have?",
+     "relevant": [
+      "WIKI-KUALALUMPURHOSPITAL#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FAC-07",
+     "query": "When did Penang General Hospital open?",
+     "relevant": [
+      "WIKI-PENANGGENERALHOSPITAL#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FAC-08",
+     "query": "Where is the headquarters of the Ministry of Health Malaysia?",
+     "relevant": [
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FAC-09",
+     "query": "How did the number of public hospital beds in Putrajaya change between 2023 and 2024?",
+     "relevant": [
+      "DGM-BEDS-WPPUTRAJAY#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FAC-10",
+     "query": "Which rail station serves Hospital Kuala Lumpur?",
+     "relevant": [
+      "WIKI-KUALALUMPURHOSPITAL#c6"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "SVC-01",
+     "query": "How many public sector doctors were there in Malaysia at the end of 2022?",
+     "relevant": [
+      "DGM-STAFF-NATIONAL#c2"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "SVC-02",
+     "query": "How many public sector nurses worked in Selangor in 2022?",
+     "relevant": [
+      "DGM-STAFF-STATES#c3"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "SVC-03",
+     "query": "What counts as a non-MOH hospital in the hospital beds dataset?",
+     "relevant": [
+      "DGM-BEDS-META#c2"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "SVC-04",
+     "query": "At what point in the year are hospital beds counted, and where do the figures come from?",
+     "relevant": [
+      "DGM-BEDS-META#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "SVC-05",
+     "query": "Do the official hospital bed figures include private hospitals?",
+     "relevant": [
+      "DGM-BEDS-META#c1",
+      "DGM-BEDS-JOHOR#c1",
+      "DGM-BEDS-KEDAH#c1",
+      "DGM-BEDS-KELANTAN#c1",
+      "DGM-BEDS-MELAKA#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "SVC-06",
+     "query": "How many public sector healthcare staff were there in Kuala Lumpur in 2022?",
+     "relevant": [
+      "DGM-STAFF-STATES#c4"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "SVC-07",
+     "query": "What is the latest year covered by the official healthcare staff statistics?",
+     "relevant": [
+      "DGM-STAFF-META#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "SVC-08",
+     "query": "How many physicians per 1,000 people did Malaysia have in 2023 according to the World Bank?",
+     "relevant": [
+      "WB-SH-MED-PHYS-ZS#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRV-01",
+     "query": "Which country do most foreign medical patients in Malaysia come from?",
+     "relevant": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRV-02",
+     "query": "What are the top treatments sought by healthcare travellers to Malaysia?",
+     "relevant": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRV-03",
+     "query": "How is public healthcare in Malaysia funded?",
+     "relevant": [
+      "WIKI-HEALTHCAREINMALAYSIA#c2"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRV-04",
+     "query": "Which accreditation schemes do Malaysian private hospitals use to attract medical tourists?",
+     "relevant": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c4"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRV-05",
+     "query": "How many foreign arrivals from Indonesia did Malaysia record in 2025?",
+     "relevant": [
+      "DGM-ARR-2025-NAT#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRV-06",
+     "query": "Does Kuala Lumpur Hospital offer any accommodation support for patients and caregivers?",
+     "relevant": [
+      "WIKI-KUALALUMPURHOSPITAL#c6"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRN-01",
+     "query": "How long does the KLIA Ekspres take from KL Sentral to KLIA Terminal 1?",
+     "relevant": [
+      "WIKI-KLIAEKSPRES#c5"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRN-02",
+     "query": "How much does a one-way KLIA Ekspres ticket between KL Sentral and the airport cost?",
+     "relevant": [
+      "WIKI-KLIAEKSPRES#c5"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRN-03",
+     "query": "How far is Kuala Lumpur International Airport from the city of Kuala Lumpur?",
+     "relevant": [
+      "WIKI-KUALALUMPURINTERNATIONAL#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRN-04",
+     "query": "What are the operating hours and train frequency of KLIA Transit?",
+     "relevant": [
+      "WIKI-KLIATRANSIT#c3"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRN-05",
+     "query": "How far is Penang International Airport from George Town city centre?",
+     "relevant": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRN-06",
+     "query": "What was the average daily ridership of the MRT Kajang Line in 2025?",
+     "relevant": [
+      "DGM-RID-2025#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRN-07",
+     "query": "Through which state did the most foreign visitors enter Malaysia in 2025?",
+     "relevant": [
+      "DGM-ARR-2025-SOE#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FRS-01",
+     "query": "Is the bed count of Kuala Lumpur Hospital consistent with the official 2024 bed statistics for Kuala Lumpur?",
+     "relevant": [
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "DGM-BEDS-WPKUALALUM#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FRS-02",
+     "query": "In which year was the Malaysia Healthcare Travel Council established?",
+     "relevant": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c3"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FRS-03",
+     "query": "Is Penang International Airport the second or the third busiest airport in Malaysia by aircraft movements?",
+     "relevant": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c8",
+      "WIKI-KOTAKINABALUINTERNATIONA#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FRS-04",
+     "query": "What period does the official public transport ridership dataset cover, and how up to date is it?",
+     "relevant": [
+      "DGM-RID-META#c1",
+      "DGM-RID-LATEST#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "FRS-05",
+     "query": "What is the most recent month of foreign arrivals data and how many arrivals were recorded in it?",
+     "relevant": [
+      "DGM-ARR-LATEST#c1",
+      "DGM-ARR-META#c1"
+     ],
+     "returned": []
+    }
+   ],
+   "B_BM25": [
+    {
+     "query_id": "FAC-04",
+     "query": "What was the total number of public sector hospital beds in Malaysia in 2024?",
+     "relevant": [
+      "DGM-BEDS-NATIONAL#c2"
+     ],
+     "returned": [
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-MELAKA#c1",
+      "DGM-BEDS-WPLABUAN#c1"
+     ]
+    },
+    {
+     "query_id": "SVC-01",
+     "query": "How many public sector doctors were there in Malaysia at the end of 2022?",
+     "relevant": [
+      "DGM-STAFF-NATIONAL#c2"
+     ],
+     "returned": [
+      "DGM-STAFF-STATES#c2",
+      "DGM-STAFF-STATES#c1",
+      "DGM-STAFF-STATES#c3"
+     ]
+    },
+    {
+     "query_id": "SVC-04",
+     "query": "At what point in the year are hospital beds counted, and where do the figures come from?",
+     "relevant": [
+      "DGM-BEDS-META#c1"
+     ],
+     "returned": [
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-META#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1"
+     ]
+    },
+    {
+     "query_id": "TRN-04",
+     "query": "What are the operating hours and train frequency of KLIA Transit?",
+     "relevant": [
+      "WIKI-KLIATRANSIT#c3"
+     ],
+     "returned": [
+      "WIKI-KLIATRANSIT#c2",
+      "WIKI-KLIAEKSPRES#c4",
+      "WIKI-KLIAEKSPRES#c2"
+     ]
+    }
+   ],
+   "C_DENSE": [
+    {
+     "query_id": "TRV-06",
+     "query": "Does Kuala Lumpur Hospital offer any accommodation support for patients and caregivers?",
+     "relevant": [
+      "WIKI-KUALALUMPURHOSPITAL#c6"
+     ],
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3",
+      "WIKI-KUALALUMPURHOSPITAL#c2"
+     ]
+    },
+    {
+     "query_id": "TRN-04",
+     "query": "What are the operating hours and train frequency of KLIA Transit?",
+     "relevant": [
+      "WIKI-KLIATRANSIT#c3"
+     ],
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIATRANSIT#c1"
+     ]
+    }
+   ],
+   "D_HYBRID": [
+    {
+     "query_id": "TRN-04",
+     "query": "What are the operating hours and train frequency of KLIA Transit?",
+     "relevant": [
+      "WIKI-KLIATRANSIT#c3"
+     ],
+     "returned": [
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIATRANSIT#c2"
+     ]
+    }
+   ]
+  },
+  "kw": {
+   "A_R0": [
+    {
+     "query_id": "TRN-02",
+     "query": "KLIA Ekspres fare",
+     "relevant": [
+      "WIKI-KLIAEKSPRES#c5"
+     ],
+     "returned": [
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIATRANSIT#c4"
+     ]
+    },
+    {
+     "query_id": "TRN-03",
+     "query": "KLIA distance Kuala Lumpur",
+     "relevant": [
+      "WIKI-KUALALUMPURINTERNATIONAL#c1"
+     ],
+     "returned": []
+    },
+    {
+     "query_id": "TRN-04",
+     "query": "KLIA Transit frequency",
+     "relevant": [
+      "WIKI-KLIATRANSIT#c3"
+     ],
+     "returned": [
+      "WIKI-KLIAEKSPRES#c4",
+      "WIKI-KLIAEKSPRES#c5"
+     ]
+    },
+    {
+     "query_id": "TRN-05",
+     "query": "Penang airport distance",
+     "relevant": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c1"
+     ],
+     "returned": []
+    }
+   ],
+   "B_BM25": [
+    {
+     "query_id": "FAC-04",
+     "query": "Malaysia total beds 2024",
+     "relevant": [
+      "DGM-BEDS-NATIONAL#c2"
+     ],
+     "returned": [
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-MELAKA#c1",
+      "DGM-BEDS-WPLABUAN#c1"
+     ]
+    },
+    {
+     "query_id": "SVC-01",
+     "query": "doctors 2022 Malaysia",
+     "relevant": [
+      "DGM-STAFF-NATIONAL#c2"
+     ],
+     "returned": [
+      "DGM-STAFF-STATES#c2",
+      "DGM-STAFF-STATES#c1",
+      "DGM-STAFF-STATES#c3"
+     ]
+    },
+    {
+     "query_id": "TRN-03",
+     "query": "KLIA distance Kuala Lumpur",
+     "relevant": [
+      "WIKI-KUALALUMPURINTERNATIONAL#c1"
+     ],
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c6",
+      "WIKI-KLIATRANSIT#c1",
+      "WIKI-KLIAEKSPRES#c1"
+     ]
+    },
+    {
+     "query_id": "TRN-04",
+     "query": "KLIA Transit frequency",
+     "relevant": [
+      "WIKI-KLIATRANSIT#c3"
+     ],
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIATRANSIT#c2",
+      "WIKI-KLIATRANSIT#c1"
+     ]
+    }
+   ],
+   "C_DENSE": [
+    {
+     "query_id": "FAC-03",
+     "query": "Kuala Lumpur special medical institutions",
+     "relevant": [
+      "DGM-BEDS-WPKUALALUM#c1"
+     ],
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c2",
+      "WIKI-HEALTHCAREINMALAYSIA#c6"
+     ]
+    },
+    {
+     "query_id": "FAC-06",
+     "query": "Kuala Lumpur Hospital beds",
+     "relevant": [
+      "WIKI-KUALALUMPURHOSPITAL#c1"
+     ],
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-SELANGOR#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ]
+    },
+    {
+     "query_id": "SVC-01",
+     "query": "doctors 2022 Malaysia",
+     "relevant": [
+      "DGM-STAFF-NATIONAL#c2"
+     ],
+     "returned": [
+      "WB-SH-MED-PHYS-ZS#c1",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+      "WB-SH-MED-NUMW-P3#c1"
+     ]
+    },
+    {
+     "query_id": "SVC-06",
+     "query": "Kuala Lumpur healthcare staff",
+     "relevant": [
+      "DGM-STAFF-STATES#c4"
+     ],
+     "returned": [
+      "DGM-STAFF-NATIONAL#c2",
+      "DGM-STAFF-NATIONAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1"
+     ]
+    },
+    {
+     "query_id": "TRV-06",
+     "query": "Kuala Lumpur Hospital accommodation caregivers",
+     "relevant": [
+      "WIKI-KUALALUMPURHOSPITAL#c6"
+     ],
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c3",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c2"
+     ]
+    },
+    {
+     "query_id": "TRN-04",
+     "query": "KLIA Transit frequency",
+     "relevant": [
+      "WIKI-KLIATRANSIT#c3"
+     ],
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIATRANSIT#c1",
+      "WIKI-KLIAEKSPRES#c2"
+     ]
+    }
+   ],
+   "D_HYBRID": [
+    {
+     "query_id": "FAC-06",
+     "query": "Kuala Lumpur Hospital beds",
+     "relevant": [
+      "WIKI-KUALALUMPURHOSPITAL#c1"
+     ],
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-SELANGOR#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ]
+    },
+    {
+     "query_id": "TRV-06",
+     "query": "Kuala Lumpur Hospital accommodation caregivers",
+     "relevant": [
+      "WIKI-KUALALUMPURHOSPITAL#c6"
+     ],
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ]
+    },
+    {
+     "query_id": "TRN-04",
+     "query": "KLIA Transit frequency",
+     "relevant": [
+      "WIKI-KLIATRANSIT#c3"
+     ],
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIATRANSIT#c1",
+      "WIKI-KLIATRANSIT#c2"
+     ]
+    }
+   ]
+  }
+ },
+ "per_query": {
+  "nl": {
+   "A_R0": {
+    "FAC-01": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FAC-02": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FAC-03": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FAC-04": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FAC-05": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FAC-06": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FAC-07": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FAC-08": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FAC-09": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FAC-10": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "SVC-01": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "SVC-02": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "SVC-03": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "SVC-04": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "SVC-05": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 17,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "SVC-06": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "SVC-07": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "SVC-08": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRV-01": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRV-02": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRV-03": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRV-04": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRV-05": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRV-06": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRN-01": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRN-02": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRN-03": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRN-04": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRN-05": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRN-06": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRN-07": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FRS-01": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 2,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FRS-02": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 2,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FRS-03": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 3,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FRS-04": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 2,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FRS-05": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 2,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "UNA-01": {
+     "returned": [],
+     "n_returned": 0,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-02": {
+     "returned": [],
+     "n_returned": 0,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-03": {
+     "returned": [],
+     "n_returned": 0,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-04": {
+     "returned": [],
+     "n_returned": 0,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-05": {
+     "returned": [],
+     "n_returned": 0,
+     "unanswerable": true,
+     "related_in_top3": false
+    }
+   },
+   "B_BM25": {
+    "FAC-01": {
+     "returned": [
+      "DGM-BEDS-SELANGOR#c1",
+      "WIKI-HEALTHCAREINMALAYSIA#c6",
+      "DGM-BEDS-PERLIS#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-02": {
+     "returned": [
+      "DGM-BEDS-PERAK#c1",
+      "WIKI-HEALTHCAREINMALAYSIA#c6",
+      "DGM-BEDS-PERLIS#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-03": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-NATIONAL#c2",
+      "DGM-BEDS-NATIONAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-04": {
+     "returned": [
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-MELAKA#c1",
+      "DGM-BEDS-WPLABUAN#c1"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FAC-05": {
+     "returned": [
+      "DGM-BEDS-SABAH#c1",
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-MELAKA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-06": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-HEALTHCAREINMALAYSIA#c6",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-07": {
+     "returned": [
+      "WIKI-PENANGGENERALHOSPITAL#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c2",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-08": {
+     "returned": [
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+      "DGM-BEDS-META#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-09": {
+     "returned": [
+      "DGM-BEDS-WPPUTRAJAY#c1",
+      "DGM-BEDS-META#c1",
+      "DGM-BEDS-PERLIS#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-10": {
+     "returned": [
+      "WIKI-KLIATRANSIT#c1",
+      "WIKI-KLIAEKSPRES#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c6"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.3333333333333333,
+     "hit@3": 1.0,
+     "ndcg@3": 0.5,
+     "doc_hit@3": 1.0
+    },
+    "SVC-01": {
+     "returned": [
+      "DGM-STAFF-STATES#c2",
+      "DGM-STAFF-STATES#c1",
+      "DGM-STAFF-STATES#c3"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "SVC-02": {
+     "returned": [
+      "DGM-STAFF-STATES#c3",
+      "DGM-STAFF-STATES#c2",
+      "DGM-STAFF-STATES#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-03": {
+     "returned": [
+      "DGM-BEDS-META#c2",
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-MELAKA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-04": {
+     "returned": [
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-META#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "SVC-05": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3",
+      "DGM-BEDS-PERLIS#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 17,
+     "recall@3": 0.058823529411764705,
+     "recall_capped@3": 0.3333333333333333,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.3333333333333333,
+     "hit@3": 1.0,
+     "ndcg@3": 0.23463936301137822,
+     "doc_hit@3": 1.0
+    },
+    "SVC-06": {
+     "returned": [
+      "DGM-STAFF-STATES#c4",
+      "DGM-STAFF-STATES#c2",
+      "DGM-STAFF-STATES#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-07": {
+     "returned": [
+      "DGM-STAFF-META#c1",
+      "WIKI-HEALTHCAREINMALAYSIA#c5",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-08": {
+     "returned": [
+      "WB-SH-MED-PHYS-ZS#c1",
+      "WB-SH-MED-BEDS-ZS#c1",
+      "WB-SH-MED-NUMW-P3#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-01": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c6"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "TRV-02": {
+     "returned": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-03": {
+     "returned": [
+      "WIKI-HEALTHCAREINMALAYSIA#c2",
+      "WIKI-HEALTHCAREINMALAYSIA#c1",
+      "WIKI-HEALTHCAREINMALAYSIA#c4"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-04": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+      "WIKI-HEALTHCAREINMALAYSIA#c4",
+      "DGM-ARR-META#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-05": {
+     "returned": [
+      "DGM-ARR-2025-NAT#c1",
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-META#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-06": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c6",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-01": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c1",
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIAEKSPRES#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "TRN-02": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIATRANSIT#c4",
+      "WIKI-KLIAEKSPRES#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-03": {
+     "returned": [
+      "WIKI-KUALALUMPURINTERNATIONAL#c1",
+      "WIKI-KOTAKINABALUINTERNATIONA#c1",
+      "WIKI-KLIAEKSPRES#c6"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-04": {
+     "returned": [
+      "WIKI-KLIATRANSIT#c2",
+      "WIKI-KLIAEKSPRES#c4",
+      "WIKI-KLIAEKSPRES#c2"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-05": {
+     "returned": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c1",
+      "WIKI-PENANGGENERALHOSPITAL#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-06": {
+     "returned": [
+      "DGM-RID-2025#c1",
+      "DGM-RID-META#c3",
+      "DGM-RID-LATEST#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-07": {
+     "returned": [
+      "DGM-ARR-2025-NAT#c1",
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-META#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "FRS-01": {
+     "returned": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c8",
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WIKI-KLIATRANSIT#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 2,
+     "recall@3": 0.5,
+     "recall_capped@3": 0.5,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.38685280723454163,
+     "doc_hit@3": 1.0
+    },
+    "FRS-02": {
+     "returned": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 2,
+     "recall@3": 0.5,
+     "recall_capped@3": 0.5,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6131471927654584,
+     "doc_hit@3": 1.0
+    },
+    "FRS-03": {
+     "returned": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c1",
+      "WIKI-KOTAKINABALUINTERNATIONA#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c8"
+     ],
+     "n_returned": 3,
+     "hits": 3,
+     "n_relevant": 3,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 1.0,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-04": {
+     "returned": [
+      "DGM-RID-META#c1",
+      "DGM-RID-META#c2",
+      "DGM-RID-META#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 2,
+     "recall@3": 0.5,
+     "recall_capped@3": 0.5,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6131471927654584,
+     "doc_hit@3": 1.0
+    },
+    "FRS-05": {
+     "returned": [
+      "DGM-ARR-LATEST#c1",
+      "DGM-ARR-META#c1",
+      "DGM-ARR-2025-SOE#c1"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "UNA-01": {
+     "returned": [
+      "DGM-BEDS-JOHOR#c1",
+      "WIKI-HEALTHCAREINMALAYSIA#c6",
+      "WIKI-KUALALUMPURHOSPITAL#c6"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": true
+    },
+    "UNA-02": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WIKI-KUALALUMPURINTERNATIONAL#c6",
+      "DGM-BEDS-SELANGOR#c1"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-03": {
+     "returned": [
+      "WIKI-PENANGGENERALHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c5",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c4"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": true
+    },
+    "UNA-04": {
+     "returned": [
+      "WIKI-HEALTHCAREINMALAYSIA#c6",
+      "WIKI-HEALTHCAREINMALAYSIA#c4",
+      "WIKI-HEALTHCAREINMALAYSIA#c7"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-05": {
+     "returned": [
+      "DGM-RID-2025#c2",
+      "WIKI-KOTAKINABALUINTERNATIONA#c1",
+      "DGM-RID-2025#c1"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    }
+   },
+   "C_DENSE": {
+    "FAC-01": {
+     "returned": [
+      "DGM-BEDS-SELANGOR#c1",
+      "DGM-BEDS-JOHOR#c1",
+      "DGM-BEDS-NATIONAL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-02": {
+     "returned": [
+      "DGM-BEDS-PERAK#c1",
+      "DGM-BEDS-PULAUPINAN#c1",
+      "DGM-BEDS-SABAH#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-03": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-NATIONAL#c2",
+      "DGM-BEDS-NATIONAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-04": {
+     "returned": [
+      "DGM-BEDS-NATIONAL#c2",
+      "DGM-BEDS-NATIONAL#c1",
+      "DGM-BEDS-SELANGOR#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-05": {
+     "returned": [
+      "DGM-BEDS-SABAH#c1",
+      "DGM-BEDS-SARAWAK#c1",
+      "DGM-BEDS-SELANGOR#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-06": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "DGM-BEDS-SELANGOR#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "FAC-07": {
+     "returned": [
+      "WIKI-PENANGGENERALHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-08": {
+     "returned": [
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-09": {
+     "returned": [
+      "DGM-BEDS-WPPUTRAJAY#c1",
+      "DGM-BEDS-PERAK#c1",
+      "DGM-BEDS-PULAUPINAN#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-10": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c6",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "DGM-BEDS-WPKUALALUM#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-01": {
+     "returned": [
+      "DGM-STAFF-NATIONAL#c2",
+      "WB-SH-MED-PHYS-ZS#c1",
+      "DGM-STAFF-NATIONAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-02": {
+     "returned": [
+      "DGM-STAFF-STATES#c3",
+      "DGM-STAFF-NATIONAL#c2",
+      "DGM-STAFF-STATES#c4"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-03": {
+     "returned": [
+      "DGM-BEDS-META#c2",
+      "DGM-BEDS-META#c1",
+      "DGM-BEDS-NATIONAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-04": {
+     "returned": [
+      "DGM-BEDS-META#c1",
+      "WB-SH-MED-BEDS-ZS#c1",
+      "DGM-BEDS-META#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-05": {
+     "returned": [
+      "DGM-BEDS-META#c1",
+      "DGM-BEDS-PULAUPINAN#c1",
+      "DGM-BEDS-KEDAH#c1"
+     ],
+     "n_returned": 3,
+     "hits": 3,
+     "n_relevant": 17,
+     "recall@3": 0.17647058823529413,
+     "recall_capped@3": 1.0,
+     "precision@3": 1.0,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-06": {
+     "returned": [
+      "DGM-STAFF-NATIONAL#c2",
+      "DGM-STAFF-STATES#c4",
+      "DGM-STAFF-STATES#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "SVC-07": {
+     "returned": [
+      "DGM-STAFF-META#c1",
+      "DGM-STAFF-STATES#c2",
+      "DGM-STAFF-STATES#c4"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-08": {
+     "returned": [
+      "WB-SH-MED-PHYS-ZS#c1",
+      "WB-SH-MED-NUMW-P3#c1",
+      "WB-SH-MED-BEDS-ZS#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-01": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+      "WIKI-HEALTHCAREINMALAYSIA#c6"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-02": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.3333333333333333,
+     "hit@3": 1.0,
+     "ndcg@3": 0.5,
+     "doc_hit@3": 1.0
+    },
+    "TRV-03": {
+     "returned": [
+      "WIKI-HEALTHCAREINMALAYSIA#c2",
+      "WIKI-HEALTHCAREINMALAYSIA#c7",
+      "WIKI-HEALTHCAREINMALAYSIA#c4"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-04": {
+     "returned": [
+      "WIKI-HEALTHCAREINMALAYSIA#c5",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c4"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.3333333333333333,
+     "hit@3": 1.0,
+     "ndcg@3": 0.5,
+     "doc_hit@3": 1.0
+    },
+    "TRV-05": {
+     "returned": [
+      "DGM-ARR-LATEST#c1",
+      "DGM-ARR-2025-NAT#c1",
+      "DGM-ARR-2025-SOE#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "TRV-06": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3",
+      "WIKI-KUALALUMPURHOSPITAL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-01": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIATRANSIT#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "TRN-02": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIAEKSPRES#c6"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-03": {
+     "returned": [
+      "WIKI-KUALALUMPURINTERNATIONAL#c1",
+      "WIKI-KUALALUMPURINTERNATIONAL#c5",
+      "WIKI-KUALALUMPURINTERNATIONAL#c4"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-04": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIATRANSIT#c1"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-05": {
+     "returned": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c7",
+      "WIKI-PENANGINTERNATIONALAIRPO#c8"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-06": {
+     "returned": [
+      "DGM-RID-2025#c1",
+      "DGM-RID-LATEST#c1",
+      "DGM-RID-META#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-07": {
+     "returned": [
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-LATEST#c1",
+      "DGM-ARR-2025-NAT#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-01": {
+     "returned": [
+      "WB-SH-MED-BEDS-ZS#c1",
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-SELANGOR#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 2,
+     "recall@3": 0.5,
+     "recall_capped@3": 0.5,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.38685280723454163,
+     "doc_hit@3": 1.0
+    },
+    "FRS-02": {
+     "returned": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-03": {
+     "returned": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c8",
+      "WIKI-PENANGINTERNATIONALAIRPO#c1",
+      "WIKI-KUALALUMPURINTERNATIONAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 3,
+     "recall@3": 0.6666666666666666,
+     "recall_capped@3": 0.6666666666666666,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.7653606369886217,
+     "doc_hit@3": 1.0
+    },
+    "FRS-04": {
+     "returned": [
+      "DGM-RID-META#c1",
+      "DGM-RID-META#c2",
+      "DGM-RID-LATEST#c1"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.9197207891481876,
+     "doc_hit@3": 1.0
+    },
+    "FRS-05": {
+     "returned": [
+      "DGM-ARR-LATEST#c1",
+      "DGM-ARR-META#c1",
+      "DGM-ARR-META#c2"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "UNA-01": {
+     "returned": [
+      "DGM-BEDS-JOHOR#c1",
+      "DGM-BEDS-SARAWAK#c1",
+      "DGM-BEDS-SELANGOR#c1"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": true
+    },
+    "UNA-02": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c3",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "DGM-BEDS-SARAWAK#c1"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-03": {
+     "returned": [
+      "WIKI-PENANGGENERALHOSPITAL#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+      "WIKI-HEALTHCAREINMALAYSIA#c6"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": true
+    },
+    "UNA-04": {
+     "returned": [
+      "DGM-BEDS-NATIONAL#c2",
+      "WB-SH-MED-BEDS-ZS#c1",
+      "DGM-BEDS-NATIONAL#c1"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": true
+    },
+    "UNA-05": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c5",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c3"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    }
+   },
+   "D_HYBRID": {
+    "FAC-01": {
+     "returned": [
+      "DGM-BEDS-SELANGOR#c1",
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-JOHOR#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-02": {
+     "returned": [
+      "DGM-BEDS-PERAK#c1",
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-WPPUTRAJAY#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-03": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-NATIONAL#c2",
+      "DGM-BEDS-NATIONAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-04": {
+     "returned": [
+      "DGM-BEDS-NATIONAL#c2",
+      "DGM-BEDS-JOHOR#c1",
+      "DGM-BEDS-WPKUALALUM#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-05": {
+     "returned": [
+      "DGM-BEDS-SABAH#c1",
+      "DGM-BEDS-JOHOR#c1",
+      "DGM-BEDS-WPKUALALUM#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-06": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-07": {
+     "returned": [
+      "WIKI-PENANGGENERALHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3",
+      "WIKI-KUALALUMPURHOSPITAL#c6"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-08": {
+     "returned": [
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-09": {
+     "returned": [
+      "DGM-BEDS-WPPUTRAJAY#c1",
+      "DGM-BEDS-META#c1",
+      "DGM-BEDS-MELAKA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-10": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c6",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KLIATRANSIT#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-01": {
+     "returned": [
+      "DGM-STAFF-NATIONAL#c2",
+      "DGM-STAFF-STATES#c3",
+      "DGM-STAFF-STATES#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-02": {
+     "returned": [
+      "DGM-STAFF-STATES#c3",
+      "DGM-STAFF-NATIONAL#c2",
+      "DGM-STAFF-STATES#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-03": {
+     "returned": [
+      "DGM-BEDS-META#c2",
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-NATIONAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-04": {
+     "returned": [
+      "DGM-BEDS-META#c1",
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-ARR-2025-SOE#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-05": {
+     "returned": [
+      "DGM-BEDS-TERENGGANU#c1",
+      "DGM-BEDS-NEGERISEMB#c1",
+      "DGM-BEDS-WPPUTRAJAY#c1"
+     ],
+     "n_returned": 3,
+     "hits": 3,
+     "n_relevant": 17,
+     "recall@3": 0.17647058823529413,
+     "recall_capped@3": 1.0,
+     "precision@3": 1.0,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-06": {
+     "returned": [
+      "DGM-STAFF-STATES#c4",
+      "DGM-STAFF-NATIONAL#c2",
+      "DGM-STAFF-STATES#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-07": {
+     "returned": [
+      "DGM-STAFF-META#c1",
+      "DGM-STAFF-STATES#c2",
+      "DGM-STAFF-STATES#c4"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-08": {
+     "returned": [
+      "WB-SH-MED-PHYS-ZS#c1",
+      "WB-SH-MED-BEDS-ZS#c1",
+      "WB-SH-MED-NUMW-P3#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-01": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+      "WIKI-HEALTHCAREINMALAYSIA#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "TRV-02": {
+     "returned": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-03": {
+     "returned": [
+      "WIKI-HEALTHCAREINMALAYSIA#c2",
+      "WIKI-HEALTHCAREINMALAYSIA#c1",
+      "WIKI-HEALTHCAREINMALAYSIA#c4"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-04": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-05": {
+     "returned": [
+      "DGM-ARR-2025-NAT#c1",
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-LATEST#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-06": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c6",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "TRN-01": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIAEKSPRES#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "TRN-02": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIATRANSIT#c4",
+      "WIKI-KLIAEKSPRES#c6"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-03": {
+     "returned": [
+      "WIKI-KUALALUMPURINTERNATIONAL#c1",
+      "WIKI-KOTAKINABALUINTERNATIONA#c1",
+      "WIKI-KUALALUMPURINTERNATIONAL#c5"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-04": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIATRANSIT#c2"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-05": {
+     "returned": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c2",
+      "WIKI-PENANGINTERNATIONALAIRPO#c8"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-06": {
+     "returned": [
+      "DGM-RID-2025#c1",
+      "DGM-RID-LATEST#c1",
+      "DGM-RID-META#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-07": {
+     "returned": [
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-2025-NAT#c1",
+      "DGM-ARR-LATEST#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-01": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WB-SH-MED-BEDS-ZS#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c8"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 2,
+     "recall@3": 0.5,
+     "recall_capped@3": 0.5,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6131471927654584,
+     "doc_hit@3": 1.0
+    },
+    "FRS-02": {
+     "returned": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c3"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.9197207891481876,
+     "doc_hit@3": 1.0
+    },
+    "FRS-03": {
+     "returned": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c8",
+      "WIKI-KOTAKINABALUINTERNATIONA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 3,
+     "n_relevant": 3,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 1.0,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-04": {
+     "returned": [
+      "DGM-RID-META#c1",
+      "DGM-RID-META#c2",
+      "DGM-RID-META#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 2,
+     "recall@3": 0.5,
+     "recall_capped@3": 0.5,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6131471927654584,
+     "doc_hit@3": 1.0
+    },
+    "FRS-05": {
+     "returned": [
+      "DGM-ARR-LATEST#c1",
+      "DGM-ARR-META#c1",
+      "DGM-ARR-2025-SOE#c1"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "UNA-01": {
+     "returned": [
+      "DGM-BEDS-JOHOR#c1",
+      "DGM-BEDS-TERENGGANU#c1",
+      "DGM-BEDS-WPPUTRAJAY#c1"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": true
+    },
+    "UNA-02": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "DGM-BEDS-SELANGOR#c1"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-03": {
+     "returned": [
+      "WIKI-PENANGGENERALHOSPITAL#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c4"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": true
+    },
+    "UNA-04": {
+     "returned": [
+      "DGM-BEDS-NATIONAL#c2",
+      "DGM-BEDS-NATIONAL#c1",
+      "WIKI-HEALTHCAREINMALAYSIA#c6"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": true
+    },
+    "UNA-05": {
+     "returned": [
+      "WIKI-KUALALUMPURINTERNATIONAL#c6",
+      "DGM-RID-2025#c2",
+      "WIKI-KUALALUMPURHOSPITAL#c5"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    }
+   }
+  },
+  "kw": {
+   "A_R0": {
+    "FAC-01": {
+     "returned": [
+      "DGM-BEDS-SELANGOR#c1"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-02": {
+     "returned": [
+      "DGM-BEDS-PERAK#c1"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-03": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-04": {
+     "returned": [
+      "DGM-BEDS-NATIONAL#c1",
+      "DGM-BEDS-NATIONAL#c2"
+     ],
+     "n_returned": 2,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "FAC-05": {
+     "returned": [
+      "DGM-BEDS-SABAH#c1"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-06": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "FAC-07": {
+     "returned": [
+      "WIKI-PENANGGENERALHOSPITAL#c1"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-08": {
+     "returned": [
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c1"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-09": {
+     "returned": [
+      "DGM-BEDS-WPPUTRAJAY#c1"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-10": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c6"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-01": {
+     "returned": [
+      "DGM-STAFF-NATIONAL#c2",
+      "DGM-STAFF-META#c1"
+     ],
+     "n_returned": 2,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-02": {
+     "returned": [
+      "DGM-STAFF-STATES#c3"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-03": {
+     "returned": [
+      "DGM-BEDS-META#c2"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-04": {
+     "returned": [
+      "DGM-BEDS-META#c1"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-05": {
+     "returned": [
+      "DGM-BEDS-JOHOR#c1",
+      "DGM-BEDS-KEDAH#c1",
+      "DGM-BEDS-KELANTAN#c1"
+     ],
+     "n_returned": 3,
+     "hits": 3,
+     "n_relevant": 17,
+     "recall@3": 0.17647058823529413,
+     "recall_capped@3": 1.0,
+     "precision@3": 1.0,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-06": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "DGM-STAFF-STATES#c4"
+     ],
+     "n_returned": 2,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "SVC-07": {
+     "returned": [
+      "DGM-STAFF-META#c1"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-08": {
+     "returned": [
+      "WB-SH-MED-PHYS-ZS#c1"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-01": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-02": {
+     "returned": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-03": {
+     "returned": [
+      "WIKI-HEALTHCAREINMALAYSIA#c2"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-04": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c4"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-05": {
+     "returned": [
+      "DGM-ARR-2025-NAT#c1"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-06": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c6"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-01": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIAEKSPRES#c5"
+     ],
+     "n_returned": 2,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "TRN-02": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIATRANSIT#c4"
+     ],
+     "n_returned": 2,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-03": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRN-04": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c4",
+      "WIKI-KLIAEKSPRES#c5"
+     ],
+     "n_returned": 2,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRN-05": {
+     "returned": [],
+     "n_returned": 0,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRN-06": {
+     "returned": [
+      "DGM-RID-META#c3",
+      "DGM-RID-LATEST#c1",
+      "DGM-RID-2025#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.3333333333333333,
+     "hit@3": 1.0,
+     "ndcg@3": 0.5,
+     "doc_hit@3": 1.0
+    },
+    "TRN-07": {
+     "returned": [
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-2025-NAT#c1"
+     ],
+     "n_returned": 2,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-01": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-02": {
+     "returned": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 2,
+     "recall@3": 0.5,
+     "recall_capped@3": 0.5,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6131471927654584,
+     "doc_hit@3": 1.0
+    },
+    "FRS-03": {
+     "returned": [
+      "WIKI-KOTAKINABALUINTERNATIONA#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c8"
+     ],
+     "n_returned": 3,
+     "hits": 3,
+     "n_relevant": 3,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 1.0,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-04": {
+     "returned": [
+      "DGM-RID-META#c1"
+     ],
+     "n_returned": 1,
+     "hits": 1,
+     "n_relevant": 2,
+     "recall@3": 0.5,
+     "recall_capped@3": 0.5,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6131471927654584,
+     "doc_hit@3": 1.0
+    },
+    "FRS-05": {
+     "returned": [
+      "DGM-ARR-META#c1",
+      "DGM-ARR-LATEST#c1"
+     ],
+     "n_returned": 2,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "UNA-01": {
+     "returned": [],
+     "n_returned": 0,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-02": {
+     "returned": [],
+     "n_returned": 0,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-03": {
+     "returned": [],
+     "n_returned": 0,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-04": {
+     "returned": [],
+     "n_returned": 0,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-05": {
+     "returned": [],
+     "n_returned": 0,
+     "unanswerable": true,
+     "related_in_top3": false
+    }
+   },
+   "B_BM25": {
+    "FAC-01": {
+     "returned": [
+      "DGM-BEDS-SELANGOR#c1",
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-MELAKA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-02": {
+     "returned": [
+      "DGM-BEDS-PERAK#c1",
+      "DGM-BEDS-NATIONAL#c1",
+      "DGM-BEDS-NATIONAL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-03": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-NATIONAL#c1",
+      "DGM-BEDS-NATIONAL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-04": {
+     "returned": [
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-MELAKA#c1",
+      "DGM-BEDS-WPLABUAN#c1"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FAC-05": {
+     "returned": [
+      "DGM-BEDS-SABAH#c1",
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-MELAKA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-06": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "FAC-07": {
+     "returned": [
+      "WIKI-PENANGGENERALHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3",
+      "WIKI-KUALALUMPURHOSPITAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-08": {
+     "returned": [
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-09": {
+     "returned": [
+      "DGM-BEDS-WPPUTRAJAY#c1",
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-MELAKA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-10": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c6",
+      "WIKI-KLIAEKSPRES#c6",
+      "WIKI-KLIATRANSIT#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-01": {
+     "returned": [
+      "DGM-STAFF-STATES#c2",
+      "DGM-STAFF-STATES#c1",
+      "DGM-STAFF-STATES#c3"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "SVC-02": {
+     "returned": [
+      "DGM-STAFF-STATES#c3",
+      "DGM-BEDS-SELANGOR#c1",
+      "DGM-STAFF-NATIONAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-03": {
+     "returned": [
+      "DGM-BEDS-NATIONAL#c1",
+      "DGM-BEDS-NATIONAL#c2",
+      "DGM-BEDS-META#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.3333333333333333,
+     "hit@3": 1.0,
+     "ndcg@3": 0.5,
+     "doc_hit@3": 1.0
+    },
+    "SVC-04": {
+     "returned": [
+      "DGM-BEDS-META#c1",
+      "DGM-BEDS-NATIONAL#c1",
+      "DGM-BEDS-NATIONAL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-05": {
+     "returned": [
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-MELAKA#c1",
+      "DGM-BEDS-WPLABUAN#c1"
+     ],
+     "n_returned": 3,
+     "hits": 3,
+     "n_relevant": 17,
+     "recall@3": 0.17647058823529413,
+     "recall_capped@3": 1.0,
+     "precision@3": 1.0,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-06": {
+     "returned": [
+      "DGM-STAFF-STATES#c4",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "DGM-STAFF-NATIONAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-07": {
+     "returned": [
+      "DGM-STAFF-META#c1",
+      "DGM-STAFF-NATIONAL#c1",
+      "DGM-STAFF-STATES#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-08": {
+     "returned": [
+      "WB-SH-MED-PHYS-ZS#c1",
+      "WB-SH-MED-BEDS-ZS#c1",
+      "WB-SH-MED-NUMW-P3#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-01": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+      "DGM-ARR-2025-NAT#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-02": {
+     "returned": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-03": {
+     "returned": [
+      "WIKI-HEALTHCAREINMALAYSIA#c2",
+      "WIKI-HEALTHCAREINMALAYSIA#c1",
+      "DGM-STAFF-STATES#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-04": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+      "WIKI-KUALALUMPURINTERNATIONAL#c3",
+      "WIKI-KOTAKINABALUINTERNATIONA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-05": {
+     "returned": [
+      "DGM-ARR-2025-NAT#c1",
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-META#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-06": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c6",
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-01": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIATRANSIT#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-02": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIAEKSPRES#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "TRN-03": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c6",
+      "WIKI-KLIATRANSIT#c1",
+      "WIKI-KLIAEKSPRES#c1"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "TRN-04": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIATRANSIT#c2",
+      "WIKI-KLIATRANSIT#c1"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-05": {
+     "returned": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c6",
+      "WIKI-PENANGINTERNATIONALAIRPO#c8"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-06": {
+     "returned": [
+      "DGM-RID-LATEST#c1",
+      "DGM-RID-2025#c1",
+      "DGM-RID-META#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "TRN-07": {
+     "returned": [
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-META#c2",
+      "DGM-ARR-META#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-01": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-02": {
+     "returned": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c3"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.9197207891481876,
+     "doc_hit@3": 1.0
+    },
+    "FRS-03": {
+     "returned": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c8",
+      "WIKI-KOTAKINABALUINTERNATIONA#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c1"
+     ],
+     "n_returned": 3,
+     "hits": 3,
+     "n_relevant": 3,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 1.0,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-04": {
+     "returned": [
+      "DGM-RID-META#c1",
+      "DGM-RID-META#c2",
+      "DGM-RID-2025#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 2,
+     "recall@3": 0.5,
+     "recall_capped@3": 0.5,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6131471927654584,
+     "doc_hit@3": 1.0
+    },
+    "FRS-05": {
+     "returned": [
+      "DGM-ARR-LATEST#c1",
+      "DGM-ARR-META#c1",
+      "DGM-ARR-META#c2"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "UNA-01": {
+     "returned": [
+      "WIKI-HEALTHCAREINMALAYSIA#c6",
+      "WIKI-KUALALUMPURHOSPITAL#c6",
+      "WIKI-KLIAEKSPRES#c6"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-02": {
+     "returned": [
+      "WIKI-KUALALUMPURINTERNATIONAL#c6"
+     ],
+     "n_returned": 1,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-03": {
+     "returned": [
+      "WIKI-PENANGGENERALHOSPITAL#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": true
+    },
+    "UNA-04": {
+     "returned": [
+      "DGM-RID-2025#c2",
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-RID-2025#c1"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-05": {
+     "returned": [
+      "WIKI-KUALALUMPURINTERNATIONAL#c6",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+      "WIKI-KOTAKINABALUINTERNATIONA#c4"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    }
+   },
+   "C_DENSE": {
+    "FAC-01": {
+     "returned": [
+      "DGM-BEDS-SELANGOR#c1",
+      "DGM-BEDS-SARAWAK#c1",
+      "DGM-BEDS-JOHOR#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-02": {
+     "returned": [
+      "DGM-BEDS-PERAK#c1",
+      "DGM-BEDS-TERENGGANU#c1",
+      "WIKI-KOTAKINABALUINTERNATIONA#c6"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-03": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c2",
+      "WIKI-HEALTHCAREINMALAYSIA#c6"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "FAC-04": {
+     "returned": [
+      "WB-SH-MED-BEDS-ZS#c1",
+      "DGM-BEDS-NATIONAL#c2",
+      "DGM-BEDS-SELANGOR#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "FAC-05": {
+     "returned": [
+      "DGM-BEDS-SABAH#c1",
+      "DGM-BEDS-SARAWAK#c1",
+      "DGM-BEDS-SELANGOR#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-06": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-SELANGOR#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-07": {
+     "returned": [
+      "WIKI-PENANGGENERALHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-08": {
+     "returned": [
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-09": {
+     "returned": [
+      "DGM-BEDS-WPPUTRAJAY#c1",
+      "DGM-BEDS-PERAK#c1",
+      "DGM-BEDS-SABAH#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-10": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c6",
+      "WIKI-KUALALUMPURHOSPITAL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "SVC-01": {
+     "returned": [
+      "WB-SH-MED-PHYS-ZS#c1",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+      "WB-SH-MED-NUMW-P3#c1"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "SVC-02": {
+     "returned": [
+      "DGM-STAFF-STATES#c3",
+      "WB-SH-MED-NUMW-P3#c1",
+      "DGM-STAFF-NATIONAL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-03": {
+     "returned": [
+      "DGM-BEDS-META#c2",
+      "DGM-BEDS-NATIONAL#c1",
+      "DGM-BEDS-NATIONAL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-04": {
+     "returned": [
+      "DGM-BEDS-META#c1",
+      "DGM-BEDS-META#c2",
+      "WB-SH-MED-BEDS-ZS#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-05": {
+     "returned": [
+      "DGM-BEDS-META#c1",
+      "DGM-BEDS-PERAK#c1",
+      "DGM-BEDS-KEDAH#c1"
+     ],
+     "n_returned": 3,
+     "hits": 3,
+     "n_relevant": 17,
+     "recall@3": 0.17647058823529413,
+     "recall_capped@3": 1.0,
+     "precision@3": 1.0,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-06": {
+     "returned": [
+      "DGM-STAFF-NATIONAL#c2",
+      "DGM-STAFF-NATIONAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 0.0
+    },
+    "SVC-07": {
+     "returned": [
+      "DGM-STAFF-META#c1",
+      "DGM-STAFF-STATES#c1",
+      "DGM-STAFF-STATES#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-08": {
+     "returned": [
+      "WB-SH-MED-PHYS-ZS#c1",
+      "DGM-STAFF-STATES#c2",
+      "DGM-STAFF-STATES#c4"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-01": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+      "WIKI-HEALTHCAREINMALAYSIA#c6"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-02": {
+     "returned": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c5"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-03": {
+     "returned": [
+      "WIKI-HEALTHCAREINMALAYSIA#c2",
+      "WIKI-HEALTHCAREINMALAYSIA#c7",
+      "WIKI-HEALTHCAREINMALAYSIA#c4"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-04": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-05": {
+     "returned": [
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-LATEST#c1",
+      "DGM-ARR-2025-NAT#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.3333333333333333,
+     "hit@3": 1.0,
+     "ndcg@3": 0.5,
+     "doc_hit@3": 1.0
+    },
+    "TRV-06": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c3",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-01": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIAEKSPRES#c3",
+      "WIKI-KLIAEKSPRES#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-02": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIAEKSPRES#c3",
+      "WIKI-KLIAEKSPRES#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-03": {
+     "returned": [
+      "WIKI-KLIATRANSIT#c1",
+      "WIKI-KUALALUMPURINTERNATIONAL#c1",
+      "WIKI-KLIATRANSIT#c4"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "TRN-04": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIATRANSIT#c1",
+      "WIKI-KLIAEKSPRES#c2"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-05": {
+     "returned": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c8",
+      "WIKI-PENANGINTERNATIONALAIRPO#c4"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-06": {
+     "returned": [
+      "DGM-RID-2025#c1",
+      "DGM-RID-LATEST#c1",
+      "DGM-RID-META#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-07": {
+     "returned": [
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-LATEST#c1",
+      "DGM-ARR-META#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-01": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-SELANGOR#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 2,
+     "recall@3": 0.5,
+     "recall_capped@3": 0.5,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6131471927654584,
+     "doc_hit@3": 1.0
+    },
+    "FRS-02": {
+     "returned": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-03": {
+     "returned": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c8",
+      "WIKI-KUALALUMPURINTERNATIONAL#c2",
+      "WIKI-KUALALUMPURINTERNATIONAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 3,
+     "recall@3": 0.3333333333333333,
+     "recall_capped@3": 0.3333333333333333,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.46927872602275644,
+     "doc_hit@3": 1.0
+    },
+    "FRS-04": {
+     "returned": [
+      "DGM-RID-META#c1",
+      "DGM-RID-META#c2",
+      "DGM-RID-LATEST#c1"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.9197207891481876,
+     "doc_hit@3": 1.0
+    },
+    "FRS-05": {
+     "returned": [
+      "DGM-ARR-LATEST#c1",
+      "DGM-ARR-META#c2",
+      "DGM-ARR-2025-SOE#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 2,
+     "recall@3": 0.5,
+     "recall_capped@3": 0.5,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6131471927654584,
+     "doc_hit@3": 1.0
+    },
+    "UNA-01": {
+     "returned": [
+      "DGM-BEDS-WPPUTRAJAY#c1",
+      "DGM-BEDS-NEGERISEMB#c1",
+      "DGM-BEDS-MELAKA#c1"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-02": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c5",
+      "WIKI-KUALALUMPURHOSPITAL#c4",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c6"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-03": {
+     "returned": [
+      "WIKI-PENANGGENERALHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": true
+    },
+    "UNA-04": {
+     "returned": [
+      "DGM-BEDS-PERLIS#c1",
+      "WB-SH-MED-BEDS-ZS#c1",
+      "DGM-BEDS-MELAKA#c1"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-05": {
+     "returned": [
+      "WIKI-KOTAKINABALUINTERNATIONA#c4",
+      "WIKI-KUALALUMPURHOSPITAL#c5",
+      "WIKI-PENANGINTERNATIONALAIRPO#c3"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    }
+   },
+   "D_HYBRID": {
+    "FAC-01": {
+     "returned": [
+      "DGM-BEDS-SELANGOR#c1",
+      "DGM-BEDS-JOHOR#c1",
+      "DGM-BEDS-WPKUALALUM#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-02": {
+     "returned": [
+      "DGM-BEDS-PERAK#c1",
+      "DGM-BEDS-TERENGGANU#c1",
+      "DGM-BEDS-MELAKA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-03": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "DGM-BEDS-NATIONAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-04": {
+     "returned": [
+      "DGM-BEDS-NATIONAL#c2",
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-JOHOR#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-05": {
+     "returned": [
+      "DGM-BEDS-SABAH#c1",
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-PERLIS#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-06": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-SELANGOR#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-07": {
+     "returned": [
+      "WIKI-PENANGGENERALHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-08": {
+     "returned": [
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-09": {
+     "returned": [
+      "DGM-BEDS-WPPUTRAJAY#c1",
+      "DGM-BEDS-MELAKA#c1",
+      "DGM-BEDS-TERENGGANU#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FAC-10": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c6",
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "DGM-BEDS-WPKUALALUM#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-01": {
+     "returned": [
+      "DGM-STAFF-NATIONAL#c2",
+      "WB-SH-MED-PHYS-ZS#c1",
+      "DGM-STAFF-STATES#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-02": {
+     "returned": [
+      "DGM-STAFF-STATES#c3",
+      "DGM-BEDS-SELANGOR#c1",
+      "DGM-STAFF-NATIONAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-03": {
+     "returned": [
+      "DGM-BEDS-NATIONAL#c1",
+      "DGM-BEDS-META#c2",
+      "DGM-BEDS-NATIONAL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "SVC-04": {
+     "returned": [
+      "DGM-BEDS-META#c1",
+      "DGM-BEDS-MELAKA#c1",
+      "DGM-BEDS-PERLIS#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-05": {
+     "returned": [
+      "DGM-BEDS-MELAKA#c1",
+      "DGM-BEDS-WPPUTRAJAY#c1",
+      "DGM-BEDS-PERLIS#c1"
+     ],
+     "n_returned": 3,
+     "hits": 3,
+     "n_relevant": 17,
+     "recall@3": 0.17647058823529413,
+     "recall_capped@3": 1.0,
+     "precision@3": 1.0,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-06": {
+     "returned": [
+      "DGM-STAFF-STATES#c4",
+      "DGM-STAFF-NATIONAL#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-07": {
+     "returned": [
+      "DGM-STAFF-META#c1",
+      "DGM-STAFF-STATES#c1",
+      "DGM-STAFF-STATES#c2"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "SVC-08": {
+     "returned": [
+      "WB-SH-MED-PHYS-ZS#c1",
+      "DGM-STAFF-STATES#c2",
+      "WB-SH-MED-BEDS-ZS#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-01": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+      "WIKI-HEALTHCAREINMALAYSIA#c6"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-02": {
+     "returned": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c5"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-03": {
+     "returned": [
+      "WIKI-HEALTHCAREINMALAYSIA#c2",
+      "WIKI-HEALTHCAREINMALAYSIA#c1",
+      "WIKI-HEALTHCAREINMALAYSIA#c4"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-04": {
+     "returned": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+      "WIKI-KUALALUMPURINTERNATIONAL#c3",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRV-05": {
+     "returned": [
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-2025-NAT#c1",
+      "DGM-ARR-LATEST#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "TRV-06": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c1",
+      "DGM-BEDS-WPKUALALUM#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-01": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIAEKSPRES#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-02": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIAEKSPRES#c2",
+      "WIKI-KLIAEKSPRES#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-03": {
+     "returned": [
+      "WIKI-KLIATRANSIT#c1",
+      "WIKI-KUALALUMPURINTERNATIONAL#c1",
+      "WIKI-KLIAEKSPRES#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 0.5,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6309297535714575,
+     "doc_hit@3": 1.0
+    },
+    "TRN-04": {
+     "returned": [
+      "WIKI-KLIAEKSPRES#c5",
+      "WIKI-KLIATRANSIT#c1",
+      "WIKI-KLIATRANSIT#c2"
+     ],
+     "n_returned": 3,
+     "hits": 0,
+     "n_relevant": 1,
+     "recall@3": 0.0,
+     "recall_capped@3": 0.0,
+     "precision@3": 0.0,
+     "mrr@3": 0.0,
+     "hit@3": 0.0,
+     "ndcg@3": 0.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-05": {
+     "returned": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c1",
+      "WIKI-PENANGINTERNATIONALAIRPO#c8",
+      "WIKI-PENANGINTERNATIONALAIRPO#c6"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-06": {
+     "returned": [
+      "DGM-RID-2025#c1",
+      "DGM-RID-LATEST#c1",
+      "DGM-RID-META#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "TRN-07": {
+     "returned": [
+      "DGM-ARR-2025-SOE#c1",
+      "DGM-ARR-META#c2",
+      "DGM-ARR-LATEST#c1"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 1,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-01": {
+     "returned": [
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-SELANGOR#c1",
+      "WIKI-KUALALUMPURHOSPITAL#c3"
+     ],
+     "n_returned": 3,
+     "hits": 1,
+     "n_relevant": 2,
+     "recall@3": 0.5,
+     "recall_capped@3": 0.5,
+     "precision@3": 0.3333333333333333,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.6131471927654584,
+     "doc_hit@3": 1.0
+    },
+    "FRS-02": {
+     "returned": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 1.0,
+     "doc_hit@3": 1.0
+    },
+    "FRS-03": {
+     "returned": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c8",
+      "WIKI-KUALALUMPURINTERNATIONAL#c1",
+      "WIKI-KOTAKINABALUINTERNATIONA#c1"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 3,
+     "recall@3": 0.6666666666666666,
+     "recall_capped@3": 0.6666666666666666,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.7039180890341347,
+     "doc_hit@3": 1.0
+    },
+    "FRS-04": {
+     "returned": [
+      "DGM-RID-META#c1",
+      "DGM-RID-META#c2",
+      "DGM-RID-LATEST#c1"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.9197207891481876,
+     "doc_hit@3": 1.0
+    },
+    "FRS-05": {
+     "returned": [
+      "DGM-ARR-LATEST#c1",
+      "DGM-ARR-META#c2",
+      "DGM-ARR-META#c1"
+     ],
+     "n_returned": 3,
+     "hits": 2,
+     "n_relevant": 2,
+     "recall@3": 1.0,
+     "recall_capped@3": 1.0,
+     "precision@3": 0.6666666666666666,
+     "mrr@3": 1.0,
+     "hit@3": 1.0,
+     "ndcg@3": 0.9197207891481876,
+     "doc_hit@3": 1.0
+    },
+    "UNA-01": {
+     "returned": [
+      "DGM-BEDS-WPPUTRAJAY#c1",
+      "DGM-BEDS-MELAKA#c1",
+      "DGM-BEDS-TERENGGANU#c1"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-02": {
+     "returned": [
+      "WIKI-KUALALUMPURHOSPITAL#c5",
+      "WIKI-KUALALUMPURINTERNATIONAL#c6",
+      "WIKI-KUALALUMPURHOSPITAL#c4"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-03": {
+     "returned": [
+      "WIKI-PENANGGENERALHOSPITAL#c1",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c1"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": true
+    },
+    "UNA-04": {
+     "returned": [
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-MELAKA#c1",
+      "DGM-RID-2025#c2"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    },
+    "UNA-05": {
+     "returned": [
+      "WIKI-KOTAKINABALUINTERNATIONA#c4",
+      "WIKI-KUALALUMPURINTERNATIONAL#c6",
+      "WIKI-MEDICALTOURISMINMALAYSIA#c6"
+     ],
+     "n_returned": 3,
+     "unanswerable": true,
+     "related_in_top3": false
+    }
+   }
+  }
+ },
+ "execution_status": "COMPLETE",
+ "result_kind": "MEASURED (retrieval only; answer quality NOT measured)"
+}

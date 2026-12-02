@@ -1,0 +1,342 @@
+{
+ "generated_at": "2026-12-01T15:18:32.120423+00:00",
+ "base_head": "c20b21c9f9552cb85c20249721d8fc8c2f10b8f5",
+ "created": [
+  "ai_service/src/agentic/tools/kb_retrieval.py",
+  "ai_service/test/agentic/test_kb_retrieval_integration.py",
+  "ai_service/test/agentic/test_ground_truth_v1_1.py",
+  "ai_service/test/agentic/test_planner_retrieval_runtime_path.py",
+  "ai_service/evaluation/engineering_completion_2026_12/"
+ ],
+ "modified_this_cycle": [
+  {
+   "path": "ai_service/src/agentic/tools/medical_knowledge_base_tool.py",
+   "change": "category normalisation, unknown-category response, SUPPORTED_CATEGORIES shared by schema/description/feedback, ranked-strategy branch, output fields; RAG cycle: retrieval body moved to _lookup, opt-in trace wrapper"
+  },
+  {
+   "path": "ai_service/src/agentic/config.py",
+   "change": "AppConfig.kb_retrieval from GOWELL_KB_RETRIEVAL (default keyword); AppConfig.kb_trace from GOWELL_KB_TRACE (default off)"
+  },
+  {
+   "path": "ai_service/src/agentic/graph/workflow_state.py",
+   "change": "TOOL_LIMIT_CODE / TOOL_LIMIT_FAILURE constants"
+  },
+  {
+   "path": "ai_service/src/agentic/graph/subgraphs/medical_subgraph.py",
+   "change": "specific user message + details.code for ToolCallLimitExceededError"
+  }
+ ],
+ "git_numstat_vs_head": [
+  {
+   "added": "8",
+   "removed": "0",
+   "path": "ai_service/src/agentic/config.py"
+  },
+  {
+   "added": "9",
+   "removed": "2",
+   "path": "ai_service/src/agentic/graph/subgraphs/medical_subgraph.py"
+  },
+  {
+   "added": "4",
+   "removed": "0",
+   "path": "ai_service/src/agentic/graph/workflow_state.py"
+  },
+  {
+   "added": "142",
+   "removed": "39",
+   "path": "ai_service/src/agentic/tools/medical_knowledge_base_tool.py"
+  }
+ ],
+ "preexisting_uncommitted_work_preserved": [
+  "ai_service/main.py",
+  "ai_service/src/agentic/graph/graph.py",
+  "ai_service/src/agentic/decision_trace.py",
+  "ai_service/src/agentic/policies/clinical_boundary.py",
+  "ai_service/evaluation/README.md",
+  "ai_service/evaluation/final_eval_v1/",
+  "ai_service/evaluation/final_closure_2026_12/",
+  "ai_service/test/agentic/final_eval_v1_support.py",
+  "ai_service/test/agentic/test_ag11_clinical_boundary.py",
+  "ai_service/test/agentic/test_final_eval_v1_scenarios.py",
+  "ai_service/test/agentic/test_final_eval_v1_security.py",
+  "e2e/test_final_closure_signed_out.py"
+ ],
+ "configuration": {
+  "GOWELL_KB_RETRIEVAL": "new; keyword (default) | bm25 | dense | hybrid"
+ },
+ "unchanged": [
+  "ai_service/evaluation/final_eval_v1/dataset/ground_truth.json (sha f51ccc35...)",
+  "ai_service/src/db/medical_knowledge.db (read via a temporary copy only)"
+ ],
+ "changed_code_paths_in_tree": [
+  "ai_service/evaluation/README.md",
+  "ai_service/main.py",
+  "ai_service/src/agentic/config.py",
+  "ai_service/src/agentic/decision_trace.py",
+  "ai_service/src/agentic/graph/graph.py",
+  "ai_service/src/agentic/graph/subgraphs/medical_subgraph.py",
+  "ai_service/src/agentic/graph/workflow_state.py",
+  "ai_service/src/agentic/tools/medical_knowledge_base_tool.py",
+  "ai_service/evaluation/engineering_completion_2026_12/",
+  "ai_service/evaluation/final_closure_2026_12/",
+  "ai_service/evaluation/final_eval_v1/",
+  "ai_service/src/agentic/policies/clinical_boundary.py",
+  "ai_service/src/agentic/tools/kb_retrieval.py",
+  "ai_service/test/agentic/final_eval_v1_support.py",
+  "ai_service/test/agentic/test_ag11_clinical_boundary.py",
+  "ai_service/test/agentic/test_final_eval_v1_scenarios.py",
+  "ai_service/test/agentic/test_final_eval_v1_security.py",
+  "ai_service/test/agentic/test_ground_truth_v1_1.py",
+  "ai_service/test/agentic/test_kb_retrieval_integration.py",
+  "ai_service/test/agentic/test_planner_retrieval_runtime_path.py",
+  "e2e/test_final_closure_signed_out.py"
+ ],
+ "code_files": {
+  "ai_service/evaluation/README.md": {
+   "sha256": "a0e3d1749d844c3fd0e6b0a2733a5c8b9772fd8c1dce4ddfc9c47ce695151856",
+   "lines": 30,
+   "group": "preexisting"
+  },
+  "ai_service/main.py": {
+   "sha256": "7d15692cc7ffb389d6fd72315a57781dba26ae4c507049c841f97ec0647412a1",
+   "lines": 1073,
+   "group": "preexisting"
+  },
+  "ai_service/src/agentic/config.py": {
+   "sha256": "fa6c0c15da29ce61bdc651ee5edafeec94367bbe0bb2fe73ea766e0b2b89a9cd",
+   "lines": 403,
+   "group": "this_cycle"
+  },
+  "ai_service/src/agentic/decision_trace.py": {
+   "sha256": "06f297162f9c0de587e1bd0ba2e803a2ae43d794bd2cccdade7bd9c40e7ead4a",
+   "lines": 128,
+   "group": "preexisting"
+  },
+  "ai_service/src/agentic/graph/graph.py": {
+   "sha256": "76308fd7f2da18e5dcf1937cc303b9b1136c2642d5547fce0892f15b7da74c50",
+   "lines": 527,
+   "group": "preexisting"
+  },
+  "ai_service/src/agentic/graph/subgraphs/medical_subgraph.py": {
+   "sha256": "91feb37e7026d80853aad5909c2b88b224755d8b1a6120ee9bd4fb32b1e56800",
+   "lines": 404,
+   "group": "this_cycle"
+  },
+  "ai_service/src/agentic/graph/workflow_state.py": {
+   "sha256": "8fa0396a68fb8f5ba5c3d208ae70fa3e04562c438ac4af35ec268cb13d83d579",
+   "lines": 137,
+   "group": "this_cycle"
+  },
+  "ai_service/src/agentic/tools/medical_knowledge_base_tool.py": {
+   "sha256": "6d9d5cc5527ca0e4d3a0752ad1a644719f0ea72a47515c22a9856d0651b1deac",
+   "lines": 465,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lines": 0,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/agent/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lines": 0,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/agent/replay_planner_retrieval.py": {
+   "sha256": "5e16fc5812b1c9852405dc2449393f52ab02dbb0892ebbf1eb57bde0ee23afdb",
+   "lines": 122,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/build_evidence.py": {
+   "sha256": "30fc9bdc939e1416878afe43e3d80e7273759e01c5874801bdf7c47364bab6de",
+   "lines": 217,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/gt_v1_1/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lines": 0,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/gt_v1_1/build_ground_truth_v1_1.py": {
+   "sha256": "754e193e68c602369ea345ab9fb0717ea8214a7dbb3bf7d0058291a17c23dfbc",
+   "lines": 246,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/gt_v1_1/validate_ground_truth_v1_1.py": {
+   "sha256": "229d8781b345f9a2eb8c64cd85ae9e7ed33ed86a252f2a818e1e9d3586ddf753",
+   "lines": 218,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/rag/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lines": 0,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/rag/run_rag_integrated_eval.py": {
+   "sha256": "fc41cfcbf226a060f163d92867677c13c4de3499827e187c73ebbcf803f51c02",
+   "lines": 278,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/rag_eval/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lines": 0,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/rag_eval/audit_ground_truth.py": {
+   "sha256": "83d8051f76cd101a93e61db2ea34e2098c11ae688973959536fb861d56c91888",
+   "lines": 162,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/rag_eval/run_answerability.py": {
+   "sha256": "8ccd2762a8598941cf30dbe013232728dc39badbcd1254449273292a70822d36",
+   "lines": 168,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/rag_eval/run_benchmark.py": {
+   "sha256": "af3917f991df17e42bacdd0051e1aa9c8ae06db90a82d6b6ea47bd3b22a36703",
+   "lines": 403,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/engineering_completion_2026_12/rag_eval/run_performance.py": {
+   "sha256": "3107e3e7213a92b5c95d1252ecfe0f637d66c0dad6ec0eb43e2f85a0ef62de59",
+   "lines": 169,
+   "group": "this_cycle"
+  },
+  "ai_service/evaluation/final_closure_2026_12/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lines": 0,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_closure_2026_12/build_evidence.py": {
+   "sha256": "6f458a94a32e1410769e98f2ca04db8d9020dc5bae799acb78e304d17aaff2bd",
+   "lines": 172,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_closure_2026_12/ground_truth/build_review.py": {
+   "sha256": "8fee6d8a200caeec8d0d9b54dd63e05bee5a25ce014d439bf67ac7d64e1dca40",
+   "lines": 150,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_closure_2026_12/live/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lines": 0,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_closure_2026_12/live/budget.py": {
+   "sha256": "5b81f0f6e516392e2d993fb09d598baad1865992b0a9da62b2187bb8c87847f1",
+   "lines": 75,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_closure_2026_12/live/preflight_models.py": {
+   "sha256": "d4a77c04f74d5bb0de21da3d26570fe1ecdc0d2212f00aff8eeaecb26511c095",
+   "lines": 26,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_closure_2026_12/live/run_live_rag.py": {
+   "sha256": "ee170790083b558ed04f6b51ac6da6ae15e74830bd8180144b7d13b04c980aca",
+   "lines": 291,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_closure_2026_12/live/summarize_live_rag.py": {
+   "sha256": "17711855603eec980ba408e02346c0ef612e5f82402da08a485834b868517db7",
+   "lines": 102,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_closure_2026_12/rag/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lines": 0,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_closure_2026_12/rag/run_rag_ksweep.py": {
+   "sha256": "ce8aabc72a11bbf7cdfb4c35349ba2c98deedf2c4956f9526a6a229708d213f4",
+   "lines": 129,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_eval_v1/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lines": 0,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_eval_v1/dataset/build_dataset.py": {
+   "sha256": "abbe7403f8fc7d6613ca958d8cb572dbebb90d41d55cc6330c4a1365659376aa",
+   "lines": 475,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_eval_v1/dataset/verify_ground_truth.py": {
+   "sha256": "a7dcbf15a58a24704f46d65bc17ca3e4e5bb7307dabd19955d84419478cfc266",
+   "lines": 97,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_eval_v1/rag/__init__.py": {
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "lines": 0,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_eval_v1/rag/dense_embed.py": {
+   "sha256": "d04e098f181d7474c1afc2a8bf44598d9f2ac2d2b3c2a042be0b0da615ead9cf",
+   "lines": 123,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_eval_v1/rag/run_rag_benchmark.py": {
+   "sha256": "2c3a3a6fcef07048326bf254ab15996dd9ef7aa809e68560538c37c9d7b36e33",
+   "lines": 286,
+   "group": "preexisting"
+  },
+  "ai_service/evaluation/final_eval_v1/summarize.py": {
+   "sha256": "71e837a94a34ae50fa105c19693f4fca3f1e272e75f75deef8316f3db510ae4a",
+   "lines": 156,
+   "group": "preexisting"
+  },
+  "ai_service/src/agentic/policies/clinical_boundary.py": {
+   "sha256": "e4f1627552146b236060f83ab2a065dbb892dd4439171ceeff3dc3d2bc38a52e",
+   "lines": 146,
+   "group": "preexisting"
+  },
+  "ai_service/src/agentic/tools/kb_retrieval.py": {
+   "sha256": "2ac969ee6bdf78ad75e024aa010942ce6d9394c84f8f12a5eecc2ddad9217ecb",
+   "lines": 198,
+   "group": "this_cycle"
+  },
+  "ai_service/test/agentic/final_eval_v1_support.py": {
+   "sha256": "9ba520fa712deffea2a4992b51a8a9b6083f97d54d062e92bf387b5fa92a1574",
+   "lines": 83,
+   "group": "preexisting"
+  },
+  "ai_service/test/agentic/test_ag11_clinical_boundary.py": {
+   "sha256": "474033e82d7342b11a40cc2a7db0e9f2b8064ba215f0fc831e38744d78d5d393",
+   "lines": 213,
+   "group": "preexisting"
+  },
+  "ai_service/test/agentic/test_final_eval_v1_scenarios.py": {
+   "sha256": "834f6866e8d7407c2742438d1f38d6f5a91221b0517e8195e76e3715915ce531",
+   "lines": 710,
+   "group": "preexisting"
+  },
+  "ai_service/test/agentic/test_final_eval_v1_security.py": {
+   "sha256": "9871a30b2c692d78be2807f5b2fdec1a9d1939795f80fd18fd2f2230f201c142",
+   "lines": 112,
+   "group": "preexisting"
+  },
+  "ai_service/test/agentic/test_ground_truth_v1_1.py": {
+   "sha256": "53d483b295847fc6153593e46b208a459db48b48f282e382669cfd7486811eaa",
+   "lines": 157,
+   "group": "this_cycle"
+  },
+  "ai_service/test/agentic/test_kb_retrieval_integration.py": {
+   "sha256": "0fecf37b8e76a80f0af023602c0ff88baae49c4debf38e98cbe379dd74f2be81",
+   "lines": 300,
+   "group": "this_cycle"
+  },
+  "ai_service/test/agentic/test_planner_retrieval_runtime_path.py": {
+   "sha256": "21fb933f0aca8cd91d492230ae542a9cf30e85f24b72d73f467036188360bf26",
+   "lines": 247,
+   "group": "this_cycle"
+  },
+  "e2e/test_final_closure_signed_out.py": {
+   "sha256": "f84d375a48c1c05504f4597c93e79a04ed0f5242cc6ee8f3875f1ffd56455888",
+   "lines": 99,
+   "group": "preexisting"
+  }
+ }
+}

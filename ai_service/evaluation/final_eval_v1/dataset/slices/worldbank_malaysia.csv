@@ -1,0 +1,49 @@
+series,year,value,last_updated,licence,source_note
+SH.MED.BEDS.ZS,2018,1.9,2026-11-11,CC BY-4.0,"WHO data, supplemented by country data, World Health Organization (WHO)"
+SH.MED.BEDS.ZS,2019,1.9,2026-11-11,CC BY-4.0,"WHO data, supplemented by country data, World Health Organization (WHO)"
+SH.MED.BEDS.ZS,2020,1.93,2026-11-11,CC BY-4.0,"WHO data, supplemented by country data, World Health Organization (WHO)"
+SH.MED.BEDS.ZS,2021,1.97,2026-11-11,CC BY-4.0,"WHO data, supplemented by country data, World Health Organization (WHO)"
+SH.MED.BEDS.ZS,2022,1.94,2026-11-11,CC BY-4.0,"WHO data, supplemented by country data, World Health Organization (WHO)"
+SH.MED.BEDS.ZS,2023,1.96,2026-11-11,CC BY-4.0,"WHO data, supplemented by country data, World Health Organization (WHO)"
+SH.MED.NUMW.P3,2018,3.946,2026-11-11,CC BY-4.0,"Global Health Workforce Statistics, World Health Organization (WHO);
+Organisation for Economic Co-operation and Development (OECD);
+Country data"
+SH.MED.NUMW.P3,2019,3.925,2026-11-11,CC BY-4.0,"Global Health Workforce Statistics, World Health Organization (WHO);
+Organisation for Economic Co-operation and Development (OECD);
+Country data"
+SH.MED.NUMW.P3,2020,3.903,2026-11-11,CC BY-4.0,"Global Health Workforce Statistics, World Health Organization (WHO);
+Organisation for Economic Co-operation and Development (OECD);
+Country data"
+SH.MED.NUMW.P3,2021,3.968,2026-11-11,CC BY-4.0,"Global Health Workforce Statistics, World Health Organization (WHO);
+Organisation for Economic Co-operation and Development (OECD);
+Country data"
+SH.MED.NUMW.P3,2022,4.026,2026-11-11,CC BY-4.0,"Global Health Workforce Statistics, World Health Organization (WHO);
+Organisation for Economic Co-operation and Development (OECD);
+Country data"
+SH.MED.NUMW.P3,2023,4.054,2026-11-11,CC BY-4.0,"Global Health Workforce Statistics, World Health Organization (WHO);
+Organisation for Economic Co-operation and Development (OECD);
+Country data"
+SH.MED.PHYS.ZS,2018,1.858,2026-11-11,CC BY-4.0,"Global Health Workforce Statistics, World Health Organization (WHO);
+Organisation for Economic Co-operation and Development (OECD);
+Country data"
+SH.MED.PHYS.ZS,2019,2.021,2026-11-11,CC BY-4.0,"Global Health Workforce Statistics, World Health Organization (WHO);
+Organisation for Economic Co-operation and Development (OECD);
+Country data"
+SH.MED.PHYS.ZS,2020,2.183,2026-11-11,CC BY-4.0,"Global Health Workforce Statistics, World Health Organization (WHO);
+Organisation for Economic Co-operation and Development (OECD);
+Country data"
+SH.MED.PHYS.ZS,2021,2.268,2026-11-11,CC BY-4.0,"Global Health Workforce Statistics, World Health Organization (WHO);
+Organisation for Economic Co-operation and Development (OECD);
+Country data"
+SH.MED.PHYS.ZS,2022,2.29,2026-11-11,CC BY-4.0,"Global Health Workforce Statistics, World Health Organization (WHO);
+Organisation for Economic Co-operation and Development (OECD);
+Country data"
+SH.MED.PHYS.ZS,2023,2.341,2026-11-11,CC BY-4.0,"Global Health Workforce Statistics, World Health Organization (WHO);
+Organisation for Economic Co-operation and Development (OECD);
+Country data"
+SH.XPD.CHEX.GD.ZS,2018,3.75944281,2026-11-11,CC BY-4.0,"Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database"
+SH.XPD.CHEX.GD.ZS,2019,3.83991051,2026-11-11,CC BY-4.0,"Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database"
+SH.XPD.CHEX.GD.ZS,2020,4.08254337,2026-11-11,CC BY-4.0,"Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database"
+SH.XPD.CHEX.GD.ZS,2021,4.37438345,2026-11-11,CC BY-4.0,"Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database"
+SH.XPD.CHEX.GD.ZS,2022,3.90037823,2026-11-11,CC BY-4.0,"Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database"
+SH.XPD.CHEX.GD.ZS,2023,3.95760036,2026-11-11,CC BY-4.0,"Global Health Expenditure Database, updated December 12th, 2025, World Health Organization (WHO), uri: https://apps.who.int/nha/database"

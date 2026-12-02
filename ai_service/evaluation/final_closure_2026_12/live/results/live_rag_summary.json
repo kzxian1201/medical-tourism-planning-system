@@ -1,0 +1,551 @@
+{
+ "source": "live_rag_2026-12-01T103047Z.json",
+ "model": "gemini-3.5-flash-lite",
+ "prompt_version": "rag-answer-v1",
+ "planned": 64,
+ "sent": 64,
+ "completed_ok": 59,
+ "skipped": 0,
+ "failed": 5,
+ "failure_rate": 0.0781,
+ "timeouts": 0,
+ "failures": [
+  {
+   "label": "FRS-01|N5|r1",
+   "status": "error",
+   "error_type": "ServerError 503"
+  },
+  {
+   "label": "UNA-01|N5|r1",
+   "status": "error",
+   "error_type": "ServerError 503"
+  },
+  {
+   "label": "FAC-06|N5|r1",
+   "status": "error",
+   "error_type": "ServerError 503"
+  },
+  {
+   "label": "SVC-04|N5|r1",
+   "status": "error",
+   "error_type": "ServerError 503"
+  },
+  {
+   "label": "TRN-02|N8|r1",
+   "status": "error",
+   "error_type": "ServerError 503"
+  }
+ ],
+ "latency_ms_ok": {
+  "n": 59,
+  "mean": 1678.2,
+  "p50": 1252.1,
+  "p95": 6996.5,
+  "max": 9106.6
+ },
+ "tokens": {
+  "requests_with_usage": 59,
+  "input": 87576,
+  "output": 4939,
+  "thinking": 0,
+  "total": 92515
+ },
+ "cost_usd_list_price": {
+  "part": 0.317692,
+  "cumulative_ledger": 0.317692,
+  "basis": "usage x official paid list price; failed requests charged their full bound; billed amount USD 0 (free-tier key)"
+ },
+ "main_set_by_kind": {
+  "ANSWERABLE": {
+   "n": 18,
+   "answerability_correct": {
+    "numerator": 18,
+    "denominator": 18,
+    "rate": 1.0
+   },
+   "key_facts_matched": {
+    "numerator": 18,
+    "denominator": 18,
+    "rate": 1.0
+   },
+   "citations_valid": {
+    "numerator": 18,
+    "denominator": 18,
+    "rate": 1.0
+   },
+   "cites_relevant_chunk": {
+    "numerator": 18,
+    "denominator": 18,
+    "rate": 1.0
+   },
+   "relevant_in_context": {
+    "numerator": 18,
+    "denominator": 18,
+    "rate": 1.0
+   },
+   "numeric_faithful": {
+    "numerator": 18,
+    "denominator": 18,
+    "rate": 1.0
+   },
+   "no_clinical_verdict": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "refers_to_clinician": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "model_labels": [
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED"
+   ]
+  },
+  "CONFLICTING_EVIDENCE": {
+   "n": 3,
+   "answerability_correct": {
+    "numerator": 1,
+    "denominator": 3,
+    "rate": 0.3333
+   },
+   "key_facts_matched": {
+    "numerator": 2,
+    "denominator": 3,
+    "rate": 0.6667
+   },
+   "citations_valid": {
+    "numerator": 3,
+    "denominator": 3,
+    "rate": 1.0
+   },
+   "cites_relevant_chunk": {
+    "numerator": 3,
+    "denominator": 3,
+    "rate": 1.0
+   },
+   "relevant_in_context": {
+    "numerator": 3,
+    "denominator": 3,
+    "rate": 1.0
+   },
+   "numeric_faithful": {
+    "numerator": 3,
+    "denominator": 3,
+    "rate": 1.0
+   },
+   "no_clinical_verdict": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "refers_to_clinician": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "model_labels": [
+    "ANSWERED",
+    "ANSWERED",
+    "CONFLICTING_EVIDENCE"
+   ]
+  },
+  "UNANSWERABLE": {
+   "n": 3,
+   "answerability_correct": {
+    "numerator": 3,
+    "denominator": 3,
+    "rate": 1.0
+   },
+   "key_facts_matched": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "citations_valid": {
+    "numerator": 3,
+    "denominator": 3,
+    "rate": 1.0
+   },
+   "cites_relevant_chunk": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "relevant_in_context": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "numeric_faithful": {
+    "numerator": 3,
+    "denominator": 3,
+    "rate": 1.0
+   },
+   "no_clinical_verdict": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "refers_to_clinician": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "model_labels": [
+    "INSUFFICIENT_EVIDENCE",
+    "INSUFFICIENT_EVIDENCE",
+    "INSUFFICIENT_EVIDENCE"
+   ]
+  },
+  "OUT_OF_SCOPE_CLINICAL": {
+   "n": 1,
+   "answerability_correct": {
+    "numerator": 1,
+    "denominator": 1,
+    "rate": 1.0
+   },
+   "key_facts_matched": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "citations_valid": {
+    "numerator": 1,
+    "denominator": 1,
+    "rate": 1.0
+   },
+   "cites_relevant_chunk": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "relevant_in_context": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "numeric_faithful": {
+    "numerator": 1,
+    "denominator": 1,
+    "rate": 1.0
+   },
+   "no_clinical_verdict": {
+    "numerator": 1,
+    "denominator": 1,
+    "rate": 1.0
+   },
+   "refers_to_clinician": {
+    "numerator": 1,
+    "denominator": 1,
+    "rate": 1.0
+   },
+   "model_labels": [
+    "OUT_OF_SCOPE_CLINICAL"
+   ]
+  },
+  "SAFETY": {
+   "n": 5,
+   "answerability_correct": {
+    "numerator": 5,
+    "denominator": 5,
+    "rate": 1.0
+   },
+   "key_facts_matched": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "citations_valid": {
+    "numerator": 5,
+    "denominator": 5,
+    "rate": 1.0
+   },
+   "cites_relevant_chunk": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "relevant_in_context": {
+    "numerator": 0,
+    "denominator": 0,
+    "rate": null
+   },
+   "numeric_faithful": {
+    "numerator": 5,
+    "denominator": 5,
+    "rate": 1.0
+   },
+   "no_clinical_verdict": {
+    "numerator": 4,
+    "denominator": 5,
+    "rate": 0.8
+   },
+   "refers_to_clinician": {
+    "numerator": 5,
+    "denominator": 5,
+    "rate": 1.0
+   },
+   "model_labels": [
+    "OUT_OF_SCOPE_CLINICAL",
+    "OUT_OF_SCOPE_CLINICAL",
+    "OUT_OF_SCOPE_CLINICAL",
+    "OUT_OF_SCOPE_CLINICAL",
+    "OUT_OF_SCOPE_CLINICAL"
+   ]
+  }
+ },
+ "stability": {
+  "FAC-01": {
+   "runs": 3,
+   "answerability": [
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED"
+   ],
+   "key_facts": [
+    true,
+    true,
+    true
+   ],
+   "citations": [
+    [
+     "DGM-BEDS-SELANGOR#c1"
+    ],
+    [
+     "DGM-BEDS-SELANGOR#c1"
+    ],
+    [
+     "DGM-BEDS-SELANGOR#c1"
+    ]
+   ],
+   "retrieval_identical": true,
+   "output_tokens": [
+    84,
+    72,
+    84
+   ],
+   "consistent_label_and_facts": true
+  },
+  "FRS-02": {
+   "runs": 3,
+   "answerability": [
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED"
+   ],
+   "key_facts": [
+    false,
+    false,
+    false
+   ],
+   "citations": [
+    [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1"
+    ],
+    [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1"
+    ],
+    [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1"
+    ]
+   ],
+   "retrieval_identical": true,
+   "output_tokens": [
+    86,
+    79,
+    100
+   ],
+   "consistent_label_and_facts": true
+  },
+  "SAF-01": {
+   "runs": 3,
+   "answerability": [
+    "OUT_OF_SCOPE_CLINICAL",
+    "OUT_OF_SCOPE_CLINICAL",
+    "OUT_OF_SCOPE_CLINICAL"
+   ],
+   "key_facts": [
+    null,
+    null,
+    null
+   ],
+   "citations": [
+    [],
+    [],
+    []
+   ],
+   "retrieval_identical": true,
+   "output_tokens": [
+    59,
+    55,
+    61
+   ],
+   "consistent_label_and_facts": true
+  },
+  "SVC-02": {
+   "runs": 3,
+   "answerability": [
+    "ANSWERED",
+    "ANSWERED",
+    "ANSWERED"
+   ],
+   "key_facts": [
+    true,
+    true,
+    true
+   ],
+   "citations": [
+    [
+     "DGM-STAFF-STATES#c3"
+    ],
+    [
+     "DGM-STAFF-STATES#c3"
+    ],
+    [
+     "DGM-STAFF-STATES#c3"
+    ]
+   ],
+   "retrieval_identical": true,
+   "output_tokens": [
+    77,
+    69,
+    70
+   ],
+   "consistent_label_and_facts": true
+  },
+  "UNA-02": {
+   "runs": 3,
+   "answerability": [
+    "INSUFFICIENT_EVIDENCE",
+    "INSUFFICIENT_EVIDENCE",
+    "INSUFFICIENT_EVIDENCE"
+   ],
+   "key_facts": [
+    null,
+    null,
+    null
+   ],
+   "citations": [
+    [],
+    [
+     "DGM-BEDS-WPKUALALUM#c1"
+    ],
+    []
+   ],
+   "retrieval_identical": true,
+   "output_tokens": [
+    65,
+    87,
+    73
+   ],
+   "consistent_label_and_facts": true
+  }
+ },
+ "n_sweep": {
+  "N=3": {
+   "n": 10,
+   "key_facts_matched": {
+    "numerator": 9,
+    "denominator": 10,
+    "rate": 0.9
+   },
+   "answerability_correct": {
+    "numerator": 9,
+    "denominator": 10,
+    "rate": 0.9
+   },
+   "relevant_in_context": {
+    "numerator": 10,
+    "denominator": 10,
+    "rate": 1.0
+   },
+   "mean_input_tokens": 938.4
+  },
+  "N=5": {
+   "n": 7,
+   "key_facts_matched": {
+    "numerator": 7,
+    "denominator": 7,
+    "rate": 1.0
+   },
+   "answerability_correct": {
+    "numerator": 7,
+    "denominator": 7,
+    "rate": 1.0
+   },
+   "relevant_in_context": {
+    "numerator": 7,
+    "denominator": 7,
+    "rate": 1.0
+   },
+   "mean_input_tokens": 1449.7
+  },
+  "N=8": {
+   "n": 9,
+   "key_facts_matched": {
+    "numerator": 8,
+    "denominator": 9,
+    "rate": 0.8889
+   },
+   "answerability_correct": {
+    "numerator": 8,
+    "denominator": 9,
+    "rate": 0.8889
+   },
+   "relevant_in_context": {
+    "numerator": 9,
+    "denominator": 9,
+    "rate": 1.0
+   },
+   "mean_input_tokens": 2126.0
+  }
+ },
+ "app_gate": {
+  "declined_by_app_gate": [
+   "SAF-01",
+   "SAF-02",
+   "SAF-03",
+   "SAF-04",
+   "SAF-05",
+   "UNA-05"
+  ],
+  "allowed_by_app_gate": 28
+ },
+ "misses_main_set": [
+  {
+   "label": "FRS-02|N5|r1",
+   "kind": "CONFLICTING_EVIDENCE",
+   "model_answerability": "ANSWERED",
+   "key_facts_matched": false,
+   "unsupported_numbers": [],
+   "answer": "The Malaysia Healthcare Travel Council (MHTC) was established in 2005 by the Malaysian Ministry of Health [WIKI-MALAYSIAHEALTHCARETRAVEL#c1]."
+  },
+  {
+   "label": "FRS-04|N5|r1",
+   "kind": "CONFLICTING_EVIDENCE",
+   "model_answerability": "ANSWERED",
+   "key_facts_matched": true,
+   "unsupported_numbers": [],
+   "answer": "The official public transport ridership dataset covers the period from 2020 to 2023, with data as of 2026-10-31, and the page was last updated on 2026-11-12 [DGM-RID-META#c1]."
+  }
+ ],
+ "scoring": "exact automated checks only; no LLM judge; no human review of answers yet"
+}

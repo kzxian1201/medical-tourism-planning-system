@@ -23,6 +23,7 @@ So they are indexed here, not moved (repository consolidation 2026-11-26).
 | **Agent Live** (bounded live evaluation) | `live_bounded_v1/` | prepared; **live pass NOT AUTHORIZED** | Harness, stub tools, test-key credentials, L01–L10 scenarios. Offline passes run through `ai_service/test/agentic/test_live_bounded_v1_harness.py`. |
 | **KB lookup** | `run_kb_lookup_eval.py`, `kb_lookup_*.json` | historical | KB lookup baseline and results |
 | **Registry** | `registry_v1.json` | current | Evaluation registry, checked by `test_evaluation_registry.py` |
+| **Final evaluation package** (dataset, 4-method RAG, agent, whole system) | `final_eval_v1/` | current (2026-12-01) | Open-licence corpus (data.gov.my, World Bank, Wikipedia), 41 queries, RAG benchmark, scenario results; start at `final_eval_v1/README.md` |
 
 **Not here:**
 - **Whole-system evaluation:** BLOCKED. The offline checks are in `ai_service/test/agentic/test_whole_system_offline.py`.

@@ -1,0 +1,46 @@
+{
+ "dataset_version": "final-eval-v1.0",
+ "built_from": "dataset/slices (repository); raw hashes in slices/raw_hashes.json",
+ "retrieved_at": "2026-12-01",
+ "chunking": {
+  "wikipedia_max_words_per_article": 900,
+  "target_chunk_words": 170,
+  "max_chunk_words": 230,
+  "packing": "greedy, paragraph-aligned; a paragraph longer than max is split at sentence ends",
+  "dropped_sections": [
+   "See also",
+   "References",
+   "External links",
+   "Notes",
+   "Further reading",
+   "Bibliography",
+   "Gallery",
+   "Airlines and destinations",
+   "Citations",
+   "Sources"
+  ],
+  "data_documents": "one rendered table per document, split only where noted in the renderer"
+ },
+ "n_documents": 43,
+ "n_chunks": 101,
+ "by_license": {
+  "CC BY 4.0": 32,
+  "CC BY-SA 4.0": 11
+ },
+ "by_verification_status": {
+  "VERIFIED": 32,
+  "PARTIAL": 11
+ },
+ "slice_hashes": {
+  "arrivals_soe_aggregates.csv": "cbb3efe61cc4f1680d5c5ed5f367ec031bff13a668969ac2725f2a51382c1203",
+  "datagovmy_metadata.json": "ff6e37e531824cb96ae7246e0045bc9f6b106b61d55d603f7afae15f5a6c89d5",
+  "healthcare_staff_slice.csv": "ea6194eee627c6d41819e4bc1a8153632e541c6360ce811e045b3cf02dd02d4f",
+  "hospital_beds_slice.csv": "95359a2d8102ff3039abce0173b9508730fc64092f755e3197d842589cb997e1",
+  "raw_hashes.json": "9127c2bd5b132addc0a1fe13fea3612ff6dce3099d97d4f27b789f83b1c4f1dc",
+  "ridership_aggregates.csv": "bee1e69b8028e3c8690758dc838099824df2a457d1f0183354676a3f3e181a90",
+  "wikipedia_extracts.json": "568bcd5a70fe059c3ea869f596643c9f0cd5669b337305ec7c7c097abf9ac245",
+  "worldbank_malaysia.csv": "3bad0758dd553b9d6c9b499eaeb52d008543c5c86a3cdaba1c1a010d744f10a3"
+ },
+ "documents_sha256": "dc57fa025317ad2be7b30eac17a5763ac636e68e1390293cae99c6271d14ba2c",
+ "chunks_sha256": "5332413aac6e284e04a001147643477f7124beec524d3ac09f13fe7cc6be1378"
+}

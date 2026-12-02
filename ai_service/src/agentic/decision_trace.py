@@ -100,6 +100,17 @@ def _proposal(values: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     }
 
 
+def _safety(values: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
+    """AG-11: the clinical-boundary decision recorded by the input guard, if any (rule ids, never text)."""
+    wf = values.get("workflow")
+    for error in reversed(_get(wf, "errors", None) or []):
+        details = _get(error, "details", None) or {}
+        if isinstance(details, Mapping) and details.get("policy") == "clinical_boundary":
+            return {k: details.get(k) for k in ("policy", "policy_version", "decision", "code", "rules",
+                                                "logistics_part_detected", "deterministic", "model_called")}
+    return None
+
+
 def decision_trace(values: Mapping[str, Any], next_nodes: Any = ()) -> Dict[str, Any]:
     """The system decisions in a graph state snapshot (values) and its pending nodes."""
     travel = values.get("travel_verification")
@@ -113,4 +124,5 @@ def decision_trace(values: Mapping[str, Any], next_nodes: Any = ()) -> Dict[str,
         "currency_evidence_records": len(values.get("currency_evidence") or {}),
         "retries": {step: _plain(_get(rec, "outcome")) for step, rec in retry.items()},
         "proposal": _proposal(values),
+        "safety": _safety(values),
     }

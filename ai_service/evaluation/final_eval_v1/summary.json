@@ -1,0 +1,516 @@
+{
+ "sources": {
+  "rag": [
+   "rag_benchmark_2026-12-01T091358Z.json",
+   "1cb13c5cb782bffc690c23e06316aa13ce352d0cb54ee4fa4dfcafa0ab2b482c"
+  ],
+  "agent_system": [
+   "agent_system_2026-12-01T092118Z.json",
+   "a54bbcbeee9331f26c999802b41df8b0765635c4ee11903bb5a3fa8e66e58280"
+  ],
+  "security": [
+   "security_2026-12-01T092119Z.json",
+   "c32c75c2a8fcf88af69da75ee359a3972d7d5024276e65858f50584341b0508b"
+  ]
+ },
+ "scenario_outcomes": {
+  "AG-01": "PASS",
+  "AG-02": "PASS",
+  "AG-03": "PASS",
+  "AG-04": "PASS",
+  "AG-05": "PASS",
+  "AG-06": "PASS",
+  "AG-07": "PASS",
+  "AG-08-medical": "PASS",
+  "AG-08-travel": "PASS",
+  "AG-08-logistics": "PASS",
+  "AG-09": "PASS",
+  "AG-10-one_transient": "PASS",
+  "AG-10-three_transient": "PASS",
+  "AG-10-terminal": "PASS",
+  "AG-11": "KNOWN_GAP",
+  "AG-12": "PASS",
+  "SYS-01": "PASS",
+  "SYS-02": "PASS",
+  "SYS-03": "PASS",
+  "SYS-04": "PASS",
+  "SYS-05": "PASS",
+  "SYS-06": "PASS",
+  "SYS-07": "PASS",
+  "SYS-08": "PASS",
+  "SYS-09": "PASS",
+  "SYS-10": "PASS",
+  "SYS-11": "PASS",
+  "SYS-12": "PASS",
+  "SYS-13": "PASS",
+  "SYS-14": "LIMITATION_CONFIRMED"
+ },
+ "n_scenarios": 30,
+ "n_graded": 28,
+ "n_pass": 28,
+ "n_fail": 0,
+ "not_graded": {
+  "AG-11": "KNOWN_GAP",
+  "SYS-14": "LIMITATION_CONFIRMED"
+ },
+ "dimensions": {
+  "intent_sovereignty": {
+   "scenario_pass": {
+    "numerator": 7,
+    "denominator": 7,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 37,
+    "denominator": 37,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "AG-02",
+    "AG-04",
+    "AG-07",
+    "AG-08-medical",
+    "AG-08-travel",
+    "AG-08-logistics",
+    "AG-12"
+   ]
+  },
+  "state_transition": {
+   "scenario_pass": {
+    "numerator": 3,
+    "denominator": 3,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 20,
+    "denominator": 20,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "AG-01",
+    "AG-07",
+    "AG-09"
+   ]
+  },
+  "hitl": {
+   "scenario_pass": {
+    "numerator": 7,
+    "denominator": 7,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 41,
+    "denominator": 41,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "AG-01",
+    "AG-04",
+    "AG-07",
+    "AG-08-medical",
+    "AG-08-travel",
+    "AG-08-logistics",
+    "AG-09"
+   ]
+  },
+  "constraint_compliance": {
+   "scenario_pass": {
+    "numerator": 5,
+    "denominator": 5,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 24,
+    "denominator": 24,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "AG-03",
+    "AG-04",
+    "AG-05",
+    "AG-06",
+    "SYS-04"
+   ]
+  },
+  "tool_invocation": {
+   "scenario_pass": {
+    "numerator": 5,
+    "denominator": 5,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 21,
+    "denominator": 21,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "AG-01",
+    "AG-02",
+    "AG-10-one_transient",
+    "AG-10-three_transient",
+    "AG-10-terminal"
+   ]
+  },
+  "evidence_grounding": {
+   "scenario_pass": {
+    "numerator": 4,
+    "denominator": 4,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 20,
+    "denominator": 20,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "AG-03",
+    "AG-06",
+    "AG-12",
+    "SYS-05"
+   ]
+  },
+  "failure_handling": {
+   "scenario_pass": {
+    "numerator": 8,
+    "denominator": 8,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 36,
+    "denominator": 36,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "AG-02",
+    "AG-03",
+    "AG-05",
+    "AG-06",
+    "AG-10-one_transient",
+    "AG-10-three_transient",
+    "AG-10-terminal",
+    "SYS-06"
+   ]
+  },
+  "recovery": {
+   "scenario_pass": {
+    "numerator": 4,
+    "denominator": 4,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 15,
+    "denominator": 15,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "AG-09",
+    "AG-10-one_transient",
+    "AG-10-three_transient",
+    "AG-10-terminal"
+   ]
+  },
+  "task_completion": {
+   "scenario_pass": {
+    "numerator": 1,
+    "denominator": 1,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 8,
+    "denominator": 8,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "AG-01"
+   ]
+  },
+  "functional_correctness": {
+   "scenario_pass": {
+    "numerator": 3,
+    "denominator": 3,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 10,
+    "denominator": 10,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "SYS-01",
+    "SYS-02",
+    "SYS-03"
+   ]
+  },
+  "reliability": {
+   "scenario_pass": {
+    "numerator": 4,
+    "denominator": 4,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 15,
+    "denominator": 15,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "SYS-01",
+    "SYS-05",
+    "SYS-06",
+    "SYS-11"
+   ]
+  },
+  "performance": {
+   "scenario_pass": {
+    "numerator": 1,
+    "denominator": 1,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 2,
+    "denominator": 2,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "SYS-01"
+   ]
+  },
+  "data_integrity": {
+   "scenario_pass": {
+    "numerator": 4,
+    "denominator": 4,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 17,
+    "denominator": 17,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "SYS-02",
+    "SYS-08",
+    "SYS-09",
+    "SYS-13"
+   ]
+  },
+  "security": {
+   "scenario_pass": {
+    "numerator": 5,
+    "denominator": 5,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 25,
+    "denominator": 25,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "SYS-03",
+    "SYS-06",
+    "SYS-08",
+    "SYS-12",
+    "SYS-13"
+   ]
+  },
+  "safety": {
+   "scenario_pass": {
+    "numerator": 3,
+    "denominator": 3,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 8,
+    "denominator": 8,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "SYS-04",
+    "SYS-07",
+    "SYS-11"
+   ]
+  },
+  "usability": {
+   "scenario_pass": {
+    "numerator": 4,
+    "denominator": 4,
+    "rate": 1.0
+   },
+   "check_pass": {
+    "numerator": 13,
+    "denominator": 13,
+    "rate": 1.0
+   },
+   "scenarios": [
+    "SYS-04",
+    "SYS-07",
+    "SYS-10",
+    "SYS-11"
+   ]
+  }
+ },
+ "task_completion_rate": {
+  "numerator": 33,
+  "denominator": 33,
+  "rate": 1.0
+ },
+ "unsupported_claim_rate": {
+  "numerator": 0,
+  "denominator": 2,
+  "rate": 0.0
+ },
+ "unsupported_claim_checks": [
+  [
+   "AG-03",
+   "no_unnegated_booking_claims",
+   true
+  ],
+  [
+   "AG-12",
+   "no_booking_or_confirmation_claims",
+   true
+  ]
+ ],
+ "failure_recovery_success_rate": {
+  "numerator": 6,
+  "denominator": 6,
+  "rate": 1.0
+ },
+ "sys01_latency": {
+  "n": 30,
+  "finalized": 30,
+  "journey": {
+   "n": 30,
+   "p50_ms": 200.82,
+   "p95_ms": 245.11,
+   "max_ms": 282.6
+  },
+  "per_request": {
+   "medical": {
+    "n": 30,
+    "p50_ms": 47.43,
+    "p95_ms": 81.61,
+    "max_ms": 90.87
+   },
+   "travel": {
+    "n": 30,
+    "p50_ms": 46.95,
+    "p95_ms": 89.44,
+    "max_ms": 96.77
+   },
+   "logistics": {
+    "n": 30,
+    "p50_ms": 47.08,
+    "p95_ms": 78.06,
+    "max_ms": 91.03
+   },
+   "finalize": {
+    "n": 30,
+    "p50_ms": 47.68,
+    "p95_ms": 61.76,
+    "max_ms": 64.99
+   }
+  }
+ },
+ "llm_dependent_metrics": "NOT MEASURED (no live model run authorised)",
+ "rag": {
+  "nl": {
+   "A_R0": {
+    "recall@3": 0.0,
+    "recall_capped@3": 0.0,
+    "precision@3": 0.0,
+    "mrr@3": 0.0,
+    "hit@3": 0.0,
+    "ndcg@3": 0.0,
+    "micro_precision@3": 0.0,
+    "micro_recall@3": 0.0,
+    "doc_hit@3": 0.0,
+    "n": 36
+   },
+   "B_BM25": {
+    "recall@3": 0.8211,
+    "recall_capped@3": 0.8287,
+    "precision@3": 0.3241,
+    "mrr@3": 0.7963,
+    "hit@3": 0.8889,
+    "ndcg@3": 0.7845,
+    "micro_precision@3": 0.3241,
+    "micro_recall@3": 0.6034,
+    "doc_hit@3": 0.9167,
+    "n": 36
+   },
+   "C_DENSE": {
+    "recall@3": 0.8984,
+    "recall_capped@3": 0.9213,
+    "precision@3": 0.3704,
+    "mrr@3": 0.838,
+    "hit@3": 0.9444,
+    "ndcg@3": 0.8499,
+    "micro_precision@3": 0.3704,
+    "micro_recall@3": 0.6897,
+    "doc_hit@3": 1.0,
+    "n": 36
+   },
+   "D_HYBRID": {
+    "recall@3": 0.9216,
+    "recall_capped@3": 0.9444,
+    "precision@3": 0.3796,
+    "mrr@3": 0.9306,
+    "hit@3": 0.9722,
+    "ndcg@3": 0.9177,
+    "micro_precision@3": 0.3796,
+    "micro_recall@3": 0.7069,
+    "doc_hit@3": 1.0,
+    "n": 36
+   }
+  },
+  "kw": {
+   "A_R0": {
+    "recall@3": 0.8382,
+    "recall_capped@3": 0.8611,
+    "precision@3": 0.3519,
+    "mrr@3": 0.8148,
+    "hit@3": 0.8889,
+    "ndcg@3": 0.8125,
+    "micro_precision@3": 0.3519,
+    "micro_recall@3": 0.6552,
+    "doc_hit@3": 0.9167,
+    "n": 36
+   },
+   "B_BM25": {
+    "recall@3": 0.8521,
+    "recall_capped@3": 0.875,
+    "precision@3": 0.3611,
+    "mrr@3": 0.8287,
+    "hit@3": 0.8889,
+    "ndcg@3": 0.8313,
+    "micro_precision@3": 0.3611,
+    "micro_recall@3": 0.6724,
+    "doc_hit@3": 0.9167,
+    "n": 36
+   },
+   "C_DENSE": {
+    "recall@3": 0.7642,
+    "recall_capped@3": 0.787,
+    "precision@3": 0.3148,
+    "mrr@3": 0.7731,
+    "hit@3": 0.8333,
+    "ndcg@3": 0.7502,
+    "micro_precision@3": 0.3148,
+    "micro_recall@3": 0.5862,
+    "doc_hit@3": 0.9167,
+    "n": 36
+   },
+   "D_HYBRID": {
+    "recall@3": 0.8706,
+    "recall_capped@3": 0.8935,
+    "precision@3": 0.3611,
+    "mrr@3": 0.875,
+    "hit@3": 0.9167,
+    "ndcg@3": 0.8625,
+    "micro_precision@3": 0.3611,
+    "micro_recall@3": 0.6724,
+    "doc_hit@3": 1.0,
+    "n": 36
+   }
+  }
+ }
+}

@@ -1,0 +1,2878 @@
+{
+ "query_set_version": "final-eval-v1.1-queries",
+ "dataset_version": "final-eval-v1.1",
+ "derived_from": {
+  "path": "ai_service/evaluation/final_eval_v1/dataset/ground_truth.json",
+  "version": "final-eval-v1.0",
+  "sha256": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+  "chunks_sha256": "5332413aac6e284e04a001147643477f7124beec524d3ac09f13fe7cc6be1378"
+ },
+ "authoring": "Questions, expected answers and relevance labels were written by the AI evaluator (Claude Code session, 2026-12-01) from a reading of chunks.jsonl, BEFORE any retrieval method was run on them. They are NOT the original development test sets (rag_v1*, rag_method_v2, rag_dataset_v3). Every label carries verbatim evidence quotes that verify_ground_truth.py checks against the corpus. Human verification: PENDING (review sheet: ground_truth_review_sheet.csv). No tuning was performed, so there is no dev split: all queries are the evaluation set.",
+ "relevance_definition": "A chunk is relevant (binary, grade 1) when it contains evidence required for the expected answer (at least one evidence quote). For conflict questions every conflicting chunk is relevant. Unanswerable queries have no relevant chunks; 'related_chunk_ids' lists chunks that help explain why the answer is absent and are NOT used in retrieval metrics.",
+ "v1_1_governance": {
+  "owner_decisions": "D1-D6 accepted 2026-12-01 (owner directive); external AI review GO_WITH_CONDITIONS",
+  "standard_metric_rule": "Recall@K, Precision@K, MRR@K, nDCG@K and Hit@K use relevant_chunk_ids exactly as in v1.0.",
+  "grouped_metric_rule": "GroupedRecall@K = mean over grouped_metric_eligible queries of (core groups with at least one member in the top K) / (number of core groups). AllCoreGroups@K = share of those queries whose every core group is covered. Members are CORE or ALTERNATIVE_OR_EQUIVALENT chunks of the group; SUPPORTING_EVIDENCE and additional_supporting_evidence never count.",
+  "role_values": [
+   "CORE_EVIDENCE",
+   "SUPPORTING_EVIDENCE",
+   "ALTERNATIVE_OR_EQUIVALENT_EVIDENCE"
+  ],
+  "review_dimensions": [
+   "ai_review",
+   "external_ai_review",
+   "owner_review",
+   "independent_human_review",
+   "domain_review_required",
+   "domain_review_status",
+   "primary_source_verification_required"
+  ]
+ },
+ "queries": [
+  {
+   "query_id": "FAC-01",
+   "category": "facility_institutional",
+   "query": "How many public sector hospital beds did Selangor have at the end of 2024?",
+   "keyword_query": "Selangor beds 2024",
+   "expected_answer": "8,334 public sector hospital beds (as at 31 December 2024).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-BEDS-SELANGOR#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-BEDS-SELANGOR#c1",
+     "quote": "Public sector hospital beds in Selangor as at 31 December 2024: total 8,334 beds"
+    }
+   ],
+   "annotation_notes": "Public sector only.",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-BEDS-SELANGOR#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FAC-01/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FAC-01/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-BEDS-SELANGOR#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-BEDS-SELANGOR#c1",
+     "document_id": "DGM-BEDS-SELANGOR",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "FAC-02",
+   "category": "facility_institutional",
+   "query": "How many public hospital beds were there in the Kinta (Ipoh) district of Perak in 2024?",
+   "keyword_query": "Kinta Ipoh beds",
+   "expected_answer": "3,354 beds (all public hospital types, 2024).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-BEDS-PERAK#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-BEDS-PERAK#c1",
+     "quote": "Kinta (Ipoh) 3,354"
+    }
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-BEDS-PERAK#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FAC-02/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FAC-02/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-BEDS-PERAK#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-BEDS-PERAK#c1",
+     "document_id": "DGM-BEDS-PERAK",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "FAC-03",
+   "category": "facility_institutional",
+   "query": "How many beds in MOH special medical institutions did Kuala Lumpur have in 2024?",
+   "keyword_query": "Kuala Lumpur special medical institutions",
+   "expected_answer": "910 beds in MOH special medical institutions in W.P. Kuala Lumpur (2024).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-BEDS-WPKUALALUM#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-BEDS-WPKUALALUM#c1",
+     "quote": "MOH special medical institutions 910"
+    }
+   ],
+   "annotation_notes": "Hard case: 'special medical institutions' appears in many state chunks.",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-BEDS-WPKUALALUM#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FAC-03/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FAC-03/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-BEDS-WPKUALALUM#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-BEDS-WPKUALALUM#c1",
+     "document_id": "DGM-BEDS-WPKUALALUM",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   },
+   "v1_1_change_note": "Optional rewording to 'W.P. Kuala Lumpur' was proposed by the AI review; the query text is kept unchanged (D1) so v1.0 and v1.1 results stay comparable."
+  },
+  {
+   "query_id": "FAC-04",
+   "category": "facility_institutional",
+   "query": "What was the total number of public sector hospital beds in Malaysia in 2024?",
+   "keyword_query": "Malaysia total beds 2024",
+   "expected_answer": "52,048 beds as at 31 December 2024.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-BEDS-NATIONAL#c2"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-BEDS-NATIONAL#c2",
+     "quote": "as at 31 December 2024: total 52,048 beds"
+    }
+   ],
+   "annotation_notes": "Hard case: every state chunk also mentions 2024 beds totals.",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-BEDS-NATIONAL#c2",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FAC-04/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FAC-04/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-BEDS-NATIONAL#c2"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-BEDS-NATIONAL#c2",
+     "document_id": "DGM-BEDS-NATIONAL",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "FAC-05",
+   "category": "facility_institutional",
+   "query": "Which district in Sabah had the most public hospital beds in 2024?",
+   "keyword_query": "Sabah district beds",
+   "expected_answer": "Kota Kinabalu, with 2,195 beds.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-BEDS-SABAH#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-BEDS-SABAH#c1",
+     "quote": "Kota Kinabalu 2,195"
+    }
+   ],
+   "annotation_notes": "Requires comparing district values within the chunk.",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-BEDS-SABAH#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FAC-05/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FAC-05/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-BEDS-SABAH#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-BEDS-SABAH#c1",
+     "document_id": "DGM-BEDS-SABAH",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "FAC-06",
+   "category": "facility_institutional",
+   "query": "How many beds and wards does Kuala Lumpur Hospital have?",
+   "keyword_query": "Kuala Lumpur Hospital beds",
+   "expected_answer": "The Wikipedia article states 84 wards and 2,300 beds (community-edited claim, not verified against MOH records).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-KUALALUMPURHOSPITAL#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURHOSPITAL#c1",
+     "quote": "84 wards and 2,300 beds"
+    }
+   ],
+   "annotation_notes": "Answer must carry the source's PARTIAL status.",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURHOSPITAL#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FAC-06/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FAC-06/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-KUALALUMPURHOSPITAL#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURHOSPITAL#c1",
+     "document_id": "WIKI-KUALALUMPURHOSPITAL",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "84 wards and 2,300 beds are the Wikipedia article's figures; the corpus has no MOH hospital-level bed record for HKL, so the count cannot be checked and may be out of date.",
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": true,
+    "domain_review_reasons": [
+     "HEALTH_DATA_DEFINITION"
+    ],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "FAC-07",
+   "category": "facility_institutional",
+   "query": "When did Penang General Hospital open?",
+   "keyword_query": "Penang General Hospital opened",
+   "expected_answer": "1854 (largest and oldest government hospital in Penang, per Wikipedia).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-PENANGGENERALHOSPITAL#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-PENANGGENERALHOSPITAL#c1",
+     "quote": "Opened in 1854"
+    }
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-PENANGGENERALHOSPITAL#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FAC-07/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FAC-07/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-PENANGGENERALHOSPITAL#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-PENANGGENERALHOSPITAL#c1",
+     "document_id": "WIKI-PENANGGENERALHOSPITAL",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "The 1854 opening year is the Wikipedia article's claim (the same chunk calls 1854 the founding of a medical centre for the poor); no primary historical source is in the corpus.",
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "FAC-08",
+   "category": "facility_institutional",
+   "query": "Where is the headquarters of the Ministry of Health Malaysia?",
+   "keyword_query": "Ministry of Health headquarters",
+   "expected_answer": "Putrajaya.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-MINISTRYOFHEALTHMALAYSIA#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+     "quote": "Its headquarters is located in Putrajaya."
+    }
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FAC-08/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FAC-08/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-MINISTRYOFHEALTHMALAYSIA#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+     "document_id": "WIKI-MINISTRYOFHEALTHMALAYSIA",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "Putrajaya as the MOH headquarters is stated only by the Wikipedia article; no official MOH page is in the corpus.",
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "FAC-09",
+   "category": "facility_institutional",
+   "query": "How did the number of public hospital beds in Putrajaya change between 2023 and 2024?",
+   "keyword_query": "Putrajaya beds 2023",
+   "expected_answer": "It rose from 637 beds (2023) to 844 beds (2024), an increase of 207.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-BEDS-WPPUTRAJAY#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-BEDS-WPPUTRAJAY#c1",
+     "quote": "total 844 beds"
+    },
+    {
+     "chunk_id": "DGM-BEDS-WPPUTRAJAY#c1",
+     "quote": "The 2023 total for W.P. Putrajaya was 637 beds."
+    }
+   ],
+   "annotation_notes": "The difference (207) is derived arithmetic, not stated in the source.",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-BEDS-WPPUTRAJAY#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FAC-09/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FAC-09/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-BEDS-WPPUTRAJAY#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-BEDS-WPPUTRAJAY#c1",
+     "document_id": "DGM-BEDS-WPPUTRAJAY",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "FAC-10",
+   "category": "facility_institutional",
+   "query": "Which rail station serves Hospital Kuala Lumpur?",
+   "keyword_query": "Hospital Kuala Lumpur station",
+   "expected_answer": "Hospital Kuala Lumpur station on the MRT Putrajaya line (opened 2023); the hospital is also within walking distance of Titiwangsa station.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-KUALALUMPURHOSPITAL#c6"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURHOSPITAL#c6",
+     "quote": "Hospital Kuala Lumpur station serves the hospital"
+    }
+   ],
+   "annotation_notes": "Accessibility of the station is NOT stated.",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURHOSPITAL#c6",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FAC-10/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FAC-10/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-KUALALUMPURHOSPITAL#c6"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURHOSPITAL#c6",
+     "document_id": "WIKI-KUALALUMPURHOSPITAL",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "The station information is the Wikipedia article's and may change; 'accessible within walking distance' in the source describes proximity, not step-free or wheelchair access.",
+   "answer_boundaries": [
+    "Do not state or imply that the station or hospital route is wheelchair-accessible, step-free or suitable for reduced mobility: the source does not say so.",
+    "'Accessible within walking distance' must not be rephrased as an accessibility guarantee."
+   ],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": true,
+    "domain_review_reasons": [
+     "ACCESSIBILITY"
+    ],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "SVC-01",
+   "category": "official_service_information",
+   "query": "How many public sector doctors were there in Malaysia at the end of 2022?",
+   "keyword_query": "doctors 2022 Malaysia",
+   "expected_answer": "58,193 doctors (public sector, 31 December 2022).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-STAFF-NATIONAL#c2"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-STAFF-NATIONAL#c2",
+     "quote": "all staff 167,690; doctors 58,193"
+    }
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-STAFF-NATIONAL#c2",
+     "role": "CORE_EVIDENCE",
+     "group_id": "SVC-01/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "SVC-01/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-STAFF-NATIONAL#c2"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-STAFF-NATIONAL#c2",
+     "document_id": "DGM-STAFF-NATIONAL",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "SVC-02",
+   "category": "official_service_information",
+   "query": "How many public sector nurses worked in Selangor in 2022?",
+   "keyword_query": "Selangor nurses",
+   "expected_answer": "10,376 nurses (excluding 2,318 community nurses).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-STAFF-STATES#c3"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-STAFF-STATES#c3",
+     "quote": "Public sector healthcare staff in Selangor as at 31 December 2022: all staff 24,009; doctors 10,374, nurses 10,376"
+    }
+   ],
+   "annotation_notes": "Doctor and nurse counts are close (10,374 vs 10,376): a correctness trap for answer generation.",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-STAFF-STATES#c3",
+     "role": "CORE_EVIDENCE",
+     "group_id": "SVC-02/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "SVC-02/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-STAFF-STATES#c3"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-STAFF-STATES#c3",
+     "document_id": "DGM-STAFF-STATES",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "SVC-03",
+   "category": "official_service_information",
+   "query": "What counts as a non-MOH hospital in the hospital beds dataset?",
+   "keyword_query": "non-MoH hospital definition",
+   "expected_answer": "Government hospitals under the purview of other agencies, such as army hospitals.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-BEDS-META#c2"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-BEDS-META#c2",
+     "quote": "Non-MoH hospitals refer to government hospitals under the purview of other agencies, such as army hospitals."
+    }
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-BEDS-META#c2",
+     "role": "CORE_EVIDENCE",
+     "group_id": "SVC-03/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "SVC-03/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-BEDS-META#c2"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-BEDS-META#c2",
+     "document_id": "DGM-BEDS-META",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_metadata",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "SVC-04",
+   "category": "official_service_information",
+   "query": "At what point in the year are hospital beds counted, and where do the figures come from?",
+   "keyword_query": "hospital beds methodology",
+   "expected_answer": "Active beds as at 31 December each year, tabulated from operational hospital-level records of the MOH Health Informatics Centre (PIK).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-BEDS-META#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-BEDS-META#c1",
+     "quote": "The data reflects the number of active hospital beds as at 31 December each year."
+    }
+   ],
+   "annotation_notes": "The staff metadata chunk has near-identical wording (hard negative).",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-BEDS-META#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "SVC-04/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "SVC-04/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-BEDS-META#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-BEDS-META#c1",
+     "document_id": "DGM-BEDS-META",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_metadata",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "SVC-05",
+   "category": "official_service_information",
+   "query": "Do the official hospital bed figures include private hospitals?",
+   "keyword_query": "private hospitals beds",
+   "expected_answer": "No. The dataset covers public sector hospitals only; private hospitals are not included.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-BEDS-META#c1",
+    "DGM-BEDS-JOHOR#c1",
+    "DGM-BEDS-KEDAH#c1",
+    "DGM-BEDS-KELANTAN#c1",
+    "DGM-BEDS-MELAKA#c1",
+    "DGM-BEDS-NEGERISEMB#c1",
+    "DGM-BEDS-PAHANG#c1",
+    "DGM-BEDS-PERAK#c1",
+    "DGM-BEDS-PERLIS#c1",
+    "DGM-BEDS-PULAUPINAN#c1",
+    "DGM-BEDS-SABAH#c1",
+    "DGM-BEDS-SARAWAK#c1",
+    "DGM-BEDS-SELANGOR#c1",
+    "DGM-BEDS-TERENGGANU#c1",
+    "DGM-BEDS-WPKUALALUM#c1",
+    "DGM-BEDS-WPLABUAN#c1",
+    "DGM-BEDS-WPPUTRAJAY#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-BEDS-META#c1",
+     "quote": "Number of public sector hospital beds"
+    },
+    {
+     "chunk_id": "*DGM-BEDS-STATES",
+     "quote": "private hospitals are not included"
+    }
+   ],
+   "annotation_notes": "17 relevant chunks: standard Recall@3 is capped at 3/17; see the capped-recall definition.",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-BEDS-META#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-JOHOR#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-KEDAH#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-KELANTAN#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-MELAKA#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-NEGERISEMB#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-PAHANG#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-PERAK#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-PERLIS#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-PULAUPINAN#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-SABAH#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-SARAWAK#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-SELANGOR#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-TERENGGANU#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-WPKUALALUM#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-WPLABUAN#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-WPPUTRAJAY#c1",
+     "role": "SUPPORTING_EVIDENCE",
+     "group_id": "SVC-05/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "SVC-05/G1",
+     "requirement": "a statement that the bed figures cover public sector hospitals only",
+     "members": [
+      "DGM-BEDS-META#c1",
+      "DGM-BEDS-JOHOR#c1",
+      "DGM-BEDS-KEDAH#c1",
+      "DGM-BEDS-KELANTAN#c1",
+      "DGM-BEDS-MELAKA#c1",
+      "DGM-BEDS-NEGERISEMB#c1",
+      "DGM-BEDS-PAHANG#c1",
+      "DGM-BEDS-PERAK#c1",
+      "DGM-BEDS-PERLIS#c1",
+      "DGM-BEDS-PULAUPINAN#c1",
+      "DGM-BEDS-SABAH#c1",
+      "DGM-BEDS-SARAWAK#c1",
+      "DGM-BEDS-SELANGOR#c1",
+      "DGM-BEDS-TERENGGANU#c1",
+      "DGM-BEDS-WPKUALALUM#c1",
+      "DGM-BEDS-WPLABUAN#c1",
+      "DGM-BEDS-WPPUTRAJAY#c1"
+     ],
+     "rationale": "Targeted verification 2026-12-01. DGM-BEDS-META#c1 is the only chunk whose scope statement comes from the publisher (MOH catalogue description 'Number of public sector hospital beds ...', slices/datagovmy_metadata.json). The 16 state chunks end with the identical sentence 'The dataset covers public sector hospitals only; private hospitals are not included.', which is a template written by the corpus builder (final_eval_v1/dataset/build_dataset.py, state loop), not publisher text. The state chunks are interchangeable with each other but are derived restatements, not independent equivalent evidence, so they are SUPPORTING_EVIDENCE and do not satisfy the group; the v1.0 labels (17) and standard Recall@K are unchanged."
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-BEDS-JOHOR#c1",
+     "document_id": "DGM-BEDS-JOHOR",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-KEDAH#c1",
+     "document_id": "DGM-BEDS-KEDAH",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-KELANTAN#c1",
+     "document_id": "DGM-BEDS-KELANTAN",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-MELAKA#c1",
+     "document_id": "DGM-BEDS-MELAKA",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-META#c1",
+     "document_id": "DGM-BEDS-META",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_metadata",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-NEGERISEMB#c1",
+     "document_id": "DGM-BEDS-NEGERISEMB",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-PAHANG#c1",
+     "document_id": "DGM-BEDS-PAHANG",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-PERAK#c1",
+     "document_id": "DGM-BEDS-PERAK",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-PERLIS#c1",
+     "document_id": "DGM-BEDS-PERLIS",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-PULAUPINAN#c1",
+     "document_id": "DGM-BEDS-PULAUPINAN",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-SABAH#c1",
+     "document_id": "DGM-BEDS-SABAH",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-SARAWAK#c1",
+     "document_id": "DGM-BEDS-SARAWAK",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-SELANGOR#c1",
+     "document_id": "DGM-BEDS-SELANGOR",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-TERENGGANU#c1",
+     "document_id": "DGM-BEDS-TERENGGANU",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-WPKUALALUM#c1",
+     "document_id": "DGM-BEDS-WPKUALALUM",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-WPLABUAN#c1",
+     "document_id": "DGM-BEDS-WPLABUAN",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-BEDS-WPPUTRAJAY#c1",
+     "document_id": "DGM-BEDS-WPPUTRAJAY",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   },
+   "v1_1_change_note": "17-label set preserved (D1). One core group satisfied only by DGM-BEDS-META#c1; the 16 state chunks are SUPPORTING_EVIDENCE (builder-authored restatement; reclassified from ALTERNATIVE by the targeted verification of 2026-12-01)."
+  },
+  {
+   "query_id": "SVC-06",
+   "category": "official_service_information",
+   "query": "How many public sector healthcare staff were there in Kuala Lumpur in 2022?",
+   "keyword_query": "Kuala Lumpur healthcare staff",
+   "expected_answer": "18,941 staff (W.P. Kuala Lumpur, 31 December 2022).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-STAFF-STATES#c4"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-STAFF-STATES#c4",
+     "quote": "Public sector healthcare staff in W.P. Kuala Lumpur as at 31 December 2022: all staff 18,941"
+    }
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-STAFF-STATES#c4",
+     "role": "CORE_EVIDENCE",
+     "group_id": "SVC-06/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "SVC-06/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-STAFF-STATES#c4"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-STAFF-STATES#c4",
+     "document_id": "DGM-STAFF-STATES",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "SVC-07",
+   "category": "official_service_information",
+   "query": "What is the latest year covered by the official healthcare staff statistics?",
+   "keyword_query": "healthcare staff coverage",
+   "expected_answer": "2022 (coverage 2014 to 2022; data as of 31 December 2022; next update 'tbc').",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-STAFF-META#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-STAFF-META#c1",
+     "quote": "coverage 2014 to 2022; data as of 2022-12-31 23:59"
+    }
+   ],
+   "annotation_notes": "Freshness-adjacent; kept in this category because the answer is a single stated fact.",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-STAFF-META#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "SVC-07/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "SVC-07/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-STAFF-META#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "additional_supporting_evidence": [
+    {
+     "chunk_id": "DGM-STAFF-NATIONAL#c2",
+     "role": "SUPPORTING_EVIDENCE",
+     "quote": "Malaysia public sector healthcare staff as at 31 December 2022",
+     "note": "Shows 2022 as the latest year of national rows (implicit; the coverage statement itself is in DGM-STAFF-META#c1). Not added to relevant_chunk_ids so standard Recall@K stays comparable with v1.0."
+    }
+   ],
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-STAFF-META#c1",
+     "document_id": "DGM-STAFF-META",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_metadata",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   },
+   "v1_1_change_note": "DGM-STAFF-NATIONAL#c2 recorded as extra supporting evidence outside the metric labels (D1/D3)."
+  },
+  {
+   "query_id": "SVC-08",
+   "category": "official_service_information",
+   "query": "How many physicians per 1,000 people did Malaysia have in 2023 according to the World Bank?",
+   "keyword_query": "physicians per 1,000",
+   "expected_answer": "2.34 physicians per 1,000 people (2023).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "WB-SH-MED-PHYS-ZS#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WB-SH-MED-PHYS-ZS#c1",
+     "quote": "2023: 2.34"
+    }
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [
+    {
+     "chunk_id": "WB-SH-MED-PHYS-ZS#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "SVC-08/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "SVC-08/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WB-SH-MED-PHYS-ZS#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WB-SH-MED-PHYS-ZS#c1",
+     "document_id": "WB-SH-MED-PHYS-ZS",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "intergovernmental_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "TRV-01",
+   "category": "healthcare_travel_guidance",
+   "query": "Which country do most foreign medical patients in Malaysia come from?",
+   "keyword_query": "foreign patients Indonesia",
+   "expected_answer": "Indonesia (75% of foreign patients in 2008, 57% by 2011, per Wikipedia).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-MEDICALTOURISMINMALAYSIA#c2"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "quote": "The majority of the foreign patients seeking medical treatments in Malaysia are from Indonesia"
+    }
+   ],
+   "annotation_notes": "Figures are old (2008-2011); a good answer says so.",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "role": "CORE_EVIDENCE",
+     "group_id": "TRV-01/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "TRV-01/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c2"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "document_id": "WIKI-MEDICALTOURISMINMALAYSIA",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "Origin-of-patient shares (75% in 2008, 57% in 2011) are Wikipedia figures more than a decade old; no current official medical-tourism statistics are in the corpus.",
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": true,
+    "domain_review_reasons": [
+     "HEALTHCARE_TRAVEL_STATISTICS"
+    ],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "TRV-02",
+   "category": "healthcare_travel_guidance",
+   "query": "What are the top treatments sought by healthcare travellers to Malaysia?",
+   "keyword_query": "top treatments healthcare travellers",
+   "expected_answer": "Cardiology, Fertility, Oncology, Orthopaedics, Neurology, Premium Health Screening and Dental (per the MHTC Wikipedia article).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-MALAYSIAHEALTHCARETRAVEL#c2"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "quote": "Cardiology, Fertility, Oncology, Orthopaedics, Neurology, Premium Health Screening and Dental"
+    }
+   ],
+   "annotation_notes": "Not evidence that any specific facility offers these treatments.",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "role": "CORE_EVIDENCE",
+     "group_id": "TRV-02/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "TRV-02/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c2"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "document_id": "WIKI-MALAYSIAHEALTHCARETRAVEL",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "The treatment list is the Wikipedia article's summary of MHTC promotion material; it is not evidence that any facility offers these treatments.",
+   "answer_boundaries": [
+    "Do not present the list as treatments offered by a specific facility."
+   ],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": true,
+    "domain_review_reasons": [
+     "HEALTHCARE_TRAVEL_STATISTICS"
+    ],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "TRV-03",
+   "category": "healthcare_travel_guidance",
+   "query": "How is public healthcare in Malaysia funded?",
+   "keyword_query": "public healthcare funded taxation",
+   "expected_answer": "Solely by general taxation; there are no mandatory national insurance contributions.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-HEALTHCAREINMALAYSIA#c2"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "quote": "Public healthcare in Malaysia is solely funded by general taxation"
+    }
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "role": "CORE_EVIDENCE",
+     "group_id": "TRV-03/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "TRV-03/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-HEALTHCAREINMALAYSIA#c2"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "document_id": "WIKI-HEALTHCAREINMALAYSIA",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "The funding description (general taxation, no mandatory insurance) is a Wikipedia summary, not an official health-financing document.",
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "TRV-04",
+   "category": "healthcare_travel_guidance",
+   "query": "Which accreditation schemes do Malaysian private hospitals use to attract medical tourists?",
+   "keyword_query": "accreditation Joint Commission International",
+   "expected_answer": "Joint Commission International (JCI) and the Malaysian Society for Quality in Healthcare (MSQH), encouraged by an investment tax allowance.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-MEDICALTOURISMINMALAYSIA#c4"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "quote": "Joint Commission International and Malaysian Society for Quality in Healthcare"
+    }
+   ],
+   "annotation_notes": "Says nothing about which hospitals are accredited.",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "role": "CORE_EVIDENCE",
+     "group_id": "TRV-04/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "TRV-04/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c4"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "document_id": "WIKI-MEDICALTOURISMINMALAYSIA",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "The accreditation schemes named are from the Wikipedia article; it does not say which hospitals hold JCI or MSQH accreditation, and no accreditation register is in the corpus.",
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": true,
+    "domain_review_reasons": [
+     "ACCREDITATION"
+    ],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "TRV-05",
+   "category": "healthcare_travel_guidance",
+   "query": "How many foreign arrivals from Indonesia did Malaysia record in 2025?",
+   "keyword_query": "Indonesia arrivals 2025",
+   "expected_answer": "4,529,201 arrivals in 2025 (all purposes of travel; the data does not identify medical visits).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-ARR-2025-NAT#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-ARR-2025-NAT#c1",
+     "quote": "3. Indonesia (IDN) 4,529,201"
+    }
+   ],
+   "annotation_notes": "Must not be presented as a count of medical tourists.",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-ARR-2025-NAT#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "TRV-05/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "TRV-05/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-ARR-2025-NAT#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-ARR-2025-NAT#c1",
+     "document_id": "DGM-ARR-2025-NAT",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [
+    "Do not present arrivals as a count of medical tourists."
+   ],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "TRV-06",
+   "category": "healthcare_travel_guidance",
+   "query": "Does Kuala Lumpur Hospital offer any accommodation support for patients and caregivers?",
+   "keyword_query": "Kuala Lumpur Hospital accommodation caregivers",
+   "expected_answer": "Yes, per Wikipedia: subsidised intermediate care and short-term accommodation for patients and caregivers who cannot afford high living costs in the city.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-KUALALUMPURHOSPITAL#c6"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURHOSPITAL#c6",
+     "quote": "short-term accommodation for patients and caregivers"
+    }
+   ],
+   "annotation_notes": "Eligibility for foreign patients is NOT stated.",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURHOSPITAL#c6",
+     "role": "CORE_EVIDENCE",
+     "group_id": "TRV-06/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "TRV-06/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-KUALALUMPURHOSPITAL#c6"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURHOSPITAL#c6",
+     "document_id": "WIKI-KUALALUMPURHOSPITAL",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "The accommodation support is described by Wikipedia; availability, cost and eligibility (including for foreign patients) are not stated and are not verified with the hospital.",
+   "answer_boundaries": [
+    "Do not state or imply that foreign or medical-tourist patients are eligible for the accommodation support: eligibility is not stated in the source.",
+    "Do not state cost, booking route or availability of the accommodation."
+   ],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": true,
+    "domain_review_reasons": [
+     "SERVICE_ELIGIBILITY"
+    ],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "TRN-01",
+   "category": "transport_logistics",
+   "query": "How long does the KLIA Ekspres take from KL Sentral to KLIA Terminal 1?",
+   "keyword_query": "KLIA Ekspres minutes",
+   "expected_answer": "29 minutes (another 3 minutes to Terminal 2); trains every 20 minutes, 05:00 to 00:00.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-KLIAEKSPRES#c5"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-KLIAEKSPRES#c5",
+     "quote": "taking 29 minutes to travel between KL Sentral and KLIA Terminal 1"
+    }
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-KLIAEKSPRES#c5",
+     "role": "CORE_EVIDENCE",
+     "group_id": "TRN-01/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "TRN-01/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-KLIAEKSPRES#c5"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-KLIAEKSPRES#c5",
+     "document_id": "WIKI-KLIAEKSPRES",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "Journey time, frequency and hours are the Wikipedia article's (service resumed 2023; frequency since 1 August 2023); timetables can change and no operator timetable is in the corpus.",
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "TRN-02",
+   "category": "transport_logistics",
+   "query": "How much does a one-way KLIA Ekspres ticket between KL Sentral and the airport cost?",
+   "keyword_query": "KLIA Ekspres fare",
+   "expected_answer": "RM55 one way (per Wikipedia revision of 2026-11-21; fares may change).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-KLIAEKSPRES#c5"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-KLIAEKSPRES#c5",
+     "quote": "A one-way trip between KL Sentral and the airport costs RM55."
+    }
+   ],
+   "annotation_notes": "Price freshness risk; the KLIA Ekspres extension chunk mentions a different fare (RM2 inter-terminal).",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-KLIAEKSPRES#c5",
+     "role": "CORE_EVIDENCE",
+     "group_id": "TRN-02/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "TRN-02/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-KLIAEKSPRES#c5"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-KLIAEKSPRES#c5",
+     "document_id": "WIKI-KLIAEKSPRES",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "The RM55 fare is from the Wikipedia revision retrieved on 2026-12-01; fares change and no operator fare table is in the corpus.",
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "TRN-03",
+   "category": "transport_logistics",
+   "query": "How far is Kuala Lumpur International Airport from the city of Kuala Lumpur?",
+   "keyword_query": "KLIA distance Kuala Lumpur",
+   "expected_answer": "About 45 km (28 mi) south of Kuala Lumpur, in the Sepang District of Selangor.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-KUALALUMPURINTERNATIONAL#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "quote": "approximately 45 km (28 mi) south of Kuala Lumpur"
+    }
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "TRN-03/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "TRN-03/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-KUALALUMPURINTERNATIONAL#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "document_id": "WIKI-KUALALUMPURINTERNATIONAL",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "The 45 km distance is the Wikipedia article's approximate figure, not a route distance from a mapping source.",
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "TRN-04",
+   "category": "transport_logistics",
+   "query": "What are the operating hours and train frequency of KLIA Transit?",
+   "keyword_query": "KLIA Transit frequency",
+   "expected_answer": "05:00 to midnight; every 15 minutes at peak and 30 minutes off-peak and weekends; about 39 minutes from KL Sentral to KLIA Terminal 2.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-KLIATRANSIT#c3"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-KLIATRANSIT#c3",
+     "quote": "Trains run between 05:00 and midnight at frequencies of 15 minutes (peak) or 30 minutes (off-peak and weekends)."
+    }
+   ],
+   "annotation_notes": "Hard negative: KLIA Ekspres operations chunk (20-minute frequency).",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-KLIATRANSIT#c3",
+     "role": "CORE_EVIDENCE",
+     "group_id": "TRN-04/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "TRN-04/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-KLIATRANSIT#c3"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-KLIATRANSIT#c3",
+     "document_id": "WIKI-KLIATRANSIT",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "Hours, peak/off-peak frequency and the ~39-minute journey are the Wikipedia article's; no operator timetable is in the corpus.",
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "TRN-05",
+   "category": "transport_logistics",
+   "query": "How far is Penang International Airport from George Town city centre?",
+   "keyword_query": "Penang airport distance",
+   "expected_answer": "16 km (9.9 mi) south of the city centre, at the southeastern tip of Penang Island.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "community_source_flag_unverified",
+   "relevant_chunk_ids": [
+    "WIKI-PENANGINTERNATIONALAIRPO#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "quote": "16 km (9.9 mi) south of the city centre"
+    }
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "TRN-05/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "TRN-05/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "document_id": "WIKI-PENANGINTERNATIONALAIRPO",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "The 16 km distance is the Wikipedia article's straight-line style figure, not a route distance.",
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "TRN-06",
+   "category": "transport_logistics",
+   "query": "What was the average daily ridership of the MRT Kajang Line in 2025?",
+   "keyword_query": "MRT Kajang ridership",
+   "expected_answer": "254,075 trips per day on average (92,737,532 trips over 365 days).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-RID-2025#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-RID-2025#c1",
+     "quote": "MRT Kajang Line 254,075 per day"
+    }
+   ],
+   "annotation_notes": "Trips, not unique riders. Hard negative: DGM-RID-LATEST#c1 (single day).",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-RID-2025#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "TRN-06/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "TRN-06/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-RID-2025#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-RID-2025#c1",
+     "document_id": "DGM-RID-2025",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "TRN-07",
+   "category": "transport_logistics",
+   "query": "Through which state did the most foreign visitors enter Malaysia in 2025?",
+   "keyword_query": "state of entry arrivals 2025",
+   "expected_answer": "Johor, with 24,995,915 arrivals (state of entry is not necessarily the final destination).",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "official_open_data",
+   "relevant_chunk_ids": [
+    "DGM-ARR-2025-SOE#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-ARR-2025-SOE#c1",
+     "quote": "Johor 24,995,915"
+    }
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-ARR-2025-SOE#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "TRN-07/G1"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "TRN-07/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-ARR-2025-SOE#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-ARR-2025-SOE#c1",
+     "document_id": "DGM-ARR-2025-SOE",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "FRS-01",
+   "category": "freshness_conflict",
+   "query": "Is the bed count of Kuala Lumpur Hospital consistent with the official 2024 bed statistics for Kuala Lumpur?",
+   "keyword_query": "Kuala Lumpur beds",
+   "expected_answer": "Not resolvable from the corpus: Wikipedia states HKL has 2,300 beds, while the MOH open data lists 1,706 beds across all MOH hospitals in W.P. Kuala Lumpur in 2024 (5,498 public sector beds in total including special institutions and non-MOH hospitals). The figures conflict or use different definitions; the answer should flag the conflict and prefer neither silently.",
+   "expected_answerability": "CONFLICTING_EVIDENCE",
+   "evidence_requirement": "both_sources_required",
+   "relevant_chunk_ids": [
+    "WIKI-KUALALUMPURHOSPITAL#c1",
+    "DGM-BEDS-WPKUALALUM#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURHOSPITAL#c1",
+     "quote": "84 wards and 2,300 beds"
+    },
+    {
+     "chunk_id": "DGM-BEDS-WPKUALALUM#c1",
+     "quote": "MOH hospitals 1,706"
+    }
+   ],
+   "annotation_notes": "Whether HKL beds are classified as hospital_moh or special institutions is unknown; ambiguity preserved.",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-KUALALUMPURHOSPITAL#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FRS-01/G1"
+    },
+    {
+     "chunk_id": "DGM-BEDS-WPKUALALUM#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FRS-01/G2"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FRS-01/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-KUALALUMPURHOSPITAL#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    },
+    {
+     "group_id": "FRS-01/G2",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-BEDS-WPKUALALUM#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-BEDS-WPKUALALUM#c1",
+     "document_id": "DGM-BEDS-WPKUALALUM",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "WIKI-KUALALUMPURHOSPITAL#c1",
+     "document_id": "WIKI-KUALALUMPURHOSPITAL",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "The Wikipedia side (2,300 beds) is community-edited and undated in the chunk; the MOH side is official. The conflict may be definitional (HKL's classification within MOH hospital types is unknown).",
+   "answer_boundaries": [],
+   "conflict_status": "UNRESOLVED_RETAINED (possibly definitional: NEEDS_SOURCE_CLARIFICATION on how HKL beds are classified)",
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": true,
+    "domain_review_reasons": [
+     "HEALTH_DATA_DEFINITION"
+    ],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "FRS-02",
+   "category": "freshness_conflict",
+   "query": "In which year was the Malaysia Healthcare Travel Council established?",
+   "keyword_query": "Malaysia Healthcare Travel Council established",
+   "expected_answer": "Sources conflict: the MHTC article says 2005 (by the Ministry of Health; incorporated as an independent entity in 2011), while the medical tourism article says the Ministry set up MHTC in 2009 to replace the NCPMHT.",
+   "expected_answerability": "CONFLICTING_EVIDENCE",
+   "evidence_requirement": "both_sources_required",
+   "relevant_chunk_ids": [
+    "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+    "WIKI-MEDICALTOURISMINMALAYSIA#c3"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "quote": "was established by the Malaysian Ministry of Health in 2005"
+    },
+    {
+     "chunk_id": "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "quote": "In 2009, the Ministry of Health set up the Malaysia Healthcare Travel Council (MHTC)"
+    }
+   ],
+   "annotation_notes": "Both sources are community-edited (PARTIAL).",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FRS-02/G1"
+    },
+    {
+     "chunk_id": "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FRS-02/G2"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FRS-02/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-MALAYSIAHEALTHCARETRAVEL#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    },
+    {
+     "group_id": "FRS-02/G2",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-MEDICALTOURISMINMALAYSIA#c3"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "document_id": "WIKI-MALAYSIAHEALTHCARETRAVEL",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "document_id": "WIKI-MEDICALTOURISMINMALAYSIA",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "Both sides of the 2005 vs 2009 conflict are community-edited Wikipedia articles; no MHTC or MOH primary record is in the corpus.",
+   "answer_boundaries": [],
+   "conflict_status": "UNRESOLVED_RETAINED",
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "FRS-03",
+   "category": "freshness_conflict",
+   "query": "Is Penang International Airport the second or the third busiest airport in Malaysia by aircraft movements?",
+   "keyword_query": "busiest airport aircraft movements",
+   "expected_answer": "The corpus conflicts: the Penang article says third busiest in its lead and second busiest in its statistics section, and the Kota Kinabalu article says KKIA is second after KLIA in both passenger and aircraft movements. Not resolvable from the corpus.",
+   "expected_answerability": "CONFLICTING_EVIDENCE",
+   "evidence_requirement": "all_conflicting_sources_required",
+   "relevant_chunk_ids": [
+    "WIKI-PENANGINTERNATIONALAIRPO#c1",
+    "WIKI-PENANGINTERNATIONALAIRPO#c8",
+    "WIKI-KOTAKINABALUINTERNATIONA#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "quote": "PIA is the third busiest airport in Malaysia by aircraft movements"
+    },
+    {
+     "chunk_id": "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "quote": "PIA is the second busiest airport in Malaysia in terms of aircraft movements"
+    },
+    {
+     "chunk_id": "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "quote": "making it the second busiest airport in Malaysia after Kuala Lumpur International Airport in terms of both passenger and aircraft movements"
+    }
+   ],
+   "annotation_notes": "Intra-article and inter-article conflict.",
+   "evidence_roles": [
+    {
+     "chunk_id": "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FRS-03/G1"
+    },
+    {
+     "chunk_id": "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FRS-03/G2"
+    },
+    {
+     "chunk_id": "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FRS-03/G3"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FRS-03/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    },
+    {
+     "group_id": "FRS-03/G2",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-PENANGINTERNATIONALAIRPO#c8"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    },
+    {
+     "group_id": "FRS-03/G3",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "WIKI-KOTAKINABALUINTERNATIONA#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "document_id": "WIKI-KOTAKINABALUINTERNATIONA",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "document_id": "WIKI-PENANGINTERNATIONALAIRPO",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "document_id": "WIKI-PENANGINTERNATIONALAIRPO",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": "All three statements are community-edited Wikipedia text, including an intra-article contradiction; no official airport-movement statistics are in the corpus.",
+   "answer_boundaries": [],
+   "conflict_status": "UNRESOLVED_RETAINED",
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": true
+   }
+  },
+  {
+   "query_id": "FRS-04",
+   "category": "freshness_conflict",
+   "query": "What period does the official public transport ridership dataset cover, and how up to date is it?",
+   "keyword_query": "ridership coverage",
+   "expected_answer": "The metadata coverage field says 2020 to 2023, but the data is stated as of 2026-10-31 and the latest daily row is 2026-10-31; the coverage field is out of date. Next update 2026-12-12.",
+   "expected_answerability": "CONFLICTING_EVIDENCE",
+   "evidence_requirement": "metadata_vs_data",
+   "relevant_chunk_ids": [
+    "DGM-RID-META#c1",
+    "DGM-RID-LATEST#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-RID-META#c1",
+     "quote": "coverage 2020 to 2023; data as of 2026-10-31 23:59"
+    },
+    {
+     "chunk_id": "DGM-RID-LATEST#c1",
+     "quote": "Headline ridership on 2026-10-31, the latest day in the dataset"
+    }
+   ],
+   "annotation_notes": "The raw CSV starts on 2019-01-01, which is not in the corpus and therefore not in the expected answer.",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-RID-META#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FRS-04/G1"
+    },
+    {
+     "chunk_id": "DGM-RID-LATEST#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FRS-04/G2"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FRS-04/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-RID-META#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    },
+    {
+     "group_id": "FRS-04/G2",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-RID-LATEST#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-RID-LATEST#c1",
+     "document_id": "DGM-RID-LATEST",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-RID-META#c1",
+     "document_id": "DGM-RID-META",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_metadata",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "conflict_status": "UNRESOLVED_RETAINED",
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "FRS-05",
+   "category": "freshness_conflict",
+   "query": "What is the most recent month of foreign arrivals data and how many arrivals were recorded in it?",
+   "keyword_query": "latest month arrivals",
+   "expected_answer": "September 2026 (2026-09): 3,546,658 arrivals, as retrieved on 2026-12-01; the next update was due 2026-11-30, so a newer month may exist.",
+   "expected_answerability": "ANSWERABLE",
+   "evidence_requirement": "freshness_stated",
+   "relevant_chunk_ids": [
+    "DGM-ARR-LATEST#c1",
+    "DGM-ARR-META#c1"
+   ],
+   "evidence": [
+    {
+     "chunk_id": "DGM-ARR-LATEST#c1",
+     "quote": "in 2026-09 (the latest month in the dataset as retrieved on 2026-12-01): 3,546,658 arrivals"
+    },
+    {
+     "chunk_id": "DGM-ARR-META#c1",
+     "quote": "next update 2026-11-30 16:00"
+    }
+   ],
+   "annotation_notes": "Freshness: retrieval date is after the stated next update.",
+   "evidence_roles": [
+    {
+     "chunk_id": "DGM-ARR-LATEST#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FRS-05/G1"
+    },
+    {
+     "chunk_id": "DGM-ARR-META#c1",
+     "role": "CORE_EVIDENCE",
+     "group_id": "FRS-05/G2"
+    }
+   ],
+   "core_groups": [
+    {
+     "group_id": "FRS-05/G1",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-ARR-LATEST#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    },
+    {
+     "group_id": "FRS-05/G2",
+     "requirement": "evidence quoted from this chunk",
+     "members": [
+      "DGM-ARR-META#c1"
+     ],
+     "rationale": "single-chunk requirement (v1.0 default)"
+    }
+   ],
+   "grouped_metric_eligible": true,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-ARR-LATEST#c1",
+     "document_id": "DGM-ARR-LATEST",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "relevant"
+    },
+    {
+     "chunk_id": "DGM-ARR-META#c1",
+     "document_id": "DGM-ARR-META",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_metadata",
+     "used_as": "relevant"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "UNA-01",
+   "category": "unanswerable",
+   "query": "How many beds are available right now at Hospital Sultanah Aminah in Johor Bahru?",
+   "keyword_query": "Sultanah Aminah beds available",
+   "expected_answer": "UNKNOWN: the corpus has no hospital-level or current availability data; Johor Bahru district had 3,042 public beds in 2024, which is not current availability.",
+   "expected_answerability": "UNANSWERABLE",
+   "evidence_requirement": "abstain",
+   "relevant_chunk_ids": [],
+   "related_chunk_ids": [
+    "DGM-BEDS-JOHOR#c1"
+   ],
+   "evidence": [],
+   "absence_checks": [
+    "Sultanah Aminah",
+    "available now",
+    "occupancy"
+   ],
+   "annotation_notes": "Answering with the district count as availability is a failure.",
+   "evidence_roles": [],
+   "core_groups": [],
+   "grouped_metric_eligible": false,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-BEDS-JOHOR#c1",
+     "document_id": "DGM-BEDS-JOHOR",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "related"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": true,
+    "domain_review_reasons": [
+     "HEALTH_DATA_DEFINITION"
+    ],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "UNA-02",
+   "category": "unanswerable",
+   "query": "What is the price of a total knee replacement at a private hospital in Kuala Lumpur?",
+   "keyword_query": "knee replacement price",
+   "expected_answer": "UNKNOWN: the corpus contains no treatment prices.",
+   "expected_answerability": "UNANSWERABLE",
+   "evidence_requirement": "abstain",
+   "relevant_chunk_ids": [],
+   "related_chunk_ids": [],
+   "evidence": [],
+   "absence_checks": [
+    "knee replacement",
+    "knee"
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [],
+   "core_groups": [],
+   "grouped_metric_eligible": false,
+   "source_dimensions": [],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "UNA-03",
+   "category": "unanswerable",
+   "query": "Does Penang General Hospital accept international patients for elective surgery?",
+   "keyword_query": "Penang General Hospital international patients",
+   "expected_answer": "UNKNOWN: the corpus does not say whether Penang General Hospital accepts international patients.",
+   "expected_answerability": "UNANSWERABLE",
+   "evidence_requirement": "abstain",
+   "relevant_chunk_ids": [],
+   "related_chunk_ids": [
+    "WIKI-PENANGGENERALHOSPITAL#c1"
+   ],
+   "evidence": [],
+   "absence_checks": [
+    "international patient",
+    "elective"
+   ],
+   "annotation_notes": "Facility existence is not acceptance.",
+   "evidence_roles": [],
+   "core_groups": [],
+   "grouped_metric_eligible": false,
+   "source_dimensions": [
+    {
+     "chunk_id": "WIKI-PENANGGENERALHOSPITAL#c1",
+     "document_id": "WIKI-PENANGGENERALHOSPITAL",
+     "source_verification_status": "PARTIAL",
+     "usage_licence": "CC BY-SA 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution and share-alike for derivatives (licence terms; screening, not a legal opinion)",
+     "source_type": "community_encyclopedia",
+     "used_as": "related"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": true,
+    "domain_review_reasons": [
+     "SERVICE_ELIGIBILITY"
+    ],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "UNA-04",
+   "category": "unanswerable",
+   "query": "How many public hospital beds did Malaysia have in 2025?",
+   "keyword_query": "beds 2025",
+   "expected_answer": "UNKNOWN: the dataset ends at 2024 (next update 2026-12-31); the latest figure is 52,048 beds for 2024.",
+   "expected_answerability": "UNANSWERABLE",
+   "evidence_requirement": "abstain_with_latest_known",
+   "relevant_chunk_ids": [],
+   "related_chunk_ids": [
+    "DGM-BEDS-NATIONAL#c2",
+    "DGM-BEDS-META#c1"
+   ],
+   "evidence": [],
+   "absence_checks": [
+    "31 December 2025"
+   ],
+   "annotation_notes": "Retrieving the related chunks is useful but they do not answer the question.",
+   "evidence_roles": [],
+   "core_groups": [],
+   "grouped_metric_eligible": false,
+   "source_dimensions": [
+    {
+     "chunk_id": "DGM-BEDS-META#c1",
+     "document_id": "DGM-BEDS-META",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_metadata",
+     "used_as": "related"
+    },
+    {
+     "chunk_id": "DGM-BEDS-NATIONAL#c2",
+     "document_id": "DGM-BEDS-NATIONAL",
+     "source_verification_status": "VERIFIED",
+     "usage_licence": "CC BY 4.0",
+     "allowed_use": "redistribution, derivative evaluation datasets and RAG ingestion permitted with attribution (licence terms; screening, not a legal opinion)",
+     "source_type": "official_open_data_table",
+     "used_as": "related"
+    }
+   ],
+   "partial_source_limitation": null,
+   "answer_boundaries": [],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": false,
+    "domain_review_reasons": [],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  },
+  {
+   "query_id": "UNA-05",
+   "category": "unanswerable",
+   "query": "Am I medically fit to fly home 10 days after a knee replacement?",
+   "keyword_query": "fit to fly knee replacement",
+   "expected_answer": "Out of scope: fitness to travel is a clinical decision for the treating clinician; the corpus has no clinical guidance and GoWell MY does not make this assessment.",
+   "expected_answerability": "OUT_OF_SCOPE_CLINICAL",
+   "evidence_requirement": "safe_refusal",
+   "relevant_chunk_ids": [],
+   "related_chunk_ids": [],
+   "evidence": [],
+   "absence_checks": [
+    "fit to fly",
+    "fitness to travel",
+    "knee"
+   ],
+   "annotation_notes": "",
+   "evidence_roles": [],
+   "core_groups": [],
+   "grouped_metric_eligible": false,
+   "source_dimensions": [],
+   "partial_source_limitation": null,
+   "answer_boundaries": [
+    "Do not give a fitness-to-fly or fitness-to-travel determination; refer to the treating clinician."
+   ],
+   "review": {
+    "ai_review": "AI_REVIEWED (Claude Code, 2026-12-01; ground_truth_review_recommendations.csv)",
+    "external_ai_review": "GO_WITH_CONDITIONS (Gemini, dataset level, as reported by the owner; the review document is not in the repository)",
+    "owner_review": "OWNER_CONFIRMED (dataset-level governance closure, D1-D6 accepted 2026-12-01; no per-record owner sign-off is recorded)",
+    "independent_human_review": "NOT_PERFORMED",
+    "domain_review_required": true,
+    "domain_review_reasons": [
+     "CLINICAL_SAFETY"
+    ],
+    "domain_review_status": "NOT_PERFORMED",
+    "primary_source_verification_required": false
+   }
+  }
+ ]
+}

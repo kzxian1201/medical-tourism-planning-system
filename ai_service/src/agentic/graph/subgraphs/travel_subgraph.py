@@ -24,10 +24,12 @@ from ai_service.src.agentic.models.verification import (
     accept_verdict,
     option_id,
     system_incomplete,
+    system_intent_verdict,
     system_recovery_verdict,
 )
 from ai_service.src.agentic.models.medical_recovery import MedicalRecoveryCheck, RecoveryOutcome, check_medical_recovery
 from ai_service.src.agentic.models.workflow import WorkflowStage
+from ai_service.src.agentic.policies import intent_sovereignty as isov
 
 # Identifiers have no planning use, so they stay out of the prompt.
 IDENTITY_FIELDS = frozenset({"user_id", "session_id"})
@@ -173,7 +175,81 @@ def _prepare_verification_data(state: AgentState) -> tuple[dict, dict] | None:
     profile_dict = _verifier_profile(state.get("user_profile"))
     return plan_snapshot, profile_dict
 
-async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
+def _select_accessible_hotel(state: AgentState, payload: dict, db_dir: Any = None) -> None:
+    """IC-2 (2026-12-02): with accessibility needs, default to the best-evidenced hotel instead of simply the first.
+
+    Order: confirmed / provider-claimed, then unverified (planner text only), then unknown; a hotel that
+    explicitly lacks a need is chosen only if every hotel does (the verifier then stops it). Each hotel whose
+    accessibility rests only on the planner's text gets a visible note. The choice stays AGENT_SUGGESTED: the user
+    approves or changes it at the travel pause. Without needs nothing changes.
+    """
+    needs = isov.accessibility_needs(state.get("user_profile"))
+    hotels = list(getattr(payload.get("travel_options"), "accommodation_suggestions", None) or [])
+    if not needs or not hotels:
+        return
+    rows = isov._kb_rows(db_dir, "accommodation")
+    graded = []
+    for position, hotel in enumerate(hotels):
+        check = isov.accessibility_check(needs, hotel, rows)
+        note = isov.access_note(check)
+        if note and note not in (hotel.notes or ""):
+            hotel.notes = f"{note} {hotel.notes or ''}".strip()
+        graded.append((isov.ACCESS_RANK[check["outcome"]], position, hotel))
+    payload["final_selected_accommodation"] = min(graded, key=lambda g: (g[0], g[1]))[2]
+
+
+def _intent_check_verdict(state: AgentState, hotel: Any, db_dir: Any = None) -> tuple:
+    """IC-2: (verdict or None, checks record) for the selected hotel against the user's accessibility needs and
+    medical city. A verdict means the LLM verifier is not asked: unknown evidence is INCOMPLETE (never a pass),
+    explicit lack of a need or a hotel in another city is REVISE."""
+    profile = state.get("user_profile")
+    needs = isov.accessibility_needs(profile)
+    city, source = isov.requested_city(profile, state.get("user_input"))
+    if not needs and not city:
+        return None, None
+    rows = isov._kb_rows(db_dir, "accommodation")
+    checks: dict = {}
+    if needs:
+        checks["accessibility"] = isov.accessibility_check(needs, hotel, rows)
+    if city:
+        kb = isov.match_kb_record(rows, getattr(hotel, "name", None))
+        kb_place = isov.resolve_place(isov._location_text(kb[2].get("data") or {})) if kb else None
+        where = f"{getattr(hotel, 'city', '') or ''} {getattr(hotel, 'location', '') or ''}"
+        record = isov.location_check(city, option_location=where, kb_place=kb_place,
+                                     kb_verified=isov._verified(kb[2]) if kb else False,
+                                     kb_entity_id=kb[0] if kb else None)
+        record["requested_source"] = source
+        checks["hotel_city"] = record
+    name = getattr(hotel, "name", None) or "the selected hotel"
+    access = checks.get("accessibility")
+    if access and access["outcome"] == isov.UNSUPPORTED:
+        lacking = ", ".join(n["need"] for n in access["needs"] if n["evidence"] == isov.UNSUPPORTED)
+        return system_intent_verdict(VerificationDecision.REVISE,
+                                     f"{name} states it does not offer: {lacking}. Choose another hotel.",
+                                     checks, "accessibility_unsupported"), checks
+    user_chose = state.get("user_selected_accommodation_id") is not None and \
+        state.get("user_selected_accommodation_id") == option_id(hotel)
+    if access:
+        access["selection_status"] = isov.USER_SELECTED if user_chose else isov.AGENT_SUGGESTED
+    if access and access["outcome"] == isov.UNKNOWN and user_chose:
+        # The user chose this hotel knowing its card says the evidence is missing: their choice stands, but nothing
+        # claims accessibility (recorded unknown; the LLM verifier still sees the needs).
+        access["accepted"] = "user choice; accessibility evidence unknown, not claimed"
+    elif access and access["outcome"] == isov.UNKNOWN:
+        missing = ", ".join(n["need"] for n in access["needs"] if n["evidence"] == isov.UNKNOWN)
+        return system_intent_verdict(VerificationDecision.INCOMPLETE,
+                                     f"No evidence that {name} offers: {missing}. It is not treated as accessible; "
+                                     "choose another hotel or confirm with the hotel.", checks,
+                                     "accessibility_unknown"), checks
+    hotel_city = checks.get("hotel_city")
+    if hotel_city and hotel_city["outcome"] in (isov.MISMATCH, isov.CONFLICT):
+        return system_intent_verdict(VerificationDecision.REVISE,
+                                     f"{name} is {hotel_city['reason']} (the city you chose). Choose another hotel.",
+                                     checks, "hotel_city_mismatch"), checks
+    return None, checks
+
+
+async def _run_travel_plan(state: AgentState, travel_agent: Any, db_dir: Any = None) -> dict:
     """Search flights and hotels, unless we already know we can't."""
     user_profile = state.get("user_profile")
     if hasattr(user_profile, "model_dump"):
@@ -223,6 +299,8 @@ async def _run_travel_plan(state: AgentState, travel_agent: Any) -> dict:
     if result_payload is None:
         return update_workflow(state, stage=WorkflowStage.TRAVEL_PLANNING, error="The travel planner returned no options.", recoverable=True)
     result_payload.update(update_workflow(state, stage=WorkflowStage.TRAVEL_PLANNING, status=WorkflowStatus.ACTIVE))
+    _select_accessible_hotel(state, result_payload, db_dir)
+    result_payload["user_selected_accommodation_id"] = None    # IC-2: a new plan, nothing user-chosen yet
     messages = response.get("messages", [])
 
     patch = collect_profile_patch(messages)
@@ -267,7 +345,8 @@ def _incomplete(category: ReasonCategory, reason: str) -> VerificationVerdict:
 
 
 async def _run_verify_travel(state: AgentState, verifier: VerificationAgent,
-                             timeout_seconds: float = DEFAULT_VERIFIER_TIMEOUT_SECONDS) -> Command[Literal["__end__"]]:
+                             timeout_seconds: float = DEFAULT_VERIFIER_TIMEOUT_SECONDS,
+                             db_dir: Any = None) -> Command[Literal["__end__"]]:
     """Have the verifier check the selected flight and hotel against the profile.
 
     Every verdict is stored in `travel_verification` and acted on:
@@ -293,10 +372,16 @@ async def _run_verify_travel(state: AgentState, verifier: VerificationAgent,
         # dates do not fit the selected plan, or the evidence is missing, the
         # LLM verifier is not asked at all and cannot change that outcome.
         recovery = _recovery_check(state)
+        # IC-2: deterministic accessibility / hotel-city checks, also before the LLM verifier.
+        intent_verdict, intent_checks = _intent_check_verdict(state, hotel, db_dir)
         if recovery.outcome is not RecoveryOutcome.PASS:
             logging.warning("Medical recovery check %s (%s); travel verifier not called",
                             recovery.outcome.value, recovery.rule.value)
             verdict = system_recovery_verdict(recovery)
+        elif intent_verdict is not None:
+            logging.warning("Intent check %s (%s); travel verifier not called",
+                            intent_verdict.decision.value, intent_verdict.feedback)
+            verdict = intent_verdict
         else:
             verdict = await _llm_verdict(state, verifier, timeout_seconds)
         # Record exactly which pair was checked, so a later change of flight
@@ -305,6 +390,7 @@ async def _run_verify_travel(state: AgentState, verifier: VerificationAgent,
             "verified_flight_id": option_id(flight),
             "verified_accommodation_id": option_id(hotel),
             "medical_recovery": recovery,
+            "intent_checks": intent_checks,
         })
 
     update: dict = {"travel_verification": verdict}
@@ -387,12 +473,13 @@ def create_travel_subgraph(config: AppConfig):
     verifier = VerificationAgent(config)
 
     async def node_travel_plan(state: AgentState):
-        return await _run_travel_plan(state, travel_agent)
+        return await _run_travel_plan(state, travel_agent, config.storage.db_dir)
 
     timeout_seconds = config.models.verifier_timeout_seconds
 
     async def node_verify_travel(state: AgentState) -> Command[Literal["__end__"]]:
-        return await _run_verify_travel(state, verifier, timeout_seconds=timeout_seconds)
+        return await _run_verify_travel(state, verifier, timeout_seconds=timeout_seconds,
+                                        db_dir=config.storage.db_dir)
 
     workflow = StateGraph(AgentState)
     workflow.add_node("planner", node_travel_plan)

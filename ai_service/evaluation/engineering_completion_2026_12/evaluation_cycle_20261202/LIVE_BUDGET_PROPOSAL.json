@@ -1,0 +1,40 @@
+{
+ "status": "PROPOSED - NOT APPROVED. No live call was made in this cycle.",
+ "provider": "Google Gemini API (google-genai), key GOWELL_TEST_GOOGLE_API_KEY in isolated mode (free tier on 2026-12-01)",
+ "model": "gemini-3.5-flash-lite pinned for planner and verifier (the configured planner gemini-3.7-flash is not on the official pricing page; it is NOT proposed unless the owner supplies a price and approves it)",
+ "list_price_usd_per_1M": {
+  "input": 0.3,
+  "output_incl_thinking": 2.5,
+  "source": "official pricing page as read on 2026-12-01 (final_closure_2026_12); re-read before any run"
+ },
+ "runs": [
+  {
+   "part": "LC-1 planner query provenance",
+   "what": "L01, L02, L05, L06, L07, L08, L10 once each under GOWELL_KB_RETRIEVAL=keyword and once under bm25, GOWELL_KB_TRACE=terms (synthetic inputs only)",
+   "journeys": 14
+  },
+  {
+   "part": "LC-2 repeat consistency",
+   "what": "L01 x3 more under bm25",
+   "journeys": 3
+  },
+  {
+   "part": "LC-3 HITL journey",
+   "what": "L06 and L09 resumed through all pauses under bm25 (if LC-1 reaches a pause)",
+   "journeys": 2
+  }
+ ],
+ "calls_cap": 260,
+ "per_call_bound_usd_from_cost_guard": 0.0303,
+ "expected_usage_cost_usd": 0.422,
+ "worst_case_if_every_call_fails_and_is_charged_its_bound_usd": 7.89,
+ "proposed_hard_limit_usd": 3.0,
+ "enforcement": "the app's pre-dispatch cost_guard (max_cost) + model pin + calls cap; the run stops when the next reservation would exceed the limit; nothing is retried automatically",
+ "expected_billed_usd": "0.00 if the key is still free tier (to be re-checked); free-tier terms allow provider use of prompts, so only synthetic, non-personal inputs are sent",
+ "needs_owner": [
+  "approve or change the hard limit",
+  "approve gemini-3.5-flash-lite (or price another model)",
+  "authorise GOWELL_KB_TRACE=terms for these synthetic runs",
+  "confirm the free-tier key may be used again"
+ ]
+}

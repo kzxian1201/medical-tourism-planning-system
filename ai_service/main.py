@@ -26,12 +26,14 @@ from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.demo.scenario import SCENARIO_ID
 from ai_service.src.agentic.demo.scripted_agents import assert_demo_ready
 from ai_service.src.agentic.env import app_env
+from ai_service.src.agentic.policies import data_governance
 from ai_service.src.agentic.graph.server import GraphServer
 from ai_service.src.agentic.graph.subgraphs.medical_subgraph import invalid_budget_message, validate_budget
 from ai_service.src.agentic.graph.workflow_state import (BUDGET_REVIEW_CODE, budget_review, budget_stop_message,
                                                          open_budget_review, status_of, update_workflow,
                                                          without_budget_stops, workflow_of)
 from ai_service.src.agentic.policies.budget_gate import BudgetGateResult, GateState, budget_gate
+from ai_service.src.agentic.policies.clinical_boundary import ClinicalBoundaryDecision, check_clinical_boundary
 from ai_service.src.agentic.models import NextStepRequest, UserProfile
 from ai_service.src.agentic.models.api import (
     ErrorEvent,
@@ -50,6 +52,7 @@ from ai_service.src.agentic.models.verification import (
     ReasonCategory,
     VerificationDecision,
     is_pass_for,
+    option_id,
     system_incomplete,
 )
 from ai_service.src.agentic.models.workflow import WorkflowStage
@@ -173,7 +176,16 @@ async def health_check():
 # ---------------------------------------------------------------------------
 
 def sse(event: BaseModel) -> str:
-    return f"data: {event.model_dump_json()}\n\n"
+    """Every event the user receives passes here. Final output guard (data governance, 2026-12-02): any text value
+    naming a prohibited provider is replaced by a visible marker; an event without one is sent byte for byte as before.
+    """
+    body = event.model_dump_json()
+    if data_governance.PROHIBITED_PROVIDER_WORDS & set(re.findall(r"[0-9a-z]+", body.casefold())):
+        redacted, count = data_governance.redact(json.loads(body))
+        if count:
+            logger.warning("Data governance redacted %d value(s) in an outgoing %s", count, type(event).__name__)
+            body = json.dumps(redacted, ensure_ascii=False, separators=(",", ":"))
+    return f"data: {body}\n\n"
 
 
 def _translate_graph_event(event: Dict[str, Any]) -> Optional[BaseModel]:
@@ -364,6 +376,22 @@ class _Hold:
 
 
 HOLD = _Hold()
+
+
+class _ClinicalHold:
+    """AG-11: free text asking for a clinical determination while a choice is pending. Nothing runs and
+    nothing is written; the pause is shown again with the clinical-boundary message instead of HOLD_NOTE."""
+
+    def __init__(self, decision: ClinicalBoundaryDecision):
+        self.decision = decision
+
+    def __repr__(self) -> str:
+        return "CLINICAL_HOLD"
+
+
+def _clinical_audit(where: str, decision: ClinicalBoundaryDecision) -> None:
+    # Rule ids only: the user's text is never logged.
+    logger.warning("Clinical boundary decision at %s: %s", where, decision.audit())
 HOLD_NOTE = ("Your message wasn't taken as a choice. Pick one of the options shown, "
              "or use Regenerate to change them.")
 REVIEW_PENDING = "The travel options are waiting on review; regenerate or retry the check instead."
@@ -629,6 +657,14 @@ async def _redo(server: GraphServer, config: dict, target: Optional[str], extra:
     if refusal is not None:
         # P7-RM-24: a redo past the medical step never skips the budget gate.
         raise InvalidDecision(refusal)
+    # AG-11: redo text is written into state without passing the input guard, so it is checked here;
+    # a redo of the medical step is also refused while the stored request is a clinical determination.
+    for text, where in ((extra, "redo_supplemental_input"),
+                        (snapshot.values.get("user_input") if target == "medical_dept" else None, "redo_stored_request")):
+        clinical = check_clinical_boundary(text)
+        if clinical.declined:
+            _clinical_audit(where, clinical)
+            raise InvalidDecision(clinical.message)
     verdict = snapshot.values.get("travel_verification")
 
     if (target == "travel_dept" and not extra and verdict is not None
@@ -734,9 +770,13 @@ async def _select_travel(server: GraphServer, config: dict, state: Dict[str, Any
     is checked again before the plan can go on; the options already found are
     kept and travel is not re-planned.
     """
+    chosen_hotel = hotel
     flight = flight if flight is not None else state.get("final_selected_flight")
     hotel = hotel if hotel is not None else state.get("final_selected_accommodation")
     update: Dict[str, Any] = {"final_selected_flight": flight, "final_selected_accommodation": hotel}
+    if chosen_hotel is not None:
+        # IC-2: the user's own hotel choice (USER_SELECTED), distinct from the system's default.
+        update["user_selected_accommodation_id"] = option_id(hotel)
 
     if is_pass_for(state.get("travel_verification"), flight, hotel):
         await server.graph.aupdate_state(config, update)
@@ -862,6 +902,10 @@ async def _prepare_stream_input(server: GraphServer, config: dict, request: Next
         # and nothing is written. Re-checking is reached only through a
         # structured choice: selecting a card (_select_travel) or redoing the
         # travel step (_redo).
+        clinical = check_clinical_boundary(request.user_input)
+        if clinical.declined:
+            _clinical_audit("pending_choice", clinical)
+            return _ClinicalHold(clinical)
         return HOLD
 
     return {
@@ -984,6 +1028,8 @@ async def _run_plan(server: GraphServer, handle: SessionHandle, request: NextSte
         stream_input = await _prepare_stream_input(server, config, request)
         if stream_input is HOLD:
             closing = await _closing_event(server, config, note=HOLD_NOTE)
+        elif isinstance(stream_input, _ClinicalHold):
+            closing = await _closing_event(server, config, note=stream_input.decision.message)
         else:
             async for event in server.graph.astream_events(stream_input, config=config, version="v2"):
                 translated = _translate_graph_event(event)

@@ -7,7 +7,8 @@ from langgraph.graph import StateGraph, START, END
 from langchain_core.tools import BaseTool
 from ai_service.src.agentic.graph.state import AgentState, GraphConfig
 from ai_service.src.agentic.graph.workflow_state import (budget_stop_message, is_stopped, last_error, status_of,
-                                                         update_workflow)
+                                                         update_workflow, workflow_of)
+from ai_service.src.agentic.policies.intent_sovereignty import CITY_MISMATCH_CODE
 from ai_service.src.agentic.models.common import ProposalStatus, WorkflowStatus
 from ai_service.src.agentic.models.logistics import TravelLogisticsOutput
 from ai_service.src.agentic.models.medical import MedicalPlanOption
@@ -22,6 +23,7 @@ from ai_service.src.agentic.models.proposal import (
 from ai_service.src.agentic.models.travel import AccommodationOption, FlightOptionSummary, WeatherData
 from ai_service.src.agentic.models.verification import VerificationDecision, VerificationVerdict, is_pass_for
 from ai_service.src.agentic.models.workflow import WorkflowStage
+from ai_service.src.agentic.policies.clinical_boundary import DECISION_CODE as CLINICAL_DECISION_CODE, check_clinical_boundary
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.tools.calculate_budget_tool import create_calculate_budget_tool
 from ai_service.src.agentic.graph.subgraphs.medical_subgraph import create_medical_subgraph
@@ -88,6 +90,18 @@ def make_input_guard_node(config: AppConfig):
                 stage=WorkflowStage.INTAKE,
                 error="This request falls outside what GoWell MY can help with.",
                 details={"code": "intent_blocked"},
+            )
+        # AG-11: a request for a clinical determination (fitness to fly or travel after a procedure,
+        # whether symptoms allow travel) never reaches the planner. Deterministic; no model call.
+        clinical = check_clinical_boundary(getattr(messages[-1], "content", "") if messages else "")
+        if clinical.declined:
+            logging.warning("Clinical boundary: declined (rules %s)", ",".join(clinical.rules))
+            return update_workflow(
+                state,
+                status=WorkflowStatus.BLOCKED,
+                stage=WorkflowStage.INTAKE,
+                error=clinical.message,
+                details={**clinical.audit(), "code": CLINICAL_DECISION_CODE},
             )
         if intent == INTENT_UNRECOGNISED:
             # WS-A: nothing in the message or the profile says what to plan, so
@@ -211,6 +225,10 @@ def _early_next_steps(state: AgentState) -> List[str]:
     if budget_stop is not None:
         return [budget_stop]
     if status_of(state) == WorkflowStatus.NEEDS_INPUT:
+        # IC-2 city stop (2026-12-02): the user is told the stop's own reason, not the travel-details prompt.
+        errors = workflow_of(state).errors
+        if errors and errors[-1].details.get("code") == CITY_MISMATCH_CODE:
+            return [errors[-1].message]
         return ["Tell us your departure city and preferred travel dates."]
     return ["Try different travel dates or a nearby departure airport."]
 
@@ -365,8 +383,22 @@ def make_output_guard_node():
         return {"final_proposal": proposal_cleaned}
     return node_output_guard
 
+def _latest_user_text(state: AgentState) -> str:
+    text = state.get("user_input")
+    if not text and state.get("messages"):
+        text = getattr(state["messages"][-1], "content", "")
+    return text if isinstance(text, str) else ""
+
+
 def route_after_input_guard(state: AgentState) -> RouteResult:
-    return "close_early" if status_of(state) == WorkflowStatus.BLOCKED else "medical_dept"
+    if status_of(state) == WorkflowStatus.BLOCKED:
+        return "close_early"
+    # AG-11 backstop on the only edge into the medical planner: a state written past the input guard
+    # (e.g. a redo of the medical step) still cannot carry a clinical determination request into it.
+    if check_clinical_boundary(_latest_user_text(state)).declined:
+        logging.error("Clinical boundary backstop: medical planner not started")
+        return "close_early"
+    return "medical_dept"
 
 
 def route_after_medical(state: AgentState) -> RouteResult:

@@ -49,6 +49,8 @@ Assistants such as ChatGPT or Gemini can already suggest hospitals, compare trav
 GoWell MY moves that work into the application:
 - planning happens in fixed stages;
 - budgets, currencies, dates and recovery evidence are checked in code;
+- planners look up a local healthcare-travel knowledge base, and code labels which plan details match it;
+- the requested treatment and medical city are kept: an option for a different procedure or city is removed, never substituted;
 - the user confirms each stage;
 - details carry source and uncertainty labels;
 - the run stops when a required condition can't be established;
@@ -80,7 +82,7 @@ They then start a plan from the `/plan` workspace.
 
 ### Before planning starts
 
-Before any model is called, a rule-based intent check reads the request. Banned and unrecognised requests are refused. A request that names no medical purpose, where the profile doesn't name one either, gets a clarifying question. None of these cases reaches a model, so nothing is planned on a guess.
+Before any model is called, a rule-based intent check reads the request. Banned and unrecognised requests are refused, and so are requests that ask the application to decide whether someone is fit to travel. A request that names no medical purpose, where the profile doesn't name one either, gets a clarifying question. None of these cases reaches a model, so nothing is planned on a guess.
 
 ### Stage 1: Healthcare planning
 
@@ -155,12 +157,19 @@ Each stage contains one LLM planner, built with LangChain and given structured o
 | Budget validation, totals and currency handling | Review the flight and hotel (the verifier); the code binds the verdict to the exact pair |
 | Date consistency and the recovery-evidence check | |
 | Knowledge-base matching and source labels | |
+| Whether an option is the requested treatment, in the requested city, and how well a hotel's accessibility is evidenced | |
 | Which user choices are valid, and when a plan may be finalized | |
 | Retry limits and tool-call limits | |
 
 The reason for this split is that the things that must be right (money, dates, what the user actually approved) shouldn't depend on a model following instructions. So GoWell MY is a code-orchestrated workflow with LLM steps inside it, not an autonomous multi-agent system. The decision is recorded in [`docs/adr/ADR-001-agentic-workflow.md`](docs/adr/ADR-001-agentic-workflow.md).
 
-A set of other rule classes (accessibility, freshness, provenance, visa) exists in `ai_service/src/agentic/policies/` with unit tests, but the runtime graph doesn't call them. The only one in use is the budget gate.
+Four rules in `ai_service/src/agentic/policies/` run in the workflow:
+- the budget gate;
+- the clinical-boundary check in the intent check;
+- a treatment-identity check, so that a knee record can't stand in for a hip request;
+- an intent check that compares each clinic's city with the requested city and grades the selected hotel's accessibility evidence.
+
+Older rule classes (accessibility, freshness, provenance, visa) have unit tests but aren't called at runtime.
 
 ### Failure handling
 
@@ -173,9 +182,9 @@ A set of other rule classes (accessibility, freshness, provenance, visa) exists 
 
 ### Retrieval
 
-The knowledge base is a small, read-only SQLite store built from seed files: 8 hospitals, 5 treatments, 7 doctors, 5 visa rules and 8 accommodations, plus airport data. The planner reaches it through a keyword lookup tool. The tool uses a reviewed alias table and deterministic tie-breaking, and returns at most three records. A separate strict name matcher decides the source labels.
+The knowledge base is a small, read-only SQLite store built from seed files: 8 hospitals, 5 treatments, 7 doctors, 5 visa rules and 8 accommodations, plus airport data. The planner reaches it through a lookup tool that returns at most three records from one category. By default the tool ranks records with BM25, using SQLite's built-in full-text index. `GOWELL_KB_RETRIEVAL=keyword` switches back to the earlier keyword lookup, which requires every query word to match. A record for a different treatment is removed before the top three are chosen. Records withheld for data-rights reasons (one prohibited provider, and all doctor entries) are never returned, in any retrieval mode. Text that names the prohibited provider, in a returned record or in a model's answer, is replaced with a visible notice before it reaches the user, and a treatment option at that provider is withheld without a substitute. If no returned record contains every query word, the result is marked partial, and the planner is told not to present any record as the one requested. A separate strict name matcher decides the source labels.
 
-There are no embeddings and no vector store in the runtime, so this is keyword retrieval, not semantic search. An earlier ChromaDB vector store was removed in April 2026. Offline, BM25, trigram, TF-IDF and hybrid methods were compared against the current lookup on a synthetic corpus, and none came out better overall, so the simpler lookup was kept.
+There are no embeddings and no vector store in the runtime. An earlier ChromaDB vector store was removed in April 2026. BM25 replaced keyword lookup as the default on 2 December 2026, after an offline benchmark of planner-style queries over the knowledge base. On that benchmark keyword lookup missed most natural phrasings (section 5). Dense and hybrid retrieval scored slightly higher offline but aren't used, because the runtime has no embedding model.
 
 Three things are easy to conflate here:
 - *retrieval performance*: whether the right record comes back;
@@ -199,7 +208,7 @@ Setting `POSTGRES_URI` does not give working PostgreSQL persistence. The session
 | Backend | Python 3.11, FastAPI, Server-Sent Events |
 | Workflow | LangGraph (`StateGraph`, interrupts, checkpoints); LangChain agents with structured output |
 | Models | Google Gemini via `langchain-google-genai`; Groq optional |
-| Knowledge base | SQLite, keyword lookup |
+| Knowledge base | SQLite; BM25 ranking (FTS5) by default, keyword lookup as an option |
 | Contract | Pydantic → JSON Schema → generated TypeScript types |
 | Testing and CI | pytest, Node's test runner, `tsc --strict`, ESLint, Playwright (browser harness), GitHub Actions |
 
@@ -211,12 +220,15 @@ A planning tool for healthcare travel is only as useful as the information behin
 
 ### What the data actually is
 
-The knowledge base is seed data from 2024. The active copy was rewritten by an LLM step at some point in its history, and none of its 416 fields has supporting evidence attached. A deterministic rebuild that reproduces the seed files faithfully has been written and staged, but not activated.
+The knowledge base is seed data from 2024. Its hospitals and hotels carry the names of real businesses, and its doctor entries carry personal names, but the seed files don't record where any of these details came from. Nothing in the knowledge base is synthetic, and none of it is verified. The active copy was rewritten by an LLM step at some point in its history, and none of its 416 fields has supporting evidence attached. A deterministic rebuild that reproduces the seed files faithfully has been written and staged, but not activated.
 
 Having a source is not the same as having permission to use it:
-- **Prohibited.** One provider's data is classed as prohibited after a rights incident.
-- **Not integrated.** The Ministry of Health hospital-beds dataset is CC BY (attribution required) but isn't in the runtime.
-- **Not in the runtime.** About thirty public sources have been catalogued, but none is used as runtime data, and no rights-cleared text has been collected.
+- **Prohibited.** One provider's website is classed as prohibited for automated collection after a rights incident. That provider's seed record is still stored in the knowledge base, but code withholds it from every runtime lookup. The doctor entries are withheld the same way, because their personal names are of unknown origin.
+- **Evaluation only.** A 43-document corpus of openly licensed public data was collected for evaluation: data.gov.my and World Bank under CC BY 4.0, and Wikipedia under CC BY-SA 4.0. It includes the Ministry of Health hospital-beds dataset. None of it is in the runtime.
+- **No permissioned provider data.** About thirty provider and government pages were checked against the seed claims, but none is cleared for runtime use. No right to redistribute the seed data has been established either, and the licence of the public airport list in the knowledge base isn't recorded.
+- **Limits of the filter.** The prohibited provider is recognised from a reviewed list of names, so another brand name or a misspelling would not be caught.
+
+Each source's licence, counts, hashes and limits are in [`ai_service/evaluation/final_regression_audit_2026_12/FINAL_DATA_PROVENANCE_MATRIX.md`](ai_service/evaluation/final_regression_audit_2026_12/FINAL_DATA_PROVENANCE_MATRIX.md).
 
 The recovery-evidence registry is empty, so outside demo mode every recovery check reports "incomplete". Travel tools (flights, hotels, weather) are stubbed unless `EXTERNAL_TOOLS=live` is set, and that live mode hasn't been evaluated.
 
@@ -248,24 +260,24 @@ The separation is by mode and by labelling. There is no separate data store.
 
 ### Where models can still be wrong
 
-The application limits what a model's output can change, but it doesn't make the output correct. The planners can still describe options inaccurately. The verifier's pass is a model judgement, even though the code binds it to the exact pair and fails closed. Accessibility needs reach the models only, because the accessibility rule isn't called at runtime. The prompts also contain no specific guidance on untrusted content. The code-level gates hold whatever the model outputs, but how susceptible the models are to instructions injected into a request hasn't been tested.
+The application limits what a model's output can change, but it doesn't make the output correct. The planners can still describe options inaccurately. The verifier's pass is a model judgement, even though the code binds it to the exact pair and fails closed. Code checks the selected hotel's accessibility evidence. Because no hotel's accessibility is verified, the check can stop or flag a plan but never confirm access. The prompts also contain no specific guidance on untrusted content. The code-level gates hold whatever the model outputs, but how susceptible the models are to instructions injected into a request hasn't been tested.
 
 ## 5. Testing and Evaluation
 
 ### What was run, and where the figures come from
 
-The figures below come from the final closure evaluation ([`docs/assessment/FINAL_PROJECT_CLOSURE_EVALUATION.md`](docs/assessment/FINAL_PROJECT_CLOSURE_EVALUATION.md)). Each row is a separate run with its own scope, so the rows shouldn't be added together.
+The figures below come from the evidence packages in [`ai_service/evaluation/`](ai_service/evaluation/), on the code of 2 December 2026. The latest package is `final_governance_closure_2026_12/`, which records the data-governance changes and the final runs. Each row is a separate run with its own scope, so the rows shouldn't be added together. Earlier results, including those in [`docs/assessment/FINAL_PROJECT_CLOSURE_EVALUATION.md`](docs/assessment/FINAL_PROJECT_CLOSURE_EVALUATION.md), are kept as history.
 
 | Check | Run | Result |
 |---|---|---|
-| Backend suite (`ai_service/test/agentic`) | 2026-12-01, developer machine (Windows), offline | 2,917 passed, 0 failed, 16 skipped (15 need a disposable PostgreSQL database; 1 is the live-model test, which isn't authorised) |
-| Frontend unit and component tests | 2026-11-30, same source | 340 passed |
-| TypeScript (`tsc --noEmit -p tsconfig.json --strict`) | 2026-11-30 | 0 errors |
-| Lint (`npm run lint`) | 2026-12-01 | 0 warnings, 0 errors |
-| Production build | 2026-12-01 | Succeeded, 10 routes |
-| Runtime retrieval, metrics v1.2.0 | 2026-11-28; the lookup code is unchanged since | Recall@3 1.000, Precision@3 0.421, on 38 developer-written cases over the git-ignored active knowledge base |
-| Agent behaviour, scenarios L01–L10 | 2026-11-28; backend unchanged since | 10 of 10 reached the expected end state |
-| Retrieval-method comparison | 2026-11-28, synthetic | 52 fictional records, 98 queries; no method better overall |
+| Backend suite (`ai_service/test/agentic`) | 2026-12-02, developer machine (Windows), offline | 3,242 passed, 0 failed, 16 skipped (15 need a disposable PostgreSQL database; 1 is the live-model test, which isn't authorised) |
+| Frontend unit and component tests | 2026-12-02 | 340 passed |
+| TypeScript, lint, production build | 2026-12-02 | `tsc` and lint passed; the build succeeded, 10 routes |
+| Retrieval on planner-style queries over the active knowledge base | 2026-12-02, offline; 47 held-out queries written by an AI evaluator | nDCG@3: keyword 0.668, BM25 0.943 |
+| Knowledge-base lookup cases | 2026-12-02, offline; 30 developer-written cases | Expected record first in 21 of 21 for both keyword and BM25; all 6 names not in the knowledge base left unresolved. Measured before the data-governance exclusion: two of the 21 expected records (the prohibited provider and a doctor) are now withheld by design |
+| Retrieval-method comparison on an openly licensed corpus | 2026-12-01, offline; 43 documents, 41 AI-written questions, not yet human-reviewed | nDCG@3: hybrid 0.918, dense 0.850, BM25 0.784; the keyword lookup found nothing for natural-language questions |
+| Agent behaviour, scenarios L01–L10, scripted models | 2026-11-28 | 10 of 10 reached the expected end state |
+| Bounded live run, Gemini free tier | 2026-12-01 | Grounded answers over the open corpus: 59 of 64 requests succeeded (5 provider errors). By automated checks, the 18 answerable questions that completed were all correct, 3 of 3 unanswerable questions were declined, and 1 of 3 conflicting-evidence questions was labelled correctly. Live agent workflow: 3 pass, 6 fail, 3 uncertain; no journey completed, because every live knowledge-base lookup returned nothing. The cause was fixed offline afterwards but not re-run live. |
 
 **How the core journey is tested.** The full journey (intent check, healthcare, travel, logistics, final plan) is exercised by the backend suite through the real FastAPI application and LangGraph graph. Only the model calls are scripted, and network access is blocked. The same suite covers the pauses, the rejection of free text and wrong-step choices, the over-budget review, the currency refusal, the missing-recovery-evidence stop and a failing agent. These tests are listed in [`ai_service/test/agentic/test_ws_f_e2e_acceptance.py`](ai_service/test/agentic/test_ws_f_e2e_acceptance.py).
 
@@ -275,13 +287,13 @@ The figures below come from the final closure evaluation ([`docs/assessment/FINA
 
 | These results do establish | They do not establish |
 |---|---|
-| The workflow, rules, pauses and contracts around the models behave as designed when the model calls are scripted | Live-model quality, latency, token use or cost: none of these have been measured |
-| The keyword lookup returns the expected record in its top three on the developer-written cases. Precision@3 is low by construction: the tool returns up to three records, and most queries have one relevant record. | Answer-level factual accuracy or faithfulness, which weren't measured |
+| The workflow, rules, pauses and contracts around the models behave as designed when the model calls are scripted | Live planning quality. The one bounded live run measured latency and tokens for grounded answers, but no live planning journey completed, and paid-tier cost hasn't been measured. |
+| BM25 retrieves the intended knowledge-base record far more often than keyword lookup on planner-style queries. The question sets were written by the developer or an AI evaluator and haven't been independently reviewed. | The factual accuracy of generated plans. The live answer checks covered only the open evaluation corpus. Retrieval metrics say nothing about whether a provider record is true. |
 | The journey works on synthetic data | Whether real provider data is reliable |
-| The offline API and graph tests pass | That a signed-in user can complete the journey in a real browser: the Playwright journey in `e2e/` needs a real Firebase sign-in and hasn't been run on the current code |
+| The offline API and graph tests pass, and 12 signed-out browser tests passed on 1 December | That a signed-in user can complete the journey in a real browser: the four signed-in Playwright tests in `e2e/` need a Firebase test account and haven't been run |
 | The single-process, in-memory state works | Persistence or recovery after a restart |
 
-The evidence layers, the synthetic scenario categories and a proposed (not yet run) comparison against general-purpose AI assistants are in [`docs/evaluation/evaluation-plan-v1.md`](docs/evaluation/evaluation-plan-v1.md). Of the six scenario categories, five pass offline. Accessibility handling hasn't been evaluated. [`docs/assessment/TEST_RESULT_INDEX.md`](docs/assessment/TEST_RESULT_INDEX.md) indexes every result by mode.
+The evidence layers, the synthetic scenario categories and a proposed (not yet run) comparison against general-purpose AI assistants are in [`docs/evaluation/evaluation-plan-v1.md`](docs/evaluation/evaluation-plan-v1.md). Of the six scenario categories, five pass offline. Accessibility handling is covered by code-level tests (section 3), not by an evaluated scenario. [`docs/assessment/TEST_RESULT_INDEX.md`](docs/assessment/TEST_RESULT_INDEX.md) indexes every result by mode.
 
 ## 6. Current Limitations and Readiness
 
@@ -289,10 +301,10 @@ The open gaps, grouped by area:
 
 | Area | Gaps |
 |---|---|
-| Data | No verified real provider data; an empty recovery-evidence registry; no permissioned text corpus (section 4) |
-| Product | USD budgets only, which matters most for domestic travellers; one-way flight search, so the budget is never complete; accessibility needs not enforced by code; refused or unclear requests shown in the itinerary layout instead of a dedicated notice |
+| Data | No verified or permissioned provider data; real-named seed records of unknown origin (the prohibited provider's record and the doctor entries are withheld at runtime, not removed); an empty recovery-evidence registry (section 4) |
+| Product | USD budgets only, which matters most for domestic travellers; one-way flight search, so the budget is never complete; accessibility checked only against unverified evidence; refused or unclear requests shown in the itinerary layout instead of a dedicated notice |
 | Persistence | Finished plans are not saved; sessions are in memory and lost on restart; PostgreSQL can't be enabled; no multi-worker support (section 3) |
-| Verification | No live-model evaluation; no signed-in browser test on the current code; Firestore security rules not re-verified on the current code |
+| Verification | No completed live planning run; no signed-in browser test on the current code; Firestore security rules not re-verified on the current code |
 | Privacy | The privacy and terms pages are drafts without legal review; consent isn't recorded; account deletion leaves the profile photo and backend planning data behind; logs aren't redacted |
 | Operations | No deployment pipeline, monitoring, rollback, inbound rate limiting or incident process; no medical or legal review |
 
@@ -346,7 +358,7 @@ Configuration comes from environment variables or a local `.env` file, which mus
 | `GOOGLE_API_KEY` | Gemini key for live mode. A placeholder is enough in demo mode. |
 | `GROQ_API_KEY`, `SERPER_API_KEY`, `RAPID_API_KEY` | Optional live-mode model and tool keys |
 | `EXTERNAL_TOOLS` | `live` enables external tool calls. Anything else keeps them stubbed. |
-| `CORS_ORIGINS` | Allowed frontend origins (default: `localhost:3000` only) |
+| `CORS_ORIGINS` | Allowed frontend origins (default: `http://localhost:3000` and `http://127.0.0.1:3000`) |
 | `POSTGRES_URI` | Leave empty. A reachable database stops start-up (section 3). |
 
 The active knowledge base (`ai_service/src/db/medical_knowledge.db`) is git-ignored and not included. Demo mode and the offline tests run without it.

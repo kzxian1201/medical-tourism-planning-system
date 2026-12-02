@@ -1,0 +1,10 @@
+== GET /health
+{"status":"ok","environment":"dev","components":{"graph_engine":"ready"},"demo_mode":true,"scenario_id":"gocare-demo-jakarta-kl-knee-v1"}
+== POST /sessions (no token)
+{"detail":"Sign in again to continue."} [HTTP 401]
+== POST /chat/stream (no token)
+{"detail":"Sign in again to continue."} [HTTP 401]
+== POST /sessions (invalid bearer)
+{"detail":"Sign in again to continue."} [HTTP 401]
+== POST /chat/stream (invalid bearer)
+{"detail":"Sign in again to continue."} [HTTP 401]

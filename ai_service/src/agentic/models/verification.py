@@ -132,6 +132,9 @@ class VerificationVerdict(ModelVerdict):
     # None means no check ran (e.g. a verdict stored before S6-B1), which
     # is_pass_for never treats as a pass.
     medical_recovery: Optional[MedicalRecoveryCheck] = None
+    # The deterministic intent checks run for this verdict (IC-2, 2026-12-02): the hotel's accessibility evidence
+    # and city against the user's selections. System-owned plain record; None = no check ran.
+    intent_checks: Optional[Dict[str, Any]] = None
 
     def covers(self, flight: Any, hotel: Any) -> bool:
         """True only if this verdict was produced for exactly this flight and hotel."""
@@ -208,6 +211,26 @@ def system_recovery_verdict(check: MedicalRecoveryCheck) -> VerificationVerdict:
             medical_recovery=check,
         )
     raise ValueError("a passing recovery check goes on to the verifier")
+
+
+def system_intent_verdict(decision: VerificationDecision, message: str, checks: Dict[str, Any],
+                          rule: str) -> VerificationVerdict:
+    """A verdict for a failed deterministic intent check (IC-2). The LLM verifier is not consulted.
+
+    INCOMPLETE = evidence is missing (never a pass); REVISE = the selection contradicts a user requirement."""
+    if decision is VerificationDecision.INCOMPLETE:
+        return VerificationVerdict(decision=decision, accepted_decision=decision,
+                                   reason_category=ReasonCategory.EVIDENCE_GAP,
+                                   triggered_rules=[TriggeredRule.EVIDENCE_GAP], evidence_gaps=[message],
+                                   feedback=message, intent_checks=checks)
+    if decision is VerificationDecision.REVISE:
+        return VerificationVerdict(decision=decision, accepted_decision=decision,
+                                   reason_category=ReasonCategory.ERROR_VIOLATION,
+                                   triggered_rules=[TriggeredRule.ERROR_VIOLATION],
+                                   violations=[PolicyViolation(policy="intent_sovereignty", rule=rule,
+                                                               severity=PolicySeverity.ERROR, message=message)],
+                                   feedback=message, intent_checks=checks)
+    raise ValueError("intent checks produce INCOMPLETE or REVISE only")
 
 
 _RULE_FOR_MODEL_DECISION = {

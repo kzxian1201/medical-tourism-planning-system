@@ -1,0 +1,3645 @@
+{
+ "evaluation_run_id": "rag-integrated-20261201T140757Z",
+ "execution_timestamp": "2026-12-01T14:07:57.096493+00:00",
+ "ground_truth": {
+  "version": "final-eval-v1.1",
+  "sha256": "6a62e62dc070b37927978d1cf956121a97e52405b4bb7b625a599e91080b6a2d",
+  "derived_from_sha256": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488"
+ },
+ "chunks_sha256": "5332413aac6e284e04a001147643477f7124beec524d3ac09f13fe7cc6be1378",
+ "embeddings_sha256": "9b94d1f316bf9f559397172b8ccaa2b25eb5bb8bffb82a73bfe62f7d5c01293e",
+ "historical_baseline": {
+  "path": "ai_service/evaluation/final_closure_2026_12/rag/results/rag_ksweep_2026-12-01T101700Z.json",
+  "sha256": "6cf2a2666325cc411fdff0c3832ecd23a4663029b10f89b01b69a1a4cbd8418f"
+ },
+ "runtime_module_sha256": "187d06ef46f8beebaa408a0d75f927af1b3e1a59116c6bb6a9b6cf9dbd5085fd",
+ "repeats": 3,
+ "ks": [
+  1,
+  3,
+  5,
+  10
+ ],
+ "depth": 10,
+ "rrf_k": 60,
+ "n_answerable_or_conflict": 36,
+ "n_unanswerable_or_out_of_scope": 5,
+ "integration_checks": {
+  "P1_parity_with_historical_rankings": {
+   "status": "PASS",
+   "mismatches": [],
+   "compared": 288
+  },
+  "P2_tool_path_equals_module_top3": {
+   "status": "PASS",
+   "mismatches": [],
+   "compared": 246
+  },
+  "P3_grounding": {
+   "status": "PASS",
+   "returned_unique_ids": 101,
+   "ungrounded_ids": [],
+   "missing_metadata": []
+  }
+ },
+ "aggregates": {
+  "nl": {
+   "keyword": {
+    "@1": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "hit": 0.0,
+     "grouped_recall": 0.0,
+     "all_core_groups": 0.0
+    },
+    "@3": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "hit": 0.0,
+     "grouped_recall": 0.0,
+     "all_core_groups": 0.0
+    },
+    "@5": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "hit": 0.0,
+     "grouped_recall": 0.0,
+     "all_core_groups": 0.0
+    },
+    "@10": {
+     "recall": 0.0,
+     "precision": 0.0,
+     "mrr": 0.0,
+     "ndcg": 0.0,
+     "hit": 0.0,
+     "grouped_recall": 0.0,
+     "all_core_groups": 0.0
+    },
+    "unanswerable": {
+     "n": 5,
+     "returned_any_rate": 0.0,
+     "related_in_top3_rate": 0.0
+    },
+    "source_confidence_top3": {
+     "n_returned": 0,
+     "partial_share": null,
+     "empty_result_rate": 1.0
+    },
+    "context_words_top": {
+     "@3": 0,
+     "@5": 0
+    },
+    "latency_ms": {
+     "n": 123,
+     "p50": 3.757,
+     "p95": 4.368
+    }
+   },
+   "bm25": {
+    "@1": {
+     "recall": 0.662,
+     "precision": 0.7222,
+     "mrr": 0.7222,
+     "ndcg": 0.7222,
+     "hit": 0.7222,
+     "grouped_recall": 0.662,
+     "all_core_groups": 0.6111
+    },
+    "@3": {
+     "recall": 0.8211,
+     "precision": 0.3241,
+     "mrr": 0.7963,
+     "ndcg": 0.7845,
+     "hit": 0.8889,
+     "grouped_recall": 0.8472,
+     "all_core_groups": 0.8056
+    },
+    "@5": {
+     "recall": 0.8799,
+     "precision": 0.2222,
+     "mrr": 0.8032,
+     "ndcg": 0.8162,
+     "hit": 0.9167,
+     "grouped_recall": 0.9028,
+     "all_core_groups": 0.8889
+    },
+    "@10": {
+     "recall": 0.9853,
+     "precision": 0.1361,
+     "mrr": 0.814,
+     "ndcg": 0.8543,
+     "hit": 1.0,
+     "grouped_recall": 1.0,
+     "all_core_groups": 1.0
+    },
+    "unanswerable": {
+     "n": 5,
+     "returned_any_rate": 1.0,
+     "related_in_top3_rate": 0.4
+    },
+    "source_confidence_top3": {
+     "n_returned": 108,
+     "partial_share": 0.5093,
+     "empty_result_rate": 0.0
+    },
+    "context_words_top": {
+     "@3": 348.6,
+     "@5": 571.9
+    },
+    "latency_ms": {
+     "n": 123,
+     "p50": 1.516,
+     "p95": 1.604
+    }
+   },
+   "dense": {
+    "@1": {
+     "recall": 0.6637,
+     "precision": 0.75,
+     "mrr": 0.75,
+     "ndcg": 0.75,
+     "hit": 0.75,
+     "grouped_recall": 0.6898,
+     "all_core_groups": 0.6389
+    },
+    "@3": {
+     "recall": 0.8984,
+     "precision": 0.3704,
+     "mrr": 0.838,
+     "ndcg": 0.8499,
+     "hit": 0.9444,
+     "grouped_recall": 0.9213,
+     "all_core_groups": 0.8889
+    },
+    "@5": {
+     "recall": 0.9295,
+     "precision": 0.2389,
+     "mrr": 0.8449,
+     "ndcg": 0.8618,
+     "hit": 0.9722,
+     "grouped_recall": 0.9491,
+     "all_core_groups": 0.9167
+    },
+    "@10": {
+     "recall": 0.973,
+     "precision": 0.1361,
+     "mrr": 0.8489,
+     "ndcg": 0.8739,
+     "hit": 1.0,
+     "grouped_recall": 0.9861,
+     "all_core_groups": 0.9722
+    },
+    "unanswerable": {
+     "n": 5,
+     "returned_any_rate": 1.0,
+     "related_in_top3_rate": 0.6
+    },
+    "source_confidence_top3": {
+     "n_returned": 108,
+     "partial_share": 0.4167,
+     "empty_result_rate": 0.0
+    },
+    "context_words_top": {
+     "@3": 333.0,
+     "@5": 546.8
+    },
+    "latency_ms": {
+     "n": 123,
+     "p50": 0.064,
+     "p95": 0.078
+    }
+   },
+   "hybrid": {
+    "@1": {
+     "recall": 0.7887,
+     "precision": 0.8889,
+     "mrr": 0.8889,
+     "ndcg": 0.8889,
+     "hit": 0.8889,
+     "grouped_recall": 0.8148,
+     "all_core_groups": 0.75
+    },
+    "@3": {
+     "recall": 0.9216,
+     "precision": 0.3796,
+     "mrr": 0.9306,
+     "ndcg": 0.9177,
+     "hit": 0.9722,
+     "grouped_recall": 0.9444,
+     "all_core_groups": 0.9167
+    },
+    "@5": {
+     "recall": 0.9387,
+     "precision": 0.2444,
+     "mrr": 0.9306,
+     "ndcg": 0.9251,
+     "hit": 0.9722,
+     "grouped_recall": 0.9583,
+     "all_core_groups": 0.9444
+    },
+    "@10": {
+     "recall": 0.9714,
+     "precision": 0.1333,
+     "mrr": 0.934,
+     "ndcg": 0.9297,
+     "hit": 1.0,
+     "grouped_recall": 0.9861,
+     "all_core_groups": 0.9722
+    },
+    "unanswerable": {
+     "n": 5,
+     "returned_any_rate": 1.0,
+     "related_in_top3_rate": 0.6
+    },
+    "source_confidence_top3": {
+     "n_returned": 108,
+     "partial_share": 0.4444,
+     "empty_result_rate": 0.0
+    },
+    "context_words_top": {
+     "@3": 334.8,
+     "@5": 554
+    },
+    "latency_ms": {
+     "n": 123,
+     "p50": 1.596,
+     "p95": 1.692
+    }
+   }
+  },
+  "kw": {
+   "keyword": {
+    "@1": {
+     "recall": 0.6498,
+     "precision": 0.75,
+     "mrr": 0.75,
+     "ndcg": 0.75,
+     "hit": 0.75,
+     "grouped_recall": 0.6759,
+     "all_core_groups": 0.6111
+    },
+    "@3": {
+     "recall": 0.8382,
+     "precision": 0.3519,
+     "mrr": 0.8148,
+     "ndcg": 0.8125,
+     "hit": 0.8889,
+     "grouped_recall": 0.8611,
+     "all_core_groups": 0.8333
+    },
+    "@5": {
+     "recall": 0.8382,
+     "precision": 0.2111,
+     "mrr": 0.8148,
+     "ndcg": 0.8048,
+     "hit": 0.8889,
+     "grouped_recall": 0.8611,
+     "all_core_groups": 0.8333
+    },
+    "@10": {
+     "recall": 0.8382,
+     "precision": 0.1056,
+     "mrr": 0.8148,
+     "ndcg": 0.7978,
+     "hit": 0.8889,
+     "grouped_recall": 0.8611,
+     "all_core_groups": 0.8333
+    },
+    "unanswerable": {
+     "n": 5,
+     "returned_any_rate": 0.0,
+     "related_in_top3_rate": 0.0
+    },
+    "source_confidence_top3": {
+     "n_returned": 52,
+     "partial_share": 0.4423,
+     "empty_result_rate": 0.0556
+    },
+    "context_words_top": {
+     "@3": 170.0,
+     "@5": 170.0
+    },
+    "latency_ms": {
+     "n": 123,
+     "p50": 3.441,
+     "p95": 3.916
+    }
+   },
+   "bm25": {
+    "@1": {
+     "recall": 0.6776,
+     "precision": 0.7778,
+     "mrr": 0.7778,
+     "ndcg": 0.7778,
+     "hit": 0.7778,
+     "grouped_recall": 0.7037,
+     "all_core_groups": 0.6389
+    },
+    "@3": {
+     "recall": 0.8521,
+     "precision": 0.3611,
+     "mrr": 0.8287,
+     "ndcg": 0.8313,
+     "hit": 0.8889,
+     "grouped_recall": 0.875,
+     "all_core_groups": 0.8611
+    },
+    "@5": {
+     "recall": 0.9248,
+     "precision": 0.2444,
+     "mrr": 0.8412,
+     "ndcg": 0.8613,
+     "hit": 0.9444,
+     "grouped_recall": 0.9444,
+     "all_core_groups": 0.9444
+    },
+    "@10": {
+     "recall": 0.9886,
+     "precision": 0.1417,
+     "mrr": 0.8471,
+     "ndcg": 0.8777,
+     "hit": 1.0,
+     "grouped_recall": 1.0,
+     "all_core_groups": 1.0
+    },
+    "unanswerable": {
+     "n": 5,
+     "returned_any_rate": 1.0,
+     "related_in_top3_rate": 0.2
+    },
+    "source_confidence_top3": {
+     "n_returned": 108,
+     "partial_share": 0.4352,
+     "empty_result_rate": 0.0
+    },
+    "context_words_top": {
+     "@3": 342.5,
+     "@5": 541.9
+    },
+    "latency_ms": {
+     "n": 123,
+     "p50": 1.408,
+     "p95": 1.478
+    }
+   },
+   "dense": {
+    "@1": {
+     "recall": 0.622,
+     "precision": 0.7222,
+     "mrr": 0.7222,
+     "ndcg": 0.7222,
+     "hit": 0.7222,
+     "grouped_recall": 0.6481,
+     "all_core_groups": 0.5833
+    },
+    "@3": {
+     "recall": 0.7642,
+     "precision": 0.3148,
+     "mrr": 0.7731,
+     "ndcg": 0.7502,
+     "hit": 0.8333,
+     "grouped_recall": 0.787,
+     "all_core_groups": 0.75
+    },
+    "@5": {
+     "recall": 0.8369,
+     "precision": 0.2167,
+     "mrr": 0.787,
+     "ndcg": 0.7815,
+     "hit": 0.8889,
+     "grouped_recall": 0.8565,
+     "all_core_groups": 0.8333
+    },
+    "@10": {
+     "recall": 0.9453,
+     "precision": 0.1333,
+     "mrr": 0.7975,
+     "ndcg": 0.815,
+     "hit": 0.9722,
+     "grouped_recall": 0.9583,
+     "all_core_groups": 0.9444
+    },
+    "unanswerable": {
+     "n": 5,
+     "returned_any_rate": 1.0,
+     "related_in_top3_rate": 0.2
+    },
+    "source_confidence_top3": {
+     "n_returned": 108,
+     "partial_share": 0.4907,
+     "empty_result_rate": 0.0
+    },
+    "context_words_top": {
+     "@3": 341.1,
+     "@5": 552.3
+    },
+    "latency_ms": {
+     "n": 123,
+     "p50": 0.065,
+     "p95": 0.076
+    }
+   },
+   "hybrid": {
+    "@1": {
+     "recall": 0.7331,
+     "precision": 0.8333,
+     "mrr": 0.8333,
+     "ndcg": 0.8333,
+     "hit": 0.8333,
+     "grouped_recall": 0.7593,
+     "all_core_groups": 0.6944
+    },
+    "@3": {
+     "recall": 0.8706,
+     "precision": 0.3611,
+     "mrr": 0.875,
+     "ndcg": 0.8625,
+     "hit": 0.9167,
+     "grouped_recall": 0.8935,
+     "all_core_groups": 0.8611
+    },
+    "@5": {
+     "recall": 0.9526,
+     "precision": 0.25,
+     "mrr": 0.8889,
+     "ndcg": 0.8994,
+     "hit": 0.9722,
+     "grouped_recall": 0.9722,
+     "all_core_groups": 0.9722
+    },
+    "@10": {
+     "recall": 0.9608,
+     "precision": 0.1389,
+     "mrr": 0.8889,
+     "ndcg": 0.8994,
+     "hit": 0.9722,
+     "grouped_recall": 0.9722,
+     "all_core_groups": 0.9722
+    },
+    "unanswerable": {
+     "n": 5,
+     "returned_any_rate": 1.0,
+     "related_in_top3_rate": 0.2
+    },
+    "source_confidence_top3": {
+     "n_returned": 108,
+     "partial_share": 0.4352,
+     "empty_result_rate": 0.0
+    },
+    "context_words_top": {
+     "@3": 328.7,
+     "@5": 541.4
+    },
+    "latency_ms": {
+     "n": 123,
+     "p50": 1.49,
+     "p95": 1.562
+    }
+   }
+  }
+ },
+ "per_query_rankings": {
+  "nl": {
+   "keyword": {
+    "FAC-01": [],
+    "FAC-02": [],
+    "FAC-03": [],
+    "FAC-04": [],
+    "FAC-05": [],
+    "FAC-06": [],
+    "FAC-07": [],
+    "FAC-08": [],
+    "FAC-09": [],
+    "FAC-10": [],
+    "SVC-01": [],
+    "SVC-02": [],
+    "SVC-03": [],
+    "SVC-04": [],
+    "SVC-05": [],
+    "SVC-06": [],
+    "SVC-07": [],
+    "SVC-08": [],
+    "TRV-01": [],
+    "TRV-02": [],
+    "TRV-03": [],
+    "TRV-04": [],
+    "TRV-05": [],
+    "TRV-06": [],
+    "TRN-01": [],
+    "TRN-02": [],
+    "TRN-03": [],
+    "TRN-04": [],
+    "TRN-05": [],
+    "TRN-06": [],
+    "TRN-07": [],
+    "FRS-01": [],
+    "FRS-02": [],
+    "FRS-03": [],
+    "FRS-04": [],
+    "FRS-05": [],
+    "UNA-01": [],
+    "UNA-02": [],
+    "UNA-03": [],
+    "UNA-04": [],
+    "UNA-05": []
+   },
+   "bm25": {
+    "FAC-01": [
+     "DGM-BEDS-SELANGOR#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-PAHANG#c1"
+    ],
+    "FAC-02": [
+     "DGM-BEDS-PERAK#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-PAHANG#c1"
+    ],
+    "FAC-03": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-KELANTAN#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-PERLIS#c1"
+    ],
+    "FAC-04": [
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-JOHOR#c1"
+    ],
+    "FAC-05": [
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-JOHOR#c1"
+    ],
+    "FAC-06": [
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KUALALUMPURINTERNATIONAL#c5",
+     "DGM-BEDS-SELANGOR#c1"
+    ],
+    "FAC-07": [
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KOTAKINABALUINTERNATIONA#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6"
+    ],
+    "FAC-08": [
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "DGM-BEDS-META#c1",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c3",
+     "DGM-STAFF-META#c1",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c4",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "DGM-ARR-2025-SOE#c1"
+    ],
+    "FAC-09": [
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-JOHOR#c1"
+    ],
+    "FAC-10": [
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-KLIATRANSIT#c4"
+    ],
+    "SVC-01": [
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-STATES#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-META#c1",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KOTAKINABALUINTERNATIONA#c2"
+    ],
+    "SVC-02": [
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "DGM-STAFF-META#c1",
+     "WB-SH-MED-NUMW-P3#c1"
+    ],
+    "SVC-03": [
+     "DGM-BEDS-META#c2",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1"
+    ],
+    "SVC-04": [
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-META#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "DGM-BEDS-META#c1",
+     "DGM-RID-META#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1"
+    ],
+    "SVC-05": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-PAHANG#c1"
+    ],
+    "SVC-06": [
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-META#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-KLIAEKSPRES#c4"
+    ],
+    "SVC-07": [
+     "DGM-STAFF-META#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-NATIONAL#c2"
+    ],
+    "SVC-08": [
+     "WB-SH-MED-PHYS-ZS#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "WB-SH-MED-NUMW-P3#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "WB-SH-XPD-CHEX-GD-ZS#c1",
+     "DGM-RID-2025#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-KOTAKINABALUINTERNATIONA#c5",
+     "WIKI-KUALALUMPURINTERNATIONAL#c5"
+    ],
+    "TRV-01": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "DGM-ARR-META#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "DGM-RID-META#c2",
+     "DGM-RID-META#c1",
+     "WIKI-KLIAEKSPRES#c4"
+    ],
+    "TRV-02": [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2"
+    ],
+    "TRV-03": [
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "DGM-STAFF-META#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c3"
+    ],
+    "TRV-04": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "DGM-ARR-META#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-KOTAKINABALUINTERNATIONA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "WIKI-KOTAKINABALUINTERNATIONA#c5",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-KLIAEKSPRES#c4"
+    ],
+    "TRV-05": [
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-META#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "DGM-ARR-LATEST#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-ARR-META#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c7"
+    ],
+    "TRV-06": [
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "DGM-ARR-2025-NAT#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7"
+    ],
+    "TRN-01": [
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-KLIAEKSPRES#c4"
+    ],
+    "TRN-02": [
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-KLIAEKSPRES#c3"
+    ],
+    "TRN-03": [
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c2",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c3",
+     "WIKI-KUALALUMPURINTERNATIONAL#c5"
+    ],
+    "TRN-04": [
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2"
+    ],
+    "TRN-05": [
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c2",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-PENANGINTERNATIONALAIRPO#c5",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6"
+    ],
+    "TRN-06": [
+     "DGM-RID-2025#c1",
+     "DGM-RID-META#c3",
+     "DGM-RID-LATEST#c1",
+     "DGM-RID-2025#c2",
+     "DGM-RID-META#c2",
+     "DGM-RID-META#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c4",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIATRANSIT#c3"
+    ],
+    "TRN-07": [
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-META#c1",
+     "DGM-ARR-LATEST#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "DGM-RID-2025#c2"
+    ],
+    "FRS-01": [
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c4",
+     "DGM-STAFF-META#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KLIAEKSPRES#c6"
+    ],
+    "FRS-02": [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1"
+    ],
+    "FRS-03": [
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-PENANGINTERNATIONALAIRPO#c2",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c3",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-KUALALUMPURINTERNATIONAL#c4"
+    ],
+    "FRS-04": [
+     "DGM-RID-META#c1",
+     "DGM-RID-META#c2",
+     "DGM-RID-META#c3",
+     "DGM-STAFF-META#c1",
+     "DGM-RID-LATEST#c1",
+     "DGM-ARR-META#c2",
+     "DGM-BEDS-META#c2",
+     "DGM-RID-2025#c2",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "DGM-RID-2025#c1"
+    ],
+    "FRS-05": [
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-META#c1",
+     "DGM-ARR-2025-SOE#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-ARR-META#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-KOTAKINABALUINTERNATIONA#c6"
+    ],
+    "UNA-01": [
+     "DGM-BEDS-JOHOR#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1"
+    ],
+    "UNA-02": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "DGM-BEDS-KELANTAN#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-PERAK#c1"
+    ],
+    "UNA-03": [
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "DGM-ARR-2025-NAT#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8"
+    ],
+    "UNA-04": [
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c7",
+     "DGM-RID-2025#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-RID-2025#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1"
+    ],
+    "UNA-05": [
+     "DGM-RID-2025#c2",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "DGM-RID-2025#c1",
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "WIKI-KUALALUMPURINTERNATIONAL#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6",
+     "WIKI-KOTAKINABALUINTERNATIONA#c2",
+     "WIKI-KOTAKINABALUINTERNATIONA#c6"
+    ]
+   },
+   "dense": {
+    "FAC-01": [
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-STAFF-STATES#c3"
+    ],
+    "FAC-02": [
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-PULAUPINAN#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-KELANTAN#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-PAHANG#c1"
+    ],
+    "FAC-03": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-BEDS-META#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-BEDS-JOHOR#c1"
+    ],
+    "FAC-04": [
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-WPKUALALUM#c1"
+    ],
+    "FAC-05": [
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-PERAK#c1"
+    ],
+    "FAC-06": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-SABAH#c1"
+    ],
+    "FAC-07": [
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "DGM-BEDS-NATIONAL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "DGM-BEDS-NATIONAL#c1"
+    ],
+    "FAC-08": [
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c2",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WB-SH-MED-PHYS-ZS#c1",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c3",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-NATIONAL#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6"
+    ],
+    "FAC-09": [
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-PULAUPINAN#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-KELANTAN#c1",
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-MELAKA#c1"
+    ],
+    "FAC-10": [
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "WIKI-KLIATRANSIT#c1"
+    ],
+    "SVC-01": [
+     "DGM-STAFF-NATIONAL#c2",
+     "WB-SH-MED-PHYS-ZS#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-STATES#c4",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-STAFF-STATES#c1",
+     "WB-SH-MED-NUMW-P3#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "WB-SH-MED-BEDS-ZS#c1"
+    ],
+    "SVC-02": [
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-STATES#c1",
+     "WB-SH-MED-NUMW-P3#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-SABAH#c1"
+    ],
+    "SVC-03": [
+     "DGM-BEDS-META#c2",
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-WPLABUAN#c1"
+    ],
+    "SVC-04": [
+     "DGM-BEDS-META#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-META#c2",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-KEDAH#c1"
+    ],
+    "SVC-05": [
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-PULAUPINAN#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-SABAH#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1"
+    ],
+    "SVC-06": [
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-STATES#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1"
+    ],
+    "SVC-07": [
+     "DGM-STAFF-META#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-STATES#c1",
+     "WB-SH-MED-PHYS-ZS#c1",
+     "DGM-STAFF-STATES#c3",
+     "DGM-BEDS-META#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "WB-SH-MED-NUMW-P3#c1"
+    ],
+    "SVC-08": [
+     "WB-SH-MED-PHYS-ZS#c1",
+     "WB-SH-MED-NUMW-P3#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-STAFF-NATIONAL#c2",
+     "WB-SH-XPD-CHEX-GD-ZS#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "DGM-STAFF-STATES#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c4"
+    ],
+    "TRV-01": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WB-SH-MED-PHYS-ZS#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6"
+    ],
+    "TRV-02": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7"
+    ],
+    "TRV-03": [
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c7",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-NATIONAL#c1",
+     "WB-SH-XPD-CHEX-GD-ZS#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c5"
+    ],
+    "TRV-04": [
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2"
+    ],
+    "TRV-05": [
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-META#c1",
+     "WB-SH-MED-PHYS-ZS#c1",
+     "DGM-ARR-META#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WB-SH-MED-NUMW-P3#c1",
+     "DGM-STAFF-NATIONAL#c2"
+    ],
+    "TRV-06": [
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c5"
+    ],
+    "TRN-01": [
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-KLIAEKSPRES#c4"
+    ],
+    "TRN-02": [
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-KLIAEKSPRES#c4"
+    ],
+    "TRN-03": [
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c5",
+     "WIKI-KUALALUMPURINTERNATIONAL#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c3",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1"
+    ],
+    "TRN-04": [
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIAEKSPRES#c6"
+    ],
+    "TRN-05": [
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-PENANGINTERNATIONALAIRPO#c3",
+     "WIKI-PENANGINTERNATIONALAIRPO#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c5",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6"
+    ],
+    "TRN-06": [
+     "DGM-RID-2025#c1",
+     "DGM-RID-LATEST#c1",
+     "DGM-RID-META#c3",
+     "DGM-RID-2025#c2",
+     "DGM-RID-META#c2",
+     "DGM-RID-META#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "DGM-STAFF-STATES#c1"
+    ],
+    "TRN-07": [
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "DGM-ARR-META#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6"
+    ],
+    "FRS-01": [
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-PERAK#c1"
+    ],
+    "FRS-02": [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "WIKI-PENANGGENERALHOSPITAL#c1"
+    ],
+    "FRS-03": [
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c5",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c3",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7"
+    ],
+    "FRS-04": [
+     "DGM-RID-META#c1",
+     "DGM-RID-META#c2",
+     "DGM-RID-LATEST#c1",
+     "DGM-RID-META#c3",
+     "DGM-RID-2025#c1",
+     "DGM-RID-2025#c2",
+     "DGM-STAFF-META#c1",
+     "WIKI-KLIAEKSPRES#c4",
+     "DGM-STAFF-STATES#c1",
+     "DGM-BEDS-META#c1"
+    ],
+    "FRS-05": [
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-META#c1",
+     "DGM-ARR-META#c2",
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-RID-META#c1",
+     "DGM-STAFF-META#c1",
+     "DGM-RID-META#c2",
+     "DGM-BEDS-META#c1",
+     "DGM-RID-META#c3"
+    ],
+    "UNA-01": [
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-NATIONAL#c1"
+    ],
+    "UNA-02": [
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "DGM-BEDS-NATIONAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c4"
+    ],
+    "UNA-03": [
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5"
+    ],
+    "UNA-04": [
+     "DGM-BEDS-NATIONAL#c2",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-SARAWAK#c1"
+    ],
+    "UNA-05": [
+     "WIKI-KUALALUMPURHOSPITAL#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c4"
+    ]
+   },
+   "hybrid": {
+    "FAC-01": [
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-WPLABUAN#c1"
+    ],
+    "FAC-02": [
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-PULAUPINAN#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-WPLABUAN#c1"
+    ],
+    "FAC-03": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-KELANTAN#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2"
+    ],
+    "FAC-04": [
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "WB-SH-MED-BEDS-ZS#c1"
+    ],
+    "FAC-05": [
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-NATIONAL#c1"
+    ],
+    "FAC-06": [
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-BEDS-SELANGOR#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c4"
+    ],
+    "FAC-07": [
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-KOTAKINABALUINTERNATIONA#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1"
+    ],
+    "FAC-08": [
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c2",
+     "DGM-BEDS-META#c1",
+     "DGM-STAFF-META#c1",
+     "WB-SH-MED-PHYS-ZS#c1",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c4",
+     "DGM-STAFF-NATIONAL#c1"
+    ],
+    "FAC-09": [
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-PULAUPINAN#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-WPLABUAN#c1"
+    ],
+    "FAC-10": [
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-PENANGGENERALHOSPITAL#c1"
+    ],
+    "SVC-01": [
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-STATES#c2",
+     "WB-SH-MED-PHYS-ZS#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-STAFF-META#c1"
+    ],
+    "SVC-02": [
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "WB-SH-MED-NUMW-P3#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "DGM-BEDS-JOHOR#c1"
+    ],
+    "SVC-03": [
+     "DGM-BEDS-META#c2",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-SELANGOR#c1"
+    ],
+    "SVC-04": [
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-META#c2",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-META#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-RID-META#c2",
+     "DGM-BEDS-WPPUTRAJAY#c1"
+    ],
+    "SVC-05": [
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-META#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "DGM-BEDS-PULAUPINAN#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-PERLIS#c1"
+    ],
+    "SVC-06": [
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-STAFF-META#c1",
+     "DGM-BEDS-NATIONAL#c1"
+    ],
+    "SVC-07": [
+     "DGM-STAFF-META#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-STATES#c3",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1"
+    ],
+    "SVC-08": [
+     "WB-SH-MED-PHYS-ZS#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "WB-SH-MED-NUMW-P3#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WB-SH-XPD-CHEX-GD-ZS#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-RID-2025#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c3"
+    ],
+    "TRV-01": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-ARR-META#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "WB-SH-MED-PHYS-ZS#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7"
+    ],
+    "TRV-02": [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6"
+    ],
+    "TRV-03": [
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "DGM-STAFF-NATIONAL#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c7",
+     "DGM-STAFF-META#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1"
+    ],
+    "TRV-04": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "DGM-ARR-META#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-KOTAKINABALUINTERNATIONA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-HEALTHCAREINMALAYSIA#c2"
+    ],
+    "TRV-05": [
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-META#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "DGM-ARR-META#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WB-SH-MED-PHYS-ZS#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c4"
+    ],
+    "TRV-06": [
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-BEDS-NATIONAL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1"
+    ],
+    "TRN-01": [
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-KLIAEKSPRES#c4"
+    ],
+    "TRN-02": [
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KLIATRANSIT#c3"
+    ],
+    "TRN-03": [
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c5",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c3",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KUALALUMPURINTERNATIONAL#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c2",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2"
+    ],
+    "TRN-04": [
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIAEKSPRES#c6"
+    ],
+    "TRN-05": [
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-PENANGINTERNATIONALAIRPO#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c5",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6",
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1"
+    ],
+    "TRN-06": [
+     "DGM-RID-2025#c1",
+     "DGM-RID-LATEST#c1",
+     "DGM-RID-META#c3",
+     "DGM-RID-2025#c2",
+     "DGM-RID-META#c2",
+     "DGM-RID-META#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c4",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7"
+    ],
+    "TRN-07": [
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-ARR-LATEST#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "DGM-ARR-META#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3"
+    ],
+    "FRS-01": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "DGM-BEDS-SELANGOR#c1",
+     "WIKI-KLIATRANSIT#c1",
+     "DGM-BEDS-META#c1",
+     "WIKI-KLIAEKSPRES#c1",
+     "DGM-BEDS-SABAH#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "DGM-BEDS-NATIONAL#c2"
+    ],
+    "FRS-02": [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c5"
+    ],
+    "FRS-03": [
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c3",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-PENANGINTERNATIONALAIRPO#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6"
+    ],
+    "FRS-04": [
+     "DGM-RID-META#c1",
+     "DGM-RID-META#c2",
+     "DGM-RID-META#c3",
+     "DGM-RID-LATEST#c1",
+     "DGM-STAFF-META#c1",
+     "DGM-RID-2025#c2",
+     "DGM-RID-2025#c1",
+     "DGM-ARR-META#c2",
+     "DGM-BEDS-META#c2",
+     "WIKI-KLIAEKSPRES#c4"
+    ],
+    "FRS-05": [
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-META#c1",
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-META#c2",
+     "DGM-ARR-2025-NAT#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-RID-META#c1",
+     "DGM-STAFF-META#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "DGM-RID-META#c2"
+    ],
+    "UNA-01": [
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-BEDS-SELANGOR#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "DGM-BEDS-SABAH#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "DGM-BEDS-NEGERISEMB#c1"
+    ],
+    "UNA-02": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-NATIONAL#c2"
+    ],
+    "UNA-03": [
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c5",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1"
+    ],
+    "UNA-04": [
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c7",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-RID-2025#c2",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-SABAH#c1"
+    ],
+    "UNA-05": [
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "DGM-RID-2025#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c5",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "DGM-RID-2025#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1"
+    ]
+   }
+  },
+  "kw": {
+   "keyword": {
+    "FAC-01": [
+     "DGM-BEDS-SELANGOR#c1"
+    ],
+    "FAC-02": [
+     "DGM-BEDS-PERAK#c1"
+    ],
+    "FAC-03": [
+     "DGM-BEDS-WPKUALALUM#c1"
+    ],
+    "FAC-04": [
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2"
+    ],
+    "FAC-05": [
+     "DGM-BEDS-SABAH#c1"
+    ],
+    "FAC-06": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3"
+    ],
+    "FAC-07": [
+     "WIKI-PENANGGENERALHOSPITAL#c1"
+    ],
+    "FAC-08": [
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c1"
+    ],
+    "FAC-09": [
+     "DGM-BEDS-WPPUTRAJAY#c1"
+    ],
+    "FAC-10": [
+     "WIKI-KUALALUMPURHOSPITAL#c6"
+    ],
+    "SVC-01": [
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-META#c1"
+    ],
+    "SVC-02": [
+     "DGM-STAFF-STATES#c3"
+    ],
+    "SVC-03": [
+     "DGM-BEDS-META#c2"
+    ],
+    "SVC-04": [
+     "DGM-BEDS-META#c1"
+    ],
+    "SVC-05": [
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-KELANTAN#c1"
+    ],
+    "SVC-06": [
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-STAFF-STATES#c4"
+    ],
+    "SVC-07": [
+     "DGM-STAFF-META#c1"
+    ],
+    "SVC-08": [
+     "WB-SH-MED-PHYS-ZS#c1"
+    ],
+    "TRV-01": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2"
+    ],
+    "TRV-02": [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2"
+    ],
+    "TRV-03": [
+     "WIKI-HEALTHCAREINMALAYSIA#c2"
+    ],
+    "TRV-04": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4"
+    ],
+    "TRV-05": [
+     "DGM-ARR-2025-NAT#c1"
+    ],
+    "TRV-06": [
+     "WIKI-KUALALUMPURHOSPITAL#c6"
+    ],
+    "TRN-01": [
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIAEKSPRES#c5"
+    ],
+    "TRN-02": [
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIATRANSIT#c4"
+    ],
+    "TRN-03": [],
+    "TRN-04": [
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KLIAEKSPRES#c5"
+    ],
+    "TRN-05": [],
+    "TRN-06": [
+     "DGM-RID-META#c3",
+     "DGM-RID-LATEST#c1",
+     "DGM-RID-2025#c1"
+    ],
+    "TRN-07": [
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-2025-NAT#c1"
+    ],
+    "FRS-01": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3"
+    ],
+    "FRS-02": [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1"
+    ],
+    "FRS-03": [
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8"
+    ],
+    "FRS-04": [
+     "DGM-RID-META#c1"
+    ],
+    "FRS-05": [
+     "DGM-ARR-META#c1",
+     "DGM-ARR-LATEST#c1"
+    ],
+    "UNA-01": [],
+    "UNA-02": [],
+    "UNA-03": [],
+    "UNA-04": [],
+    "UNA-05": []
+   },
+   "bm25": {
+    "FAC-01": [
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-JOHOR#c1"
+    ],
+    "FAC-02": [
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1"
+    ],
+    "FAC-03": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-META#c2",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-KELANTAN#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-PERAK#c1"
+    ],
+    "FAC-04": [
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-JOHOR#c1"
+    ],
+    "FAC-05": [
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-META#c2",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-PAHANG#c1"
+    ],
+    "FAC-06": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "DGM-BEDS-SELANGOR#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-KELANTAN#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-PERAK#c1"
+    ],
+    "FAC-07": [
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-PENANGINTERNATIONALAIRPO#c3",
+     "WIKI-HEALTHCAREINMALAYSIA#c2"
+    ],
+    "FAC-08": [
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c3",
+     "DGM-BEDS-META#c1",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c4",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "DGM-STAFF-META#c1",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "DGM-RID-META#c1"
+    ],
+    "FAC-09": [
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-PULAUPINAN#c1"
+    ],
+    "FAC-10": [
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7",
+     "WIKI-KLIAEKSPRES#c2"
+    ],
+    "SVC-01": [
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-META#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "WB-SH-MED-PHYS-ZS#c1"
+    ],
+    "SVC-02": [
+     "DGM-STAFF-STATES#c3",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-STATES#c4",
+     "WB-SH-MED-NUMW-P3#c1",
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-2025-SOE#c1"
+    ],
+    "SVC-03": [
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-META#c2",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1"
+    ],
+    "SVC-04": [
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-RID-META#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1"
+    ],
+    "SVC-05": [
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-PULAUPINAN#c1"
+    ],
+    "SVC-06": [
+     "DGM-STAFF-STATES#c4",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-META#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c5",
+     "WIKI-KUALALUMPURHOSPITAL#c2"
+    ],
+    "SVC-07": [
+     "DGM-STAFF-META#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-STATES#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c5"
+    ],
+    "SVC-08": [
+     "WB-SH-MED-PHYS-ZS#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "WB-SH-MED-NUMW-P3#c1",
+     "WIKI-KOTAKINABALUINTERNATIONA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-RID-2025#c1",
+     "DGM-RID-2025#c2",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7",
+     "WIKI-KUALALUMPURINTERNATIONAL#c5"
+    ],
+    "TRV-01": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-2025-SOE#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-HEALTHCAREINMALAYSIA#c6"
+    ],
+    "TRV-02": [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-KLIAEKSPRES#c3",
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-STAFF-STATES#c2"
+    ],
+    "TRV-03": [
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-STATES#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "DGM-STAFF-META#c1"
+    ],
+    "TRV-04": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c3",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-PENANGINTERNATIONALAIRPO#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-KOTAKINABALUINTERNATIONA#c6"
+    ],
+    "TRV-05": [
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-META#c2",
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-META#c1",
+     "DGM-RID-2025#c2",
+     "DGM-RID-2025#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WB-SH-XPD-CHEX-GD-ZS#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2"
+    ],
+    "TRV-06": [
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7",
+     "WIKI-KUALALUMPURINTERNATIONAL#c3",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-KLIATRANSIT#c1"
+    ],
+    "TRN-01": [
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIAEKSPRES#c4"
+    ],
+    "TRN-02": [
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1"
+    ],
+    "TRN-03": [
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KUALALUMPURINTERNATIONAL#c3",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2"
+    ],
+    "TRN-04": [
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIATRANSIT#c3"
+    ],
+    "TRN-05": [
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-PENANGINTERNATIONALAIRPO#c3",
+     "WIKI-PENANGINTERNATIONALAIRPO#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c5",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-PENANGGENERALHOSPITAL#c1"
+    ],
+    "TRN-06": [
+     "DGM-RID-LATEST#c1",
+     "DGM-RID-2025#c1",
+     "DGM-RID-META#c3",
+     "DGM-RID-META#c2",
+     "DGM-RID-META#c1",
+     "DGM-RID-2025#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-KLIAEKSPRES#c4"
+    ],
+    "TRN-07": [
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-META#c2",
+     "DGM-ARR-META#c1",
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "DGM-RID-2025#c2",
+     "DGM-RID-2025#c1",
+     "WB-SH-XPD-CHEX-GD-ZS#c1",
+     "DGM-STAFF-META#c1"
+    ],
+    "FRS-01": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "DGM-BEDS-SELANGOR#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7",
+     "WIKI-KUALALUMPURINTERNATIONAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-KELANTAN#c1"
+    ],
+    "FRS-02": [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c5",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7"
+    ],
+    "FRS-03": [
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c4",
+     "WIKI-KOTAKINABALUINTERNATIONA#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c3",
+     "WIKI-PENANGINTERNATIONALAIRPO#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c5",
+     "WIKI-KOTAKINABALUINTERNATIONA#c3"
+    ],
+    "FRS-04": [
+     "DGM-RID-META#c1",
+     "DGM-RID-META#c2",
+     "DGM-RID-2025#c2",
+     "DGM-RID-LATEST#c1",
+     "DGM-RID-2025#c1",
+     "DGM-BEDS-META#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "DGM-STAFF-META#c1",
+     "DGM-ARR-META#c1",
+     "WIKI-KLIAEKSPRES#c6"
+    ],
+    "FRS-05": [
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-META#c1",
+     "DGM-ARR-META#c2",
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-RID-LATEST#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1"
+    ],
+    "UNA-01": [
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KLIAEKSPRES#c6",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1"
+    ],
+    "UNA-02": [
+     "WIKI-KUALALUMPURINTERNATIONAL#c6"
+    ],
+    "UNA-03": [
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-KUALALUMPURINTERNATIONAL#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c4"
+    ],
+    "UNA-04": [
+     "DGM-RID-2025#c2",
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-RID-2025#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "WB-SH-XPD-CHEX-GD-ZS#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1"
+    ],
+    "UNA-05": [
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-KOTAKINABALUINTERNATIONA#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-KOTAKINABALUINTERNATIONA#c3",
+     "WIKI-KOTAKINABALUINTERNATIONA#c6",
+     "WIKI-KUALALUMPURINTERNATIONAL#c5"
+    ]
+   },
+   "dense": {
+    "FAC-01": [
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-SABAH#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-NEGERISEMB#c1"
+    ],
+    "FAC-02": [
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "WIKI-KOTAKINABALUINTERNATIONA#c6",
+     "WIKI-KOTAKINABALUINTERNATIONA#c2",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "WIKI-KOTAKINABALUINTERNATIONA#c5",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "DGM-BEDS-META#c1"
+    ],
+    "FAC-03": [
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "DGM-BEDS-WPKUALALUM#c1"
+    ],
+    "FAC-04": [
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-META#c1"
+    ],
+    "FAC-05": [
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-META#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3"
+    ],
+    "FAC-06": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-BEDS-JOHOR#c1"
+    ],
+    "FAC-07": [
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-BEDS-NATIONAL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "DGM-BEDS-NATIONAL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3"
+    ],
+    "FAC-08": [
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c3",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "DGM-STAFF-STATES#c2",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c2",
+     "DGM-BEDS-META#c1",
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-META#c1",
+     "DGM-STAFF-STATES#c1"
+    ],
+    "FAC-09": [
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-PULAUPINAN#c1",
+     "DGM-BEDS-KELANTAN#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-KEDAH#c1"
+    ],
+    "FAC-10": [
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "WIKI-PENANGGENERALHOSPITAL#c1"
+    ],
+    "SVC-01": [
+     "WB-SH-MED-PHYS-ZS#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WB-SH-MED-NUMW-P3#c1",
+     "DGM-STAFF-NATIONAL#c2",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-STAFF-STATES#c3"
+    ],
+    "SVC-02": [
+     "DGM-STAFF-STATES#c3",
+     "WB-SH-MED-NUMW-P3#c1",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-STAFF-STATES#c4",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-META#c1",
+     "DGM-BEDS-JOHOR#c1"
+    ],
+    "SVC-03": [
+     "DGM-BEDS-META#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-NEGERISEMB#c1"
+    ],
+    "SVC-04": [
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-META#c2",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-SARAWAK#c1"
+    ],
+    "SVC-05": [
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-PULAUPINAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-META#c2"
+    ],
+    "SVC-06": [
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-NATIONAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-STATES#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "DGM-BEDS-WPKUALALUM#c1"
+    ],
+    "SVC-07": [
+     "DGM-STAFF-META#c1",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-STATES#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-BEDS-META#c1"
+    ],
+    "SVC-08": [
+     "WB-SH-MED-PHYS-ZS#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c4",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-NATIONAL#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-STATES#c1"
+    ],
+    "TRV-01": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7"
+    ],
+    "TRV-02": [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c1"
+    ],
+    "TRV-03": [
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c7",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "DGM-STAFF-STATES#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c3",
+     "DGM-STAFF-STATES#c4"
+    ],
+    "TRV-04": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "DGM-STAFF-STATES#c2",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6"
+    ],
+    "TRV-05": [
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "DGM-ARR-META#c2",
+     "DGM-ARR-META#c1",
+     "DGM-RID-LATEST#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KUALALUMPURINTERNATIONAL#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6"
+    ],
+    "TRV-06": [
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "DGM-BEDS-SELANGOR#c1"
+    ],
+    "TRN-01": [
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIATRANSIT#c3"
+    ],
+    "TRN-02": [
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2"
+    ],
+    "TRN-03": [
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KUALALUMPURINTERNATIONAL#c3"
+    ],
+    "TRN-04": [
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1"
+    ],
+    "TRN-05": [
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-PENANGINTERNATIONALAIRPO#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-PENANGINTERNATIONALAIRPO#c3",
+     "WIKI-PENANGINTERNATIONALAIRPO#c5",
+     "WIKI-PENANGINTERNATIONALAIRPO#c2",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6"
+    ],
+    "TRN-06": [
+     "DGM-RID-2025#c1",
+     "DGM-RID-LATEST#c1",
+     "DGM-RID-META#c3",
+     "DGM-RID-2025#c2",
+     "DGM-RID-META#c2",
+     "DGM-RID-META#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5"
+    ],
+    "TRN-07": [
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-META#c2",
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-ARR-META#c1",
+     "DGM-RID-LATEST#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2"
+    ],
+    "FRS-01": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-META#c1"
+    ],
+    "FRS-02": [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5"
+    ],
+    "FRS-03": [
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-KOTAKINABALUINTERNATIONA#c5",
+     "WIKI-KOTAKINABALUINTERNATIONA#c4",
+     "WIKI-KOTAKINABALUINTERNATIONA#c6"
+    ],
+    "FRS-04": [
+     "DGM-RID-META#c1",
+     "DGM-RID-META#c2",
+     "DGM-RID-LATEST#c1",
+     "DGM-RID-2025#c1",
+     "DGM-RID-META#c3",
+     "DGM-RID-2025#c2",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c1",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c2"
+    ],
+    "FRS-05": [
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-META#c2",
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-META#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-RID-META#c1",
+     "DGM-RID-META#c2",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c1",
+     "DGM-RID-META#c3"
+    ],
+    "UNA-01": [
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-KELANTAN#c1"
+    ],
+    "UNA-02": [
+     "WIKI-KUALALUMPURHOSPITAL#c5",
+     "WIKI-KUALALUMPURHOSPITAL#c4",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KOTAKINABALUINTERNATIONA#c6",
+     "DGM-RID-META#c2",
+     "DGM-STAFF-STATES#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "DGM-BEDS-PAHANG#c1"
+    ],
+    "UNA-03": [
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c7"
+    ],
+    "UNA-04": [
+     "DGM-BEDS-PERLIS#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-SELANGOR#c1"
+    ],
+    "UNA-05": [
+     "WIKI-KOTAKINABALUINTERNATIONA#c4",
+     "WIKI-KUALALUMPURHOSPITAL#c5",
+     "WIKI-PENANGINTERNATIONALAIRPO#c3",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "WIKI-KOTAKINABALUINTERNATIONA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3"
+    ]
+   },
+   "hybrid": {
+    "FAC-01": [
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1"
+    ],
+    "FAC-02": [
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "WIKI-KOTAKINABALUINTERNATIONA#c6",
+     "DGM-BEDS-PERLIS#c1",
+     "WIKI-KOTAKINABALUINTERNATIONA#c2",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-WPLABUAN#c1"
+    ],
+    "FAC-03": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-BEDS-NATIONAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-BEDS-NATIONAL#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-BEDS-SELANGOR#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "DGM-BEDS-META#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c3"
+    ],
+    "FAC-04": [
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1"
+    ],
+    "FAC-05": [
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-BEDS-JOHOR#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "WB-SH-MED-BEDS-ZS#c1"
+    ],
+    "FAC-06": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-SARAWAK#c1"
+    ],
+    "FAC-07": [
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-KUALALUMPURINTERNATIONAL#c4",
+     "DGM-BEDS-NATIONAL#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6"
+    ],
+    "FAC-08": [
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c3",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "DGM-BEDS-META#c1",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c2",
+     "DGM-STAFF-META#c1",
+     "DGM-STAFF-STATES#c2",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c4",
+     "DGM-STAFF-STATES#c4"
+    ],
+    "FAC-09": [
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-PULAUPINAN#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-SABAH#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-KELANTAN#c1"
+    ],
+    "FAC-10": [
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "DGM-BEDS-SELANGOR#c1"
+    ],
+    "SVC-01": [
+     "DGM-STAFF-NATIONAL#c2",
+     "WB-SH-MED-PHYS-ZS#c1",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-NATIONAL#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c1",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WB-SH-MED-NUMW-P3#c1",
+     "DGM-STAFF-STATES#c4"
+    ],
+    "SVC-02": [
+     "DGM-STAFF-STATES#c3",
+     "DGM-BEDS-SELANGOR#c1",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-NATIONAL#c2",
+     "WB-SH-MED-NUMW-P3#c1",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-STATES#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-ARR-LATEST#c1"
+    ],
+    "SVC-03": [
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-META#c2",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-WPLABUAN#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2"
+    ],
+    "SVC-04": [
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-META#c2",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-RID-META#c1"
+    ],
+    "SVC-05": [
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "DGM-BEDS-PULAUPINAN#c1",
+     "DGM-BEDS-PAHANG#c1",
+     "DGM-BEDS-META#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "DGM-BEDS-WPLABUAN#c1"
+    ],
+    "SVC-06": [
+     "DGM-STAFF-STATES#c4",
+     "DGM-STAFF-NATIONAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "DGM-STAFF-STATES#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "DGM-STAFF-META#c1"
+    ],
+    "SVC-07": [
+     "DGM-STAFF-META#c1",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-STATES#c3",
+     "DGM-STAFF-NATIONAL#c1",
+     "DGM-STAFF-NATIONAL#c2",
+     "DGM-STAFF-STATES#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1"
+    ],
+    "SVC-08": [
+     "WB-SH-MED-PHYS-ZS#c1",
+     "DGM-STAFF-STATES#c2",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-STAFF-STATES#c4",
+     "WB-SH-MED-NUMW-P3#c1",
+     "WIKI-KOTAKINABALUINTERNATIONA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "DGM-STAFF-NATIONAL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "DGM-STAFF-NATIONAL#c1"
+    ],
+    "TRV-01": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "DGM-ARR-2025-NAT#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "DGM-ARR-LATEST#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "DGM-ARR-2025-SOE#c1"
+    ],
+    "TRV-02": [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-KLIAEKSPRES#c3"
+    ],
+    "TRV-03": [
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c4",
+     "DGM-STAFF-STATES#c1",
+     "DGM-STAFF-STATES#c4",
+     "WIKI-HEALTHCAREINMALAYSIA#c7",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-NATIONAL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "DGM-STAFF-STATES#c3"
+    ],
+    "TRV-04": [
+     "WIKI-MEDICALTOURISMINMALAYSIA#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c3",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c5",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c3"
+    ],
+    "TRV-05": [
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-META#c2",
+     "DGM-ARR-META#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "DGM-RID-2025#c2",
+     "DGM-RID-2025#c1",
+     "DGM-RID-LATEST#c1",
+     "WIKI-KLIAEKSPRES#c6"
+    ],
+    "TRV-06": [
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "DGM-BEDS-WPKUALALUM#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c7",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-KUALALUMPURINTERNATIONAL#c3"
+    ],
+    "TRN-01": [
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c4"
+    ],
+    "TRN-02": [
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1"
+    ],
+    "TRN-03": [
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-KUALALUMPURINTERNATIONAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KLIAEKSPRES#c5"
+    ],
+    "TRN-04": [
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KLIATRANSIT#c1",
+     "WIKI-KLIATRANSIT#c2",
+     "WIKI-KLIAEKSPRES#c2",
+     "WIKI-KLIAEKSPRES#c1",
+     "WIKI-KLIAEKSPRES#c3",
+     "WIKI-KLIATRANSIT#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-KLIAEKSPRES#c4",
+     "WIKI-KLIAEKSPRES#c6"
+    ],
+    "TRN-05": [
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-PENANGINTERNATIONALAIRPO#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c4",
+     "WIKI-PENANGINTERNATIONALAIRPO#c3",
+     "WIKI-PENANGINTERNATIONALAIRPO#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-PENANGINTERNATIONALAIRPO#c5",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1"
+    ],
+    "TRN-06": [
+     "DGM-RID-2025#c1",
+     "DGM-RID-LATEST#c1",
+     "DGM-RID-META#c3",
+     "DGM-RID-META#c2",
+     "DGM-RID-2025#c2",
+     "DGM-RID-META#c1",
+     "WIKI-KLIAEKSPRES#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KLIATRANSIT#c3",
+     "WIKI-KLIATRANSIT#c4"
+    ],
+    "TRN-07": [
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-META#c2",
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-META#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-RID-LATEST#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "DGM-RID-2025#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "DGM-RID-2025#c1"
+    ],
+    "FRS-01": [
+     "DGM-BEDS-WPKUALALUM#c1",
+     "DGM-BEDS-SELANGOR#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-BEDS-SARAWAK#c1",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7",
+     "DGM-BEDS-NATIONAL#c2",
+     "WIKI-KUALALUMPURINTERNATIONAL#c3",
+     "DGM-BEDS-NATIONAL#c1"
+    ],
+    "FRS-02": [
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c3",
+     "WIKI-MALAYSIAHEALTHCARETRAVEL#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c7",
+     "WIKI-MINISTRYOFHEALTHMALAYSIA#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c3",
+     "WIKI-KUALALUMPURHOSPITAL#c5"
+    ],
+    "FRS-03": [
+     "WIKI-PENANGINTERNATIONALAIRPO#c8",
+     "WIKI-KUALALUMPURINTERNATIONAL#c1",
+     "WIKI-KOTAKINABALUINTERNATIONA#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-KOTAKINABALUINTERNATIONA#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c2",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7",
+     "WIKI-KUALALUMPURINTERNATIONAL#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c3"
+    ],
+    "FRS-04": [
+     "DGM-RID-META#c1",
+     "DGM-RID-META#c2",
+     "DGM-RID-LATEST#c1",
+     "DGM-RID-2025#c2",
+     "DGM-RID-2025#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "DGM-RID-META#c3",
+     "DGM-BEDS-META#c1",
+     "DGM-STAFF-STATES#c2",
+     "DGM-STAFF-META#c1"
+    ],
+    "FRS-05": [
+     "DGM-ARR-LATEST#c1",
+     "DGM-ARR-META#c2",
+     "DGM-ARR-META#c1",
+     "DGM-ARR-2025-SOE#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-RID-LATEST#c1",
+     "DGM-RID-META#c1",
+     "DGM-RID-META#c2",
+     "WIKI-HEALTHCAREINMALAYSIA#c5",
+     "DGM-STAFF-STATES#c2"
+    ],
+    "UNA-01": [
+     "DGM-BEDS-WPPUTRAJAY#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-BEDS-TERENGGANU#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "DGM-BEDS-NEGERISEMB#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-KLIAEKSPRES#c6",
+     "DGM-BEDS-NATIONAL#c1",
+     "DGM-BEDS-NATIONAL#c2",
+     "DGM-BEDS-SARAWAK#c1"
+    ],
+    "UNA-02": [
+     "WIKI-KUALALUMPURHOSPITAL#c5",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c4",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c2",
+     "WIKI-KLIAEKSPRES#c5",
+     "WIKI-KOTAKINABALUINTERNATIONA#c6",
+     "DGM-RID-META#c2",
+     "DGM-STAFF-STATES#c2",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7"
+    ],
+    "UNA-03": [
+     "WIKI-PENANGGENERALHOSPITAL#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c2",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c1",
+     "WIKI-KUALALUMPURHOSPITAL#c2",
+     "WIKI-KUALALUMPURHOSPITAL#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c1",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-HEALTHCAREINMALAYSIA#c6"
+    ],
+    "UNA-04": [
+     "DGM-BEDS-PERLIS#c1",
+     "DGM-BEDS-MELAKA#c1",
+     "DGM-RID-2025#c2",
+     "DGM-ARR-2025-SOE#c1",
+     "WB-SH-MED-BEDS-ZS#c1",
+     "DGM-RID-2025#c1",
+     "DGM-ARR-2025-NAT#c1",
+     "DGM-BEDS-PERAK#c1",
+     "DGM-BEDS-KEDAH#c1",
+     "WB-SH-XPD-CHEX-GD-ZS#c1"
+    ],
+    "UNA-05": [
+     "WIKI-KOTAKINABALUINTERNATIONA#c4",
+     "WIKI-KUALALUMPURINTERNATIONAL#c6",
+     "WIKI-MEDICALTOURISMINMALAYSIA#c6",
+     "WIKI-KUALALUMPURHOSPITAL#c5",
+     "WIKI-PENANGINTERNATIONALAIRPO#c3",
+     "WIKI-KUALALUMPURINTERNATIONAL#c7",
+     "WIKI-PENANGINTERNATIONALAIRPO#c7",
+     "WIKI-HEALTHCAREINMALAYSIA#c6",
+     "WIKI-PENANGINTERNATIONALAIRPO#c1",
+     "WIKI-HEALTHCAREINMALAYSIA#c2"
+    ]
+   }
+  }
+ },
+ "notes": [
+  "keyword returns at most TOP_K = 3 by design, so its @5 and @10 equal @3.",
+  "Grouped metrics follow ground_truth_v1_1 grouped_metric_rule; they differ from standard recall only where a query has an explicit multi-member group (SVC-05).",
+  "Dense query vectors are the stored final_eval_v1 vectors (same query text in v1.1).",
+  "Retrieval-only evaluation: it does not show end-to-end answer quality."
+ ],
+ "result_kind": "MEASURED_OFFLINE"
+}

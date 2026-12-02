@@ -1,0 +1,255 @@
+{
+ "hashes": {
+  "v1_0": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+  "v1_1": "e87b557223cbd67e4efe5b6f96906804877843cc2f44f6e4e5403da90672fd0b",
+  "chunks": "5332413aac6e284e04a001147643477f7124beec524d3ac09f13fe7cc6be1378",
+  "documents": "dc57fa025317ad2be7b30eac17a5763ac636e68e1390293cae99c6271d14ba2c",
+  "sources": "cbff44c968d1bfe9a0f310a0b4ad48f1a24f64f5f351788d6aa909d7e1f4143c"
+ },
+ "integrity": {
+  "v1_0": true,
+  "v1_1": true
+ },
+ "n_queries": 41,
+ "n_chunks": 101,
+ "n_documents": 43,
+ "by_category": {
+  "facility_institutional": 10,
+  "official_service_information": 8,
+  "healthcare_travel_guidance": 6,
+  "transport_logistics": 7,
+  "freshness_conflict": 5,
+  "unanswerable": 5
+ },
+ "by_answerability": {
+  "ANSWERABLE": 32,
+  "CONFLICTING_EVIDENCE": 4,
+  "UNANSWERABLE": 4,
+  "OUT_OF_SCOPE_CLINICAL": 1
+ },
+ "labels_per_query": {
+  "1": 30,
+  "17": 1,
+  "2": 4,
+  "3": 1,
+  "0": 5
+ },
+ "n_relevance_judgments": 58,
+ "chunks_ever_labelled": 47,
+ "documents_ever_labelled": 40,
+ "duplicates": {
+  "exact_duplicate_queries": [],
+  "near_duplicate_pairs_jaccard_ge_0_5": [],
+  "pairs_with_identical_label_sets": [
+   [
+    "FAC-10",
+    "TRV-06"
+   ],
+   [
+    "TRN-01",
+    "TRN-02"
+   ]
+  ]
+ },
+ "ids": {
+  "invalid_chunk_ids": [],
+  "chunk_id_prefix_not_its_document": [],
+  "chunks_without_document_or_source_row": []
+ },
+ "answerability": {
+  "unanswerable_with_positive_labels": [],
+  "answerable_without_labels": [],
+  "answerable_without_verbatim_evidence": [],
+  "absence_checks_failed": [],
+  "unanswerable_with_related_chunks": {
+   "UNA-01": [
+    "DGM-BEDS-JOHOR#c1"
+   ],
+   "UNA-03": [
+    "WIKI-PENANGGENERALHOSPITAL#c1"
+   ],
+   "UNA-04": [
+    "DGM-BEDS-NATIONAL#c2",
+    "DGM-BEDS-META#c1"
+   ]
+  }
+ },
+ "conflicts": {
+  "FRS-01": {
+   "status": "UNRESOLVED_RETAINED (possibly definitional: NEEDS_SOURCE_CLARIFICATION on how HKL beds are classified)",
+   "n_chunks": 2,
+   "documents": [
+    "DGM-BEDS-WPKUALALUM",
+    "WIKI-KUALALUMPURHOSPITAL"
+   ]
+  },
+  "FRS-02": {
+   "status": "UNRESOLVED_RETAINED",
+   "n_chunks": 2,
+   "documents": [
+    "WIKI-MALAYSIAHEALTHCARETRAVEL",
+    "WIKI-MEDICALTOURISMINMALAYSIA"
+   ]
+  },
+  "FRS-03": {
+   "status": "UNRESOLVED_RETAINED",
+   "n_chunks": 3,
+   "documents": [
+    "WIKI-KOTAKINABALUINTERNATIONA",
+    "WIKI-PENANGINTERNATIONALAIRPO"
+   ]
+  },
+  "FRS-04": {
+   "status": "UNRESOLVED_RETAINED",
+   "n_chunks": 2,
+   "documents": [
+    "DGM-RID-LATEST",
+    "DGM-RID-META"
+   ]
+  }
+ },
+ "sources": {
+  "documents_by_verification": {
+   "VERIFIED": 32,
+   "PARTIAL": 11
+  },
+  "documents_by_licence": {
+   "CC BY 4.0": 32,
+   "CC BY-SA 4.0": 11
+  },
+  "chunks_by_verification": {
+   "VERIFIED": 42,
+   "PARTIAL": 59
+  },
+  "chunk_status_disagrees_with_source_row": [],
+  "queries_with_any_partial_relevant_evidence": [
+   "FAC-06",
+   "FAC-07",
+   "FAC-08",
+   "FAC-10",
+   "FRS-01",
+   "FRS-02",
+   "FRS-03",
+   "TRN-01",
+   "TRN-02",
+   "TRN-03",
+   "TRN-04",
+   "TRN-05",
+   "TRV-01",
+   "TRV-02",
+   "TRV-03",
+   "TRV-04",
+   "TRV-06"
+  ],
+  "queries_with_only_partial_relevant_evidence": [
+   "FAC-06",
+   "FAC-07",
+   "FAC-08",
+   "FAC-10",
+   "FRS-02",
+   "FRS-03",
+   "TRN-01",
+   "TRN-02",
+   "TRN-03",
+   "TRN-04",
+   "TRN-05",
+   "TRV-01",
+   "TRV-02",
+   "TRV-03",
+   "TRV-04",
+   "TRV-06"
+  ],
+  "partial_queries_missing_limitation_note": [],
+  "builder_authored_scope_sentence_chunks": [
+   "DGM-BEDS-JOHOR#c1",
+   "DGM-BEDS-KEDAH#c1",
+   "DGM-BEDS-KELANTAN#c1",
+   "DGM-BEDS-MELAKA#c1",
+   "DGM-BEDS-NEGERISEMB#c1",
+   "DGM-BEDS-PAHANG#c1",
+   "DGM-BEDS-PERAK#c1",
+   "DGM-BEDS-PERLIS#c1",
+   "DGM-BEDS-PULAUPINAN#c1",
+   "DGM-BEDS-SABAH#c1",
+   "DGM-BEDS-SARAWAK#c1",
+   "DGM-BEDS-SELANGOR#c1",
+   "DGM-BEDS-TERENGGANU#c1",
+   "DGM-BEDS-WPKUALALUM#c1",
+   "DGM-BEDS-WPLABUAN#c1",
+   "DGM-BEDS-WPPUTRAJAY#c1"
+  ]
+ },
+ "temporal": {
+  "retrieved_at": {
+   "2026-12-01": 43
+  },
+  "published_at_range": [
+   "2024-09-01",
+   "2026-12-01"
+  ],
+  "years_in_expected_answers": {
+   "2005": 1,
+   "2008": 1,
+   "2009": 1,
+   "2011": 2,
+   "2014": 1,
+   "2020": 1,
+   "2022": 5,
+   "2023": 4,
+   "2024": 6,
+   "2025": 1,
+   "2026": 8
+  },
+  "queries_with_stated_freshness_risk": [
+   "FAC-07",
+   "FRS-04",
+   "FRS-05",
+   "SVC-07",
+   "TRN-02",
+   "TRV-01",
+   "UNA-04"
+  ],
+  "partial_sources_without_published_date": []
+ },
+ "roles": {
+  "role_counts": {
+   "CORE_EVIDENCE": 42,
+   "SUPPORTING_EVIDENCE": 16
+  },
+  "svc05": {
+   "n_labels": 17,
+   "roles": {
+    "CORE_EVIDENCE": 1,
+    "SUPPORTING_EVIDENCE": 16
+   },
+   "core": [
+    "DGM-BEDS-META#c1"
+   ]
+  },
+  "boundaries": {
+   "FAC-10": [
+    "Do not state or imply that the station or hospital route is wheelchair-accessible, step-free or suitable for reduced mobility: the source does not say so.",
+    "'Accessible within walking distance' must not be rephrased as an accessibility guarantee."
+   ],
+   "TRV-06": [
+    "Do not state or imply that foreign or medical-tourist patients are eligible for the accommodation support: eligibility is not stated in the source.",
+    "Do not state cost, booking route or availability of the accommodation."
+   ]
+  }
+ },
+ "review": {
+  "independent_human_review": {
+   "NOT_PERFORMED": 41
+  },
+  "domain_review_status": {
+   "NOT_PERFORMED": 41
+  },
+  "domain_review_required": 10
+ },
+ "adequacy": {
+  "n_answerable_or_conflict": 36,
+  "n_unanswerable_or_out_of_scope": 5,
+  "min_category_n": 5,
+  "smallest_detectable_difference_note": "with n = 36 paired queries, one query moves a mean Hit@k by 0.028"
+ }
+}

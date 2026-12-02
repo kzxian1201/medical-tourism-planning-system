@@ -240,10 +240,13 @@ def test_the_lookup_dataset_returns_the_same_entities_after_the_rebuild(tmp_path
     kb.rebuild(source, tmp_path / "new.db")
     after = asyncio.run(runner.main(None, tmp_path / "new.db"))
     baseline = json.loads((ROOT / "ai_service" / "evaluation" / "kb_lookup_results_2026-11-18.json").read_text())
-    # The baseline predates H-2 (2026-11-25); its explicit delta is applied (kb_h2_delta.py).
+    # The baseline predates H-2 (2026-11-25) and the data-governance exclusion (2026-12-02); their explicit deltas
+    # are applied (kb_h2_delta.py, kb_governance_delta.py).
     from kb_h2_delta import expected_after_h2
+    from kb_governance_delta import expected_after_governance
     assert [(r["case"], r["system"], r["returned"]) for r in after["rows"]] == \
-           [(r["case"], r["system"], expected_after_h2(r["case"], r["system"], r["returned"]))
+           [(r["case"], r["system"], expected_after_governance(
+               r["case"], r["system"], expected_after_h2(r["case"], r["system"], r["returned"])))
             for r in baseline["rows"]]
     for system in ("kb_tool", "catalogue"):
         assert after["summary"][system]["provenance_date_faithful"]["rate"] == 1.0

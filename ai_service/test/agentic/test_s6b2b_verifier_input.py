@@ -501,10 +501,18 @@ def test_D5_missing_trusted_destination_stays_an_evidence_gap():
 async def test_D6_the_real_verifier_payload_carries_no_destination(boundary):
     verifier, agent, _, _ = boundary
     state = dated_travel_state()
+    # IC-2 (2026-12-02): a Kuala Lumpur hotel for a Penang destination is now rejected deterministically,
+    # before the verifier is asked (it used to reach the verifier, which this test then inspected).
     state["user_profile"] = _request_profile(medicalDestinationCity="Penang", destinationCountry="Thailand")
+    command = await _run_verify_travel(state, verifier)
+    assert agent.calls == []
+    assert command.update["travel_verification"].violations[0].rule == "hotel_city_mismatch"
+    # The payload property itself, with a destination outside the reviewed place table (unresolved, so the
+    # verifier is asked): the destination still never reaches the verifier.
+    state["user_profile"] = _request_profile(medicalDestinationCity="Langkawi", destinationCountry="Thailand")
     await _run_verify_travel(state, verifier)
     profile, plan, text = sent(agent)
-    _assert_no_destination(profile, "Penang", "Thailand")
-    assert "Penang" not in text and "Thailand" not in text
+    _assert_no_destination(profile, "Langkawi", "Thailand")
+    assert "Langkawi" not in text and "Thailand" not in text
     # The selected hotel's own location stays in the plan data, as before.
     assert (plan["hotel"]["city"], plan["hotel"]["country"]) == ("Kuala Lumpur", "Malaysia")

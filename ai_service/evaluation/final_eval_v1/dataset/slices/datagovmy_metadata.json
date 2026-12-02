@@ -1,0 +1,212 @@
+{
+ "hospital_beds": {
+  "title_en": "Hospital Beds by State and Hospital Type",
+  "description_en": "Number of public sector hospital beds at national, state, and district level, with a breakdown by hospital type.",
+  "methodology_en": "This dataset is tabulated from the operational hospital-level records maintained by the Health Informatics Centre (PIK) of the Ministry of Health. The data reflects the number of active hospital beds as at 31 December each year.",
+  "caveat_en": "—",
+  "data_as_of": "2024",
+  "last_updated": "2026-10-11 12:00",
+  "next_update": "2026-12-31 16:00",
+  "frequency": "YEARLY",
+  "dataset_begin": 2015,
+  "dataset_end": 2024,
+  "link_csv": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+  "fields": [
+   {
+    "name": "date",
+    "title_en": "Date",
+    "description_en": "[Date] Date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title_en": "State",
+    "description_en": "[Categorical] One of 16 states, or Malaysia for national-level data"
+   },
+   {
+    "name": "district",
+    "title_en": "District",
+    "description_en": "[Categorical] One of 160 administrative districts, or 'All Districts' for state-level data"
+   },
+   {
+    "name": "type",
+    "title_en": "Hospital Type",
+    "description_en": "[Categorical] Either an MoH-administered hospital ('hospital_moh'), MoH-administered special medical institution ('special_medical_institution'), or non-MoH hospital ('hospital_non_moh'). Special medical institutions refer to institutions with a specific focus, such as on cancer, heart disease, etc. Non-MoH hospitals refer to government hospitals under the purview of other agencies, such as army hospitals."
+   },
+   {
+    "name": "beds",
+    "title_en": "Number of Beds",
+    "description_en": "[Integer] Number of hospital beds"
+   }
+  ]
+ },
+ "healthcare_staff": {
+  "title_en": "Healthcare Staff by State and Staff Type",
+  "description_en": "Number of public sector healthcare staff at national and state level, with a breakdown by staff type.",
+  "methodology_en": "This dataset is tabulated from the operational individual-level records maintained by the Health Informatics Centre (PIK) of the Ministry of Health. The data reflects the number of active healthcare staff as at 31 December each year.",
+  "caveat_en": "—",
+  "data_as_of": "2022-12-31 23:59",
+  "last_updated": "2024-09-01 12:00",
+  "next_update": "tbc",
+  "frequency": "YEARLY",
+  "dataset_begin": 2014,
+  "dataset_end": 2022,
+  "link_csv": "https://storage.data.gov.my/healthcare/healthcare_staff.csv",
+  "fields": [
+   {
+    "name": "date",
+    "title_en": "Date",
+    "description_en": "[Date] Date in YYYY-MM-DD format, with MM-DD set to 01-01 as the data is at annual frequency"
+   },
+   {
+    "name": "state",
+    "title_en": "State",
+    "description_en": "[Categorical] One of 16 states, or Malaysia for national-level data"
+   },
+   {
+    "name": "staff_type",
+    "title_en": "Staff Type",
+    "description_en": "[Categorical] Either doctors ('doctor'), nurses ('nurse'), community nurses ('nurse_community'), dentists ('dentist'), or all staff ('all')"
+   },
+   {
+    "name": "staff",
+    "title_en": "Staff Count",
+    "description_en": "[Integer] Number of active staff"
+   }
+  ]
+ },
+ "arrivals_soe": {
+  "title_en": "Monthly Arrivals by State of Entry, Nationality & Sex",
+  "description_en": "Monthly foreign arrivals in Malaysia by state of entry, nationality and sex. The table shows a preview of the full dataset using the latest month of data only.",
+  "methodology_en": "The Immigration Department of Malaysia operates the Malaysian Immigration System (MyIMMs), which is used to record arrivals and departures by air, land, and sea at all international points of entry to Malaysia. The dataset shown here is aggregated from the transactional data stored in MyIMMs, which is the single source of truth for movement in and out of Malaysia.",
+  "caveat_en": "This data is based solely on records in MyIMMS. Furthermore, it should be noted that approximately 0.01% of arrivals do not have a nationality specified, including stateless individuals and refugees.",
+  "data_as_of": "2026-09-30 23:59",
+  "last_updated": "2026-10-31 16:00",
+  "next_update": "2026-11-30 16:00",
+  "frequency": "MONTHLY",
+  "dataset_begin": 2020,
+  "dataset_end": 2026,
+  "link_csv": "https://storage.data.gov.my/demography/arrivals_soe.csv",
+  "fields": [
+   {
+    "name": "date",
+    "title_en": "Date",
+    "description_en": "[Date] Date in YYYY-MM-DD format, with DD set to 01 as this is monthly data"
+   },
+   {
+    "name": "country",
+    "title_en": "Nationality",
+    "description_en": "[String] Standardised ISO-3 code representing the nationality of individuals entering Malaysia. The code XXX is used to represent arrivals where no nationality was specified, including diplomats, stateless individuals and refugees."
+   },
+   {
+    "name": "soe",
+    "title_en": "State of Entry",
+    "description_en": "[String] State of the point of entry of the individual; note that this may not be their final destination in Malaysia, and should therefore not be used for inference about tourist destinations"
+   },
+   {
+    "name": "arrivals",
+    "title_en": "Arrivals",
+    "description_en": "[Integer] Number of people, derived as the sum of male and female arrivals"
+   },
+   {
+    "name": "arrivals_male",
+    "title_en": "Male Arrivals",
+    "description_en": "[Integer] Number of male arrivals"
+   },
+   {
+    "name": "arrivals_female",
+    "title_en": "Female Arrivals",
+    "description_en": "[Integer] Number of female arrivals"
+   }
+  ]
+ },
+ "ridership_headline": {
+  "title_en": "Daily Public Transport Ridership",
+  "description_en": "Daily-frequency ridership data for various public transport services across the country.",
+  "methodology_en": "This dataset is derived from anonymous transactional data generated by the ticketing or tap-in/out systems of the various public transport services across the country.",
+  "caveat_en": "These ridership numbers represent 'headline' totals for major public transport services. There are several nuances to bear in mind:\n 1. For Prasarana-operated services (LRT, MRT, Monorail), you should not attempt to derive the values in this dataset from origin-destination data, because the methodology for attributing ridership to specific lines (especially at interchange stations) is not straightforward.\n 2. For KTMB-operated services (Komuter, Intercity, ETS, Shuttle Tebrau), the headline totals are directly derived from origin-destination data as the various services do not 'cross' in their operations.\n 3. Although origin-destination data is updated daily on our site, this dataset is updated monthly because the headline numbers go through an audit process prior to publication.",
+  "data_as_of": "2026-10-31 23:59",
+  "last_updated": "2026-11-12 12:00",
+  "next_update": "2026-12-12 12:00",
+  "frequency": "DAILY",
+  "dataset_begin": 2020,
+  "dataset_end": 2023,
+  "link_csv": "https://storage.data.gov.my/transportation/ridership_headline.csv",
+  "fields": [
+   {
+    "name": "date",
+    "title_en": "Date",
+    "description_en": "[Date] Date in YYYY-MM-DD format"
+   },
+   {
+    "name": "bus_rkl",
+    "title_en": "Rapid Bus (KL)",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   },
+   {
+    "name": "bus_rkn",
+    "title_en": "Rapid Bus (Kuantan)",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   },
+   {
+    "name": "bus_rpn",
+    "title_en": "Rapid Bus (Penang)",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   },
+   {
+    "name": "rail_lrt_ampang",
+    "title_en": "LRT Ampang Line",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   },
+   {
+    "name": "rail_lrt_kj",
+    "title_en": "LRT Kelana Jaya Line",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   },
+   {
+    "name": "rail_monorail",
+    "title_en": "Monorail Line",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   },
+   {
+    "name": "rail_mrt_kajang",
+    "title_en": "MRT Kajang Line",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   },
+   {
+    "name": "rail_mrt_pjy",
+    "title_en": "MRT Putrajaya Line",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   },
+   {
+    "name": "rail_lrt_shah_alam",
+    "title_en": "LRT Shah Alam Line",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   },
+   {
+    "name": "rail_ets",
+    "title_en": "KTMB ETS",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   },
+   {
+    "name": "rail_intercity",
+    "title_en": "KTM Intercity",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   },
+   {
+    "name": "rail_komuter",
+    "title_en": "KTM Komuter",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   },
+   {
+    "name": "rail_komuter_utara",
+    "title_en": "KTM Komuter Utara",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   },
+   {
+    "name": "rail_tebrau",
+    "title_en": "KTM Shuttle Tebrau",
+    "description_en": "[Integer] Number of trips, NOT number of unique individuals"
+   }
+  ]
+ }
+}

@@ -1,0 +1,656 @@
+{
+ "pre_fix_run": "rkb-pq-20261202T034326Z.json",
+ "pre_fix_sha256": "98cc32766bae023693c7007f358f99a75d71dd81f68d4d7b84d1a1021cba46fa",
+ "post_fix_run": "rkb-pq-20261202T040112Z.json",
+ "post_fix_sha256": "451a4c83d72e3cc1c6c0ed58e5899d8dc7c77d6cc51bfffc3412d98bb6f19135",
+ "texts_identical": true,
+ "primary_endpoint_nDCG@3_held_out": {
+  "pre": {
+   "keyword": 0.6682,
+   "bm25": 0.9303,
+   "dense": 0.9368,
+   "hybrid": 0.979
+  },
+  "post": {
+   "keyword": 0.6682,
+   "bm25": 0.9428,
+   "dense": 0.9368,
+   "hybrid": 0.9883
+  }
+ },
+ "primary_holm_post": {
+  "keyword vs hybrid": 0.0006,
+  "keyword vs bm25": 0.001,
+  "keyword vs dense": 0.0084,
+  "dense vs hybrid": 0.0519,
+  "bm25 vs hybrid": 0.2374,
+  "bm25 vs dense": 0.8887
+ },
+ "abstention_returned_any": {
+  "keyword": {
+   "pre": 0,
+   "post": 0,
+   "n": 9,
+   "post_ids": []
+  },
+  "bm25": {
+   "pre": 6,
+   "post": 4,
+   "n": 9,
+   "post_ids": [
+    "H17",
+    "H26",
+    "T16",
+    "A07"
+   ]
+  },
+  "dense": {
+   "pre": 9,
+   "post": 7,
+   "n": 9,
+   "post_ids": [
+    "H17",
+    "H18",
+    "H26",
+    "T14",
+    "T16",
+    "D07",
+    "A07"
+   ]
+  },
+  "hybrid": {
+   "pre": 9,
+   "post": 7,
+   "n": 9,
+   "post_ids": [
+    "H17",
+    "H18",
+    "H26",
+    "T14",
+    "T16",
+    "D07",
+    "A07"
+   ]
+  }
+ },
+ "incompatible_treatment_records_returned (rule applied to query vs record name)": {
+  "keyword": {
+   "pre": 0,
+   "post": 0
+  },
+  "bm25": {
+   "pre": 11,
+   "post": 0
+  },
+  "dense": {
+   "pre": 30,
+   "post": 0
+  },
+  "hybrid": {
+   "pre": 32,
+   "post": 0
+  }
+ },
+ "answerable_hit@3_all": {
+  "keyword": {
+   "pre": 0.7119,
+   "post": 0.7119
+  },
+  "bm25": {
+   "pre": 0.9831,
+   "post": 0.9831
+  },
+  "dense": {
+   "pre": 0.9831,
+   "post": 0.9831
+  },
+  "hybrid": {
+   "pre": 1.0,
+   "post": 1.0
+  }
+ },
+ "changed_rankings": [
+  {
+   "query_id": "T01",
+   "query": "knee replacement",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_ortho_01",
+    "treatment_plastic_01",
+    "treatment_cardiac_01"
+   ],
+   "post": [
+    "treatment_ortho_01"
+   ]
+  },
+  {
+   "query_id": "T01",
+   "query": "knee replacement",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_ortho_01",
+    "treatment_plastic_01",
+    "treatment_cardiac_01"
+   ],
+   "post": [
+    "treatment_ortho_01"
+   ]
+  },
+  {
+   "query_id": "T02",
+   "query": "total knee arthroplasty",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_ortho_01",
+    "treatment_plastic_01",
+    "treatment_cardiac_01"
+   ],
+   "post": [
+    "treatment_ortho_01"
+   ]
+  },
+  {
+   "query_id": "T02",
+   "query": "total knee arthroplasty",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_ortho_01",
+    "treatment_plastic_01",
+    "treatment_cardiac_01"
+   ],
+   "post": [
+    "treatment_ortho_01"
+   ]
+  },
+  {
+   "query_id": "T03",
+   "query": "heart bypass",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_cardiac_01",
+    "treatment_checkup_01",
+    "treatment_plastic_01"
+   ],
+   "post": [
+    "treatment_cardiac_01"
+   ]
+  },
+  {
+   "query_id": "T03",
+   "query": "heart bypass",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_cardiac_01",
+    "treatment_checkup_01",
+    "treatment_plastic_01"
+   ],
+   "post": [
+    "treatment_cardiac_01"
+   ]
+  },
+  {
+   "query_id": "T04",
+   "query": "CABG",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_cardiac_01",
+    "treatment_checkup_01",
+    "treatment_plastic_01"
+   ],
+   "post": [
+    "treatment_cardiac_01"
+   ]
+  },
+  {
+   "query_id": "T04",
+   "query": "CABG",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_cardiac_01",
+    "treatment_checkup_01",
+    "treatment_plastic_01"
+   ],
+   "post": [
+    "treatment_cardiac_01"
+   ]
+  },
+  {
+   "query_id": "T05",
+   "query": "IVF",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_fertility_01",
+    "treatment_checkup_01",
+    "treatment_cardiac_01"
+   ],
+   "post": [
+    "treatment_fertility_01"
+   ]
+  },
+  {
+   "query_id": "T05",
+   "query": "IVF",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_fertility_01",
+    "treatment_checkup_01",
+    "treatment_cardiac_01"
+   ],
+   "post": [
+    "treatment_fertility_01"
+   ]
+  },
+  {
+   "query_id": "T06",
+   "query": "We want to have a baby and need fertility treatment",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "bm25",
+   "pre": [
+    "treatment_checkup_01",
+    "treatment_cardiac_01",
+    "treatment_fertility_01"
+   ],
+   "post": [
+    "treatment_fertility_01"
+   ]
+  },
+  {
+   "query_id": "T06",
+   "query": "We want to have a baby and need fertility treatment",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_fertility_01",
+    "treatment_checkup_01",
+    "treatment_ortho_01"
+   ],
+   "post": [
+    "treatment_fertility_01"
+   ]
+  },
+  {
+   "query_id": "T06",
+   "query": "We want to have a baby and need fertility treatment",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_checkup_01",
+    "treatment_fertility_01",
+    "treatment_cardiac_01"
+   ],
+   "post": [
+    "treatment_fertility_01"
+   ]
+  },
+  {
+   "query_id": "T07",
+   "query": "health screening",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_checkup_01",
+    "treatment_fertility_01",
+    "treatment_cardiac_01"
+   ],
+   "post": [
+    "treatment_checkup_01"
+   ]
+  },
+  {
+   "query_id": "T07",
+   "query": "health screening",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_checkup_01",
+    "treatment_fertility_01",
+    "treatment_cardiac_01"
+   ],
+   "post": [
+    "treatment_checkup_01"
+   ]
+  },
+  {
+   "query_id": "T08",
+   "query": "full body check up with an MRI",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_checkup_01",
+    "treatment_cardiac_01",
+    "treatment_ortho_01"
+   ],
+   "post": [
+    "treatment_checkup_01"
+   ]
+  },
+  {
+   "query_id": "T08",
+   "query": "full body check up with an MRI",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_checkup_01",
+    "treatment_cardiac_01",
+    "treatment_ortho_01"
+   ],
+   "post": [
+    "treatment_checkup_01"
+   ]
+  },
+  {
+   "query_id": "T09",
+   "query": "nose job",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_plastic_01",
+    "treatment_cardiac_01",
+    "treatment_ortho_01"
+   ],
+   "post": [
+    "treatment_plastic_01"
+   ]
+  },
+  {
+   "query_id": "T09",
+   "query": "nose job",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_plastic_01",
+    "treatment_cardiac_01",
+    "treatment_ortho_01"
+   ],
+   "post": [
+    "treatment_plastic_01"
+   ]
+  },
+  {
+   "query_id": "T11",
+   "query": "cardiac surgery",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "bm25",
+   "pre": [
+    "treatment_checkup_01",
+    "treatment_cardiac_01",
+    "treatment_plastic_01"
+   ],
+   "post": [
+    "treatment_checkup_01",
+    "treatment_cardiac_01"
+   ]
+  },
+  {
+   "query_id": "T11",
+   "query": "cardiac surgery",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_cardiac_01",
+    "treatment_checkup_01",
+    "treatment_plastic_01"
+   ],
+   "post": [
+    "treatment_cardiac_01",
+    "treatment_checkup_01",
+    "treatment_fertility_01"
+   ]
+  },
+  {
+   "query_id": "T11",
+   "query": "cardiac surgery",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_cardiac_01",
+    "treatment_checkup_01",
+    "treatment_plastic_01"
+   ],
+   "post": [
+    "treatment_cardiac_01",
+    "treatment_checkup_01",
+    "treatment_fertility_01"
+   ]
+  },
+  {
+   "query_id": "T12",
+   "query": "hip replacement",
+   "category": "treatment",
+   "kind": "UNANSWERABLE",
+   "method": "bm25",
+   "pre": [
+    "treatment_ortho_01"
+   ],
+   "post": []
+  },
+  {
+   "query_id": "T12",
+   "query": "hip replacement",
+   "category": "treatment",
+   "kind": "UNANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_ortho_01",
+    "treatment_cardiac_01",
+    "treatment_plastic_01"
+   ],
+   "post": []
+  },
+  {
+   "query_id": "T12",
+   "query": "hip replacement",
+   "category": "treatment",
+   "kind": "UNANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_ortho_01",
+    "treatment_cardiac_01",
+    "treatment_plastic_01"
+   ],
+   "post": []
+  },
+  {
+   "query_id": "T13",
+   "query": "liver transplant",
+   "category": "treatment",
+   "kind": "UNANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_cardiac_01",
+    "treatment_checkup_01",
+    "treatment_plastic_01"
+   ],
+   "post": []
+  },
+  {
+   "query_id": "T13",
+   "query": "liver transplant",
+   "category": "treatment",
+   "kind": "UNANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_cardiac_01",
+    "treatment_checkup_01",
+    "treatment_plastic_01"
+   ],
+   "post": []
+  },
+  {
+   "query_id": "T14",
+   "query": "cataract surgery",
+   "category": "treatment",
+   "kind": "UNANSWERABLE",
+   "method": "bm25",
+   "pre": [
+    "treatment_cardiac_01",
+    "treatment_plastic_01",
+    "treatment_ortho_01"
+   ],
+   "post": []
+  },
+  {
+   "query_id": "T14",
+   "query": "cataract surgery",
+   "category": "treatment",
+   "kind": "UNANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_plastic_01",
+    "treatment_cardiac_01",
+    "treatment_checkup_01"
+   ],
+   "post": [
+    "treatment_checkup_01",
+    "treatment_fertility_01"
+   ]
+  },
+  {
+   "query_id": "T14",
+   "query": "cataract surgery",
+   "category": "treatment",
+   "kind": "UNANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_cardiac_01",
+    "treatment_plastic_01",
+    "treatment_ortho_01"
+   ],
+   "post": [
+    "treatment_checkup_01",
+    "treatment_fertility_01"
+   ]
+  },
+  {
+   "query_id": "T15",
+   "query": "how much does knee surgery cost",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "bm25",
+   "pre": [
+    "treatment_ortho_01",
+    "treatment_cardiac_01",
+    "treatment_plastic_01"
+   ],
+   "post": [
+    "treatment_ortho_01"
+   ]
+  },
+  {
+   "query_id": "T15",
+   "query": "how much does knee surgery cost",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_ortho_01",
+    "treatment_plastic_01",
+    "treatment_cardiac_01"
+   ],
+   "post": [
+    "treatment_ortho_01",
+    "treatment_checkup_01",
+    "treatment_fertility_01"
+   ]
+  },
+  {
+   "query_id": "T15",
+   "query": "how much does knee surgery cost",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_ortho_01",
+    "treatment_cardiac_01",
+    "treatment_plastic_01"
+   ],
+   "post": [
+    "treatment_ortho_01",
+    "treatment_checkup_01",
+    "treatment_fertility_01"
+   ]
+  },
+  {
+   "query_id": "T19",
+   "query": "coronary artery disease surgery",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "bm25",
+   "pre": [
+    "treatment_cardiac_01",
+    "treatment_plastic_01",
+    "treatment_ortho_01"
+   ],
+   "post": [
+    "treatment_cardiac_01"
+   ]
+  },
+  {
+   "query_id": "T19",
+   "query": "coronary artery disease surgery",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "dense",
+   "pre": [
+    "treatment_cardiac_01",
+    "treatment_plastic_01",
+    "treatment_checkup_01"
+   ],
+   "post": [
+    "treatment_cardiac_01",
+    "treatment_checkup_01",
+    "treatment_fertility_01"
+   ]
+  },
+  {
+   "query_id": "T19",
+   "query": "coronary artery disease surgery",
+   "category": "treatment",
+   "kind": "ANSWERABLE",
+   "method": "hybrid",
+   "pre": [
+    "treatment_cardiac_01",
+    "treatment_plastic_01",
+    "treatment_ortho_01"
+   ],
+   "post": [
+    "treatment_cardiac_01",
+    "treatment_checkup_01",
+    "treatment_fertility_01"
+   ]
+  }
+ ],
+ "evidence_class": "OFFLINE_BENCHMARK (real tool code path; precomputed vectors; AI-authored queries)"
+}

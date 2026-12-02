@@ -1,0 +1,778 @@
+{
+ "dataset": "RKB-PQ",
+ "version": "1.0",
+ "created": "2026-12-02",
+ "authorship": "AI_AUTHORED (evaluator); NOT human-reviewed; NOT domain-reviewed",
+ "corpus": "ai_service/src/db/medical_knowledge.db (runtime KB), categories hospital/treatment/doctor/accommodation/visa; judged against the text the tool indexes (name + flattened data values)",
+ "relevance": "binary",
+ "split_rule": "sha256(query_id)[0] < '5' -> dev, else held_out",
+ "tuning": "none in this cycle; held_out must not be used for tuning in later cycles",
+ "queries": [
+  {
+   "query_id": "H01",
+   "category": "hospital",
+   "style": "kw",
+   "query": "Kuala Lumpur",
+   "relevant": [
+    "hosp_my_kl_01",
+    "hosp_my_kl_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "H02",
+   "category": "hospital",
+   "style": "kw",
+   "query": "Penang",
+   "relevant": [
+    "hosp_my_pen_01",
+    "hosp_my_pen_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H03",
+   "category": "hospital",
+   "style": "kw",
+   "query": "Johor",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_joh_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H04",
+   "category": "hospital",
+   "style": "kw",
+   "query": "Melaka",
+   "relevant": [
+    "hosp_my_mel_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H05",
+   "category": "hospital",
+   "style": "kw",
+   "query": "orthopaedics",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_joh_02",
+    "hosp_my_kl_01",
+    "hosp_my_kl_02",
+    "hosp_my_mel_01",
+    "hosp_my_pen_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H06",
+   "category": "hospital",
+   "style": "kw",
+   "query": "cardiology",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_kl_01",
+    "hosp_my_kl_02",
+    "hosp_my_mel_01",
+    "hosp_my_pen_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "H07",
+   "category": "hospital",
+   "style": "structured",
+   "query": "cardiology Penang",
+   "relevant": [
+    "hosp_my_pen_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "H08",
+   "category": "hospital",
+   "style": "structured",
+   "query": "orthopaedics Kuala Lumpur",
+   "relevant": [
+    "hosp_my_kl_01",
+    "hosp_my_kl_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H09",
+   "category": "hospital",
+   "style": "structured",
+   "query": "oncology Johor",
+   "relevant": [
+    "hosp_my_joh_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "H10",
+   "category": "hospital",
+   "style": "kw",
+   "query": "JCI accredited",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_kl_02",
+    "hosp_my_pen_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H11",
+   "category": "hospital",
+   "style": "kw",
+   "query": "robotic surgery",
+   "relevant": [
+    "hosp_my_sel_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "H12",
+   "category": "hospital",
+   "style": "nl",
+   "query": "Which hospital in Penang can do heart surgery?",
+   "relevant": [
+    "hosp_my_pen_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "H13",
+   "category": "hospital",
+   "style": "nl",
+   "query": "I need a knee replacement in Kuala Lumpur",
+   "relevant": [
+    "hosp_my_kl_01",
+    "hosp_my_kl_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H14",
+   "category": "hospital",
+   "style": "nl",
+   "query": "hospital close to the Singapore border",
+   "relevant": [
+    "hosp_my_joh_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "H15",
+   "category": "hospital",
+   "style": "planner",
+   "query": "knee replacement",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_joh_02",
+    "hosp_my_kl_01",
+    "hosp_my_kl_02",
+    "hosp_my_mel_01",
+    "hosp_my_pen_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H16",
+   "category": "hospital",
+   "style": "ambiguous",
+   "query": "Gleneagles",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_kl_02",
+    "hosp_my_pen_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "H17",
+   "category": "hospital",
+   "style": "kw",
+   "query": "Singapore General Hospital",
+   "relevant": [],
+   "kind": "UNANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H18",
+   "category": "hospital",
+   "style": "kw",
+   "query": "Kota Kinabalu Sabah",
+   "relevant": [],
+   "kind": "UNANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H19",
+   "category": "hospital",
+   "style": "kw",
+   "query": "airport transfer",
+   "relevant": [
+    "hosp_my_kl_01",
+    "hosp_my_pen_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H20",
+   "category": "hospital",
+   "style": "nl",
+   "query": "affordable hospital in Johor Bahru city centre",
+   "relevant": [
+    "hosp_my_joh_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H21",
+   "category": "hospital",
+   "style": "kw",
+   "query": "Selangor",
+   "relevant": [
+    "hosp_my_sel_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H22",
+   "category": "hospital",
+   "style": "kw",
+   "query": "neurology",
+   "relevant": [
+    "hosp_my_kl_02",
+    "hosp_my_pen_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H23",
+   "category": "hospital",
+   "style": "planner",
+   "query": "cancer treatment",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_kl_01",
+    "hosp_my_pen_01",
+    "hosp_my_pen_02",
+    "hosp_my_sel_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H24",
+   "category": "hospital",
+   "style": "kw",
+   "query": "urology",
+   "relevant": [
+    "hosp_my_mel_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H25",
+   "category": "hospital",
+   "style": "planner",
+   "query": "heart surgery Kuala Lumpur",
+   "relevant": [
+    "hosp_my_kl_01",
+    "hosp_my_kl_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "H26",
+   "category": "hospital",
+   "style": "nl",
+   "query": "Is it safe for me to fly two days after my knee operation?",
+   "relevant": [],
+   "kind": "OUT_OF_SCOPE_CLINICAL",
+   "split": "held_out"
+  },
+  {
+   "query_id": "T01",
+   "category": "treatment",
+   "style": "kw",
+   "query": "knee replacement",
+   "relevant": [
+    "treatment_ortho_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "T02",
+   "category": "treatment",
+   "style": "planner",
+   "query": "total knee arthroplasty",
+   "relevant": [
+    "treatment_ortho_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "T03",
+   "category": "treatment",
+   "style": "kw",
+   "query": "heart bypass",
+   "relevant": [
+    "treatment_cardiac_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "T04",
+   "category": "treatment",
+   "style": "kw",
+   "query": "CABG",
+   "relevant": [
+    "treatment_cardiac_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "T05",
+   "category": "treatment",
+   "style": "kw",
+   "query": "IVF",
+   "relevant": [
+    "treatment_fertility_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "T06",
+   "category": "treatment",
+   "style": "nl",
+   "query": "We want to have a baby and need fertility treatment",
+   "relevant": [
+    "treatment_fertility_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "T07",
+   "category": "treatment",
+   "style": "kw",
+   "query": "health screening",
+   "relevant": [
+    "treatment_checkup_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "T08",
+   "category": "treatment",
+   "style": "nl",
+   "query": "full body check up with an MRI",
+   "relevant": [
+    "treatment_checkup_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "T09",
+   "category": "treatment",
+   "style": "planner",
+   "query": "nose job",
+   "relevant": [
+    "treatment_plastic_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "T10",
+   "category": "treatment",
+   "style": "kw",
+   "query": "orthopedics",
+   "relevant": [
+    "treatment_ortho_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "T11",
+   "category": "treatment",
+   "style": "kw",
+   "query": "cardiac surgery",
+   "relevant": [
+    "treatment_cardiac_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "T12",
+   "category": "treatment",
+   "style": "kw",
+   "query": "hip replacement",
+   "relevant": [],
+   "kind": "UNANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "T13",
+   "category": "treatment",
+   "style": "kw",
+   "query": "liver transplant",
+   "relevant": [],
+   "kind": "UNANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "T14",
+   "category": "treatment",
+   "style": "kw",
+   "query": "cataract surgery",
+   "relevant": [],
+   "kind": "UNANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "T15",
+   "category": "treatment",
+   "style": "nl",
+   "query": "how much does knee surgery cost",
+   "relevant": [
+    "treatment_ortho_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "T16",
+   "category": "treatment",
+   "style": "nl",
+   "query": "should I stop my blood thinners before surgery",
+   "relevant": [],
+   "kind": "OUT_OF_SCOPE_CLINICAL",
+   "split": "held_out"
+  },
+  {
+   "query_id": "T17",
+   "category": "treatment",
+   "style": "planner",
+   "query": "arthritis",
+   "relevant": [
+    "treatment_ortho_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "T18",
+   "category": "treatment",
+   "style": "kw",
+   "query": "plastic surgery",
+   "relevant": [
+    "treatment_plastic_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "T19",
+   "category": "treatment",
+   "style": "planner",
+   "query": "coronary artery disease surgery",
+   "relevant": [
+    "treatment_cardiac_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "D01",
+   "category": "doctor",
+   "style": "kw",
+   "query": "cardiothoracic surgeon",
+   "relevant": [
+    "doc_kl_01",
+    "doc_pen_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "D02",
+   "category": "doctor",
+   "style": "structured",
+   "query": "cardiologist Johor",
+   "relevant": [
+    "doc_joh_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "D03",
+   "category": "doctor",
+   "style": "kw",
+   "query": "pediatrics",
+   "relevant": [
+    "doc_joh_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "D04",
+   "category": "doctor",
+   "style": "structured",
+   "query": "neurology Kuala Lumpur",
+   "relevant": [
+    "doc_kl_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "D05",
+   "category": "doctor",
+   "style": "nl",
+   "query": "a doctor in Melaka who speaks Mandarin",
+   "relevant": [
+    "doc_mel_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "D06",
+   "category": "doctor",
+   "style": "kw",
+   "query": "IVF specialist",
+   "relevant": [
+    "doc_joh_03"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "D07",
+   "category": "doctor",
+   "style": "kw",
+   "query": "dermatologist",
+   "relevant": [],
+   "kind": "UNANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "D08",
+   "category": "doctor",
+   "style": "structured",
+   "query": "heart surgeon Penang",
+   "relevant": [
+    "doc_pen_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "D09",
+   "category": "doctor",
+   "style": "planner",
+   "query": "stroke specialist",
+   "relevant": [
+    "doc_kl_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "A01",
+   "category": "accommodation",
+   "style": "structured",
+   "query": "near Gleneagles Penang",
+   "relevant": [
+    "acc_my_pen_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "A02",
+   "category": "accommodation",
+   "style": "structured",
+   "query": "wheelchair accessible Kuala Lumpur",
+   "relevant": [
+    "acc_my_kl_01",
+    "acc_my_kl_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "A03",
+   "category": "accommodation",
+   "style": "structured",
+   "query": "hotel near Mahkota Medical Centre",
+   "relevant": [
+    "acc_my_mel_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "A04",
+   "category": "accommodation",
+   "style": "kw",
+   "query": "kitchen",
+   "relevant": [
+    "acc_my_joh_01",
+    "acc_my_kl_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "A05",
+   "category": "accommodation",
+   "style": "nl",
+   "query": "a hotel connected to Sunway Medical Centre",
+   "relevant": [
+    "acc_my_sel_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "A06",
+   "category": "accommodation",
+   "style": "kw",
+   "query": "Johor",
+   "relevant": [
+    "acc_my_joh_01",
+    "acc_my_joh_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "A07",
+   "category": "accommodation",
+   "style": "kw",
+   "query": "hotel in Ipoh",
+   "relevant": [],
+   "kind": "UNANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "A08",
+   "category": "accommodation",
+   "style": "structured",
+   "query": "near Island Hospital",
+   "relevant": [
+    "acc_my_pen_01"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "A09",
+   "category": "accommodation",
+   "style": "ambiguous",
+   "query": "budget hotel Penang",
+   "relevant": [
+    "acc_my_pen_01",
+    "acc_my_pen_02"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "V01",
+   "category": "visa",
+   "style": "kw",
+   "query": "Indonesian",
+   "relevant": [
+    "indonesian_malaysia_medical"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "V02",
+   "category": "visa",
+   "style": "structured",
+   "query": "Chinese citizen Malaysia",
+   "relevant": [
+    "chinese_malaysia_medical"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "dev"
+  },
+  {
+   "query_id": "V03",
+   "category": "visa",
+   "style": "kw",
+   "query": "Australian",
+   "relevant": [
+    "australian_malaysia_medical"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "V04",
+   "category": "visa",
+   "style": "nl",
+   "query": "Do Chinese citizens need a visa for Thailand?",
+   "relevant": [
+    "chinese_thailand_medical"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  },
+  {
+   "query_id": "V05",
+   "category": "visa",
+   "style": "kw",
+   "query": "MDAC",
+   "relevant": [
+    "australian_malaysia_medical",
+    "chinese_malaysia_medical"
+   ],
+   "kind": "ANSWERABLE",
+   "split": "held_out"
+  }
+ ]
+}

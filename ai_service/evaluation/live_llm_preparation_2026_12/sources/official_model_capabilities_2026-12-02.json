@@ -1,0 +1,38 @@
+{
+ "record_type": "TRANSCRIPTION of public official Gemini API documentation (read-only web fetch; no API call, no credential, no project data sent)",
+ "read_on": "2026-12-02",
+ "urls_read": [
+  "https://aistudio.google.com/docs/models (redirect from ai.google.dev/gemini-api/docs/models; read in full)",
+  "https://aistudio.google.com/docs/pricing (redirect; first 39,947 of 108,782 characters verbatim)",
+  "https://aistudio.google.com/docs/models/gemini-3.5-flash-lite",
+  "https://aistudio.google.com/docs/models/gemini-3.6-flash",
+  "https://aistudio.google.com/docs/structured-output (read in full)",
+  "https://aistudio.google.com/docs/rate-limits"
+ ],
+ "models": {
+  "gemini-3.7-flash": {"listed": false, "note": "configured planner default in config.py; not on the official models page"},
+  "gemini-3.5-flash-lite": {
+   "listed": true, "status": "Stable", "input_token_limit": 1048576, "output_token_limit": 65536,
+   "function_calling": "supported", "structured_outputs": "supported", "thinking": "supported",
+   "structured_output_combined_with_function_calling": "NOT STATED for this model (the combination is documented as Preview for 'Gemini 4 and Gemini 3 series models, such as ... gemini-3.8-flash'; this model is not named)",
+   "price_usd_per_1M": {"input": 0.30, "output_incl_thinking": 2.50}, "free_tier": "Free of charge (Standard)",
+   "free_tier_rate_limits": "not stated on the public page (AI Studio per-project page not read)",
+   "description": "optimized for high-throughput, low-cost execution for subagent tasks and document parsing"
+  },
+  "gemini-3.6-flash": {
+   "listed": true, "status": "Stable (previous generation)", "input_token_limit": 1048576, "output_token_limit": 65536,
+   "function_calling": "supported", "structured_outputs": "supported",
+   "structured_output_combined_with_function_calling": "NOT STATED for this model",
+   "price_usd_per_1M": {"input": 0.75, "output_incl_thinking": 3.75, "valid": "through 2026-12-31; 1.50 / 7.50 from 2027-01-01"},
+   "free_tier": "Free of charge (Standard)"
+  },
+  "gemini-3.8-flash": {
+   "listed": true, "status": "Stable",
+   "structured_output_combined_with_function_calling": "named explicitly as supported (Preview feature)",
+   "price_usd_per_1M": {"input": 0.75, "output_incl_thinking": 3.75, "valid": "through 2026-12-31"},
+   "free_tier": "Free of charge (Standard)",
+   "note": "model page not read in full; context limits not transcribed"
+  }
+ },
+ "historical_project_evidence": "1 Dec live L-A (gemini-3.5-flash-lite, same agent construction): 33 planner calls incl. 18 tool calls returned by the model; 0 valid structured plans (runs ended on the KB category defect / tool limit) - tool calling observed, combined structured output NOT demonstrated"
+}

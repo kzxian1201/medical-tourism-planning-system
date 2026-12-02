@@ -129,14 +129,16 @@ def _summary(rows) -> dict:
     return out
 
 
-async def main(out_path: Path | None, db: Path = DB) -> dict:
+async def main(out_path: Path | None, db: Path = DB, strategy: str = "keyword") -> dict:
+    """strategy: the KB tool retrieval strategy. Default keyword: this script reproduces the reviewed 2026-11-17/18
+    keyword baseline; the runtime default became bm25 on 2026-12-02, so the baseline strategy is now explicit."""
     spec = json.loads(CASES.read_text(encoding="utf-8"))
     if not db.exists():
         raise SystemExit(f"Knowledge base not found: {db}")
     with tempfile.TemporaryDirectory(prefix="gowell-kb-eval-") as tmp:
         copy = Path(tmp) / "medical_knowledge.db"
         shutil.copyfile(db, copy)
-        config = SimpleNamespace(storage=SimpleNamespace(db_dir=Path(tmp)))
+        config = SimpleNamespace(storage=SimpleNamespace(db_dir=Path(tmp)), kb_retrieval=strategy)
         tool = create_medical_knowledge_base_tool(config)
         catalogue = load_catalogue(config)
         dates = _record_dates(copy)

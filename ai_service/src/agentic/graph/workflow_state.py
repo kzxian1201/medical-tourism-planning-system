@@ -27,6 +27,10 @@ def workflow_of(state: Mapping[str, Any]) -> WorkflowContext:
 
 # User-visible reason for an unexpected planner exception (the details are logged).
 INTERNAL_FAILURE = "the planning service hit an internal error (details are in the server log)"
+# User-visible reason when the planner used its whole tool-call limit (engineering completion, 2026-12-01).
+TOOL_LIMIT_CODE = "tool_limit"
+TOOL_LIMIT_FAILURE = ("the planner reached its knowledge-base lookup limit without finding matching records; "
+                      "no plan was made and nothing was invented")
 
 
 def update_workflow(

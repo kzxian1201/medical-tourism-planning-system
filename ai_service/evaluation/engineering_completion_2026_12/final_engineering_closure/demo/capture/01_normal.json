@@ -1,0 +1,1026 @@
+[
+ {
+  "title": "1 · Normal journey (synthetic demo evidence)",
+  "summary": "Request → intent check → medical options (budget-gated) → user picks a plan → travel options → recovery check + travel verifier → user picks a hotel → logistics → user picks → final plan.",
+  "evidence": "Recovery passes only on the demo's SYNTHETIC evidence (labelled in the plan). The budget stays incomplete because the return flight is never priced (D-14).",
+  "steps": [
+   {
+    "label": "User request",
+    "request": {
+     "user_input": "I need a knee replacement in Kuala Lumpur. I use a wheelchair."
+    },
+    "event": {
+     "type": "interrupt",
+     "data": {
+      "planning_type": "medical_plans",
+      "output": [
+       {
+        "id": "demo-med-1",
+        "treatment_name": "Knee Replacement (synthetic demo)",
+        "estimated_cost": {
+         "min": 9000.0,
+         "max": 11000.0,
+         "currency": "USD"
+        },
+        "clinic_name": "Demo Orthopaedic Centre (synthetic)",
+        "clinic_location": "Kuala Lumpur, Malaysia",
+        "required_recovery_days": 14,
+        "recovery_days_attested": true,
+        "catalogue_match": {
+         "hospital": null,
+         "treatment": null
+        },
+        "location_check": {
+         "policy": "intent_sovereignty 1.0",
+         "requested_city": "Kuala Lumpur",
+         "requested_status": "USER_SELECTED",
+         "option_status": "AGENT_SUGGESTED",
+         "kb_entity_id": null,
+         "kb_place": null,
+         "agent_place": "Kuala Lumpur",
+         "evidence": "agent_claimed",
+         "outcome": "match",
+         "reason": "in Kuala Lumpur",
+         "requested_source": "profile.medical_destination_city"
+        },
+        "visa_notes": null,
+        "brief_description": "Synthetic demo option. The facility is fictional; the price and recovery time are invented for the demo.",
+        "full_hospital_details": {
+         "hospital_type": "Unknown",
+         "certifications": [],
+         "key_specializations": [],
+         "international_services": []
+        },
+        "full_treatment_details": {},
+        "image_url": null,
+        "provenance": {
+         "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+         "source_url": null,
+         "timestamp": "2026-11-16T00:00:00Z",
+         "confidence_score": 0.0,
+         "is_mock_data": true,
+         "authority_score": 0.0
+        },
+        "supporting_evidence_ids": []
+       },
+       {
+        "id": "demo-med-2",
+        "treatment_name": "Knee Replacement (synthetic demo)",
+        "estimated_cost": null,
+        "clinic_name": "Demo Joint Care Clinic (synthetic)",
+        "clinic_location": "Kuala Lumpur, Malaysia",
+        "required_recovery_days": 21,
+        "recovery_days_attested": true,
+        "catalogue_match": {
+         "hospital": null,
+         "treatment": null
+        },
+        "location_check": {
+         "policy": "intent_sovereignty 1.0",
+         "requested_city": "Kuala Lumpur",
+         "requested_status": "USER_SELECTED",
+         "option_status": "AGENT_SUGGESTED",
+         "kb_entity_id": null,
+         "kb_place": null,
+         "agent_place": "Kuala Lumpur",
+         "evidence": "agent_claimed",
+         "outcome": "match",
+         "reason": "in Kuala Lumpur",
+         "requested_source": "profile.medical_destination_city"
+        },
+        "visa_notes": null,
+        "brief_description": "Synthetic demo option with no price. The facility is fictional; the recovery time is invented for the demo.",
+        "full_hospital_details": {
+         "hospital_type": "Unknown",
+         "certifications": [],
+         "key_specializations": [],
+         "international_services": []
+        },
+        "full_treatment_details": {},
+        "image_url": null,
+        "provenance": {
+         "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+         "source_url": null,
+         "timestamp": "2026-11-16T00:00:00Z",
+         "confidence_score": 0.0,
+         "is_mock_data": true,
+         "authority_score": 0.0
+        },
+        "supporting_evidence_ids": []
+       }
+      ],
+      "message": null,
+      "recovery_stop": null
+     }
+    },
+    "run": {
+     "outcome": "interrupt:medical_plans",
+     "duration_ms": 41,
+     "decisions": {
+      "paused_before": [
+       "travel_dept"
+      ],
+      "workflow": {
+       "status": "active",
+       "stage": null,
+       "errors": 0,
+       "last_error_code": null,
+       "last_error_stage": null
+      },
+      "medical": {
+       "options": 2,
+       "kb_matched_hospital": 0,
+       "kb_matched_treatment": 0,
+       "options_citing_evidence_ids": 0,
+       "selected_plan_position": 1
+      },
+      "travel_verification": null,
+      "recovery": null,
+      "currency_evidence_records": 1,
+      "retries": {
+       "medical": "success"
+      },
+      "proposal": null,
+      "safety": null
+     }
+    },
+    "model_calls_so_far": {
+     "medical": 1
+    }
+   },
+   {
+    "label": "User picks medical plan",
+    "request": {
+     "select": "demo-med-1"
+    },
+    "event": {
+     "type": "interrupt",
+     "data": {
+      "planning_type": "travel_arrangements",
+      "output": [
+       {
+        "id": "demo-fl-1",
+        "total_cost": {
+         "amount": 220.0,
+         "currency": "USD"
+        },
+        "duration": "3h",
+        "layovers_description": null,
+        "segments": [
+         {
+          "departure_iata": "CGK",
+          "arrival_iata": "KUL",
+          "departure_time": "2026-12-01T08:00",
+          "arrival_time": "2026-12-01T11:00",
+          "duration": "3h",
+          "carrier_code": "ZZ",
+          "number": "101",
+          "number_of_stops": 0
+         }
+        ],
+        "airline_names": "Demo Air (synthetic)",
+        "segments_summary": "",
+        "notes": "Synthetic demo flight. Not a real fare, schedule or booking.",
+        "provenance": {
+         "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+         "source_url": null,
+         "timestamp": "2026-11-16T00:00:00Z",
+         "confidence_score": 0.0,
+         "is_mock_data": true,
+         "authority_score": 0.0
+        }
+       },
+       {
+        "id": "demo-fl-2",
+        "total_cost": null,
+        "duration": "5h",
+        "layovers_description": null,
+        "segments": [
+         {
+          "departure_iata": "CGK",
+          "arrival_iata": "KUL",
+          "departure_time": "2026-12-01T13:00",
+          "arrival_time": "2026-12-01T18:00",
+          "duration": "5h",
+          "carrier_code": "ZZ",
+          "number": "205",
+          "number_of_stops": 0
+         }
+        ],
+        "airline_names": "Demo Connect (synthetic)",
+        "segments_summary": "",
+        "notes": "Synthetic demo flight with no fare. Not a real schedule or booking.",
+        "provenance": {
+         "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+         "source_url": null,
+         "timestamp": "2026-11-16T00:00:00Z",
+         "confidence_score": 0.0,
+         "is_mock_data": true,
+         "authority_score": 0.0
+        }
+       },
+       {
+        "id": "demo-htl-1",
+        "name": "Demo Accessible Residence (synthetic)",
+        "location": "Near the demo clinic",
+        "country": "Malaysia",
+        "city": "Kuala Lumpur",
+        "cost_per_night": {
+         "amount": 70.0,
+         "currency": "USD"
+        },
+        "total_cost_estimate": null,
+        "accessibility_features": [
+         "Wheelchair-accessible room (synthetic demo data)"
+        ],
+        "availability": "Unknown",
+        "contact_info": null,
+        "booking_link": null,
+        "notes": "Accessibility (Wheelchair access) is stated only by the planning assistant and is not confirmed; check with the hotel. Synthetic demo hotel. Not a real property, rate or reservation.",
+        "nearby_landmarks": [],
+        "image_url": null,
+        "star_rating": null,
+        "accommodation_type": null,
+        "with_kitchen": false,
+        "pet_friendly": false,
+        "provenance": {
+         "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+         "source_url": null,
+         "timestamp": "2026-11-16T00:00:00Z",
+         "confidence_score": 0.0,
+         "is_mock_data": true,
+         "authority_score": 0.0
+        }
+       },
+       {
+        "id": "demo-htl-2",
+        "name": "Demo Garden Suites (synthetic)",
+        "location": "Kuala Lumpur city centre",
+        "country": "Malaysia",
+        "city": "Kuala Lumpur",
+        "cost_per_night": null,
+        "total_cost_estimate": null,
+        "accessibility_features": [
+         "Step-free entrance (synthetic demo data)"
+        ],
+        "availability": "Unknown",
+        "contact_info": null,
+        "booking_link": null,
+        "notes": "No evidence that this hotel offers: Wheelchair access. It is not treated as accessible. Synthetic demo hotel with no rate. Not a real property or reservation.",
+        "nearby_landmarks": [],
+        "image_url": null,
+        "star_rating": null,
+        "accommodation_type": null,
+        "with_kitchen": false,
+        "pet_friendly": false,
+        "provenance": {
+         "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+         "source_url": null,
+         "timestamp": "2026-11-16T00:00:00Z",
+         "confidence_score": 0.0,
+         "is_mock_data": true,
+         "authority_score": 0.0
+        }
+       }
+      ],
+      "message": null,
+      "recovery_stop": null
+     }
+    },
+    "run": {
+     "outcome": "interrupt:travel_arrangements",
+     "duration_ms": 3,
+     "decisions": {
+      "paused_before": [
+       "logistics_dept"
+      ],
+      "workflow": {
+       "status": "active",
+       "stage": null,
+       "errors": 0,
+       "last_error_code": null,
+       "last_error_stage": null
+      },
+      "medical": {
+       "options": 2,
+       "kb_matched_hospital": 0,
+       "kb_matched_treatment": 0,
+       "options_citing_evidence_ids": 0,
+       "selected_plan_position": 1
+      },
+      "travel_verification": {
+       "proposed": "pass",
+       "accepted": "pass",
+       "reason_category": "accepted",
+       "verified_flight_id": "demo-fl-1",
+       "verified_accommodation_id": "demo-htl-1"
+      },
+      "recovery": {
+       "outcome": "pass",
+       "rule": "recovery_window_ok",
+       "gap_rules": [],
+       "evidence_id": "DEMO-SYNTHETIC-demo-med-1",
+       "evidence_synthetic": true,
+       "planner_estimate_present": true
+      },
+      "currency_evidence_records": 2,
+      "retries": {
+       "medical": "success"
+      },
+      "proposal": null,
+      "safety": null
+     }
+    },
+    "model_calls_so_far": {
+     "medical": 1,
+     "travel": 1,
+     "verifier:travel": 1
+    }
+   },
+   {
+    "label": "User picks hotel",
+    "request": {
+     "select": "demo-htl-1"
+    },
+    "event": {
+     "type": "interrupt",
+     "data": {
+      "planning_type": "travel_logistics",
+      "output": [
+       {
+        "id": "demo-svc-1",
+        "name": "Demo wheelchair rental (synthetic)",
+        "notes": "Suggestion only · not booked.",
+        "is_mock_data": true
+       },
+       {
+        "id": "demo-diet-1",
+        "name": "Demo food court near the clinic (synthetic)",
+        "notes": "Suggestion only · not booked.",
+        "is_mock_data": true
+       }
+      ],
+      "message": null,
+      "recovery_stop": null
+     }
+    },
+    "run": {
+     "outcome": "interrupt:travel_logistics",
+     "duration_ms": 4,
+     "decisions": {
+      "paused_before": [
+       "finalize"
+      ],
+      "workflow": {
+       "status": "active",
+       "stage": null,
+       "errors": 0,
+       "last_error_code": null,
+       "last_error_stage": null
+      },
+      "medical": {
+       "options": 2,
+       "kb_matched_hospital": 0,
+       "kb_matched_treatment": 0,
+       "options_citing_evidence_ids": 0,
+       "selected_plan_position": 1
+      },
+      "travel_verification": {
+       "proposed": "pass",
+       "accepted": "pass",
+       "reason_category": "accepted",
+       "verified_flight_id": "demo-fl-1",
+       "verified_accommodation_id": "demo-htl-1"
+      },
+      "recovery": {
+       "outcome": "pass",
+       "rule": "recovery_window_ok",
+       "gap_rules": [],
+       "evidence_id": "DEMO-SYNTHETIC-demo-med-1",
+       "evidence_synthetic": true,
+       "planner_estimate_present": true
+      },
+      "currency_evidence_records": 3,
+      "retries": {
+       "medical": "success",
+       "logistics": "success"
+      },
+      "proposal": null,
+      "safety": null
+     }
+    },
+    "model_calls_so_far": {
+     "medical": 1,
+     "travel": 1,
+     "verifier:travel": 1,
+     "logistics": 1
+    }
+   },
+   {
+    "label": "User picks logistics",
+    "request": {
+     "select": "demo-diet-1"
+    },
+    "event": {
+     "type": "result",
+     "data": {
+      "document_title": "GoWell MY Itinerary",
+      "status": "plan_finalized",
+      "medical_plan": {
+       "selected_plan": {
+        "id": "demo-med-1",
+        "treatment_name": "Knee Replacement (synthetic demo)",
+        "estimated_cost": {
+         "min": 9000.0,
+         "max": 11000.0,
+         "currency": "USD"
+        },
+        "clinic_name": "Demo Orthopaedic Centre (synthetic)",
+        "clinic_location": "Kuala Lumpur, Malaysia",
+        "required_recovery_days": 14,
+        "recovery_days_attested": true,
+        "catalogue_match": {
+         "hospital": null,
+         "treatment": null
+        },
+        "location_check": {
+         "policy": "intent_sovereignty 1.0",
+         "requested_city": "Kuala Lumpur",
+         "requested_status": "USER_SELECTED",
+         "option_status": "AGENT_SUGGESTED",
+         "kb_entity_id": null,
+         "kb_place": null,
+         "agent_place": "Kuala Lumpur",
+         "evidence": "agent_claimed",
+         "outcome": "match",
+         "reason": "in Kuala Lumpur",
+         "requested_source": "profile.medical_destination_city"
+        },
+        "visa_notes": null,
+        "brief_description": "Synthetic demo option. The facility is fictional; the price and recovery time are invented for the demo.",
+        "full_hospital_details": {
+         "hospital_type": "Unknown",
+         "certifications": [],
+         "key_specializations": [],
+         "international_services": []
+        },
+        "full_treatment_details": {},
+        "image_url": null,
+        "provenance": {
+         "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+         "source_url": null,
+         "timestamp": "2026-11-16T00:00:00Z",
+         "confidence_score": 0.0,
+         "is_mock_data": true,
+         "authority_score": 0.0
+        },
+        "supporting_evidence_ids": []
+       },
+       "alternatives": [
+        {
+         "id": "demo-med-1",
+         "treatment_name": "Knee Replacement (synthetic demo)",
+         "estimated_cost": {
+          "min": 9000.0,
+          "max": 11000.0,
+          "currency": "USD"
+         },
+         "clinic_name": "Demo Orthopaedic Centre (synthetic)",
+         "clinic_location": "Kuala Lumpur, Malaysia",
+         "required_recovery_days": 14,
+         "recovery_days_attested": true,
+         "catalogue_match": {
+          "hospital": null,
+          "treatment": null
+         },
+         "location_check": {
+          "policy": "intent_sovereignty 1.0",
+          "requested_city": "Kuala Lumpur",
+          "requested_status": "USER_SELECTED",
+          "option_status": "AGENT_SUGGESTED",
+          "kb_entity_id": null,
+          "kb_place": null,
+          "agent_place": "Kuala Lumpur",
+          "evidence": "agent_claimed",
+          "outcome": "match",
+          "reason": "in Kuala Lumpur",
+          "requested_source": "profile.medical_destination_city"
+         },
+         "visa_notes": null,
+         "brief_description": "Synthetic demo option. The facility is fictional; the price and recovery time are invented for the demo.",
+         "full_hospital_details": {
+          "hospital_type": "Unknown",
+          "certifications": [],
+          "key_specializations": [],
+          "international_services": []
+         },
+         "full_treatment_details": {},
+         "image_url": null,
+         "provenance": {
+          "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+          "source_url": null,
+          "timestamp": "2026-11-16T00:00:00Z",
+          "confidence_score": 0.0,
+          "is_mock_data": true,
+          "authority_score": 0.0
+         },
+         "supporting_evidence_ids": []
+        },
+        {
+         "id": "demo-med-2",
+         "treatment_name": "Knee Replacement (synthetic demo)",
+         "estimated_cost": null,
+         "clinic_name": "Demo Joint Care Clinic (synthetic)",
+         "clinic_location": "Kuala Lumpur, Malaysia",
+         "required_recovery_days": 21,
+         "recovery_days_attested": true,
+         "catalogue_match": {
+          "hospital": null,
+          "treatment": null
+         },
+         "location_check": {
+          "policy": "intent_sovereignty 1.0",
+          "requested_city": "Kuala Lumpur",
+          "requested_status": "USER_SELECTED",
+          "option_status": "AGENT_SUGGESTED",
+          "kb_entity_id": null,
+          "kb_place": null,
+          "agent_place": "Kuala Lumpur",
+          "evidence": "agent_claimed",
+          "outcome": "match",
+          "reason": "in Kuala Lumpur",
+          "requested_source": "profile.medical_destination_city"
+         },
+         "visa_notes": null,
+         "brief_description": "Synthetic demo option with no price. The facility is fictional; the recovery time is invented for the demo.",
+         "full_hospital_details": {
+          "hospital_type": "Unknown",
+          "certifications": [],
+          "key_specializations": [],
+          "international_services": []
+         },
+         "full_treatment_details": {},
+         "image_url": null,
+         "provenance": {
+          "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+          "source_url": null,
+          "timestamp": "2026-11-16T00:00:00Z",
+          "confidence_score": 0.0,
+          "is_mock_data": true,
+          "authority_score": 0.0
+         },
+         "supporting_evidence_ids": []
+        }
+       ]
+      },
+      "flights": {
+       "selected_flight": {
+        "id": "demo-fl-1",
+        "total_cost": {
+         "amount": 220.0,
+         "currency": "USD"
+        },
+        "duration": "3h",
+        "layovers_description": null,
+        "segments": [
+         {
+          "departure_iata": "CGK",
+          "arrival_iata": "KUL",
+          "departure_time": "2026-12-01T08:00",
+          "arrival_time": "2026-12-01T11:00",
+          "duration": "3h",
+          "carrier_code": "ZZ",
+          "number": "101",
+          "number_of_stops": 0
+         }
+        ],
+        "airline_names": "Demo Air (synthetic)",
+        "segments_summary": "",
+        "notes": "Synthetic demo flight. Not a real fare, schedule or booking.",
+        "provenance": {
+         "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+         "source_url": null,
+         "timestamp": "2026-11-16T00:00:00Z",
+         "confidence_score": 0.0,
+         "is_mock_data": true,
+         "authority_score": 0.0
+        }
+       },
+       "alternatives": [
+        {
+         "id": "demo-fl-1",
+         "total_cost": {
+          "amount": 220.0,
+          "currency": "USD"
+         },
+         "duration": "3h",
+         "layovers_description": null,
+         "segments": [
+          {
+           "departure_iata": "CGK",
+           "arrival_iata": "KUL",
+           "departure_time": "2026-12-01T08:00",
+           "arrival_time": "2026-12-01T11:00",
+           "duration": "3h",
+           "carrier_code": "ZZ",
+           "number": "101",
+           "number_of_stops": 0
+          }
+         ],
+         "airline_names": "Demo Air (synthetic)",
+         "segments_summary": "",
+         "notes": "Synthetic demo flight. Not a real fare, schedule or booking.",
+         "provenance": {
+          "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+          "source_url": null,
+          "timestamp": "2026-11-16T00:00:00Z",
+          "confidence_score": 0.0,
+          "is_mock_data": true,
+          "authority_score": 0.0
+         }
+        },
+        {
+         "id": "demo-fl-2",
+         "total_cost": null,
+         "duration": "5h",
+         "layovers_description": null,
+         "segments": [
+          {
+           "departure_iata": "CGK",
+           "arrival_iata": "KUL",
+           "departure_time": "2026-12-01T13:00",
+           "arrival_time": "2026-12-01T18:00",
+           "duration": "5h",
+           "carrier_code": "ZZ",
+           "number": "205",
+           "number_of_stops": 0
+          }
+         ],
+         "airline_names": "Demo Connect (synthetic)",
+         "segments_summary": "",
+         "notes": "Synthetic demo flight with no fare. Not a real schedule or booking.",
+         "provenance": {
+          "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+          "source_url": null,
+          "timestamp": "2026-11-16T00:00:00Z",
+          "confidence_score": 0.0,
+          "is_mock_data": true,
+          "authority_score": 0.0
+         }
+        }
+       ]
+      },
+      "accommodation": {
+       "selected_accommodation": {
+        "id": "demo-htl-1",
+        "name": "Demo Accessible Residence (synthetic)",
+        "location": "Near the demo clinic",
+        "country": "Malaysia",
+        "city": "Kuala Lumpur",
+        "cost_per_night": {
+         "amount": 70.0,
+         "currency": "USD"
+        },
+        "total_cost_estimate": null,
+        "accessibility_features": [
+         "Wheelchair-accessible room (synthetic demo data)"
+        ],
+        "availability": "Unknown",
+        "contact_info": null,
+        "booking_link": null,
+        "notes": "Accessibility (Wheelchair access) is stated only by the planning assistant and is not confirmed; check with the hotel. Synthetic demo hotel. Not a real property, rate or reservation.",
+        "nearby_landmarks": [],
+        "image_url": null,
+        "star_rating": null,
+        "accommodation_type": null,
+        "with_kitchen": false,
+        "pet_friendly": false,
+        "provenance": {
+         "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+         "source_url": null,
+         "timestamp": "2026-11-16T00:00:00Z",
+         "confidence_score": 0.0,
+         "is_mock_data": true,
+         "authority_score": 0.0
+        }
+       },
+       "alternatives": [
+        {
+         "id": "demo-htl-1",
+         "name": "Demo Accessible Residence (synthetic)",
+         "location": "Near the demo clinic",
+         "country": "Malaysia",
+         "city": "Kuala Lumpur",
+         "cost_per_night": {
+          "amount": 70.0,
+          "currency": "USD"
+         },
+         "total_cost_estimate": null,
+         "accessibility_features": [
+          "Wheelchair-accessible room (synthetic demo data)"
+         ],
+         "availability": "Unknown",
+         "contact_info": null,
+         "booking_link": null,
+         "notes": "Accessibility (Wheelchair access) is stated only by the planning assistant and is not confirmed; check with the hotel. Synthetic demo hotel. Not a real property, rate or reservation.",
+         "nearby_landmarks": [],
+         "image_url": null,
+         "star_rating": null,
+         "accommodation_type": null,
+         "with_kitchen": false,
+         "pet_friendly": false,
+         "provenance": {
+          "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+          "source_url": null,
+          "timestamp": "2026-11-16T00:00:00Z",
+          "confidence_score": 0.0,
+          "is_mock_data": true,
+          "authority_score": 0.0
+         }
+        },
+        {
+         "id": "demo-htl-2",
+         "name": "Demo Garden Suites (synthetic)",
+         "location": "Kuala Lumpur city centre",
+         "country": "Malaysia",
+         "city": "Kuala Lumpur",
+         "cost_per_night": null,
+         "total_cost_estimate": null,
+         "accessibility_features": [
+          "Step-free entrance (synthetic demo data)"
+         ],
+         "availability": "Unknown",
+         "contact_info": null,
+         "booking_link": null,
+         "notes": "No evidence that this hotel offers: Wheelchair access. It is not treated as accessible. Synthetic demo hotel with no rate. Not a real property or reservation.",
+         "nearby_landmarks": [],
+         "image_url": null,
+         "star_rating": null,
+         "accommodation_type": null,
+         "with_kitchen": false,
+         "pet_friendly": false,
+         "provenance": {
+          "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+          "source_url": null,
+          "timestamp": "2026-11-16T00:00:00Z",
+          "confidence_score": 0.0,
+          "is_mock_data": true,
+          "authority_score": 0.0
+         }
+        }
+       ]
+      },
+      "logistics": {
+       "plan": {
+        "status": "success",
+        "airport_pick_up_details": null,
+        "local_transport_suggestions": [
+         {
+          "id": "demo-tr-1",
+          "service_name": "Demo wheelchair-accessible taxi (synthetic)",
+          "type": "taxi",
+          "provider": "Synthetic demo provider",
+          "estimated_cost_per_transfer": null,
+          "contact_info": null,
+          "notes": "Suggestion only · not booked.",
+          "country": "Malaysia",
+          "city": "Kuala Lumpur",
+          "accessibility_features": [
+           "Wheelchair ramp (synthetic demo data)"
+          ],
+          "provenance": {
+           "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+           "source_url": null,
+           "timestamp": "2026-11-16T00:00:00Z",
+           "confidence_score": 0.0,
+           "is_mock_data": true,
+           "authority_score": 0.0
+          }
+         }
+        ],
+        "additional_local_services_suggestions": [
+         {
+          "id": "demo-svc-1",
+          "name": "Demo wheelchair rental (synthetic)",
+          "notes": "Suggestion only · not booked.",
+          "is_mock_data": true
+         }
+        ],
+        "dietary_recommendations": [
+         {
+          "id": "demo-diet-1",
+          "name": "Demo food court near the clinic (synthetic)",
+          "notes": "Suggestion only · not booked.",
+          "is_mock_data": true
+         }
+        ],
+        "sim_card_assistance_info": null,
+        "leisure_activity_suggestions": [],
+        "message": "Synthetic demo logistics suggestions.",
+        "error": null
+       }
+      },
+      "financial_summary": {
+       "currency": "USD",
+       "components": [
+        {
+         "category": "medical",
+         "estimated_cost": {
+          "amount": 10000.0,
+          "currency": "USD"
+         },
+         "source": "medical plan",
+         "notes": null,
+         "value_class": "ai_reported_unverified",
+         "cost_range": {
+          "min": 9000.0,
+          "max": 11000.0,
+          "currency": "USD"
+         },
+         "reported_amount": null,
+         "currency_established": true,
+         "counted_in_total": true,
+         "required": true,
+         "source_date": null
+        },
+        {
+         "category": "flight",
+         "estimated_cost": {
+          "amount": 220.0,
+          "currency": "USD"
+         },
+         "source": "flight selection (outbound, one-way)",
+         "notes": "Outbound flight only.",
+         "value_class": "ai_reported_unverified",
+         "cost_range": null,
+         "reported_amount": null,
+         "currency_established": true,
+         "counted_in_total": true,
+         "required": true,
+         "source_date": null
+        },
+        {
+         "category": "accommodation",
+         "estimated_cost": {
+          "amount": 1470.0,
+          "currency": "USD"
+         },
+         "source": "accommodation selection",
+         "notes": "Worked out from the 21 nights x nightly rate.",
+         "value_class": "ai_reported_unverified",
+         "cost_range": null,
+         "reported_amount": null,
+         "currency_established": true,
+         "counted_in_total": true,
+         "required": true,
+         "source_date": null
+        },
+        {
+         "category": "logistics",
+         "estimated_cost": {
+          "amount": 420.0,
+          "currency": "USD"
+         },
+         "source": "logistics plan",
+         "notes": "Local transport: 20 USD per day x 21 days (GoWell MY estimate rate).",
+         "value_class": "system_estimate",
+         "cost_range": null,
+         "reported_amount": null,
+         "currency_established": true,
+         "counted_in_total": true,
+         "required": false,
+         "source_date": null
+        },
+        {
+         "category": "insurance",
+         "estimated_cost": null,
+         "source": "logistics insurance suggestion",
+         "notes": "No insurance price.",
+         "value_class": "unknown",
+         "cost_range": null,
+         "reported_amount": null,
+         "currency_established": null,
+         "counted_in_total": false,
+         "required": false,
+         "source_date": null
+        }
+       ],
+       "estimated_total": {
+        "amount": 12110.0,
+        "currency": "USD"
+       },
+       "budget_range": {
+        "min": 15000.0,
+        "max": 15000.0,
+        "currency": "USD"
+       },
+       "within_budget": null,
+       "notes": [
+        "Stay length: 21 nights, from your departure and return dates.",
+        "Return flight not priced: the flight search covers the outbound flight only.",
+        "Indicative estimate: prices reported by the planning assistant are not verified quotes and may change.",
+        "Budget estimate is incomplete: not counted - return flight. Known costs so far: 12,110.00 USD.",
+        "Not yet comparable with your budget: the estimate is incomplete."
+       ],
+       "budget_status": "incomplete",
+       "missing_components": [
+        "return flight"
+       ]
+      },
+      "total_estimated_budget": {
+       "amount": 12110.0,
+       "currency": "USD"
+      },
+      "disclaimer": "This is an AI-generated itinerary. Please consult medical professionals before proceeding. Flight details are estimates and must be checked before booking.",
+      "medical_recovery": {
+       "outcome": "pass",
+       "rule": "recovery_window_ok",
+       "message": "The return date leaves 19 day(s) after the treatment date, which covers the 14 day(s) given by synthetic demo/test evidence (DEMO-SYNTHETIC-demo-med-1, not a medical source). This is a scheduling check only, not medical clearance or fitness-to-fly advice.",
+       "gaps": [],
+       "gap_rules": [],
+       "field": null,
+       "departure_date": "2026-12-01",
+       "return_date": "2026-12-22",
+       "treatment_date": "2026-12-03",
+       "required_days": 14,
+       "available_days": 19,
+       "medical_plan_id": "demo-med-1",
+       "evidence_id": "DEMO-SYNTHETIC-demo-med-1",
+       "evidence_source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
+       "treatment_entity_id": null,
+       "planner_estimate_days": 14,
+       "evidence_synthetic": true
+      },
+      "next_steps": [
+       "Confirm the treatment plan and date with the hospital",
+       "Check visa requirements",
+       "Book flights and accommodation"
+      ],
+      "evidence_ids": [],
+      "verification_passed": false,
+      "human_approval_required": false,
+      "human_approval_granted": false
+     }
+    },
+    "run": {
+     "outcome": "result:plan_finalized",
+     "duration_ms": 29,
+     "decisions": {
+      "paused_before": [],
+      "workflow": {
+       "status": "completed",
+       "stage": null,
+       "errors": 0,
+       "last_error_code": null,
+       "last_error_stage": null
+      },
+      "medical": {
+       "options": 2,
+       "kb_matched_hospital": 0,
+       "kb_matched_treatment": 0,
+       "options_citing_evidence_ids": 0,
+       "selected_plan_position": 1
+      },
+      "travel_verification": {
+       "proposed": "pass",
+       "accepted": "pass",
+       "reason_category": "accepted",
+       "verified_flight_id": "demo-fl-1",
+       "verified_accommodation_id": "demo-htl-1"
+      },
+      "recovery": {
+       "outcome": "pass",
+       "rule": "recovery_window_ok",
+       "gap_rules": [],
+       "evidence_id": "DEMO-SYNTHETIC-demo-med-1",
+       "evidence_synthetic": true,
+       "planner_estimate_present": true
+      },
+      "currency_evidence_records": 3,
+      "retries": {
+       "medical": "success",
+       "logistics": "success"
+      },
+      "proposal": {
+       "status": "plan_finalized",
+       "verification_passed": false,
+       "human_approval_required": false,
+       "budget_status": "incomplete",
+       "within_budget": null,
+       "missing_components": [
+        "return flight"
+       ]
+      },
+      "safety": null
+     }
+    },
+    "model_calls_so_far": {
+     "medical": 1,
+     "travel": 1,
+     "verifier:travel": 1,
+     "logistics": 1
+    }
+   }
+  ]
+ }
+]

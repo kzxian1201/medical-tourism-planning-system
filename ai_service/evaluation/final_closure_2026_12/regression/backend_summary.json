@@ -1,0 +1,15 @@
+{
+ "file": "ai_service/evaluation/final_closure_2026_12/regression/backend_full_junit.xml",
+ "sha256": "6ab261d247a5b103b83c3357f7f788fcc6568ca63b6f9edff7d31e2e84355fe6",
+ "counts": {
+  "passed": 2998,
+  "failed": 0,
+  "error": 0,
+  "skipped": 16
+ },
+ "failed_or_error": [],
+ "skipped_reasons": [
+  "REAL GEMINI API CALLS NOT AUTHORISED (needs GOWELL_LIVE_EVAL=1 and a valid owner authorisation file)",
+  "set GOCARE_TEST_POSTGRES_URI to a throwaway database"
+ ]
+}

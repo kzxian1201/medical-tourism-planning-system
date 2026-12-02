@@ -1,0 +1,22 @@
+{
+ "decision": "LIVE_RUN_AUTHORISED",
+ "authorised_by": "Project owner: 'One-Pass Final Engineering, Evaluation & Evidence Closure' directive of 2026-12-01, section 5 (Live LLM Evaluation explicitly authorised, hard total budget USD 10). Transcribed into this file by Claude Code; not separately signed.",
+ "authorised_on": "2026-12-01",
+ "expires_on": "2026-12-01",
+ "planner_model": "gemini-3.5-flash-lite",
+ "verifier_model": "gemini-3.5-flash-lite",
+ "model_choice_note": "configured planner gemini-3.7-flash has no official price (not called); gemini-3.6-flash free-tier daily quota exhausted by part L-B attempt 1; gemini-3.5-flash-lite is the app's configured verifier/curator and a planner fallback",
+ "max_total_calls": 150,
+ "max_scenario_calls": 25,
+ "max_cost": 4.0,
+ "pricing": {
+  "gemini-3.5-flash-lite": {
+   "input_per_1m": 0.3,
+   "output_per_1m": 2.5
+  }
+ },
+ "pricing_source": "aistudio.google.com/docs/pricing (read 2026-12-01; output price includes thinking tokens)",
+ "output_limit_includes_thinking": true,
+ "output_limit_source": "aistudio.google.com/docs/thinking: 'The max_output_tokens generation parameter sets the maximum number of tokens a response can generate, including thought tokens.'",
+ "scenario_set_sha256": "dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa"
+}

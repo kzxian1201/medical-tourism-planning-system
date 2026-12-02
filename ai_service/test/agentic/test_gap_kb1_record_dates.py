@@ -198,20 +198,27 @@ def test_the_lookup_dataset_is_unchanged():
 @pytest.mark.asyncio
 async def test_entity_matching_is_unchanged_on_the_lookup_dataset(kb_copy):
     # Same ids in the same order as the baseline recorded before the fix, except
-    # for the explicit, owner-approved H-2 delta (kb_h2_delta.py).
+    # for the explicit, owner-approved H-2 delta (kb_h2_delta.py). The baseline is a keyword baseline:
+    # the strategy is pinned (runtime default bm25 since 2026-12-02).
+    kb_copy.kb_retrieval = "keyword"
     from kb_h2_delta import expected_after_h2
+    from kb_governance_delta import expected_after_governance   # 2026-12-02: withheld records (R-2, R-3)
     cases = {c["id"]: c for c in json.loads(CASES.read_text(encoding="utf-8"))["cases"]}
     before = [r for r in json.loads(BASELINE.read_text(encoding="utf-8"))["rows"] if r["system"] == "kb_tool"]
     assert len(before) == 30
     for row in before:
         case = cases[row["case"]]
         out = await _lookup(kb_copy, case["category"], case["query"])
-        expected = expected_after_h2(row["case"], "kb_tool", row["returned"])
+        expected = expected_after_governance(row["case"], "kb_tool",
+                                             expected_after_h2(row["case"], "kb_tool", row["returned"]))
         assert [r["_entity_id"] for r in out.results] == expected, row["case"]
 
 
 @pytest.mark.asyncio
-async def test_every_dataset_result_carries_its_own_stored_date(kb_copy):
+@pytest.mark.parametrize("strategy", ["keyword", "bm25"])
+async def test_every_dataset_result_carries_its_own_stored_date(kb_copy, strategy):
+    # Provenance must hold for every strategy (2026-12-02: bm25 is the default; keyword the override).
+    kb_copy.kb_retrieval = strategy
     dates = _stored_dates(kb_copy)
     returned = 0
     for case in json.loads(CASES.read_text(encoding="utf-8"))["cases"]:
@@ -220,7 +227,12 @@ async def test_every_dataset_result_carries_its_own_stored_date(kb_copy):
             returned += 1
             assert r["_last_updated"] == dates[r["_entity_id"]], (case["id"], r["_entity_id"])
             assert r["_date_status"] == mod.DATE_RECORDED
-    assert returned == 29 + 1                 # H-2: KB-27 now finds its record (kb_h2_delta.py)
+    if strategy == "keyword":
+        # H-2: KB-27 now finds its record (kb_h2_delta.py); data governance: KB-05 and KB-16 lose their withheld
+        # record (kb_governance_delta.py)
+        assert returned == 29 + 1 - 2
+    else:
+        assert returned >= 29 + 1             # ranked: at least the keyword matches' worth of records
 
 
 @pytest.mark.asyncio

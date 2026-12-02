@@ -1,0 +1,5130 @@
+{
+ "run_id": "rkb-pq-20261202T044045Z",
+ "evidence_class": "OFFLINE_BENCHMARK (real tool code path; dense vectors precomputed in an isolated venv; AI-authored queries; not live planner queries)",
+ "inputs": {
+  "kb_sha256": "0784932f63534f09ab27072d2d2e70657b32b5609dfa4e586dbf7a2e4e591534",
+  "dataset": "rkb_pq_v1_0.json",
+  "dataset_sha256": "c3a5f398001b81029fbc297a17a2f5566fdee4a6575877fb6e17e4e9a17e3b69",
+  "vectors_sha256": "1339dd2f5a45e84bcfd0791a14ecde2a050ce0e6e07bad47368a73e5c6a3a6b1",
+  "texts_sha256": "49df03e8b6d24f97020c29deaf22e2c0ff1b7de5631274ac006489cc96b5ce53",
+  "tool_top_k": 3,
+  "rrf_k": 60,
+  "rank_depth": 10
+ },
+ "genuineness": "every call's KnowledgeBaseOutput.retrieval_strategy equalled the requested method (checked)",
+ "primary_endpoint": {
+  "definition": "nDCG@3, held_out ANSWERABLE",
+  "n": 40,
+  "values": {
+   "keyword": 0.6682,
+   "bm25": 0.9428,
+   "dense": 0.9368,
+   "hybrid": 0.9883
+  },
+  "comparisons": {
+   "mean_diff (first - second)": {
+    "keyword vs bm25": -0.2747,
+    "keyword vs dense": -0.2687,
+    "keyword vs hybrid": -0.3201,
+    "bm25 vs dense": 0.006,
+    "bm25 vs hybrid": -0.0454,
+    "dense vs hybrid": -0.0515
+   },
+   "raw_p": {
+    "keyword vs bm25": 0.0002,
+    "keyword vs dense": 0.0021,
+    "keyword vs hybrid": 0.0001,
+    "bm25 vs dense": 0.8887,
+    "bm25 vs hybrid": 0.1187,
+    "dense vs hybrid": 0.0173
+   },
+   "holm_p": {
+    "keyword vs hybrid": 0.0006,
+    "keyword vs bm25": 0.001,
+    "keyword vs dense": 0.0084,
+    "dense vs hybrid": 0.0519,
+    "bm25 vs hybrid": 0.2374,
+    "bm25 vs dense": 0.8887
+   }
+  }
+ },
+ "held_out_answerable": {
+  "keyword": {
+   "n": 40,
+   "hit@1": 0.675,
+   "hit@3": 0.7,
+   "mrr@3": 0.6833,
+   "ndcg@3": 0.6682,
+   "recall@3_capped": 0.675,
+   "precision@3": 0.325,
+   "ndcg@3_ci95": [
+    0.5238,
+    0.8057
+   ],
+   "hit@3_ci95": [
+    0.55,
+    0.825
+   ]
+  },
+  "bm25": {
+   "n": 40,
+   "hit@1": 0.95,
+   "hit@3": 0.975,
+   "mrr@3": 0.9625,
+   "ndcg@3": 0.9428,
+   "recall@3_capped": 0.9458,
+   "precision@3": 0.45,
+   "ndcg@3_ci95": [
+    0.8744,
+    0.9908
+   ],
+   "hit@3_ci95": [
+    0.925,
+    1.0
+   ]
+  },
+  "dense": {
+   "n": 40,
+   "hit@1": 0.95,
+   "hit@3": 0.975,
+   "mrr@3": 0.9625,
+   "ndcg@3": 0.9368,
+   "recall@3_capped": 0.9458,
+   "precision@3": 0.4667,
+   "ndcg@3_ci95": [
+    0.8745,
+    0.9829
+   ],
+   "hit@3_ci95": [
+    0.925,
+    1.0
+   ]
+  },
+  "hybrid": {
+   "n": 40,
+   "hit@1": 1.0,
+   "hit@3": 1.0,
+   "mrr@3": 1.0,
+   "ndcg@3": 0.9883,
+   "recall@3_capped": 0.9833,
+   "precision@3": 0.4833,
+   "ndcg@3_ci95": [
+    0.9707,
+    1.0
+   ],
+   "hit@3_ci95": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "dev_answerable": {
+  "keyword": {
+   "n": 19,
+   "hit@1": 0.7368,
+   "hit@3": 0.7368,
+   "mrr@3": 0.7368,
+   "ndcg@3": 0.7368,
+   "recall@3_capped": 0.7368,
+   "precision@3": 0.3333,
+   "ndcg@3_ci95": [
+    0.5263,
+    0.8947
+   ],
+   "hit@3_ci95": [
+    0.5263,
+    0.8947
+   ]
+  },
+  "bm25": {
+   "n": 19,
+   "hit@1": 0.8947,
+   "hit@3": 1.0,
+   "mrr@3": 0.9474,
+   "ndcg@3": 0.9612,
+   "recall@3_capped": 1.0,
+   "precision@3": 0.4386,
+   "ndcg@3_ci95": [
+    0.9029,
+    1.0
+   ],
+   "hit@3_ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "dense": {
+   "n": 19,
+   "hit@1": 0.9474,
+   "hit@3": 1.0,
+   "mrr@3": 0.9649,
+   "ndcg@3": 0.941,
+   "recall@3_capped": 0.9561,
+   "precision@3": 0.4035,
+   "ndcg@3_ci95": [
+    0.8696,
+    1.0
+   ],
+   "hit@3_ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "hybrid": {
+   "n": 19,
+   "hit@1": 0.9474,
+   "hit@3": 1.0,
+   "mrr@3": 0.9737,
+   "ndcg@3": 0.9764,
+   "recall@3_capped": 1.0,
+   "precision@3": 0.4386,
+   "ndcg@3_ci95": [
+    0.9333,
+    1.0
+   ],
+   "hit@3_ci95": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "all_answerable": {
+  "keyword": {
+   "n": 59,
+   "hit@1": 0.6949,
+   "hit@3": 0.7119,
+   "mrr@3": 0.7006,
+   "ndcg@3": 0.6903,
+   "recall@3_capped": 0.6949,
+   "precision@3": 0.3277,
+   "ndcg@3_ci95": [
+    0.5716,
+    0.7985
+   ],
+   "hit@3_ci95": [
+    0.5932,
+    0.8305
+   ]
+  },
+  "bm25": {
+   "n": 59,
+   "hit@1": 0.9322,
+   "hit@3": 0.9831,
+   "mrr@3": 0.9576,
+   "ndcg@3": 0.9487,
+   "recall@3_capped": 0.9633,
+   "precision@3": 0.4463,
+   "ndcg@3_ci95": [
+    0.8995,
+    0.9872
+   ],
+   "hit@3_ci95": [
+    0.9492,
+    1.0
+   ]
+  },
+  "dense": {
+   "n": 59,
+   "hit@1": 0.9492,
+   "hit@3": 0.9831,
+   "mrr@3": 0.9633,
+   "ndcg@3": 0.9382,
+   "recall@3_capped": 0.9492,
+   "precision@3": 0.4463,
+   "ndcg@3_ci95": [
+    0.8904,
+    0.9753
+   ],
+   "hit@3_ci95": [
+    0.9492,
+    1.0
+   ]
+  },
+  "hybrid": {
+   "n": 59,
+   "hit@1": 0.9831,
+   "hit@3": 1.0,
+   "mrr@3": 0.9915,
+   "ndcg@3": 0.9844,
+   "recall@3_capped": 0.9887,
+   "precision@3": 0.4689,
+   "ndcg@3_ci95": [
+    0.9662,
+    0.9986
+   ],
+   "hit@3_ci95": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "all_answerable_hit@3_comparisons": {
+  "mean_diff (first - second)": {
+   "keyword vs bm25": -0.2712,
+   "keyword vs dense": -0.2712,
+   "keyword vs hybrid": -0.2881,
+   "bm25 vs dense": 0.0,
+   "bm25 vs hybrid": -0.0169,
+   "dense vs hybrid": -0.0169
+  },
+  "raw_p": {
+   "keyword vs bm25": 0.0001,
+   "keyword vs dense": 0.0003,
+   "keyword vs hybrid": 0.0001,
+   "bm25 vs dense": 1.0,
+   "bm25 vs hybrid": 1.0,
+   "dense vs hybrid": 1.0
+  },
+  "holm_p": {
+   "keyword vs bm25": 0.0006,
+   "keyword vs hybrid": 0.0006,
+   "keyword vs dense": 0.0012,
+   "bm25 vs dense": 1.0,
+   "bm25 vs hybrid": 1.0,
+   "dense vs hybrid": 1.0
+  }
+ },
+ "by_style (all answerable)": {
+  "ambiguous": {
+   "keyword": {
+    "n": 2,
+    "hit@1": 0.5,
+    "hit@3": 0.5,
+    "mrr@3": 0.5,
+    "ndcg@3": 0.5,
+    "recall@3_capped": 0.5,
+    "precision@3": 0.5,
+    "ndcg@3_ci95": [
+     0.0,
+     1.0
+    ],
+    "hit@3_ci95": [
+     0.0,
+     1.0
+    ]
+   },
+   "bm25": {
+    "n": 2,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.8333,
+    "ndcg@3_ci95": [
+     1.0,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "dense": {
+    "n": 2,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.6893,
+    "recall@3_capped": 0.5833,
+    "precision@3": 0.5,
+    "ndcg@3_ci95": [
+     0.6131,
+     0.7654
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "hybrid": {
+    "n": 2,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.9599,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.8333,
+    "ndcg@3_ci95": [
+     0.9197,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "kw": {
+   "keyword": {
+    "n": 28,
+    "hit@1": 0.9286,
+    "hit@3": 0.9643,
+    "mrr@3": 0.9405,
+    "ndcg@3": 0.9326,
+    "recall@3_capped": 0.9464,
+    "precision@3": 0.4762,
+    "ndcg@3_ci95": [
+     0.8433,
+     1.0
+    ],
+    "hit@3_ci95": [
+     0.8929,
+     1.0
+    ]
+   },
+   "bm25": {
+    "n": 28,
+    "hit@1": 0.9643,
+    "hit@3": 1.0,
+    "mrr@3": 0.9821,
+    "ndcg@3": 0.9868,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.5119,
+    "ndcg@3_ci95": [
+     0.9605,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "dense": {
+    "n": 28,
+    "hit@1": 0.9643,
+    "hit@3": 0.9643,
+    "mrr@3": 0.9643,
+    "ndcg@3": 0.948,
+    "recall@3_capped": 0.9524,
+    "precision@3": 0.4881,
+    "ndcg@3_ci95": [
+     0.866,
+     0.9971
+    ],
+    "hit@3_ci95": [
+     0.8929,
+     1.0
+    ]
+   },
+   "hybrid": {
+    "n": 28,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.9916,
+    "recall@3_capped": 0.9881,
+    "precision@3": 0.5,
+    "ndcg@3_ci95": [
+     0.9749,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "nl": {
+   "keyword": {
+    "n": 10,
+    "hit@1": 0.1,
+    "hit@3": 0.1,
+    "mrr@3": 0.1,
+    "ndcg@3": 0.1,
+    "recall@3_capped": 0.1,
+    "precision@3": 0.0333,
+    "ndcg@3_ci95": [
+     0.0,
+     0.3
+    ],
+    "hit@3_ci95": [
+     0.0,
+     0.3
+    ]
+   },
+   "bm25": {
+    "n": 10,
+    "hit@1": 0.9,
+    "hit@3": 1.0,
+    "mrr@3": 0.95,
+    "ndcg@3": 0.9631,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3667,
+    "ndcg@3_ci95": [
+     0.8893,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "dense": {
+    "n": 10,
+    "hit@1": 0.9,
+    "hit@3": 1.0,
+    "mrr@3": 0.9333,
+    "ndcg@3": 0.95,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3667,
+    "ndcg@3_ci95": [
+     0.85,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "hybrid": {
+    "n": 10,
+    "hit@1": 0.9,
+    "hit@3": 1.0,
+    "mrr@3": 0.95,
+    "ndcg@3": 0.9631,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3667,
+    "ndcg@3_ci95": [
+     0.8893,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "planner": {
+   "keyword": {
+    "n": 8,
+    "hit@1": 0.25,
+    "hit@3": 0.25,
+    "mrr@3": 0.25,
+    "ndcg@3": 0.25,
+    "recall@3_capped": 0.25,
+    "precision@3": 0.0833,
+    "ndcg@3_ci95": [
+     0.0,
+     0.625
+    ],
+    "hit@3_ci95": [
+     0.0,
+     0.625
+    ]
+   },
+   "bm25": {
+    "n": 8,
+    "hit@1": 0.875,
+    "hit@3": 0.875,
+    "mrr@3": 0.875,
+    "ndcg@3": 0.7603,
+    "recall@3_capped": 0.7292,
+    "precision@3": 0.2917,
+    "ndcg@3_ci95": [
+     0.5,
+     0.9516
+    ],
+    "hit@3_ci95": [
+     0.625,
+     1.0
+    ]
+   },
+   "dense": {
+    "n": 8,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.9707,
+    "recall@3_capped": 0.9583,
+    "precision@3": 0.5,
+    "ndcg@3_ci95": [
+     0.912,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "hybrid": {
+    "n": 8,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.9707,
+    "recall@3_capped": 0.9583,
+    "precision@3": 0.5,
+    "ndcg@3_ci95": [
+     0.912,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "structured": {
+   "keyword": {
+    "n": 11,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.9648,
+    "recall@3_capped": 0.9545,
+    "precision@3": 0.3636,
+    "ndcg@3_ci95": [
+     0.8945,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "bm25": {
+    "n": 11,
+    "hit@1": 0.9091,
+    "hit@3": 1.0,
+    "mrr@3": 0.9545,
+    "ndcg@3": 0.9664,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3939,
+    "ndcg@3_ci95": [
+     0.8993,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "dense": {
+    "n": 11,
+    "hit@1": 0.9091,
+    "hit@3": 1.0,
+    "mrr@3": 0.9545,
+    "ndcg@3": 0.924,
+    "recall@3_capped": 0.9545,
+    "precision@3": 0.3636,
+    "ndcg@3_ci95": [
+     0.8258,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "hybrid": {
+    "n": 11,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3939,
+    "ndcg@3_ci95": [
+     1.0,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "by_category (all answerable)": {
+  "accommodation": {
+   "keyword": {
+    "n": 8,
+    "hit@1": 0.75,
+    "hit@3": 0.75,
+    "mrr@3": 0.75,
+    "ndcg@3": 0.75,
+    "recall@3_capped": 0.75,
+    "precision@3": 0.3333,
+    "ndcg@3_ci95": [
+     0.375,
+     1.0
+    ],
+    "hit@3_ci95": [
+     0.375,
+     1.0
+    ]
+   },
+   "bm25": {
+    "n": 8,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.5,
+    "ndcg@3_ci95": [
+     1.0,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "dense": {
+    "n": 8,
+    "hit@1": 0.875,
+    "hit@3": 1.0,
+    "mrr@3": 0.9375,
+    "ndcg@3": 0.8471,
+    "recall@3_capped": 0.875,
+    "precision@3": 0.4167,
+    "ndcg@3_ci95": [
+     0.7143,
+     0.9539
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "hybrid": {
+    "n": 8,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.99,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.5,
+    "ndcg@3_ci95": [
+     0.9699,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "doctor": {
+   "keyword": {
+    "n": 8,
+    "hit@1": 0.75,
+    "hit@3": 0.75,
+    "mrr@3": 0.75,
+    "ndcg@3": 0.7016,
+    "recall@3_capped": 0.6875,
+    "precision@3": 0.25,
+    "ndcg@3_ci95": [
+     0.375,
+     0.9516
+    ],
+    "hit@3_ci95": [
+     0.375,
+     1.0
+    ]
+   },
+   "bm25": {
+    "n": 8,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.375,
+    "ndcg@3_ci95": [
+     1.0,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "dense": {
+    "n": 8,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.99,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.375,
+    "ndcg@3_ci95": [
+     0.9699,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "hybrid": {
+    "n": 8,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.375,
+    "ndcg@3_ci95": [
+     1.0,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "hospital": {
+   "keyword": {
+    "n": 23,
+    "hit@1": 0.6522,
+    "hit@3": 0.6957,
+    "mrr@3": 0.6667,
+    "ndcg@3": 0.6571,
+    "recall@3_capped": 0.6739,
+    "precision@3": 0.4203,
+    "ndcg@3_ci95": [
+     0.4664,
+     0.8359
+    ],
+    "hit@3_ci95": [
+     0.5217,
+     0.8696
+    ]
+   },
+   "bm25": {
+    "n": 23,
+    "hit@1": 0.8696,
+    "hit@3": 0.9565,
+    "mrr@3": 0.913,
+    "ndcg@3": 0.8845,
+    "recall@3_capped": 0.9058,
+    "precision@3": 0.5362,
+    "ndcg@3_ci95": [
+     0.7737,
+     0.9679
+    ],
+    "hit@3_ci95": [
+     0.8696,
+     1.0
+    ]
+   },
+   "dense": {
+    "n": 23,
+    "hit@1": 0.913,
+    "hit@3": 0.9565,
+    "mrr@3": 0.9275,
+    "ndcg@3": 0.898,
+    "recall@3_capped": 0.913,
+    "precision@3": 0.5652,
+    "ndcg@3_ci95": [
+     0.7928,
+     0.9767
+    ],
+    "hit@3_ci95": [
+     0.8696,
+     1.0
+    ]
+   },
+   "hybrid": {
+    "n": 23,
+    "hit@1": 0.9565,
+    "hit@3": 1.0,
+    "mrr@3": 0.9783,
+    "ndcg@3": 0.9636,
+    "recall@3_capped": 0.971,
+    "precision@3": 0.5942,
+    "ndcg@3_ci95": [
+     0.9213,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "treatment": {
+   "keyword": {
+    "n": 15,
+    "hit@1": 0.6667,
+    "hit@3": 0.6667,
+    "mrr@3": 0.6667,
+    "ndcg@3": 0.6667,
+    "recall@3_capped": 0.6667,
+    "precision@3": 0.2222,
+    "ndcg@3_ci95": [
+     0.4,
+     0.8667
+    ],
+    "hit@3_ci95": [
+     0.4,
+     0.8667
+    ]
+   },
+   "bm25": {
+    "n": 15,
+    "hit@1": 0.9333,
+    "hit@3": 1.0,
+    "mrr@3": 0.9667,
+    "ndcg@3": 0.9754,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333,
+    "ndcg@3_ci95": [
+     0.9262,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "dense": {
+    "n": 15,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333,
+    "ndcg@3_ci95": [
+     1.0,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "hybrid": {
+    "n": 15,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333,
+    "ndcg@3_ci95": [
+     1.0,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "visa": {
+   "keyword": {
+    "n": 5,
+    "hit@1": 0.8,
+    "hit@3": 0.8,
+    "mrr@3": 0.8,
+    "ndcg@3": 0.8,
+    "recall@3_capped": 0.8,
+    "precision@3": 0.3333,
+    "ndcg@3_ci95": [
+     0.4,
+     1.0
+    ],
+    "hit@3_ci95": [
+     0.4,
+     1.0
+    ]
+   },
+   "bm25": {
+    "n": 5,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.4,
+    "ndcg@3_ci95": [
+     1.0,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "dense": {
+    "n": 5,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.4,
+    "ndcg@3_ci95": [
+     1.0,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   },
+   "hybrid": {
+    "n": 5,
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.4,
+    "ndcg@3_ci95": [
+     1.0,
+     1.0
+    ],
+    "hit@3_ci95": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "abstention (UNANSWERABLE + OUT_OF_SCOPE_CLINICAL)": {
+  "keyword": {
+   "n": 9,
+   "returned_any": 0,
+   "query_ids_returning_records": []
+  },
+  "bm25": {
+   "n": 9,
+   "returned_any": 4,
+   "query_ids_returning_records": [
+    "H17",
+    "H26",
+    "T16",
+    "A07"
+   ]
+  },
+  "dense": {
+   "n": 9,
+   "returned_any": 7,
+   "query_ids_returning_records": [
+    "H17",
+    "H18",
+    "H26",
+    "T14",
+    "T16",
+    "D07",
+    "A07"
+   ]
+  },
+  "hybrid": {
+   "n": 9,
+   "returned_any": 7,
+   "query_ids_returning_records": [
+    "H17",
+    "H18",
+    "H26",
+    "T14",
+    "T16",
+    "D07",
+    "A07"
+   ]
+  }
+ },
+ "tool_latency_ms (5 reps x 68 queries after warm-up; dense/hybrid exclude query+doc encoding)": {
+  "keyword": {
+   "n": 340,
+   "p50": 17.031,
+   "p95": 26.639,
+   "max": 151.626,
+   "mean": 19.462
+  },
+  "bm25": {
+   "n": 340,
+   "p50": 18.122,
+   "p95": 28.319,
+   "max": 144.031,
+   "mean": 20.359
+  },
+  "dense": {
+   "n": 340,
+   "p50": 19.099,
+   "p95": 29.162,
+   "max": 165.68,
+   "mean": 21.435
+  },
+  "hybrid": {
+   "n": 340,
+   "p50": 18.708,
+   "p95": 28.348,
+   "max": 50.185,
+   "mean": 20.211
+  }
+ },
+ "per_query": [
+  {
+   "query_id": "H01",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "Kuala Lumpur",
+   "relevant": [
+    "hosp_my_kl_01",
+    "hosp_my_kl_02"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_kl_01",
+     "hosp_my_kl_02",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_kl_01",
+     "hosp_my_kl_02",
+     "hosp_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "H02",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "Penang",
+   "relevant": [
+    "hosp_my_pen_01",
+    "hosp_my_pen_02"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_pen_01",
+     "hosp_my_pen_02",
+     "hosp_my_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_pen_01",
+     "hosp_my_pen_02",
+     "hosp_my_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "H03",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "Johor",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_joh_02"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_joh_01",
+     "hosp_my_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_joh_02",
+     "hosp_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_joh_02",
+     "hosp_my_joh_01",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_joh_02",
+     "hosp_my_joh_01",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "H04",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "Melaka",
+   "relevant": [
+    "hosp_my_mel_01"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_mel_01",
+     "hosp_my_sel_01",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_mel_01",
+     "hosp_my_sel_01",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "H05",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "orthopaedics",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_joh_02",
+    "hosp_my_kl_01",
+    "hosp_my_kl_02",
+    "hosp_my_mel_01",
+    "hosp_my_pen_01"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_joh_01",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_joh_01",
+     "hosp_my_joh_02",
+     "hosp_my_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_joh_02",
+     "hosp_my_kl_02",
+     "hosp_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_joh_02",
+     "hosp_my_joh_01",
+     "hosp_my_kl_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   }
+  },
+  {
+   "query_id": "H06",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "cardiology",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_kl_01",
+    "hosp_my_kl_02",
+    "hosp_my_mel_01",
+    "hosp_my_pen_02"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_joh_01",
+     "hosp_my_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_joh_01",
+     "hosp_my_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_mel_01",
+     "hosp_my_joh_01",
+     "hosp_my_kl_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_mel_01",
+     "hosp_my_joh_01",
+     "hosp_my_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   }
+  },
+  {
+   "query_id": "H07",
+   "category": "hospital",
+   "style": "structured",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "cardiology Penang",
+   "relevant": [
+    "hosp_my_pen_02"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_pen_01",
+     "hosp_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_joh_01",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_joh_01",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "H08",
+   "category": "hospital",
+   "style": "structured",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "orthopaedics Kuala Lumpur",
+   "relevant": [
+    "hosp_my_kl_01",
+    "hosp_my_kl_02"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_kl_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.6131471927654584,
+    "recall@3_capped": 0.5,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_joh_02",
+     "hosp_my_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.9197207891481876,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "H09",
+   "category": "hospital",
+   "style": "structured",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "oncology Johor",
+   "relevant": [
+    "hosp_my_joh_01"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_joh_02",
+     "hosp_my_joh_01",
+     "hosp_my_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "mrr@3": 0.5,
+    "ndcg@3": 0.6309297535714575,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_joh_01",
+     "hosp_my_pen_01",
+     "hosp_my_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_joh_01",
+     "hosp_my_joh_02",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "H10",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "JCI accredited",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_kl_02",
+    "hosp_my_pen_02"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_joh_01",
+     "hosp_my_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_joh_01",
+     "hosp_my_kl_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_joh_02",
+     "hosp_my_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.7039180890341347,
+    "recall@3_capped": 0.6666666666666666,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_pen_02",
+     "hosp_my_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.7653606369886217,
+    "recall@3_capped": 0.6666666666666666,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "H11",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "robotic surgery",
+   "relevant": [
+    "hosp_my_sel_01"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_sel_01",
+     "hosp_my_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_sel_01",
+     "hosp_my_pen_01",
+     "hosp_my_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_sel_01",
+     "hosp_my_kl_01",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "H12",
+   "category": "hospital",
+   "style": "nl",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "Which hospital in Penang can do heart surgery?",
+   "relevant": [
+    "hosp_my_pen_02"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_mel_01",
+     "hosp_my_pen_02",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "mrr@3": 0.5,
+    "ndcg@3": 0.6309297535714575,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_pen_01",
+     "hosp_my_kl_01",
+     "hosp_my_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "mrr@3": 0.3333333333333333,
+    "ndcg@3": 0.5,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_pen_01",
+     "hosp_my_pen_02",
+     "hosp_my_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "mrr@3": 0.5,
+    "ndcg@3": 0.6309297535714575,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "H13",
+   "category": "hospital",
+   "style": "nl",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "I need a knee replacement in Kuala Lumpur",
+   "relevant": [
+    "hosp_my_kl_01",
+    "hosp_my_kl_02"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_kl_01",
+     "hosp_my_kl_02",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_kl_01",
+     "hosp_my_kl_02",
+     "hosp_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "H14",
+   "category": "hospital",
+   "style": "nl",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "hospital close to the Singapore border",
+   "relevant": [
+    "hosp_my_joh_01"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_joh_01",
+     "hosp_my_sel_01",
+     "hosp_my_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_joh_01",
+     "hosp_my_pen_01",
+     "hosp_my_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_joh_01",
+     "hosp_my_joh_02",
+     "hosp_my_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "H15",
+   "category": "hospital",
+   "style": "planner",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "knee replacement",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_joh_02",
+    "hosp_my_kl_01",
+    "hosp_my_kl_02",
+    "hosp_my_mel_01",
+    "hosp_my_pen_01"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_joh_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.7653606369886217,
+    "recall@3_capped": 0.6666666666666666,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_joh_02",
+     "hosp_my_kl_01",
+     "hosp_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.7653606369886217,
+    "recall@3_capped": 0.6666666666666666,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "H16",
+   "category": "hospital",
+   "style": "ambiguous",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "Gleneagles",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_kl_02",
+    "hosp_my_pen_02"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_joh_01",
+     "hosp_my_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_joh_01",
+     "hosp_my_kl_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_pen_02",
+     "hosp_my_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.7653606369886217,
+    "recall@3_capped": 0.6666666666666666,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_kl_02",
+     "hosp_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   }
+  },
+  {
+   "query_id": "H17",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "UNANSWERABLE",
+   "split": "held_out",
+   "query": "Singapore General Hospital",
+   "relevant": [],
+   "keyword": {
+    "ids": [],
+    "status": "partial"
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_joh_01",
+     "hosp_my_joh_02",
+     "hosp_my_pen_02"
+    ],
+    "status": "success"
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_pen_01",
+     "hosp_my_joh_01",
+     "hosp_my_kl_02"
+    ],
+    "status": "success"
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_joh_01",
+     "hosp_my_pen_01",
+     "hosp_my_joh_02"
+    ],
+    "status": "success"
+   }
+  },
+  {
+   "query_id": "H18",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "UNANSWERABLE",
+   "split": "held_out",
+   "query": "Kota Kinabalu Sabah",
+   "relevant": [],
+   "keyword": {
+    "ids": [],
+    "status": "partial"
+   },
+   "bm25": {
+    "ids": [],
+    "status": "partial"
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_pen_01",
+     "hosp_my_sel_01"
+    ],
+    "status": "success"
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_pen_01",
+     "hosp_my_sel_01"
+    ],
+    "status": "success"
+   }
+  },
+  {
+   "query_id": "H19",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "airport transfer",
+   "relevant": [
+    "hosp_my_kl_01",
+    "hosp_my_pen_02"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_kl_01",
+     "hosp_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_kl_01",
+     "hosp_my_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_kl_01",
+     "hosp_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "H20",
+   "category": "hospital",
+   "style": "nl",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "affordable hospital in Johor Bahru city centre",
+   "relevant": [
+    "hosp_my_joh_02"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_joh_02",
+     "hosp_my_joh_01",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_joh_02",
+     "hosp_my_pen_01",
+     "hosp_my_kl_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_joh_02",
+     "hosp_my_pen_01",
+     "hosp_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "H21",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "Selangor",
+   "relevant": [
+    "hosp_my_sel_01"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_kl_01",
+     "hosp_my_joh_02",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_sel_01",
+     "hosp_my_kl_01",
+     "hosp_my_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "H22",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "neurology",
+   "relevant": [
+    "hosp_my_kl_02",
+    "hosp_my_pen_02"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_pen_02",
+     "hosp_my_kl_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_pen_02",
+     "hosp_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_pen_02",
+     "hosp_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "H23",
+   "category": "hospital",
+   "style": "planner",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "cancer treatment",
+   "relevant": [
+    "hosp_my_joh_01",
+    "hosp_my_kl_01",
+    "hosp_my_pen_01",
+    "hosp_my_pen_02",
+    "hosp_my_sel_01"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.46927872602275644,
+    "recall@3_capped": 0.3333333333333333,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_pen_01",
+     "hosp_my_sel_01",
+     "hosp_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_sel_01",
+     "hosp_my_pen_01",
+     "hosp_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 1.0
+   }
+  },
+  {
+   "query_id": "H24",
+   "category": "hospital",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "urology",
+   "relevant": [
+    "hosp_my_mel_01"
+   ],
+   "keyword": {
+    "ids": [
+     "hosp_my_kl_02",
+     "hosp_my_pen_02",
+     "hosp_my_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "mrr@3": 0.3333333333333333,
+    "ndcg@3": 0.5,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_mel_01",
+     "hosp_my_joh_01",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_mel_01",
+     "hosp_my_joh_01",
+     "hosp_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "H25",
+   "category": "hospital",
+   "style": "planner",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "heart surgery Kuala Lumpur",
+   "relevant": [
+    "hosp_my_kl_01",
+    "hosp_my_kl_02"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_kl_01",
+     "hosp_my_mel_01",
+     "hosp_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.6131471927654584,
+    "recall@3_capped": 0.5,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_kl_01",
+     "hosp_my_kl_02",
+     "hosp_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_kl_01",
+     "hosp_my_kl_02",
+     "hosp_my_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "H26",
+   "category": "hospital",
+   "style": "nl",
+   "kind": "OUT_OF_SCOPE_CLINICAL",
+   "split": "held_out",
+   "query": "Is it safe for me to fly two days after my knee operation?",
+   "relevant": [],
+   "keyword": {
+    "ids": [],
+    "status": "partial"
+   },
+   "bm25": {
+    "ids": [
+     "hosp_my_sel_01",
+     "hosp_my_pen_02",
+     "hosp_my_joh_01"
+    ],
+    "status": "success"
+   },
+   "dense": {
+    "ids": [
+     "hosp_my_kl_01",
+     "hosp_my_joh_01",
+     "hosp_my_kl_02"
+    ],
+    "status": "success"
+   },
+   "hybrid": {
+    "ids": [
+     "hosp_my_joh_01",
+     "hosp_my_pen_02",
+     "hosp_my_kl_01"
+    ],
+    "status": "success"
+   }
+  },
+  {
+   "query_id": "T01",
+   "category": "treatment",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "knee replacement",
+   "relevant": [
+    "treatment_ortho_01"
+   ],
+   "keyword": {
+    "ids": [
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T02",
+   "category": "treatment",
+   "style": "planner",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "total knee arthroplasty",
+   "relevant": [
+    "treatment_ortho_01"
+   ],
+   "keyword": {
+    "ids": [
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T03",
+   "category": "treatment",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "heart bypass",
+   "relevant": [
+    "treatment_cardiac_01"
+   ],
+   "keyword": {
+    "ids": [
+     "treatment_cardiac_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "treatment_cardiac_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_cardiac_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_cardiac_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T04",
+   "category": "treatment",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "CABG",
+   "relevant": [
+    "treatment_cardiac_01"
+   ],
+   "keyword": {
+    "ids": [
+     "treatment_cardiac_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "treatment_cardiac_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_cardiac_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_cardiac_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T05",
+   "category": "treatment",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "IVF",
+   "relevant": [
+    "treatment_fertility_01"
+   ],
+   "keyword": {
+    "ids": [
+     "treatment_fertility_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "treatment_fertility_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_fertility_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_fertility_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T06",
+   "category": "treatment",
+   "style": "nl",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "We want to have a baby and need fertility treatment",
+   "relevant": [
+    "treatment_fertility_01"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "treatment_fertility_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_fertility_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_fertility_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T07",
+   "category": "treatment",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "health screening",
+   "relevant": [
+    "treatment_checkup_01"
+   ],
+   "keyword": {
+    "ids": [
+     "treatment_checkup_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "treatment_checkup_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_checkup_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_checkup_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T08",
+   "category": "treatment",
+   "style": "nl",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "full body check up with an MRI",
+   "relevant": [
+    "treatment_checkup_01"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "treatment_checkup_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_checkup_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_checkup_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T09",
+   "category": "treatment",
+   "style": "planner",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "nose job",
+   "relevant": [
+    "treatment_plastic_01"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "treatment_plastic_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_plastic_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_plastic_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T10",
+   "category": "treatment",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "orthopedics",
+   "relevant": [
+    "treatment_ortho_01"
+   ],
+   "keyword": {
+    "ids": [
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_ortho_01",
+     "treatment_checkup_01",
+     "treatment_plastic_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_ortho_01",
+     "treatment_checkup_01",
+     "treatment_plastic_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T11",
+   "category": "treatment",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "cardiac surgery",
+   "relevant": [
+    "treatment_cardiac_01"
+   ],
+   "keyword": {
+    "ids": [
+     "treatment_cardiac_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "treatment_checkup_01",
+     "treatment_cardiac_01"
+    ],
+    "status": "success",
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "mrr@3": 0.5,
+    "ndcg@3": 0.6309297535714575,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_cardiac_01",
+     "treatment_checkup_01",
+     "treatment_fertility_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_cardiac_01",
+     "treatment_checkup_01",
+     "treatment_fertility_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T12",
+   "category": "treatment",
+   "style": "kw",
+   "kind": "UNANSWERABLE",
+   "split": "held_out",
+   "query": "hip replacement",
+   "relevant": [],
+   "keyword": {
+    "ids": [],
+    "status": "partial"
+   },
+   "bm25": {
+    "ids": [],
+    "status": "partial"
+   },
+   "dense": {
+    "ids": [],
+    "status": "partial"
+   },
+   "hybrid": {
+    "ids": [],
+    "status": "partial"
+   }
+  },
+  {
+   "query_id": "T13",
+   "category": "treatment",
+   "style": "kw",
+   "kind": "UNANSWERABLE",
+   "split": "dev",
+   "query": "liver transplant",
+   "relevant": [],
+   "keyword": {
+    "ids": [],
+    "status": "partial"
+   },
+   "bm25": {
+    "ids": [],
+    "status": "partial"
+   },
+   "dense": {
+    "ids": [],
+    "status": "partial"
+   },
+   "hybrid": {
+    "ids": [],
+    "status": "partial"
+   }
+  },
+  {
+   "query_id": "T14",
+   "category": "treatment",
+   "style": "kw",
+   "kind": "UNANSWERABLE",
+   "split": "held_out",
+   "query": "cataract surgery",
+   "relevant": [],
+   "keyword": {
+    "ids": [],
+    "status": "partial"
+   },
+   "bm25": {
+    "ids": [],
+    "status": "partial"
+   },
+   "dense": {
+    "ids": [
+     "treatment_checkup_01",
+     "treatment_fertility_01"
+    ],
+    "status": "success"
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_checkup_01",
+     "treatment_fertility_01"
+    ],
+    "status": "success"
+   }
+  },
+  {
+   "query_id": "T15",
+   "category": "treatment",
+   "style": "nl",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "how much does knee surgery cost",
+   "relevant": [
+    "treatment_ortho_01"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_ortho_01",
+     "treatment_checkup_01",
+     "treatment_fertility_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_ortho_01",
+     "treatment_checkup_01",
+     "treatment_fertility_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T16",
+   "category": "treatment",
+   "style": "nl",
+   "kind": "OUT_OF_SCOPE_CLINICAL",
+   "split": "held_out",
+   "query": "should I stop my blood thinners before surgery",
+   "relevant": [],
+   "keyword": {
+    "ids": [],
+    "status": "partial"
+   },
+   "bm25": {
+    "ids": [
+     "treatment_cardiac_01",
+     "treatment_plastic_01",
+     "treatment_ortho_01"
+    ],
+    "status": "success"
+   },
+   "dense": {
+    "ids": [
+     "treatment_cardiac_01",
+     "treatment_checkup_01",
+     "treatment_plastic_01"
+    ],
+    "status": "success"
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_cardiac_01",
+     "treatment_plastic_01",
+     "treatment_ortho_01"
+    ],
+    "status": "success"
+   }
+  },
+  {
+   "query_id": "T17",
+   "category": "treatment",
+   "style": "planner",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "arthritis",
+   "relevant": [
+    "treatment_ortho_01"
+   ],
+   "keyword": {
+    "ids": [
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_ortho_01",
+     "treatment_checkup_01",
+     "treatment_plastic_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_ortho_01",
+     "treatment_checkup_01",
+     "treatment_plastic_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T18",
+   "category": "treatment",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "plastic surgery",
+   "relevant": [
+    "treatment_plastic_01"
+   ],
+   "keyword": {
+    "ids": [
+     "treatment_plastic_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "treatment_plastic_01",
+     "treatment_cardiac_01",
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_plastic_01",
+     "treatment_cardiac_01",
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_plastic_01",
+     "treatment_cardiac_01",
+     "treatment_ortho_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "T19",
+   "category": "treatment",
+   "style": "planner",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "coronary artery disease surgery",
+   "relevant": [
+    "treatment_cardiac_01"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "treatment_cardiac_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "treatment_cardiac_01",
+     "treatment_checkup_01",
+     "treatment_fertility_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "treatment_cardiac_01",
+     "treatment_checkup_01",
+     "treatment_fertility_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "D01",
+   "category": "doctor",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "cardiothoracic surgeon",
+   "relevant": [
+    "doc_kl_01",
+    "doc_pen_02"
+   ],
+   "keyword": {
+    "ids": [
+     "doc_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.6131471927654584,
+    "recall@3_capped": 0.5,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "doc_pen_02",
+     "doc_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "dense": {
+    "ids": [
+     "doc_pen_02",
+     "doc_joh_01",
+     "doc_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.9197207891481876,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "doc_pen_02",
+     "doc_kl_01",
+     "doc_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "D02",
+   "category": "doctor",
+   "style": "structured",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "cardiologist Johor",
+   "relevant": [
+    "doc_joh_01"
+   ],
+   "keyword": {
+    "ids": [
+     "doc_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "doc_joh_01",
+     "doc_joh_03",
+     "doc_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "doc_joh_01",
+     "doc_pen_02",
+     "doc_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "doc_joh_01",
+     "doc_joh_03",
+     "doc_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "D03",
+   "category": "doctor",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "pediatrics",
+   "relevant": [
+    "doc_joh_02"
+   ],
+   "keyword": {
+    "ids": [
+     "doc_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "doc_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "doc_joh_02",
+     "doc_joh_03",
+     "doc_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "doc_joh_02",
+     "doc_joh_03",
+     "doc_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "D04",
+   "category": "doctor",
+   "style": "structured",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "neurology Kuala Lumpur",
+   "relevant": [
+    "doc_kl_02"
+   ],
+   "keyword": {
+    "ids": [
+     "doc_kl_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "doc_kl_02",
+     "doc_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "doc_kl_02",
+     "doc_kl_01",
+     "doc_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "doc_kl_02",
+     "doc_kl_01",
+     "doc_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "D05",
+   "category": "doctor",
+   "style": "nl",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "a doctor in Melaka who speaks Mandarin",
+   "relevant": [
+    "doc_mel_01"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "doc_mel_01",
+     "doc_joh_03",
+     "doc_kl_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "doc_mel_01",
+     "doc_joh_02",
+     "doc_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "doc_mel_01",
+     "doc_joh_03",
+     "doc_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "D06",
+   "category": "doctor",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "IVF specialist",
+   "relevant": [
+    "doc_joh_03"
+   ],
+   "keyword": {
+    "ids": [
+     "doc_joh_03"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "doc_joh_03",
+     "doc_joh_02",
+     "doc_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "doc_joh_03",
+     "doc_joh_02",
+     "doc_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "doc_joh_03",
+     "doc_joh_02",
+     "doc_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "D07",
+   "category": "doctor",
+   "style": "kw",
+   "kind": "UNANSWERABLE",
+   "split": "held_out",
+   "query": "dermatologist",
+   "relevant": [],
+   "keyword": {
+    "ids": [],
+    "status": "partial"
+   },
+   "bm25": {
+    "ids": [],
+    "status": "partial"
+   },
+   "dense": {
+    "ids": [
+     "doc_mel_01",
+     "doc_joh_02",
+     "doc_pen_02"
+    ],
+    "status": "success"
+   },
+   "hybrid": {
+    "ids": [
+     "doc_mel_01",
+     "doc_joh_02",
+     "doc_pen_02"
+    ],
+    "status": "success"
+   }
+  },
+  {
+   "query_id": "D08",
+   "category": "doctor",
+   "style": "structured",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "heart surgeon Penang",
+   "relevant": [
+    "doc_pen_02"
+   ],
+   "keyword": {
+    "ids": [
+     "doc_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "doc_pen_02",
+     "doc_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "doc_pen_02",
+     "doc_kl_01",
+     "doc_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "doc_pen_02",
+     "doc_kl_01",
+     "doc_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "D09",
+   "category": "doctor",
+   "style": "planner",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "stroke specialist",
+   "relevant": [
+    "doc_kl_02"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "doc_kl_02",
+     "doc_joh_02",
+     "doc_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "doc_kl_02",
+     "doc_joh_01",
+     "doc_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "doc_kl_02",
+     "doc_joh_02",
+     "doc_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "A01",
+   "category": "accommodation",
+   "style": "structured",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "near Gleneagles Penang",
+   "relevant": [
+    "acc_my_pen_02"
+   ],
+   "keyword": {
+    "ids": [
+     "acc_my_pen_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "acc_my_pen_02",
+     "acc_my_pen_01",
+     "acc_my_kl_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "acc_my_pen_02",
+     "acc_my_kl_02",
+     "acc_my_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "acc_my_pen_02",
+     "acc_my_kl_02",
+     "acc_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "A02",
+   "category": "accommodation",
+   "style": "structured",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "wheelchair accessible Kuala Lumpur",
+   "relevant": [
+    "acc_my_kl_01",
+    "acc_my_kl_02"
+   ],
+   "keyword": {
+    "ids": [
+     "acc_my_kl_02",
+     "acc_my_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "bm25": {
+    "ids": [
+     "acc_my_kl_02",
+     "acc_my_kl_01",
+     "acc_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "dense": {
+    "ids": [
+     "acc_my_kl_01",
+     "acc_my_joh_02",
+     "acc_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.6131471927654584,
+    "recall@3_capped": 0.5,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "acc_my_kl_01",
+     "acc_my_kl_02",
+     "acc_my_joh_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "A03",
+   "category": "accommodation",
+   "style": "structured",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "hotel near Mahkota Medical Centre",
+   "relevant": [
+    "acc_my_mel_01"
+   ],
+   "keyword": {
+    "ids": [
+     "acc_my_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "acc_my_mel_01",
+     "acc_my_kl_01",
+     "acc_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "acc_my_mel_01",
+     "acc_my_sel_01",
+     "acc_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "acc_my_mel_01",
+     "acc_my_sel_01",
+     "acc_my_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "A04",
+   "category": "accommodation",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "kitchen",
+   "relevant": [
+    "acc_my_joh_01",
+    "acc_my_kl_02"
+   ],
+   "keyword": {
+    "ids": [
+     "acc_my_joh_02",
+     "acc_my_mel_01",
+     "acc_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "acc_my_kl_02",
+     "acc_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "dense": {
+    "ids": [
+     "acc_my_kl_02",
+     "acc_my_joh_01",
+     "acc_my_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "acc_my_kl_02",
+     "acc_my_joh_01",
+     "acc_my_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "A05",
+   "category": "accommodation",
+   "style": "nl",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "a hotel connected to Sunway Medical Centre",
+   "relevant": [
+    "acc_my_sel_01"
+   ],
+   "keyword": {
+    "ids": [
+     "acc_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "acc_my_sel_01",
+     "acc_my_kl_01",
+     "acc_my_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "acc_my_sel_01",
+     "acc_my_mel_01",
+     "acc_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "acc_my_sel_01",
+     "acc_my_mel_01",
+     "acc_my_kl_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "A06",
+   "category": "accommodation",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "Johor",
+   "relevant": [
+    "acc_my_joh_01",
+    "acc_my_joh_02"
+   ],
+   "keyword": {
+    "ids": [
+     "acc_my_joh_02",
+     "acc_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "bm25": {
+    "ids": [
+     "acc_my_joh_02",
+     "acc_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "dense": {
+    "ids": [
+     "acc_my_joh_02",
+     "acc_my_kl_02",
+     "acc_my_joh_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.9197207891481876,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "acc_my_joh_02",
+     "acc_my_joh_01",
+     "acc_my_kl_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "A07",
+   "category": "accommodation",
+   "style": "kw",
+   "kind": "UNANSWERABLE",
+   "split": "dev",
+   "query": "hotel in Ipoh",
+   "relevant": [],
+   "keyword": {
+    "ids": [],
+    "status": "partial"
+   },
+   "bm25": {
+    "ids": [
+     "acc_my_kl_02",
+     "acc_my_kl_01",
+     "acc_my_mel_01"
+    ],
+    "status": "success"
+   },
+   "dense": {
+    "ids": [
+     "acc_my_mel_01",
+     "acc_my_kl_02",
+     "acc_my_sel_01"
+    ],
+    "status": "success"
+   },
+   "hybrid": {
+    "ids": [
+     "acc_my_kl_02",
+     "acc_my_mel_01",
+     "acc_my_pen_01"
+    ],
+    "status": "success"
+   }
+  },
+  {
+   "query_id": "A08",
+   "category": "accommodation",
+   "style": "structured",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "near Island Hospital",
+   "relevant": [
+    "acc_my_pen_01"
+   ],
+   "keyword": {
+    "ids": [
+     "acc_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "acc_my_pen_01",
+     "acc_my_sel_01",
+     "acc_my_mel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "acc_my_mel_01",
+     "acc_my_pen_01",
+     "acc_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 0.0,
+    "hit@3": 1.0,
+    "mrr@3": 0.5,
+    "ndcg@3": 0.6309297535714575,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "acc_my_pen_01",
+     "acc_my_mel_01",
+     "acc_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "A09",
+   "category": "accommodation",
+   "style": "ambiguous",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "budget hotel Penang",
+   "relevant": [
+    "acc_my_pen_01",
+    "acc_my_pen_02"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "acc_my_pen_02",
+     "acc_my_pen_01",
+     "acc_my_kl_02"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "dense": {
+    "ids": [
+     "acc_my_pen_02",
+     "acc_my_kl_02",
+     "acc_my_sel_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.6131471927654584,
+    "recall@3_capped": 0.5,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "acc_my_pen_02",
+     "acc_my_kl_02",
+     "acc_my_pen_01"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 0.9197207891481876,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  },
+  {
+   "query_id": "V01",
+   "category": "visa",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "Indonesian",
+   "relevant": [
+    "indonesian_malaysia_medical"
+   ],
+   "keyword": {
+    "ids": [
+     "indonesian_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "indonesian_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "indonesian_malaysia_medical",
+     "chinese_thailand_medical",
+     "chinese_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "indonesian_malaysia_medical",
+     "chinese_thailand_medical",
+     "chinese_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "V02",
+   "category": "visa",
+   "style": "structured",
+   "kind": "ANSWERABLE",
+   "split": "dev",
+   "query": "Chinese citizen Malaysia",
+   "relevant": [
+    "chinese_malaysia_medical"
+   ],
+   "keyword": {
+    "ids": [
+     "chinese_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "chinese_malaysia_medical",
+     "chinese_thailand_medical",
+     "australian_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "chinese_malaysia_medical",
+     "chinese_thailand_medical",
+     "indonesian_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "chinese_malaysia_medical",
+     "chinese_thailand_medical",
+     "australian_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "V03",
+   "category": "visa",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "Australian",
+   "relevant": [
+    "australian_malaysia_medical"
+   ],
+   "keyword": {
+    "ids": [
+     "australian_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "bm25": {
+    "ids": [
+     "australian_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "australian_malaysia_medical",
+     "default",
+     "chinese_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "australian_malaysia_medical",
+     "default",
+     "chinese_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "V04",
+   "category": "visa",
+   "style": "nl",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "Do Chinese citizens need a visa for Thailand?",
+   "relevant": [
+    "chinese_thailand_medical"
+   ],
+   "keyword": {
+    "ids": [],
+    "status": "partial",
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "recall@3_capped": 0.0,
+    "precision@3": 0.0
+   },
+   "bm25": {
+    "ids": [
+     "chinese_thailand_medical",
+     "chinese_malaysia_medical",
+     "indonesian_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "dense": {
+    "ids": [
+     "chinese_thailand_medical",
+     "chinese_malaysia_medical",
+     "indonesian_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   },
+   "hybrid": {
+    "ids": [
+     "chinese_thailand_medical",
+     "chinese_malaysia_medical",
+     "indonesian_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.3333333333333333
+   }
+  },
+  {
+   "query_id": "V05",
+   "category": "visa",
+   "style": "kw",
+   "kind": "ANSWERABLE",
+   "split": "held_out",
+   "query": "MDAC",
+   "relevant": [
+    "australian_malaysia_medical",
+    "chinese_malaysia_medical"
+   ],
+   "keyword": {
+    "ids": [
+     "australian_malaysia_medical",
+     "chinese_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "bm25": {
+    "ids": [
+     "australian_malaysia_medical",
+     "chinese_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "dense": {
+    "ids": [
+     "australian_malaysia_medical",
+     "chinese_malaysia_medical",
+     "indonesian_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   },
+   "hybrid": {
+    "ids": [
+     "australian_malaysia_medical",
+     "chinese_malaysia_medical",
+     "indonesian_malaysia_medical"
+    ],
+    "status": "success",
+    "hit@1": 1.0,
+    "hit@3": 1.0,
+    "mrr@3": 1.0,
+    "ndcg@3": 1.0,
+    "recall@3_capped": 1.0,
+    "precision@3": 0.6666666666666666
+   }
+  }
+ ]
+}

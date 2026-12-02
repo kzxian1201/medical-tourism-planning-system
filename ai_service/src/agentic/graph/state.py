@@ -476,6 +476,9 @@ class AgentState(TypedDict, total=False):
     travel_options: Optional[TravelArrangementOutput]
     final_selected_flight: Optional[FlightOptionSummary]
     final_selected_accommodation: Optional[AccommodationOption]
+    # IC-2 (2026-12-02): id of a hotel the USER explicitly chose at the travel pause (main._select_travel).
+    # Only this marks a hotel USER_SELECTED; a default the system picked is AGENT_SUGGESTED. Cleared on re-plan.
+    user_selected_accommodation_id: Optional[str]
 
     # Weather / Logistics
     weather_info: Optional[Any]

@@ -1,0 +1,165 @@
+{
+ "closure": "post-evaluation engineering closure 2026-12-02",
+ "head": "c20b21c9f9552cb85c20249721d8fc8c2f10b8f5",
+ "branch": "overhaul/2026-11",
+ "modified": [
+  {
+   "path": "ai_service/src/agentic/tools/medical_knowledge_base_tool.py",
+   "before_sha256": "6d9d5cc5527ca0e4d3a0752ad1a644719f0ea72a47515c22a9856d0651b1deac",
+   "after_sha256": "277a125e86913a9922b4614f48eb0cf8b25b41a2d151b9d5509359ada44d7de9",
+   "note": "already uncommitted before; IC-1 Point A added"
+  },
+  {
+   "path": "ai_service/src/agentic/graph/subgraphs/medical_subgraph.py",
+   "before_sha256": "91feb37e7026d80853aad5909c2b88b224755d8b1a6120ee9bd4fb32b1e56800",
+   "after_sha256": "6fc9b2f7176723884765fd340cf90de93f946981077750bbb50a46587990e034",
+   "note": "already uncommitted before; IC-1 Point B added"
+  },
+  {
+   "path": "ai_service/test/agentic/test_eval_cycle_20261202_transitions.py",
+   "after_sha256": "59133bb55b69b36bbd5d4f1c27adf629c9a69328ce7d50c3410927b1b7f361b8",
+   "before_sha256": "c863ecd4bb7fd89a16db46637e06a0842477a35b932a58fe84c99b21fd0ba365",
+   "note": "W12 changed from gap demonstration to fix assertion (disclosed)"
+  }
+ ],
+ "added": [
+  {
+   "path": "ai_service/src/agentic/policies/treatment_identity.py",
+   "sha256": "7c8a69882acf4dcbc7811dfc852f348e5b8192897661d1e949eb24d9bf1c7a38"
+  },
+  {
+   "path": "ai_service/test/agentic/test_ic1_treatment_identity.py",
+   "sha256": "e5ace21b89a3e8974ac43fd6b282e9127c466503714b9b158b4c477a35c7b5f0"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/ADR_RAG_RETRIEVAL_METHOD.md",
+   "sha256": "fd4de9ab8971f54431639c99ad5979717eb956fffae6bb473a4c226a3572e57a"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/BM25_RUNTIME_READINESS.md",
+   "sha256": "91f2cc434da24c1a5fa1c3065d593b595cd7d6c858566614a49287fbbd057971"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/build_closure_reports.py",
+   "sha256": "6d8f8d0bb6effc93dcd7261c55a6309d22626ad7fa16c05ffff9254ddbf5a66f"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/E2E_REMAINING_COVERAGE.md",
+   "sha256": "c3a02dd0c8182bc3a7e76a67266cbfcf02f0e91444e7e7f62c86c4630d7c047b"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/FINAL_POST_EVALUATION_CLOSURE.md",
+   "sha256": "8ffccbca9004394c2c42be4a1085d0966ce4b290a73ba36d05f38b9dbb74a56c"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/IC1_DESIGN_BEFORE_IMPLEMENTATION.md",
+   "sha256": "2baaff470016fb68eb3923804da4b83f247dd57109c0de402c3acae823e36be9"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/IC1_REGRESSION_RESULTS.md",
+   "sha256": "bb6cb384d8bbd5fb4ede9b58ed4b60c5a5963a56457966329c6d5a24886fcc94"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/IC1_ROOT_CAUSE_AND_FIX.md",
+   "sha256": "16c9a35d6c7e30a5852b5431e50d8b691312d0c0622371d5ea5c72817fb68d76"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/IC2_INTENT_SOVEREIGNTY_DECISION.md",
+   "sha256": "b9769e6676faeb4f20aa3b522b70faa3776b39f1ed08f144b5aeef384b3ebb95"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/LIVE_EVALUATION_EXECUTION_READINESS.md",
+   "sha256": "9bc7889b7c37952d73e6b6fbfded5763ad8f1a8b969a6d4926d7150b2778129e"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/LIVE_EXECUTION_PLAN.json",
+   "sha256": "fc458d7ddb6f5a930601b06b6d9c8b7953819811781be312fd3f30177a727c62"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/pre_change_snapshot/git_status_before.txt",
+   "sha256": "5bec065248c5f157809eaa28cf821b0665d7102a17d5d4fab15a7e87f72f34b7"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/pre_change_snapshot/medical_knowledge_base_tool.py",
+   "sha256": "6d9d5cc5527ca0e4d3a0752ad1a644719f0ea72a47515c22a9856d0651b1deac"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/pre_change_snapshot/medical_subgraph.py",
+   "sha256": "91feb37e7026d80853aad5909c2b88b224755d8b1a6120ee9bd4fb32b1e56800"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/pre_change_snapshot/SHA256.txt",
+   "sha256": "71875e42462cb776af935067bb7d3f03f591fdf9aef5188a6a43a7917b1cc3fe"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/pre_change_snapshot/working_tree_diffstat_before.txt",
+   "sha256": "b8dce343c725a76836f6aa5cfc13c58fcbf5a56d21d459c14cc8ae615e21b13c"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/regression/backend_full.log",
+   "sha256": "d0ee597e4b5ed28ad50ab1eba55ed7d9461f37148473d9378586b986226386b8"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/regression/backend_junit.xml",
+   "sha256": "86fb4aef51be458528a6666ad8121c3b95a5261b31787b34a2bc79aacdce21a7"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/regression/ram_gate.jsonl",
+   "sha256": "b6161605486e3f24fc26dfcb3449f18eb958d475f5d3fad30fa3fdfec02a816f"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/results/junit_ic1.xml",
+   "sha256": "23aa20c772e2ded39f67d8e411323b524e5089000a6448eb68aa897bab6983bc"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/results/junit_targeted.xml",
+   "sha256": "e40321cf4fcb44055adfc8e1d1e9641a77eb1aeea99dd3690a0d9332ab3073bf"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/results/post_ic1_comparison.json",
+   "sha256": "6890367c8cca50bc632d4c7dd76f898f55fedc830052ee21905626da1537e7b3"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/results/rkb-pq-20261202T040112Z.json",
+   "sha256": "451a4c83d72e3cc1c6c0ed58e5899d8dc7c77d6cc51bfffc3412d98bb6f19135"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/results/rkb_per_query.csv",
+   "sha256": "5a8411fc10076e2538afd4c717b51fe61442087bbd1d2d307b650c0a3df577b9"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/results/rkb_texts.json",
+   "sha256": "49df03e8b6d24f97020c29deaf22e2c0ff1b7de5631274ac006489cc96b5ce53"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/results/rkb_vectors.npz",
+   "sha256": "1339dd2f5a45e84bcfd0791a14ecde2a050ce0e6e07bad47368a73e5c6a3a6b1"
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/run_post_ic1_rkb.py",
+   "sha256": "c3be2ebfa39a619f47bffff369ba5b604793270ea8fd498aa57808fe99bb1e07"
+  }
+ ],
+ "not_modified": [
+  "ground truth v1.0 / v1.1",
+  "RKB-PQ v1.0",
+  "2 Dec evaluation reports and results",
+  "production default retrieval strategy (keyword)",
+  "frontend",
+  "README"
+ ],
+ "dataset_hashes": {
+  "gt_v1_0": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+  "gt_v1_1": "e87b557223cbd67e4efe5b6f96906804877843cc2f44f6e4e5403da90672fd0b",
+  "rkb_pq_v1_0": "c3a5f398001b81029fbc297a17a2f5566fdee4a6575877fb6e17e4e9a17e3b69"
+ },
+ "commits": 0,
+ "pushes": 0,
+ "deployments": 0,
+ "live_calls": 0,
+ "new_dependencies": 0
+}

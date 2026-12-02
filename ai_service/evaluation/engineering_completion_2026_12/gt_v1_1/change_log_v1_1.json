@@ -1,0 +1,353 @@
+{
+ "from_version": "final-eval-v1.0",
+ "to_version": "final-eval-v1.1",
+ "from_sha256": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+ "dataset_level_changes": [
+  {
+   "id": "C1",
+   "decision": "D1",
+   "change": "All v1.0 fields copied unchanged for all 41 queries (validator V2)."
+  },
+  {
+   "id": "C2",
+   "decision": "D2",
+   "change": "evidence_roles + core_groups added for every query; 42 CORE, 0 ALTERNATIVE_OR_EQUIVALENT, 16 SUPPORTING (after C8)."
+  },
+  {
+   "id": "C3",
+   "decision": "D3",
+   "change": "standard_metric_rule (unchanged labels) and grouped_metric_rule (GroupedRecall@K, AllCoreGroups@K) declared."
+  },
+  {
+   "id": "C4",
+   "decision": "D4",
+   "change": "partial_source_limitation: query-specific note on the 17 queries with PARTIAL relevant evidence."
+  },
+  {
+   "id": "C5",
+   "decision": "D5",
+   "change": "answer_boundaries: FAC-10 (accessibility), TRV-06 (eligibility), plus TRV-02, TRV-05, UNA-05."
+  },
+  {
+   "id": "C6",
+   "decision": "D6",
+   "change": "conflict_status UNRESOLVED_RETAINED on FRS-01..04; review split into ai/external_ai/owner/independent_human/domain dimensions."
+  },
+  {
+   "id": "C7",
+   "decision": "schema",
+   "change": "source_dimensions per chunk: source_verification_status and usage_licence/allowed_use copied verbatim from sources.csv as separate fields (no re-mapping)."
+  },
+  {
+   "id": "C8",
+   "decision": "D2 (targeted verification 2026-12-01)",
+   "change": "SVC-05: 16 state chunks reclassified ALTERNATIVE_OR_EQUIVALENT -> SUPPORTING_EVIDENCE (their shared sentence is builder-authored, build_dataset.py:310); the group is satisfied only by DGM-BEDS-META#c1. Labels and standard metrics unchanged. v1.1 sha 6a62e62d... -> e87b5572..."
+  }
+ ],
+ "query_level_changes": [
+  {
+   "query_id": "FAC-01",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "FAC-02",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "FAC-03",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "note: Optional rewording to 'W.P. Kuala Lumpur' was proposed by the AI review; the query text is kept unchanged (D1) so v1.0 and v1.1 results stay comparable."
+   ]
+  },
+  {
+   "query_id": "FAC-04",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "FAC-05",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "FAC-06",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added",
+    "domain review required: HEALTH_DATA_DEFINITION"
+   ]
+  },
+  {
+   "query_id": "FAC-07",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added"
+   ]
+  },
+  {
+   "query_id": "FAC-08",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added"
+   ]
+  },
+  {
+   "query_id": "FAC-09",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "FAC-10",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added",
+    "2 answer boundary(ies)",
+    "domain review required: ACCESSIBILITY"
+   ]
+  },
+  {
+   "query_id": "SVC-01",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "SVC-02",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "SVC-03",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "SVC-04",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "SVC-05",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "17 labels -> 1 core group(s)",
+    "note: 17-label set preserved (D1); grouped metrics treat it as one core group (D2/D3).",
+    "C8: state chunks SUPPORTING, group satisfied only by DGM-BEDS-META#c1"
+   ]
+  },
+  {
+   "query_id": "SVC-06",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "SVC-07",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "additional_supporting_evidence: DGM-STAFF-NATIONAL#c2",
+    "note: DGM-STAFF-NATIONAL#c2 recorded as extra supporting evidence outside the metric labels (D1/D3)."
+   ]
+  },
+  {
+   "query_id": "SVC-08",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "TRV-01",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added",
+    "domain review required: HEALTHCARE_TRAVEL_STATISTICS"
+   ]
+  },
+  {
+   "query_id": "TRV-02",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added",
+    "1 answer boundary(ies)",
+    "domain review required: HEALTHCARE_TRAVEL_STATISTICS"
+   ]
+  },
+  {
+   "query_id": "TRV-03",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added"
+   ]
+  },
+  {
+   "query_id": "TRV-04",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added",
+    "domain review required: ACCREDITATION"
+   ]
+  },
+  {
+   "query_id": "TRV-05",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "1 answer boundary(ies)"
+   ]
+  },
+  {
+   "query_id": "TRV-06",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added",
+    "2 answer boundary(ies)",
+    "domain review required: SERVICE_ELIGIBILITY"
+   ]
+  },
+  {
+   "query_id": "TRN-01",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added"
+   ]
+  },
+  {
+   "query_id": "TRN-02",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added"
+   ]
+  },
+  {
+   "query_id": "TRN-03",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added"
+   ]
+  },
+  {
+   "query_id": "TRN-04",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added"
+   ]
+  },
+  {
+   "query_id": "TRN-05",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added"
+   ]
+  },
+  {
+   "query_id": "TRN-06",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "TRN-07",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "FRS-01",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added",
+    "conflict_status UNRESOLVED_RETAINED (possibly definitional: NEEDS_SOURCE_CLARIFICATION on how HKL beds are classified)",
+    "domain review required: HEALTH_DATA_DEFINITION"
+   ]
+  },
+  {
+   "query_id": "FRS-02",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added",
+    "conflict_status UNRESOLVED_RETAINED"
+   ]
+  },
+  {
+   "query_id": "FRS-03",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "partial_source_limitation added",
+    "conflict_status UNRESOLVED_RETAINED"
+   ]
+  },
+  {
+   "query_id": "FRS-04",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "conflict_status UNRESOLVED_RETAINED"
+   ]
+  },
+  {
+   "query_id": "FRS-05",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "UNA-01",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "domain review required: HEALTH_DATA_DEFINITION"
+   ]
+  },
+  {
+   "query_id": "UNA-02",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "UNA-03",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "domain review required: SERVICE_ELIGIBILITY"
+   ]
+  },
+  {
+   "query_id": "UNA-04",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "roles/groups/source dimensions/review fields only"
+   ]
+  },
+  {
+   "query_id": "UNA-05",
+   "v1_0_fields_changed": false,
+   "additions": [
+    "1 answer boundary(ies)",
+    "domain review required: CLINICAL_SAFETY"
+   ]
+  }
+ ]
+}

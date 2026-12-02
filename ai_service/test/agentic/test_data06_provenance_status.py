@@ -63,10 +63,14 @@ async def test_rebuilt_records_carry_their_status_and_no_invented_scores(tmp_pat
     assert hospital["provenance"]["confidence_score"] is None
     assert hospital["provenance"]["authority_score"] is None
 
-    doctor = (await _lookup(config, "doctor", "ramesh")).results[0]
-    assert doctor["_verification_status"] == "unknown"
-    assert {"average_rating", "review_count", "bio"} <= set(doctor["_unsupported_fields"])
-    assert doctor["_date_status"] == kb_tool.DATE_UNKNOWN
+    # Data governance (2026-12-02, R-3): doctor records are withheld at runtime, so the doctor entry that used to
+    # carry this check is never returned. The same mechanism is checked on a record that is still returned.
+    doctor = await _lookup(config, "doctor", "ramesh")
+    assert doctor.results == [] and doctor.withheld_category is not None
+    treatment = (await _lookup(config, "treatment", "knee replacement")).results[0]
+    assert treatment["_verification_status"] == "unknown"
+    assert {"estimated_market_cost_range_usd_min", "typical_hospital_stay"} <= set(treatment["_unsupported_fields"])
+    assert treatment["_date_status"] == kb_tool.DATE_UNKNOWN
 
 
 @pytest.mark.parametrize("provenance, expected", [

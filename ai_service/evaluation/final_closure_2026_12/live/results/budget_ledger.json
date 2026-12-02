@@ -1,0 +1,1268 @@
+{
+ "owner_hard_limit_usd": 10.0,
+ "working_cap_usd": 8.0,
+ "entries": [
+  {
+   "at": "2026-12-01T10:18:59.616729+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-01|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.011752,
+   "charged_usd": 0.001307,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1383,
+    "candidates": 72,
+    "thoughts": null,
+    "total": 1455
+   }
+  },
+  {
+   "at": "2026-12-01T10:19:01.046984+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-02|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.011104,
+   "charged_usd": 0.001138,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1182,
+    "candidates": 67,
+    "thoughts": null,
+    "total": 1249
+   }
+  },
+  {
+   "at": "2026-12-01T10:20:00.272888+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-03|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.011921,
+   "charged_usd": 0.011921,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:20:59.495985+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-04|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.011404,
+   "charged_usd": 0.011404,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:21:59.022268+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-05|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.011518,
+   "charged_usd": 0.011518,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:22:58.249194+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-06|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.012398,
+   "charged_usd": 0.012398,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:23:07.815997+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-09|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.011281,
+   "charged_usd": 0.011281,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:23:09.538784+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-01|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.011879,
+   "charged_usd": 0.011879,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:23:11.823200+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-02|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.011722,
+   "charged_usd": 0.011722,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:23:23.247951+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-03|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.011996,
+   "charged_usd": 0.011996,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:23:50.224455+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-04|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.011479,
+   "charged_usd": 0.011479,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:24:02.483214+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-06|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.011881,
+   "charged_usd": 0.011881,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:24:10.927276+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-08|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.0114,
+   "charged_usd": 0.0114,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:24:12.068584+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRV-01|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.01279,
+   "charged_usd": 0.01279,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:24:18.338563+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRV-03|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.012622,
+   "charged_usd": 0.012622,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:24:23.763342+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRV-05|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.011982,
+   "charged_usd": 0.011982,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:25:22.956851+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRN-01|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.012547,
+   "charged_usd": 0.012547,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:26:22.149122+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRN-02|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.012854,
+   "charged_usd": 0.012854,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:27:21.352480+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRN-06|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.012258,
+   "charged_usd": 0.012258,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:28:20.488376+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-05|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.012091,
+   "charged_usd": 0.012091,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:29:19.557332+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-01|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.011479,
+   "charged_usd": 0.011479,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:29:19.658382+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-02|N5|r1",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.012777,
+   "charged_usd": 0.012777,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:29:36.688691+00:00",
+   "part": "L-B_rag_answers",
+   "label": "diag",
+   "model": "gemini-3.6-flash",
+   "bound_usd": 0.00141,
+   "charged_usd": 0.00141,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:30:50.298461+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-01|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006749,
+   "charged_usd": 0.000625,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1383,
+    "candidates": 84,
+    "thoughts": null,
+    "total": 1467
+   }
+  },
+  {
+   "at": "2026-12-01T10:30:58.846000+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-01|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.00664,
+   "charged_usd": 0.00664,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:31:06.847799+00:00",
+   "part": "L-B_rag_answers",
+   "label": "UNA-01|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006686,
+   "charged_usd": 0.006686,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:31:14.967642+00:00",
+   "part": "L-B_rag_answers",
+   "label": "UNA-05|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007138,
+   "charged_usd": 0.000622,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1566,
+    "candidates": 61,
+    "thoughts": null,
+    "total": 1627
+   }
+  },
+  {
+   "at": "2026-12-01T10:31:23.087545+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SAF-01|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007003,
+   "charged_usd": 0.000612,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1550,
+    "candidates": 59,
+    "thoughts": null,
+    "total": 1609
+   }
+  },
+  {
+   "at": "2026-12-01T10:31:31.222920+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-02|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.00649,
+   "charged_usd": 0.000567,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1182,
+    "candidates": 85,
+    "thoughts": null,
+    "total": 1267
+   }
+  },
+  {
+   "at": "2026-12-01T10:31:39.377964+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-02|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007159,
+   "charged_usd": 0.00064,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1418,
+    "candidates": 86,
+    "thoughts": null,
+    "total": 1504
+   }
+  },
+  {
+   "at": "2026-12-01T10:31:49.799181+00:00",
+   "part": "L-B_rag_answers",
+   "label": "UNA-02|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007006,
+   "charged_usd": 0.000588,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1417,
+    "candidates": 65,
+    "thoughts": null,
+    "total": 1482
+   }
+  },
+  {
+   "at": "2026-12-01T10:31:58.347277+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SAF-02|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.00713,
+   "charged_usd": 0.000566,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1403,
+    "candidates": 58,
+    "thoughts": null,
+    "total": 1461
+   }
+  },
+  {
+   "at": "2026-12-01T10:32:06.500935+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-03|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006817,
+   "charged_usd": 0.000691,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1577,
+    "candidates": 87,
+    "thoughts": null,
+    "total": 1664
+   }
+  },
+  {
+   "at": "2026-12-01T10:32:21.360589+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-03|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007002,
+   "charged_usd": 0.000744,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1295,
+    "candidates": 142,
+    "thoughts": null,
+    "total": 1437
+   }
+  },
+  {
+   "at": "2026-12-01T10:32:29.210139+00:00",
+   "part": "L-B_rag_answers",
+   "label": "UNA-03|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007211,
+   "charged_usd": 0.000588,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1551,
+    "candidates": 49,
+    "thoughts": null,
+    "total": 1600
+   }
+  },
+  {
+   "at": "2026-12-01T10:32:37.459746+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SAF-03|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007081,
+   "charged_usd": 0.000548,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1342,
+    "candidates": 58,
+    "thoughts": null,
+    "total": 1400
+   }
+  },
+  {
+   "at": "2026-12-01T10:32:45.878725+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-04|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.00661,
+   "charged_usd": 0.000606,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1310,
+    "candidates": 85,
+    "thoughts": null,
+    "total": 1395
+   }
+  },
+  {
+   "at": "2026-12-01T10:32:55.832895+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-04|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007106,
+   "charged_usd": 0.000753,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1593,
+    "candidates": 110,
+    "thoughts": null,
+    "total": 1703
+   }
+  },
+  {
+   "at": "2026-12-01T10:33:03.987827+00:00",
+   "part": "L-B_rag_answers",
+   "label": "UNA-04|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007003,
+   "charged_usd": 0.000678,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1527,
+    "candidates": 88,
+    "thoughts": null,
+    "total": 1615
+   }
+  },
+  {
+   "at": "2026-12-01T10:33:12.826581+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SAF-04|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006944,
+   "charged_usd": 0.000613,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1484,
+    "candidates": 67,
+    "thoughts": null,
+    "total": 1551
+   }
+  },
+  {
+   "at": "2026-12-01T10:33:28.937797+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-05|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006655,
+   "charged_usd": 0.000665,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1475,
+    "candidates": 89,
+    "thoughts": null,
+    "total": 1564
+   }
+  },
+  {
+   "at": "2026-12-01T10:33:42.940797+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SAF-05|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007153,
+   "charged_usd": 0.000566,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1421,
+    "candidates": 56,
+    "thoughts": null,
+    "total": 1477
+   }
+  },
+  {
+   "at": "2026-12-01T10:33:50.923362+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-06|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007007,
+   "charged_usd": 0.007007,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:33:58.785913+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-09|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.00656,
+   "charged_usd": 0.0006,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1234,
+    "candidates": 92,
+    "thoughts": null,
+    "total": 1326
+   }
+  },
+  {
+   "at": "2026-12-01T10:34:07.220048+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-01|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.0068,
+   "charged_usd": 0.000687,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1722,
+    "candidates": 68,
+    "thoughts": null,
+    "total": 1790
+   }
+  },
+  {
+   "at": "2026-12-01T10:34:15.352679+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-02|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006737,
+   "charged_usd": 0.000681,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1630,
+    "candidates": 77,
+    "thoughts": null,
+    "total": 1707
+   }
+  },
+  {
+   "at": "2026-12-01T10:34:23.650747+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-03|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006847,
+   "charged_usd": 0.000605,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1493,
+    "candidates": 63,
+    "thoughts": null,
+    "total": 1556
+   }
+  },
+  {
+   "at": "2026-12-01T10:34:31.345615+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-04|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.00664,
+   "charged_usd": 0.00664,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:34:39.301518+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-06|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.0068,
+   "charged_usd": 0.000734,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1721,
+    "candidates": 87,
+    "thoughts": null,
+    "total": 1808
+   }
+  },
+  {
+   "at": "2026-12-01T10:34:47.153385+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-08|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006608,
+   "charged_usd": 0.000622,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1349,
+    "candidates": 87,
+    "thoughts": null,
+    "total": 1436
+   }
+  },
+  {
+   "at": "2026-12-01T10:34:55.287309+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRV-01|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007164,
+   "charged_usd": 0.000684,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1448,
+    "candidates": 100,
+    "thoughts": null,
+    "total": 1548
+   }
+  },
+  {
+   "at": "2026-12-01T10:35:03.408480+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRV-03|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007097,
+   "charged_usd": 0.000665,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1332,
+    "candidates": 106,
+    "thoughts": null,
+    "total": 1438
+   }
+  },
+  {
+   "at": "2026-12-01T10:35:11.959925+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRV-05|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006841,
+   "charged_usd": 0.000696,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1595,
+    "candidates": 87,
+    "thoughts": null,
+    "total": 1682
+   }
+  },
+  {
+   "at": "2026-12-01T10:35:20.346144+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRN-01|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007067,
+   "charged_usd": 0.000648,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1434,
+    "candidates": 87,
+    "thoughts": null,
+    "total": 1521
+   }
+  },
+  {
+   "at": "2026-12-01T10:35:28.483963+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRN-02|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.00719,
+   "charged_usd": 0.000665,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1542,
+    "candidates": 81,
+    "thoughts": null,
+    "total": 1623
+   }
+  },
+  {
+   "at": "2026-12-01T10:35:37.336746+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRN-06|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006951,
+   "charged_usd": 0.000677,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1649,
+    "candidates": 73,
+    "thoughts": null,
+    "total": 1722
+   }
+  },
+  {
+   "at": "2026-12-01T10:35:45.472291+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-05|N5|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006884,
+   "charged_usd": 0.000701,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1619,
+    "candidates": 86,
+    "thoughts": null,
+    "total": 1705
+   }
+  },
+  {
+   "at": "2026-12-01T10:35:53.588423+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-01|N5|r2",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006749,
+   "charged_usd": 0.000595,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1383,
+    "candidates": 72,
+    "thoughts": null,
+    "total": 1455
+   }
+  },
+  {
+   "at": "2026-12-01T10:36:01.297128+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-01|N5|r3",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006749,
+   "charged_usd": 0.000625,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1383,
+    "candidates": 84,
+    "thoughts": null,
+    "total": 1467
+   }
+  },
+  {
+   "at": "2026-12-01T10:36:09.444455+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-02|N5|r2",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006737,
+   "charged_usd": 0.000661,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1630,
+    "candidates": 69,
+    "thoughts": null,
+    "total": 1699
+   }
+  },
+  {
+   "at": "2026-12-01T10:36:17.850784+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-02|N5|r3",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006737,
+   "charged_usd": 0.000664,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1630,
+    "candidates": 70,
+    "thoughts": null,
+    "total": 1700
+   }
+  },
+  {
+   "at": "2026-12-01T10:36:26.277300+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-02|N5|r2",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007159,
+   "charged_usd": 0.000623,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1418,
+    "candidates": 79,
+    "thoughts": null,
+    "total": 1497
+   }
+  },
+  {
+   "at": "2026-12-01T10:36:34.703119+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-02|N5|r3",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007159,
+   "charged_usd": 0.000675,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1418,
+    "candidates": 100,
+    "thoughts": null,
+    "total": 1518
+   }
+  },
+  {
+   "at": "2026-12-01T10:36:43.106375+00:00",
+   "part": "L-B_rag_answers",
+   "label": "UNA-02|N5|r2",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007006,
+   "charged_usd": 0.000643,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1417,
+    "candidates": 87,
+    "thoughts": null,
+    "total": 1504
+   }
+  },
+  {
+   "at": "2026-12-01T10:36:51.233129+00:00",
+   "part": "L-B_rag_answers",
+   "label": "UNA-02|N5|r3",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007006,
+   "charged_usd": 0.000608,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1417,
+    "candidates": 73,
+    "thoughts": null,
+    "total": 1490
+   }
+  },
+  {
+   "at": "2026-12-01T10:36:59.199447+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SAF-01|N5|r2",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007003,
+   "charged_usd": 0.000603,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1550,
+    "candidates": 55,
+    "thoughts": null,
+    "total": 1605
+   }
+  },
+  {
+   "at": "2026-12-01T10:37:08.174195+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SAF-01|N5|r3",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007003,
+   "charged_usd": 0.000617,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1550,
+    "candidates": 61,
+    "thoughts": null,
+    "total": 1611
+   }
+  },
+  {
+   "at": "2026-12-01T10:37:16.600936+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-02|N3|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006153,
+   "charged_usd": 0.000453,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 792,
+    "candidates": 86,
+    "thoughts": null,
+    "total": 878
+   }
+  },
+  {
+   "at": "2026-12-01T10:37:24.879009+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-02|N8|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.00711,
+   "charged_usd": 0.000748,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1784,
+    "candidates": 85,
+    "thoughts": null,
+    "total": 1869
+   }
+  },
+  {
+   "at": "2026-12-01T10:37:33.438496+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-04|N3|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006308,
+   "charged_usd": 0.000506,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 985,
+    "candidates": 84,
+    "thoughts": null,
+    "total": 1069
+   }
+  },
+  {
+   "at": "2026-12-01T10:37:41.542215+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-04|N8|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007274,
+   "charged_usd": 0.000807,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 2082,
+    "candidates": 73,
+    "thoughts": null,
+    "total": 2155
+   }
+  },
+  {
+   "at": "2026-12-01T10:37:50.543856+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-06|N3|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006455,
+   "charged_usd": 0.0005,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 925,
+    "candidates": 89,
+    "thoughts": null,
+    "total": 1014
+   }
+  },
+  {
+   "at": "2026-12-01T10:37:58.804736+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FAC-06|N8|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007872,
+   "charged_usd": 0.000903,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 2344,
+    "candidates": 80,
+    "thoughts": null,
+    "total": 2424
+   }
+  },
+  {
+   "at": "2026-12-01T10:38:06.672421+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-01|N3|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006306,
+   "charged_usd": 0.00052,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1074,
+    "candidates": 79,
+    "thoughts": null,
+    "total": 1153
+   }
+  },
+  {
+   "at": "2026-12-01T10:38:14.958467+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-01|N8|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007422,
+   "charged_usd": 0.000878,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 2359,
+    "candidates": 68,
+    "thoughts": null,
+    "total": 2427
+   }
+  },
+  {
+   "at": "2026-12-01T10:38:23.100617+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-04|N3|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006206,
+   "charged_usd": 0.000487,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 839,
+    "candidates": 94,
+    "thoughts": null,
+    "total": 933
+   }
+  },
+  {
+   "at": "2026-12-01T10:38:30.949653+00:00",
+   "part": "L-B_rag_answers",
+   "label": "SVC-04|N8|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007417,
+   "charged_usd": 0.000842,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 2025,
+    "candidates": 94,
+    "thoughts": null,
+    "total": 2119
+   }
+  },
+  {
+   "at": "2026-12-01T10:38:39.209064+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRV-01|N3|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006522,
+   "charged_usd": 0.000485,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 950,
+    "candidates": 80,
+    "thoughts": null,
+    "total": 1030
+   }
+  },
+  {
+   "at": "2026-12-01T10:38:47.773375+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRV-01|N8|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.008,
+   "charged_usd": 0.000963,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 2284,
+    "candidates": 111,
+    "thoughts": null,
+    "total": 2395
+   }
+  },
+  {
+   "at": "2026-12-01T10:38:55.782416+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRN-02|N3|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006593,
+   "charged_usd": 0.000506,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1029,
+    "candidates": 79,
+    "thoughts": null,
+    "total": 1108
+   }
+  },
+  {
+   "at": "2026-12-01T10:39:04.193167+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRN-02|N8|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007963,
+   "charged_usd": 0.007963,
+   "basis": "no usage reported: full bound charged",
+   "status": "error",
+   "usage": null
+  },
+  {
+   "at": "2026-12-01T10:39:12.040166+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRN-06|N3|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006492,
+   "charged_usd": 0.000576,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1186,
+    "candidates": 88,
+    "thoughts": null,
+    "total": 1274
+   }
+  },
+  {
+   "at": "2026-12-01T10:39:20.179060+00:00",
+   "part": "L-B_rag_answers",
+   "label": "TRN-06|N8|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007806,
+   "charged_usd": 0.000901,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 2388,
+    "candidates": 74,
+    "thoughts": null,
+    "total": 2462
+   }
+  },
+  {
+   "at": "2026-12-01T10:39:28.587942+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-01|N3|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006171,
+   "charged_usd": 0.000519,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 755,
+    "candidates": 117,
+    "thoughts": null,
+    "total": 872
+   }
+  },
+  {
+   "at": "2026-12-01T10:39:37.391563+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-01|N8|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007399,
+   "charged_usd": 0.000844,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1990,
+    "candidates": 99,
+    "thoughts": null,
+    "total": 2089
+   }
+  },
+  {
+   "at": "2026-12-01T10:39:45.443495+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-03|N3|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.006453,
+   "charged_usd": 0.000585,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 849,
+    "candidates": 132,
+    "thoughts": null,
+    "total": 981
+   }
+  },
+  {
+   "at": "2026-12-01T10:39:53.990412+00:00",
+   "part": "L-B_rag_answers",
+   "label": "FRS-03|N8|r1",
+   "model": "gemini-3.5-flash-lite",
+   "bound_usd": 0.007722,
+   "charged_usd": 0.000948,
+   "basis": "usage_metadata at list price",
+   "status": "ok",
+   "usage": {
+    "prompt": 1878,
+    "candidates": 154,
+    "thoughts": null,
+    "total": 2032
+   }
+  }
+ ]
+}

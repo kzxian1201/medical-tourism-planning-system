@@ -322,6 +322,11 @@ class AppConfig:
     # E-5.0: GOCARE_DEMO_MODE replaces all four model calls with scripted
     # synthetic agents (ai_service/src/agentic/demo). Off unless set explicitly.
     demo_mode: bool = False
+    # Medical KB retrieval strategy, GOWELL_KB_RETRIEVAL (bm25 | keyword | dense | hybrid). Default BM25 by owner
+    # decision 2026-12-02 (kb_retrieval.DEFAULT_STRATEGY); keyword = explicit override / rollback.
+    kb_retrieval: str = "bm25"
+    # Opt-in KB retrieval tracing, GOWELL_KB_TRACE (off | fingerprint | terms). Off unless set; never raw input.
+    kb_trace: str = "off"
 
     storage: StorageConfig = field(default_factory=StorageConfig)
     api: APIKeysConfig = field(default_factory=APIKeysConfig)
@@ -343,6 +348,9 @@ class AppConfig:
 
         config.environment = app_env()
         config.demo_mode = demo_mode_from_env()
+        from ai_service.src.agentic.tools.kb_retrieval import strategy_from_env, trace_mode_from_env
+        config.kb_retrieval = strategy_from_env()
+        config.kb_trace = trace_mode_from_env()
         config.storage.postgres_uri = os.getenv("POSTGRES_URI","")
         config.prompts.version = os.getenv("PROMPT_VERSION","default")
         config.models = ModelConfig.from_env()
