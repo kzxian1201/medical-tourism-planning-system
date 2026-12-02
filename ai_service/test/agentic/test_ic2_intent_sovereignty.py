@@ -6,16 +6,23 @@ Invariants:
   * unknown accessibility evidence is never treated as support; an explicit lack of a need is never accepted;
   * agent defaults stay AGENT_SUGGESTED; only the user's own choice is USER_SELECTED.
 
-Levels: the rule (policies/intent_sovereignty.py); the REAL main graph with scripted department agents and the
-real KB (read-only) for catalogue evidence; the REAL API demo journey (scripted agents, no model call).
+Levels: the rule (policies/intent_sovereignty.py); the REAL main graph with scripted department agents and, for
+catalogue evidence, a KB rebuilt deterministically from the tracked seed files (kb_rebuild.py) so the tests do not depend
+on the git-ignored runtime KB file; the REAL API demo journey (scripted agents, no model call).
 """
 from __future__ import annotations
 
 import asyncio
+import sqlite3
+from contextlib import closing
 
 import pytest
 from fastapi.testclient import TestClient
 
+from ai_service import kb_rebuild
+from ai_service.src.agentic.config import AppConfig
+from ai_service.src.agentic.graph import graph as graph_module
+from ai_service.src.agentic.graph.checkpointing import memory_checkpointer
 from ai_service.src.agentic.graph.subgraphs import travel_subgraph as ts
 from ai_service.src.agentic.graph.workflow_state import status_of, workflow_of
 from ai_service.src.agentic.models.common import Money, MoneyRange
@@ -88,6 +95,22 @@ def test_kb_recorded_feature_is_provider_claimed_never_confirmed():
 
 
 # ------------------------------------------------------------------ runtime: clinic city (real graph)
+@pytest.fixture
+def seed_kb_app(agents, tmp_path):
+    """The main graph reading a KB rebuilt from the tracked seed files (ai_service/src/data), the same records as the
+    runtime KB's catalogue entries. CI runs without the git-ignored runtime KB file (2026-12-02, CI run #40), where the
+    catalogue would otherwise be empty and these tests would measure nothing about catalogue evidence."""
+    source, kb_dir = tmp_path / "source.db", tmp_path / "kb"
+    with closing(sqlite3.connect(source)) as db:
+        db.execute(kb_rebuild.CREATE_TABLE_SQL)
+        db.commit()
+    kb_dir.mkdir()
+    kb_rebuild.rebuild(source, kb_dir / "medical_knowledge.db")
+    config = AppConfig.from_env()
+    config.storage.db_dir = kb_dir
+    return graph_module.create_main_graph(config, checkpointer=memory_checkpointer(), enable_interrupts=True)
+
+
 async def _medical(app, agents, options, **profile_kw):
     agents.medical.response = MedicalPlanningOutput(medical_plan_options=options)
     await run(app, start_dated("I need a knee replacement", **profile_kw))
@@ -124,16 +147,16 @@ async def test_missing_clinic_city_is_kept_but_visibly_unresolved(app, agents):
 
 
 @pytest.mark.asyncio
-async def test_catalogue_clinic_in_johor_claimed_as_kl_is_a_conflict(app, agents):
-    snap = await _medical(app, agents, [option(name="Gleneagles Hospital Medini Johor", location="Kuala Lumpur")],
+async def test_catalogue_clinic_in_johor_claimed_as_kl_is_a_conflict(seed_kb_app, agents):
+    snap = await _medical(seed_kb_app, agents, [option(name="Gleneagles Hospital Medini Johor", location="Kuala Lumpur")],
                           medicalDestinationCity="Kuala Lumpur")
     assert not snap.values.get("medical_plan_options")
     assert workflow_of(snap.values).errors[-1].details.get("code") == isov.CITY_MISMATCH_CODE
 
 
 @pytest.mark.asyncio
-async def test_catalogue_clinic_in_kl_matches_as_catalogue_recorded(app, agents):
-    snap = await _medical(app, agents, [option(name="Prince Court Medical Centre", location="Kuala Lumpur")],
+async def test_catalogue_clinic_in_kl_matches_as_catalogue_recorded(seed_kb_app, agents):
+    snap = await _medical(seed_kb_app, agents, [option(name="Prince Court Medical Centre", location="Kuala Lumpur")],
                           medicalDestinationCity="Kuala Lumpur")
     check = snap.values["medical_plan_options"][0].location_check
     assert check["outcome"] == isov.MATCH and check["evidence"] == isov.CATALOGUE_RECORDED
