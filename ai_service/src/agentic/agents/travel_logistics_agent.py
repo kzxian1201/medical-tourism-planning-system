@@ -33,13 +33,14 @@ def load_prompt_content(config: AppConfig,agent_name: str) -> str:
 TOOL_CALL_LIMIT = 8
 
 
-def create_logistics_agent(config: AppConfig):
+def create_logistics_agent(config: AppConfig, llm=None):
     """Create the Travel Logistics Agent."""
     if config.demo_mode:
         # E-5.0: scripted synthetic agent; never a model, never a fallback to one.
         return scripted_agent("logistics")
 
-    llm = get_model("planner", config)
+    # llm: a specific planner model (call-time fallback, graph/runtime_fallback.py); default: the factory's choice.
+    llm = llm if llm is not None else get_model("planner", config)
 
     tools = [
         create_web_research_tool(config),

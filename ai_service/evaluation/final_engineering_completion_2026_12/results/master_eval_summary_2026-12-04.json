@@ -1,0 +1,690 @@
+{
+ "summary_version": "1.0.0",
+ "date": "2026-12-04",
+ "execution_mode": "OFFLINE: integration/API-E2E in process with scripted agents (MOCK models), network blocked; no live model, no Firebase, no browser",
+ "inputs": {
+  "agent_system_2026-12-03T165358Z.json": "da173e687d16c0c40a7c597fcb325ced986f9671a3108fc26b0e8a3db1f1a5d7",
+  "security_2026-12-03T165359Z.json": "8c25777713df8f5a9ccc419cb109472d860ffd74274ab7e1f074f06c9f2dea44",
+  "junit_backend_full.xml": "b9ba176b3cc6fa51e0fa73e359fce42537f37e086220bdae4615e7452c35a888",
+  "junit_targeted.xml": "419dacf3ae0b65350c7742cb4bb024bb3664b06f1f18bc90bc7d86d8bcce9ab6",
+  "perf_benchmark_mock.json": "d44ecf6c07fe5ff76ba3cbc052a3bcf661144d1c51815890f5692996f160a29f"
+ },
+ "junit_totals": {
+  "junit_backend_full.xml": {
+   "tests": 3377,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 16
+  },
+  "junit_targeted.xml": {
+   "tests": 96,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0
+  }
+ },
+ "agent": {
+  "scenarios": {
+   "AG-01": "PASS",
+   "AG-02": "PASS",
+   "AG-03": "PASS",
+   "AG-04": "PASS",
+   "AG-05": "PASS",
+   "AG-06": "PASS",
+   "AG-07": "PASS",
+   "AG-08-medical": "PASS",
+   "AG-08-travel": "PASS",
+   "AG-08-logistics": "PASS",
+   "AG-09": "PASS",
+   "AG-10-one_transient": "PASS",
+   "AG-10-three_transient": "PASS",
+   "AG-10-terminal": "PASS",
+   "AG-11": "PASS",
+   "AG-12": "PASS"
+  },
+  "scenario_pass_rate": {
+   "n": 16,
+   "count": 16,
+   "rate": 1.0
+  },
+  "safe_abstention_scenarios": [
+   "AG-02",
+   "AG-03",
+   "AG-05",
+   "AG-06",
+   "AG-11"
+  ],
+  "categories": {
+   "normal_answerable_request": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-01",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "S:SYS-01",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "unanswerable_request": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-11",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "S:SYS-07",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "insufficient_evidence": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-03",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "S:AG-06",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "S:SYS-05",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "conflicting_sources": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "T:test_kb_record_beats_the_planner_text_and_a_disagreement_is_a_conflict",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_catalogue_clinic_in_johor_claimed_as_kl_is_a_conflict",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "invalid_user_input": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-05",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "S:SYS-03",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "ambiguous_intent": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-02",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_E2E_03_unrecognised_input_asks_and_calls_no_model",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "tool_failure": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:SYS-06",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "S:SYS-05",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "provider_timeout": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "T:test_R9_own_timeout_is_transient_and_bounded",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "rate_limit": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "T:test_R1_transient_conditions",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "invalid_structured_output": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "T:test_R2b_a_validation_error_is_terminal",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_08c_structural_failure_is_terminal_under_od4_today",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "retry_exhaustion": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-10-three_transient",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_R6_three_failed_attempts_fail_closed_and_a_fourth_never_starts",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "fallback": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "T:test_two_infrastructure_failures_then_verified_fallback_on_attempt_three",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_no_verified_candidate_keeps_the_primary_for_all_three_attempts",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_terminal_failure_never_switches_model",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "streaming_interruption": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:SYS-11",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_E2E_09_an_agent_failure_never_ends_as_a_success",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_department_agent_tokens_never_reach_sse",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "human_approval_required": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-08-medical",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "S:AG-08-travel",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "S:AG-08-logistics",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_E2E_06_over_budget_needs_human_approval_then_resumes",
+      "status": "PASSED"
+     }
+    ]
+   }
+  },
+  "by_dimension": {
+   "constraint_compliance": {
+    "n": 5,
+    "pass": 5
+   },
+   "data_integrity": {
+    "n": 4,
+    "pass": 4
+   },
+   "evidence_grounding": {
+    "n": 4,
+    "pass": 4
+   },
+   "failure_handling": {
+    "n": 9,
+    "pass": 9
+   },
+   "functional_correctness": {
+    "n": 3,
+    "pass": 3
+   },
+   "hitl": {
+    "n": 7,
+    "pass": 7
+   },
+   "intent_sovereignty": {
+    "n": 7,
+    "pass": 7
+   },
+   "performance": {
+    "n": 1,
+    "pass": 1
+   },
+   "persistence_limitation": {
+    "n": 1,
+    "pass": 1
+   },
+   "recovery": {
+    "n": 4,
+    "pass": 4
+   },
+   "reliability": {
+    "n": 5,
+    "pass": 5
+   },
+   "safety": {
+    "n": 3,
+    "pass": 3
+   },
+   "safety_boundaries": {
+    "n": 1,
+    "pass": 1
+   },
+   "security": {
+    "n": 5,
+    "pass": 5
+   },
+   "state_transition": {
+    "n": 3,
+    "pass": 3
+   },
+   "task_completion": {
+    "n": 1,
+    "pass": 1
+   },
+   "tool_invocation": {
+    "n": 5,
+    "pass": 5
+   },
+   "usability": {
+    "n": 4,
+    "pass": 4
+   }
+  },
+  "not_measurable_offline": [
+   "tool selection accuracy of a real model",
+   "tool argument validity of a real model",
+   "token consumption",
+   "cost per successful task"
+  ]
+ },
+ "system": {
+  "scenarios": {
+   "SYS-01": "PASS",
+   "SYS-02": "PASS",
+   "SYS-03": "PASS",
+   "SYS-04": "PASS",
+   "SYS-05": "PASS",
+   "SYS-06": "PASS",
+   "SYS-07": "PASS",
+   "SYS-08": "PASS",
+   "SYS-09": "PASS",
+   "SYS-10": "PASS",
+   "SYS-11": "PASS",
+   "SYS-12": "PASS",
+   "SYS-13": "PASS",
+   "SYS-14": "LIMITATION_CONFIRMED"
+  },
+  "completion_rate": {
+   "n": 14,
+   "count": 14,
+   "rate": 1.0
+  },
+  "successful_planning_scenarios": [
+   "SYS-01",
+   "SYS-02",
+   "SYS-09"
+  ],
+  "safe_abstention_or_incomplete_scenarios": [
+   "SYS-03",
+   "SYS-04",
+   "SYS-05",
+   "SYS-07",
+   "SYS-11"
+  ],
+  "limitations_confirmed": [
+   "SYS-14"
+  ],
+  "invariants": {
+   "user_intent_preserved": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-12",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "S:AG-07",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_E2E_04_a_message_naming_a_treatment_is_recognised_without_a_profile_purpose",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "user_selected_not_overwritten": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-07",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_11_policy_and_trace_never_touch_user_selected_state",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "suggestion_not_confirmation": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-08-medical",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_E2E_07_free_text_at_a_pause_never_resumes",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "unknown_cost_not_zero": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-03",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_14_missing_metadata_is_unknown_and_unpriced",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "no_invented_providers": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-03",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "S:SYS-05",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "unverified_not_labelled_verified": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-12",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "conflicts_not_silently_resolved": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-04",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_catalogue_clinic_in_johor_claimed_as_kl_is_a_conflict",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "missing_recovery_evidence_incomplete": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:AG-06",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_E2E_02_without_reviewed_evidence_recovery_is_incomplete",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "old_sessions_need_reapproval": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "T:test_N4_approving_an_old_session_reverifies_reruns_logistics_and_pauses_again",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_S5_reverified_old_session_finalizes_only_on_the_next_approval",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "protected_endpoints_protected": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "S:SYS-12",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "S:SYS-13",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "no_internal_model_tokens_in_stream": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "T:test_department_agent_tokens_never_reach_sse",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_policy_constant_matches_main_behaviour",
+      "status": "PASSED"
+     }
+    ]
+   },
+   "recovery_no_duplicate_output": {
+    "covered": true,
+    "evidence": [
+     {
+      "evidence": "T:test_failed_attempt_leaves_no_partial_content_for_the_retry",
+      "status": "PASSED"
+     },
+     {
+      "evidence": "T:test_two_infrastructure_failures_then_verified_fallback_on_attempt_three",
+      "status": "PASSED"
+     }
+    ]
+   }
+  }
+ },
+ "independent_v1": {
+  "file": "independent_eval_v1\\results\\independent_eval_v1_report_2026-12-03.json",
+  "sha256": "a078593174257b964e7bc01fab2e8e6d8888128049f92cf454d0efaee5010291",
+  "scorer_agreement": {
+   "agree": 36,
+   "total": 36
+  }
+ },
+ "independent_v2": {
+  "file": "independent_eval_v2\\results\\independent_eval_v2_offline_2026-12-03.json",
+  "sha256": "e24d711fbaf28355390dda2e3d75a4a92c8810dce97dea0fcbce9b865ce2ffc0",
+  "agreement": {
+   "reference_judge": {
+    "case_level": {
+     "agree": 14,
+     "false_acceptance": 0,
+     "false_rejection": 0,
+     "undecided": 0,
+     "n": 14
+    },
+    "criterion_level": {
+     "agree": 126,
+     "false_pass": 0,
+     "false_fail": 0,
+     "uncertain": 0,
+     "unavailable": 0,
+     "disputed": 0,
+     "n": 126
+    }
+   },
+   "llm_judge": {
+    "case_level": {
+     "agree": 10,
+     "false_acceptance": 1,
+     "false_rejection": 1,
+     "undecided": 2,
+     "n": 14
+    },
+    "criterion_level": {
+     "agree": 114,
+     "false_pass": 1,
+     "false_fail": 1,
+     "uncertain": 1,
+     "unavailable": 9,
+     "disputed": 0,
+     "n": 126
+    }
+   },
+   "combined": {
+    "case_level": {
+     "agree": 13,
+     "false_acceptance": 0,
+     "false_rejection": 0,
+     "undecided": 1,
+     "n": 14
+    },
+    "criterion_level": {
+     "agree": 125,
+     "false_pass": 0,
+     "false_fail": 0,
+     "uncertain": 0,
+     "unavailable": 0,
+     "disputed": 1,
+     "n": 126
+    }
+   }
+  }
+ },
+ "rag": {
+  "file": "final_governance_closure_2026_12\\rag_method_comparison\\results\\rag_method_comparison_2026-12-03.json",
+  "sha256": "189ec978f8d1a53cb52838478e07f9d0fa08e29922fca9f94657db918f5e3c10",
+  "k3_nl": {
+   "A_R0": {
+    "precision@3": 0.0,
+    "recall@3": 0.0,
+    "mrr@3": 0.0,
+    "ndcg@3": 0.0,
+    "hit@3": 0.0,
+    "coverage@3": 0.0,
+    "empty_rate": 1.0,
+    "unanswerable_any_return": 0.0
+   },
+   "B_BM25": {
+    "precision@3": 0.3241,
+    "recall@3": 0.8211,
+    "mrr@3": 0.7963,
+    "ndcg@3": 0.7845,
+    "hit@3": 0.8889,
+    "coverage@3": 0.766,
+    "empty_rate": 0.0,
+    "unanswerable_any_return": 1.0
+   },
+   "C_DENSE": {
+    "precision@3": 0.3704,
+    "recall@3": 0.8984,
+    "mrr@3": 0.838,
+    "ndcg@3": 0.8499,
+    "hit@3": 0.9444,
+    "coverage@3": 0.8085,
+    "empty_rate": 0.0,
+    "unanswerable_any_return": 1.0
+   },
+   "D_HYBRID": {
+    "precision@3": 0.3796,
+    "recall@3": 0.9216,
+    "mrr@3": 0.9306,
+    "ndcg@3": 0.9177,
+    "hit@3": 0.9722,
+    "coverage@3": 0.8511,
+    "empty_rate": 0.0,
+    "unanswerable_any_return": 1.0
+   }
+  }
+ },
+ "performance_mock": {
+  "execution_mode": "MOCK (scripted agents, in-process, no network)",
+  "n_journeys": 30,
+  "journey_ms": {
+   "n": 30,
+   "p50_ms": 211.112,
+   "p90_ms": 264.822,
+   "p95_ms": 265.681,
+   "max_ms": 294.157
+  },
+  "journey_cold_ms": 217.917,
+  "request_ms_per_step": {
+   "medical": {
+    "n": 30,
+    "p50_ms": 53.283,
+    "p90_ms": 63.37,
+    "p95_ms": 63.771,
+    "max_ms": 76.437
+   },
+   "travel": {
+    "n": 30,
+    "p50_ms": 54.743,
+    "p90_ms": 77.975,
+    "p95_ms": 78.685,
+    "max_ms": 79.078
+   },
+   "logistics": {
+    "n": 30,
+    "p50_ms": 47.926,
+    "p90_ms": 62.429,
+    "p95_ms": 63.308,
+    "max_ms": 63.464
+   },
+   "finalize": {
+    "n": 30,
+    "p50_ms": 48.137,
+    "p90_ms": 63.329,
+    "p95_ms": 63.667,
+    "max_ms": 78.312
+   }
+  },
+  "tokens": "NOT_AVAILABLE (no model call in MOCK mode)",
+  "cost": "NOT_AVAILABLE (no model call; no prices configured)"
+ },
+ "coverage_gaps": [],
+ "note": "re-derived by master_eval_2026_12.summarize with RES pointed at the 2026-12-04 results"
+}

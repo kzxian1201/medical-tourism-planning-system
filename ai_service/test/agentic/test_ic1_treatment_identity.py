@@ -24,6 +24,11 @@ from test_graph_flow import CONFIG, run, start_dated  # noqa: F401
 from test_planner_retrieval_runtime_path import (  # noqa: F401  (fixtures)
     HOSPITALS, KNEE_PLAN, agents, build_kb, kb_call, plan_message, real_planner, tool_messages_seen, trace)
 
+# Retrieval / treatment-identity MECHANICS over synthetic fixture records. Since 2026-12-04 synthetic records are
+# STAGED_EVALUATION_ONLY (never live), so these tests use the mechanics fixture; the staged/live rule itself is proven
+# without it in test_staged_live_lifecycle_20261204.py.
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
+
 KNEE = ("tr_knee", "Knee Replacement Surgery", {"associated_specialties": ["Orthopedics"],
                                                 "description": "Total knee replacement for arthritis."})
 HIP = ("tr_hip", "Hip Replacement Surgery", {"associated_specialties": ["Orthopedics"],

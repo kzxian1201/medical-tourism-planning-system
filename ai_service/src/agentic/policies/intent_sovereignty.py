@@ -35,7 +35,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Tuple
 
-from .data_governance import is_excluded
+from .data_governance import is_excluded, provenance_of
 
 POLICY_NAME = "intent_sovereignty"
 POLICY_VERSION = "1.0"
@@ -131,12 +131,12 @@ def _kb_rows(db_dir: Optional[Path], category: str) -> List[Tuple[str, str, dict
         return []
     out = []
     for eid, name, full_json in rows:
-        if is_excluded(category, eid, name):
-            continue  # data governance (2026-12-02): a withheld record gives no evidence
         try:
             payload = json.loads(full_json) if full_json else {}
         except (TypeError, ValueError):
             payload = {}
+        if is_excluded(category, eid, name, provenance_of(payload)):
+            continue  # data governance (2026-12-02; record-level 2026-12-04): a withheld record gives no evidence
         out.append((str(eid), str(name or ""), payload if isinstance(payload, dict) else {}))
     return out
 

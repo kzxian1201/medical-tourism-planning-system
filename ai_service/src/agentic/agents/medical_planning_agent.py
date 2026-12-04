@@ -32,7 +32,7 @@ def load_prompt_content(config: AppConfig,agent_name: str) -> str:
 TOOL_CALL_LIMIT = 6
 
 
-def create_medical_agent(config: AppConfig):
+def create_medical_agent(config: AppConfig, llm=None):
     """
     Create the Medical Planning Agent.
 
@@ -43,7 +43,8 @@ def create_medical_agent(config: AppConfig):
         # E-5.0: scripted synthetic agent; never a model, never a fallback to one.
         return scripted_agent("medical")
 
-    llm = get_model("planner", config)
+    # llm: a specific planner model (call-time fallback, graph/runtime_fallback.py); default: the factory's choice.
+    llm = llm if llm is not None else get_model("planner", config)
 
     tools = [
         create_medical_knowledge_base_tool(config),

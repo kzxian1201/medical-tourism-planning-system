@@ -21,6 +21,10 @@ from ai_service.src.agentic.models.common import OperationStatus
 from ai_service.src.agentic.tools.medical_knowledge_base_tool import create_medical_knowledge_base_tool
 from test_tools_common import make_config
 
+# Retrieval mechanics; the record-level rights rule (2026-12-04) is proven in the governance tests.
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
+
+
 RAG_SETUP = Path(__file__).resolve().parents[2] / "rag_setup.py"
 
 

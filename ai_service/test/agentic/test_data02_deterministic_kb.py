@@ -18,6 +18,10 @@ from ai_service.src.agentic.tools.medical_catalogue import load_catalogue
 from ai_service.src.agentic.tools.medical_knowledge_base_tool import create_medical_knowledge_base_tool
 from test_tools_common import make_config
 
+# Retrieval mechanics; the record-level rights rule (2026-12-04) is proven in the governance tests.
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
+
+
 ROOT = Path(__file__).resolve().parents[3]
 REAL_DB = ROOT / "ai_service" / "src" / "db" / "medical_knowledge.db"
 DATA = ROOT / "ai_service" / "src" / "data"

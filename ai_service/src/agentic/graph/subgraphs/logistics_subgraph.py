@@ -9,6 +9,7 @@ from ai_service.src.agentic.graph.state import AgentState
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.agents.travel_logistics_agent import create_logistics_agent
 from ai_service.src.agentic.graph.subgraphs.tool_outputs import collect_profile_patch
+from ai_service.src.agentic.graph.runtime_fallback import mark_fallback, planner_agents
 from ai_service.src.agentic.graph.retry_budget import (attempt_allowed, failure_suffix, reserve_attempt,
                                                       route_retry, run_attempt, settle_attempt)
 from ai_service.src.agentic.graph.workflow_state import update_workflow
@@ -194,7 +195,8 @@ def check_travel_verified(state: AgentState) -> Command:
 
 def create_logistics_subgraph(config: AppConfig):
     """Logistics department: local transport, SIM, dietary and leisure suggestions."""
-    logistics_agent = create_logistics_agent(config)
+    # Call-time fallback (graph/runtime_fallback.py): agents for other models are built only when used.
+    role_agents = planner_agents(config, create_logistics_agent(config), create_logistics_agent)
 
     async def node_logistics_plan(state: AgentState):
         """Entry of the planning step: skip it, or count the attempt (checkpointed) before it runs."""
@@ -209,7 +211,7 @@ def create_logistics_subgraph(config: AppConfig):
             }
         return await reserve_attempt(state, OPERATION)
 
-    async def node_logistics_attempt(state: AgentState):
+    async def _logistics_attempt(state: AgentState, logistics_agent):
         """One attempt: exactly one agent call under its own deadline (OD-4), then the OD-3 result check."""
         allowed, _ = attempt_allowed(state, OPERATION)
         if not allowed:
@@ -249,6 +251,17 @@ def create_logistics_subgraph(config: AppConfig):
         if patch is not None:
             result_payload["user_profile"] = patch
         return result_payload
+
+    async def node_logistics_attempt(state: AgentState):
+        """Choose the agent for this attempt (primary, or a VERIFIED call-time fallback), then run it once."""
+        _, record = attempt_allowed(state, OPERATION)
+        agent, decision = role_agents.for_attempt(record)
+        if decision.use_fallback:
+            logging.warning("logistics attempt %s uses call-time fallback %s/%s (%s)", record.attempts,
+                            decision.provider, decision.model_id, decision.reason)
+        update = await _logistics_attempt(state, agent)
+        primary = role_agents.candidates[0] if role_agents.candidates else (None, None)
+        return mark_fallback(update, OPERATION, record, decision, primary)
 
     def route_after_reservation(state: AgentState) -> str:
         return "attempt" if _logistics_needed(state) else END

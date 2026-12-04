@@ -68,12 +68,12 @@ def load_catalogue(config: AppConfig) -> Catalogue:
         logger.warning("Medical catalogue unavailable; plans are labelled as reported by the planner", exc_info=True)
         return catalogue
     for entity_id, category, name, full_json, last_updated in rows:
-        if data_governance.is_excluded(category, entity_id, name):
-            continue  # data governance (2026-12-02): a withheld record is never a catalogue match
         try:
             payload = json.loads(full_json) if full_json else {}
         except (TypeError, ValueError):
             payload = {}
+        if data_governance.is_excluded(category, entity_id, name, data_governance.provenance_of(payload)):
+            continue  # data governance (2026-12-02; record-level 2026-12-04): a withheld record is never a match
         provenance = payload.get("provenance") if isinstance(payload, dict) else None
         source = provenance.get("source") if isinstance(provenance, dict) else None
         ref = CatalogueRef(

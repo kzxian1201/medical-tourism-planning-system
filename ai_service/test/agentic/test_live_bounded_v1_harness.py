@@ -225,7 +225,9 @@ def test_H3_cost_guard_refuses_real_model_calls_before_any_request(live_shaped_e
     """Call cap open; the budget can't hold even one bounded request: refused before dispatch."""
     monkeypatch, built, sockets, http = live_shaped_env
     monkeypatch.setenv(callbacks.MODEL_CALL_CAP_ENV, "150")
-    planner = os.environ.get("PLANNER_MODEL") or "gemini-3.7-flash"          # the config default id, unconfirmed
+    # The config default id (2026-12-03: gemini-3.8-flash; read from config so the test follows it).
+    from ai_service.src.agentic.config import ModelConfig
+    planner = os.environ.get("PLANNER_MODEL") or ModelConfig().planner_primary
     monkeypatch.setenv(cost_guard.MAX_COST_ENV, "0.000001")
     monkeypatch.setenv(cost_guard.PRICING_ENV, json.dumps({planner: {"input_per_1m": 0.75, "output_per_1m": 3.75}}))
     monkeypatch.setenv(cost_guard.THINKING_ENV, "1")

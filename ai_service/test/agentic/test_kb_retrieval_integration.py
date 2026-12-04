@@ -27,6 +27,11 @@ from ai_service.src.agentic.tools.medical_knowledge_base_tool import (create_med
                                                                       normalize_category)
 from test_graph_flow import CONFIG, agents, app, run, start_dated  # noqa: F401  (fixtures)
 
+# Retrieval / treatment-identity MECHANICS over synthetic fixture records. Since 2026-12-04 synthetic records are
+# STAGED_EVALUATION_ONLY (never live), so these tests use the mechanics fixture; the staged/live rule itself is proven
+# without it in test_staged_live_lifecycle_20261204.py.
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
+
 RECORDS = [
     ("hosp_kl", "hospital", "Prince Court Medical Centre",
      {"city": "Kuala Lumpur", "key_specializations": ["Orthopaedics", "Cardiology"],

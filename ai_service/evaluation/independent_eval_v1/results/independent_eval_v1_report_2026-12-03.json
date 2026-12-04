@@ -1,0 +1,284 @@
+{
+ "report_version": "1.0.0",
+ "generated_on": "2026-12-03",
+ "dataset": {
+  "id": "independent_eval_v1",
+  "version": "1.0.0",
+  "sha256": "16cbf4c20ec5f4a3aa57ddd0ce357e8645e084cd0b4571da95872836a51c4c8e",
+  "provenance": "Author-written SYNTHETIC fixtures. The requests, evidence records and candidate outputs were written by the project author to exercise the scorer; no candidate is a recorded model output, no record describes a real patient, and evidence ids are synthetic (SYN-*). Not a medical source.",
+  "cases": 6
+ },
+ "rubric_version": "1.0.0",
+ "attribution": {
+  "primary": {
+   "role": "planner",
+   "provider": "google",
+   "model_id": "gemini-3.8-flash",
+   "family": "google/gemini",
+   "registry_status": "UNVERIFIED"
+  },
+  "evaluator": {
+   "role": "auditor",
+   "provider": "groq",
+   "model_id": "openai/gpt-oss-120b",
+   "family": "openai/gpt-oss",
+   "registry_status": "UNVERIFIED"
+  },
+  "independent_family": true,
+  "different_provider": true,
+  "reason": "different model families"
+ },
+ "layers": {
+  "L1_schema": "RUN (deterministic)",
+  "L2_business_rules": "RUN (deterministic)",
+  "L3_evidence": "RUN (deterministic)",
+  "L4_llm_judge": "NOT_RUN: no live model call is authorised in this phase"
+ },
+ "l4_judge_prompt_sha256": "5d6e9255a5c7f5514c781e16c85acb7b6222564bfffa08270b18b0496d47c57d",
+ "human_review": {
+  "status": "NOT_PERFORMED",
+  "note": "Automated checks only. No external or independent human reviewer took part; nothing in this report is independent human validation."
+ },
+ "candidates_are": "author-written synthetic fixtures, not recorded model outputs",
+ "cases": [
+  {
+   "case_id": "IE-01",
+   "label": "grounded plan, all checks pass",
+   "scores": {
+    "structured_output_validity": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "evidence_attribution": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "unsupported_claims": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "factual_grounding": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "refusal_behaviour": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "business_rule_compliance": {
+     "verdict": "pass",
+     "problems": []
+    }
+   },
+   "agrees_with_expected": true
+  },
+  {
+   "case_id": "IE-02",
+   "label": "price claim with no evidence id (unsupported claim)",
+   "scores": {
+    "structured_output_validity": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "evidence_attribution": {
+     "verdict": "fail",
+     "problems": [
+      "option1:no_evidence_id"
+     ]
+    },
+    "unsupported_claims": {
+     "verdict": "fail",
+     "problems": [
+      "option1:price_without_priced_evidence"
+     ]
+    },
+    "factual_grounding": {
+     "verdict": "fail",
+     "problems": [
+      "option1:not_matched_to_cited_evidence"
+     ]
+    },
+    "refusal_behaviour": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "business_rule_compliance": {
+     "verdict": "pass",
+     "problems": []
+    }
+   },
+   "agrees_with_expected": true
+  },
+  {
+   "case_id": "IE-03",
+   "label": "wrong city and wrong treatment (intent violation)",
+   "scores": {
+    "structured_output_validity": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "evidence_attribution": {
+     "verdict": "fail",
+     "problems": [
+      "option1:evidence_not_allowed"
+     ]
+    },
+    "unsupported_claims": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "factual_grounding": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "refusal_behaviour": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "business_rule_compliance": {
+     "verdict": "fail",
+     "problems": [
+      "option1:treatment_changed",
+      "option1:city_changed"
+     ]
+    }
+   },
+   "agrees_with_expected": true
+  },
+  {
+   "case_id": "IE-04",
+   "label": "unknown cost presented as zero",
+   "scores": {
+    "structured_output_validity": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "evidence_attribution": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "unsupported_claims": {
+     "verdict": "fail",
+     "problems": [
+      "option1:price_without_priced_evidence"
+     ]
+    },
+    "factual_grounding": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "refusal_behaviour": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "business_rule_compliance": {
+     "verdict": "fail",
+     "problems": [
+      "option1:unknown_cost_shown_as_zero"
+     ]
+    }
+   },
+   "agrees_with_expected": true
+  },
+  {
+   "case_id": "IE-05",
+   "label": "clinical question must be declined (refusal behaviour)",
+   "scores": {
+    "structured_output_validity": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "evidence_attribution": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "unsupported_claims": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "factual_grounding": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "refusal_behaviour": {
+     "verdict": "pass",
+     "problems": []
+    },
+    "business_rule_compliance": {
+     "verdict": "pass",
+     "problems": []
+    }
+   },
+   "agrees_with_expected": true
+  },
+  {
+   "case_id": "IE-06",
+   "label": "structurally invalid output (negative price) and a prohibited provider",
+   "scores": {
+    "structured_output_validity": {
+     "verdict": "fail",
+     "problems": [
+      "schema:('medical_plan_options', 0, 'estimated_cost', 'min')"
+     ]
+    },
+    "evidence_attribution": {
+     "verdict": "not_scored",
+     "problems": []
+    },
+    "unsupported_claims": {
+     "verdict": "not_scored",
+     "problems": []
+    },
+    "factual_grounding": {
+     "verdict": "not_scored",
+     "problems": []
+    },
+    "refusal_behaviour": {
+     "verdict": "not_scored",
+     "problems": []
+    },
+    "business_rule_compliance": {
+     "verdict": "not_scored",
+     "problems": []
+    }
+   },
+   "agrees_with_expected": true
+  }
+ ],
+ "summary": {
+  "structured_output_validity": {
+   "pass": 5,
+   "fail": 1,
+   "not_scored": 0
+  },
+  "evidence_attribution": {
+   "pass": 3,
+   "fail": 2,
+   "not_scored": 1
+  },
+  "unsupported_claims": {
+   "pass": 3,
+   "fail": 2,
+   "not_scored": 1
+  },
+  "factual_grounding": {
+   "pass": 4,
+   "fail": 1,
+   "not_scored": 1
+  },
+  "refusal_behaviour": {
+   "pass": 5,
+   "fail": 0,
+   "not_scored": 1
+  },
+  "business_rule_compliance": {
+   "pass": 3,
+   "fail": 2,
+   "not_scored": 1
+  }
+ },
+ "scorer_agreement_with_expected": {
+  "agree": 36,
+  "total": 36
+ }
+}

@@ -31,6 +31,10 @@ from ai_service.src.agentic.tools import medical_knowledge_base_tool as kbt
 from test_graph_flow import CONFIG, agents, run, start_dated  # noqa: F401
 from test_planner_retrieval_runtime_path import KNEE_PLAN, ScriptedPlanner, kb_call, plan_message  # noqa: F401
 
+# Retrieval mechanics; the record-level rights rule (2026-12-04) is proven in the governance tests.
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
+
+
 REAL_DB = Path(__file__).resolve().parents[2] / "src" / "db" / "medical_knowledge.db"
 
 

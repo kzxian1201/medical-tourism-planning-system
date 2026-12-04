@@ -1,0 +1,61 @@
+{
+ "model_onnx_sha256": "5d3e70fd0c9ff14b9b5169a51e957b7a9c74897afd0a35ce4bd318150c1d4d4a",
+ "model_onnx_bytes": 91011230,
+ "session_load_ms": 383.3,
+ "memory_before_load": {
+  "working_set_mb": 43.1,
+  "peak_working_set_mb": 43.1
+ },
+ "memory_after_load": {
+  "working_set_mb": 188.6,
+  "peak_working_set_mb": 191.0
+ },
+ "memory_after_scoring": {
+  "working_set_mb": 398.3,
+  "peak_working_set_mb": 485.1
+ },
+ "per_depth": {
+  "top10": {
+   "per_query_ms_p50": 1411.5,
+   "per_query_ms_max": 1704.0,
+   "ms_per_pair": 142.6,
+   "queries": 10,
+   "mean_pairs_per_query": 10.0
+  },
+  "top20": {
+   "per_query_ms_p50": 2960.8,
+   "per_query_ms_max": 3412.6,
+   "ms_per_pair": 149.5,
+   "queries": 10,
+   "mean_pairs_per_query": 20.0
+  },
+  "top50": {
+   "per_query_ms_p50": 4293.4,
+   "per_query_ms_max": 7144.3,
+   "ms_per_pair": 97.2,
+   "queries": 10,
+   "mean_pairs_per_query": 50.0
+  }
+ },
+ "query_ids": [
+  "FAC-01",
+  "FAC-02",
+  "FAC-03",
+  "FAC-04",
+  "FAC-05",
+  "FAC-06",
+  "FAC-07",
+  "FAC-08",
+  "FAC-09",
+  "FAC-10"
+ ],
+ "environment": {
+  "python": "3.11.9",
+  "onnxruntime": "1.20.1",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "threads": 1,
+  "batch": 8,
+  "max_len": 512
+ },
+ "network": "none (model read from local files)"
+}

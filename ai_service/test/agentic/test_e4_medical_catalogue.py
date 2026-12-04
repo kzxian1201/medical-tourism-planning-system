@@ -29,7 +29,13 @@ from test_tools_common import make_config
 import sqlite3
 from contextlib import closing
 
-HOSPITALS = ["Gleneagles Hospital Kuala Lumpur", "Gleneagles Hospital Penang", "Gleneagles Hospital Medini Johor",
+# Retrieval mechanics; the record-level rights rule (2026-12-04) is proven in the governance tests.
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
+
+
+# Synthetic brand "Synthbrook" (2026-12-04: replaced the real Gleneagles names; those records are now excluded,
+# see test_record_level_governance_20261204.py). Three entries of one brand keep the ambiguity case.
+HOSPITALS = ["Synthbrook Hospital Kuala Lumpur", "Synthbrook Hospital Penang", "Synthbrook Hospital Medini Johor",
              "Sunway Medical Centre", "Prince Court Medical Centre"]
 TREATMENTS = ["Knee Replacement Surgery", "Rhinoplasty", "In Vitro Fertilization (IVF)"]
 
@@ -56,10 +62,10 @@ def build_kb(tmp_path, *, broken_json_for=None):
 # ---------------------------------------------------------------------------
 
 @pytest.mark.parametrize("clinic, expected", [
-    ("Gleneagles Hospital Kuala Lumpur", "Gleneagles Hospital Kuala Lumpur"),
-    ("gleneagles kuala lumpur", "Gleneagles Hospital Kuala Lumpur"),
+    ("Synthbrook Hospital Kuala Lumpur", "Synthbrook Hospital Kuala Lumpur"),
+    ("synthbrook kuala lumpur", "Synthbrook Hospital Kuala Lumpur"),
     ("Sunway Medical Centre", "Sunway Medical Centre"),
-    ("Gleneagles Hospital", None),                     # three entries: ambiguous, no match
+    ("Synthbrook Hospital", None),                     # three entries: ambiguous, no match
     ("Sunway Medical Centre Velocity", None),          # a different hospital
     ("KL Ortho Centre", None),
     ("Unknown", None), ("", None), (None, None),

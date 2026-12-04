@@ -1,0 +1,20 @@
+# Pre-existing files modified in this sprint (backups in session scratchpad sprint3/)
+ai_service/main.py
+ai_service/src/agentic/session_registry.py
+ai_service/src/agentic/graph/server.py
+ai_service/src/agentic/graph/checkpointing.py
+ai_service/src/agentic/graph/subgraphs/medical_subgraph.py
+ai_service/src/agentic/policies/data_governance.py
+ai_service/src/agentic/tools/external_contract.py
+ai_service/test/agentic/test_e5b_b1_demo_disclosure.py
+ai_service/test/agentic/test_staged_live_lifecycle_20261204.py
+ai_service/test/agentic/test_external_contract_20261204.py
+ai_service/test/agentic/test_redaction_boundary_20261204.py
+
+# Release sprint (2026-12-04)
+ai_service/test/agentic/test_db01_postgres_process_restart.py
+ai_service/test/agentic/test_r2b_persistence_and_api.py
+ai_service/test/agentic/test_r3_s1_redo_session.py
+ai_service/test/agentic/test_output_safety_boundary_20261204.py
+.github/workflows/ci.yml
+README.md

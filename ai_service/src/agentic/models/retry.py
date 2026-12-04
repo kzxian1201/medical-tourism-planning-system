@@ -7,7 +7,7 @@ workflow continues the same budget instead of starting a new one.
 from __future__ import annotations
 
 from enum import Enum
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 
 from pydantic import Field
 
@@ -43,3 +43,7 @@ class RetryRecord(AgenticBaseModel):
     # None while running; "success" or "failed" once settled.
     outcome: Optional[str] = None
     failures: List[AttemptFailure] = Field(default_factory=list)
+    # Call-time model fallback (graph/runtime_fallback.py), when an attempt used one:
+    # {"attempt", "from_provider", "from_model", "to_provider", "to_model", "reason", "category", "elapsed_s"}.
+    # None when every attempt used the primary. Codes and model ids only.
+    fallback: Optional[Dict[str, Any]] = None

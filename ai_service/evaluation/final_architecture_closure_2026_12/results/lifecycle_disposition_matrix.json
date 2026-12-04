@@ -1,0 +1,40 @@
+{
+  "kb_sha256": "0784932f63534f09ab27072d2d2e70657b32b5609dfa4e586dbf7a2e4e591534",
+  "total_records": 6667,
+  "by_category": {
+    "accommodation": {
+      "QUARANTINED_PENDING_RIGHTS": 8
+    },
+    "airport": {
+      "QUARANTINED_PENDING_RIGHTS": 6632
+    },
+    "doctor": {
+      "WITHHELD_PERSONAL_DATA": 7
+    },
+    "hospital": {
+      "QUARANTINED_PENDING_RIGHTS": 7,
+      "EXCLUDED_PROHIBITED": 1
+    },
+    "metadata": {
+      "QUARANTINED_PENDING_RIGHTS": 2
+    },
+    "treatment": {
+      "QUARANTINED_PENDING_RIGHTS": 5
+    },
+    "visa": {
+      "QUARANTINED_PENDING_RIGHTS": 5
+    }
+  },
+  "by_disposition": {
+    "QUARANTINED_PENDING_RIGHTS": 6659,
+    "WITHHELD_PERSONAL_DATA": 7,
+    "EXCLUDED_PROHIBITED": 1
+  },
+  "live_approved_records": 0,
+  "staged_datasets": {
+    "final_eval_v1 open-licence corpus": "STAGED_EVALUATION_ONLY",
+    "rag_method_v2 synthetic corpus": "STAGED_EVALUATION_ONLY",
+    "independent_eval_v2 judge fixtures": "STAGED_EVALUATION_ONLY",
+    "rag_dataset_v3 provider-site evidence": "QUARANTINED_PENDING_RIGHTS"
+  }
+}

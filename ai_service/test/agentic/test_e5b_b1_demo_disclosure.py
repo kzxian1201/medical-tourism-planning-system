@@ -83,7 +83,9 @@ def test_health_exposes_no_secret_path_or_configuration_value(demo_env, guards, 
     assert "sk-should-never-appear-123" not in raw
     assert "\\" not in raw and ":/" not in raw                 # no file paths or URIs
     assert set(body) == HEALTH_KEYS
-    assert set(body["components"]) == {"graph_engine"}
+    # 2026-12-04: + session_store, one word from a fixed vocabulary (no address, error text or credential)
+    assert set(body["components"]) == {"graph_engine", "session_store"}
+    assert body["components"]["session_store"] in {"memory", "ready", "unavailable", "not_ready"}
     assert_isolated(guards)
 
 

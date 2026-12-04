@@ -1,0 +1,80 @@
+{
+ "generated": "2026-12-04",
+ "verdict": "ENGINEERING_DEMO_READY",
+ "git": {
+  "branch": "overhaul/2026-11",
+  "base_head": "1aea18b",
+  "committed": true,
+  "pushed": true,
+  "note": "release commit SHA and CI result are in GitHub; a file cannot record its own commit"
+ },
+ "categories": {
+  "data_governance_mechanism": "PASS",
+  "live_data": "BLOCKED",
+  "output_safety": "PASS",
+  "medical_boundary": "PARTIAL",
+  "primary_model": "BLOCKED",
+  "secondary_model": "PARTIAL",
+  "fallback": "PASS_INACTIVE",
+  "judge": "PARTIAL",
+  "web_search": "PASS",
+  "currency": "PASS",
+  "mcp_fetch": "PARTIAL",
+  "flight": "BLOCKED",
+  "durable_persistence": "PASS",
+  "multi_worker": "BLOCKED",
+  "auth_offline": "PASS",
+  "firebase_real": "NOT_RUN",
+  "rate_limiting": "BLOCKED",
+  "privacy_retention": "BLOCKED",
+  "langsmith": "PARTIAL",
+  "cost_enforcement": "PARTIAL",
+  "observability": "PARTIAL",
+  "performance_slo": "NOT_RUN",
+  "backend_regression": "PASS",
+  "postgres_regression": "PASS",
+  "frontend": "PASS",
+  "ci": "SEE_GITHUB_ACTIONS",
+  "deployment": "BLOCKED",
+  "live_e2e": "BLOCKED"
+ },
+ "data_register": {
+  "total": 6667,
+  "LIVE_APPROVED": 0,
+  "QUARANTINED_PENDING_RIGHTS": 6659,
+  "EXCLUDED_PROHIBITED": 1,
+  "WITHHELD_PERSONAL_DATA": 7
+ },
+ "live_calls_this_sprint": 0,
+ "owner_actions": [
+  "OA-02",
+  "OA-03",
+  "OA-04",
+  "OA-05",
+  "OA-06",
+  "OA-08",
+  "OA-09",
+  "OA-10"
+ ],
+ "owner_decisions": [
+  "OD-PR-01",
+  "OD-PR-02",
+  "OD-PR-03",
+  "OD-PR-04",
+  "OD-PR-05",
+  "OD-PR-06",
+  "OD-PR-07",
+  "OD-PR-08",
+  "OD-PR-09",
+  "OD-PR-10"
+ ],
+ "release_sprint": {
+  "backend_offline": "3615/0/25",
+  "backend_postgres": "3639/0/1",
+  "frontend": "344/344",
+  "tsc": 0,
+  "lint": "pass",
+  "build": "pass",
+  "contract": "current"
+ }
+}

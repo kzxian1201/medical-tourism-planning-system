@@ -105,6 +105,10 @@ def test_lexical_and_vector_methods_rank_an_exact_name_first():
         assert all(e.startswith("syn-trt") for e, _ in method.search("treatment", "kidney"))   # category filter holds
 
 
+# Mechanics over the synthetic v2 corpus. Since 2026-12-04 synthetic records are STAGED_EVALUATION_ONLY (never live),
+# so this one test uses the designated mechanics fixture; the staged/live rule is tested in
+# test_staged_live_lifecycle_20261204.py.
+@pytest.mark.usefixtures("kb_rights_gate_neutral")
 def test_the_production_tool_reads_only_a_temporary_copy(tmp_path):
     kb = ROOT / "ai_service" / "src" / "db" / "medical_knowledge.db"
     before = hashlib.sha256(kb.read_bytes()).hexdigest() if kb.exists() else None

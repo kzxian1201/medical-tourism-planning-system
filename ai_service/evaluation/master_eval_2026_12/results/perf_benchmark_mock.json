@@ -1,0 +1,99 @@
+{
+ "benchmark": "master_perf_benchmark_v1",
+ "execution_mode": "MOCK (scripted agents, in-process, no network)",
+ "date": "2026-12-03",
+ "n_journeys": 30,
+ "finalized": 30,
+ "journey_ms": {
+  "n": 30,
+  "p50_ms": 332.246,
+  "p95_ms": 375.492,
+  "max_ms": 423.302
+ },
+ "journey_cold_ms": 299.204,
+ "journey_warm_ms": {
+  "n": 29,
+  "p50_ms": 332.557,
+  "p95_ms": 375.492,
+  "max_ms": 423.302
+ },
+ "request_ms_per_step": {
+  "medical": {
+   "n": 30,
+   "p50_ms": 90.37,
+   "p95_ms": 94.361,
+   "max_ms": 94.503
+  },
+  "travel": {
+   "n": 30,
+   "p50_ms": 91.36,
+   "p95_ms": 94.406,
+   "max_ms": 110.406
+  },
+  "logistics": {
+   "n": 30,
+   "p50_ms": 78.137,
+   "p95_ms": 108.099,
+   "max_ms": 172.73
+  },
+  "finalize": {
+   "n": 30,
+   "p50_ms": 78.847,
+   "p95_ms": 95.58,
+   "max_ms": 108.125
+  }
+ },
+ "node_ms": {
+  "finalize": {
+   "n": 30,
+   "p50_ms": 12.0,
+   "p95_ms": 16,
+   "max_ms": 18
+  },
+  "input_guard": {
+   "n": 30,
+   "p50_ms": 4.0,
+   "p95_ms": 5,
+   "max_ms": 6
+  },
+  "medical_dept": {
+   "n": 30,
+   "p50_ms": 28.0,
+   "p95_ms": 34,
+   "max_ms": 39
+  },
+  "medical_dept/planner": {
+   "n": 30,
+   "p50_ms": 19.0,
+   "p95_ms": 25,
+   "max_ms": 27
+  },
+  "medical_dept/reserve": {
+   "n": 30,
+   "p50_ms": 1.0,
+   "p95_ms": 3,
+   "max_ms": 3
+  },
+  "output_guard": {
+   "n": 30,
+   "p50_ms": 4.0,
+   "p95_ms": 5,
+   "max_ms": 7
+  }
+ },
+ "tool_ms": {
+  "calculate_budget_tool": {
+   "n": 30,
+   "p50_ms": 9.0,
+   "p95_ms": 12,
+   "max_ms": 13
+  }
+ },
+ "n_run_reports": 120,
+ "model_call_latency": "NOT_AVAILABLE (no model call in MOCK mode)",
+ "time_to_first_token": "NOT_AVAILABLE (no model call in MOCK mode)",
+ "tokens": "NOT_AVAILABLE (no model call in MOCK mode)",
+ "cost": "NOT_AVAILABLE (no model call; no prices configured)",
+ "retrieval": "cached in-process SQLite KB; no uncached/remote retrieval in this mode",
+ "caveat": "Latency of the orchestration, guards, tools and API only; a live model adds seconds per call."
+}

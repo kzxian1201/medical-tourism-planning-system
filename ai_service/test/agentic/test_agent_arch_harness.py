@@ -25,8 +25,16 @@ def result(tmp_path_factory):
         db.execute(kb.CREATE_TABLE_SQL)
         db.commit()
     kb.rebuild(tmp / "old.db", tmp / "kb.db")
-    first = asyncio.run(h.run(tmp / "kb.db"))
-    second = asyncio.run(h.run(tmp / "kb.db"))
+    # Architecture mechanics over the seed KB: the 2026-12-04 record-level rights rule (which quarantines every seed
+    # record) is neutralised for these runs only, as in conftest.kb_rights_gate_neutral; KPJ, Gleneagles and doctor
+    # rules stay active. The rule itself is proven in test_record_level_governance_20261204.py.
+    from ai_service.src.agentic.policies import data_governance as dg
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(dg, "runtime_eligibility_reason", lambda provenance: None)
+        mp.setattr(dg, "REGISTER_EXCLUSIONS", {k: v for k, v in dg.REGISTER_EXCLUSIONS.items()
+                                               if v != dg.RIGHTS_NOT_ESTABLISHED})
+        first = asyncio.run(h.run(tmp / "kb.db"))
+        second = asyncio.run(h.run(tmp / "kb.db"))
     return first, second
 
 

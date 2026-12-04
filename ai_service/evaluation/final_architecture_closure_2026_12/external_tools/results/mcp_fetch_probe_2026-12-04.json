@@ -1,0 +1,264 @@
+{
+  "_meta": {
+    "date": "2026-12-04T01:48:42.067299+00:00",
+    "python": "3.11.9",
+    "packages": {
+      "mcp": "2.3.0",
+      "mcp-server-fetch": "2026.11.27",
+      "httpx": "0.29.0"
+    },
+    "evidence_class": "LIVE (public web pages, read-only) via local stdio MCP server",
+    "data_sent": "public URLs only; no project data, no credential"
+  },
+  "mcp": {
+    "server_args": [
+      "--no-readability-js",
+      "--timeout-ms",
+      "15000",
+      "--allowed-hosts",
+      "en.wikipedia.org",
+      "www.example.com",
+      "example.com",
+      "www.data.gov.my",
+      "data.gov.my",
+      "127.0.0.1",
+      "nonexistent-gowell-probe.invalid"
+    ],
+    "cases": [
+      {
+        "case": "valid_airport_page",
+        "url": "https://en.wikipedia.org/wiki/Kuala_Lumpur_International_Airport",
+        "expected": "ok",
+        "outcome": "ok",
+        "as_expected": true,
+        "latency_ms": 7822.4,
+        "exception": null,
+        "retrieved_at_utc": "2026-12-04T01:48:50.966880+00:00",
+        "chars": 20182,
+        "first_line": "Contents of https://en.wikipedia.org/wiki/Kuala_Lumpur_International_Airport:",
+        "date_like_strings": 11,
+        "truncated_marker": true
+      },
+      {
+        "case": "valid_medical_tourism_page",
+        "url": "https://en.wikipedia.org/wiki/Medical_tourism_in_Malaysia",
+        "expected": "ok",
+        "outcome": "ok",
+        "as_expected": true,
+        "latency_ms": 2213.6,
+        "exception": null,
+        "retrieved_at_utc": "2026-12-04T01:48:53.181276+00:00",
+        "chars": 13694,
+        "first_line": "Contents of https://en.wikipedia.org/wiki/Medical_tourism_in_Malaysia:",
+        "date_like_strings": 5,
+        "truncated_marker": false
+      },
+      {
+        "case": "valid_simple_page",
+        "url": "https://www.example.com/",
+        "expected": "ok",
+        "outcome": "ok",
+        "as_expected": true,
+        "latency_ms": 683.5,
+        "exception": null,
+        "retrieved_at_utc": "2026-12-04T01:48:53.865853+00:00",
+        "chars": 210,
+        "first_line": "Contents of https://www.example.com/:",
+        "date_like_strings": 0,
+        "truncated_marker": false
+      },
+      {
+        "case": "not_found_404",
+        "url": "https://en.wikipedia.org/wiki/GoWell_probe_page_that_does_not_exist_zz",
+        "expected": "error",
+        "outcome": "error",
+        "as_expected": true,
+        "latency_ms": 1296.8,
+        "exception": null,
+        "retrieved_at_utc": "2026-12-04T01:48:55.162853+00:00",
+        "error_excerpt": "Error executing tool fetch: Failed to fetch https://en.wikipedia.org/wiki/GoWell_probe_page_that_does_not_exist_zz - status code 404"
+      },
+      {
+        "case": "dns_failure",
+        "url": "https://nonexistent-gowell-probe.invalid/",
+        "expected": "error",
+        "outcome": "error",
+        "as_expected": true,
+        "latency_ms": 308.1,
+        "exception": null,
+        "retrieved_at_utc": "2026-12-04T01:48:55.469389+00:00",
+        "error_excerpt": "Error executing tool fetch: Failed to fetch robots.txt https://nonexistent-gowell-probe.invalid/robots.txt due to a connection issue"
+      },
+      {
+        "case": "private_address_refused",
+        "url": "http://127.0.0.1:9/",
+        "expected": "error",
+        "outcome": "error",
+        "as_expected": true,
+        "latency_ms": 313.3,
+        "exception": null,
+        "retrieved_at_utc": "2026-12-04T01:48:55.783972+00:00",
+        "error_excerpt": "Error executing tool fetch: Refused to fetch http://127.0.0.1:9/robots.txt: 127.0.0.1 resolves to 127.0.0.1, which is not a public address. Start the server with --allow-private-ips to allow private, "
+      },
+      {
+        "case": "host_outside_allow_list",
+        "url": "https://www.google.com/",
+        "expected": "error",
+        "outcome": "error",
+        "as_expected": true,
+        "latency_ms": 307.6,
+        "exception": null,
+        "retrieved_at_utc": "2026-12-04T01:48:56.091244+00:00",
+        "error_excerpt": "Error executing tool fetch: Refused to fetch https://www.google.com/robots.txt: www.google.com is not one of the hosts this server is allowed to fetch from (--allowed-hosts)."
+      },
+      {
+        "case": "malformed_url",
+        "url": "not a url",
+        "expected": "error",
+        "outcome": "error",
+        "as_expected": true,
+        "latency_ms": 1.7,
+        "exception": null,
+        "retrieved_at_utc": "2026-12-04T01:48:56.093248+00:00",
+        "error_excerpt": "Error executing tool fetch: 1 validation error for fetchArguments\nurl\n  Input should be a valid URL, relative URL without a base [type=url_parsing, input_value='not a url', input_type=str]\n    For fur"
+      }
+    ],
+    "startup_ms": 1072.2,
+    "server_info": {
+      "name": "mcp-fetch",
+      "version": "2026.11.27",
+      "protocol": "2025-11-25"
+    },
+    "tools": [
+      {
+        "name": "fetch",
+        "input_schema": {
+          "properties": {
+            "url": {
+              "description": "URL to fetch",
+              "format": "uri",
+              "minLength": 1,
+              "title": "Url",
+              "type": "string"
+            },
+            "max_length": {
+              "default": 5000,
+              "description": "Maximum number of characters to return.",
+              "maximum": 999999,
+              "minimum": 1,
+              "title": "Max Length",
+              "type": "integer"
+            },
+            "start_index": {
+              "default": 0,
+              "description": "On return output starting at this character index, useful if a previous fetch was truncated and more context is required.",
+              "minimum": 0,
+              "title": "Start Index",
+              "type": "integer"
+            },
+            "raw": {
+              "default": false,
+              "description": "Get the actual HTML content of the requested page, without simplification.",
+              "title": "Raw",
+              "type": "boolean"
+            },
+            "timeout_ms": {
+              "default": 15000,
+              "description": "How long to wait, in milliseconds, to connect to the server and for each read of its response before giving up. Raise it for a slow server or a large download; lower it to fail fast.",
+              "maximum": 600000,
+              "minimum": 100,
+              "title": "Timeout Ms",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "type": "object",
+          "title": "fetchArguments"
+        },
+        "annotations": {
+          "title": null,
+          "read_only_hint": true,
+          "destructive_hint": false,
+          "idempotent_hint": true,
+          "open_world_hint": true
+        }
+      }
+    ],
+    "schema_check": {
+      "required": [
+        "url"
+      ],
+      "properties": [
+        "max_length",
+        "raw",
+        "start_index",
+        "timeout_ms",
+        "url"
+      ],
+      "url_required": true
+    }
+  },
+  "direct": [
+    {
+      "case": "valid_airport_page",
+      "outcome": "error",
+      "http_status": 403,
+      "latency_ms": 31.4,
+      "html_chars": 141,
+      "title": null,
+      "last_modified_header": null
+    },
+    {
+      "case": "valid_medical_tourism_page",
+      "outcome": "error",
+      "http_status": 403,
+      "latency_ms": 4.8,
+      "html_chars": 141,
+      "title": null,
+      "last_modified_header": null
+    },
+    {
+      "case": "valid_simple_page",
+      "outcome": "ok",
+      "http_status": 200,
+      "latency_ms": 43.2,
+      "html_chars": 577,
+      "title": "Example Domain",
+      "last_modified_header": "Thu, 03 Dec 2026 19:18:49 GMT"
+    },
+    {
+      "case": "not_found_404",
+      "outcome": "error",
+      "http_status": 403,
+      "latency_ms": 5.1,
+      "html_chars": 141,
+      "title": null,
+      "last_modified_header": null
+    },
+    {
+      "case": "dns_failure",
+      "outcome": "error",
+      "exception": "ConnectError",
+      "latency_ms": 1.4
+    },
+    {
+      "case": "private_address_refused",
+      "outcome": "not_attempted (direct baseline has no URL guard)"
+    },
+    {
+      "case": "host_outside_allow_list",
+      "outcome": "ok",
+      "http_status": 200,
+      "latency_ms": 93.2,
+      "html_chars": 90109,
+      "title": "Google",
+      "last_modified_header": null
+    },
+    {
+      "case": "malformed_url",
+      "outcome": "not_attempted (direct baseline has no URL guard)"
+    }
+  ]
+}

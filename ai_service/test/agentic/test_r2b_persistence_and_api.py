@@ -276,16 +276,24 @@ def test_postgres_http_select_after_restart_reverifies(postgres_env, monkeypatch
     # Full production path: SSE endpoint, Postgres checkpoints, and an app
     # restart (lifespan shutdown and start) between pausing and continuing.
     # Continuing is a structured choice; free text would only hold (P0-1 Q1).
+    # Final closure (2026-12-04): ported to the authenticated API contract. The session is issued by the server
+    # (POST /sessions) and lives in the durable PostgreSQL registry (operator migration applied to a fresh schema);
+    # checkpoints are read by the server-side thread id. Every original assertion below is unchanged.
     from ai_service.main import app
-    session = f"r2b-pg-http-{uuid.uuid4().hex[:8]}"
-    with TestClient(app) as client:
-        pause_old_session(client, session, monkeypatch)
+    from postgres_support import issue_session, migrated_schema, point_app_at, thread_of
+    with migrated_schema("r2b") as uri:
+        point_app_at(monkeypatch, uri)
+        with TestClient(app) as client:
+            session = issue_session(client)
+            thread = thread_of(client, session)
+            pause_old_session(client, session, monkeypatch)
 
-    with TestClient(app) as client:                      # restarted service
-        assert_old_verdict(state_of(client, session))
-        checks_before = len(verified_pairs)
-        events = send(client, session, json.dumps({"type": "select", "selected_id": "h-1"}))
-        snapshot = state_of(client, session)
+        with TestClient(app) as client:                  # restarted service
+            assert thread_of(client, session) == thread  # the registry survived the restart
+            assert_old_verdict(state_of(client, thread))
+            checks_before = len(verified_pairs)
+            events = send(client, session, json.dumps({"type": "select", "selected_id": "h-1"}))
+            snapshot = state_of(client, thread)
 
     assert agents.logistics.calls == 0
     assert events[-1].type == "interrupt" and events[-1].data.planning_type == "travel_arrangements"

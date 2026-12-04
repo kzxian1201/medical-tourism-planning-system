@@ -35,6 +35,7 @@ from datetime import datetime
 from typing import Any, List, Optional, Tuple
 from langchain_core.tools import tool
 from ..config import AppConfig
+from ..policies import data_governance
 from ..models.budget import (BudgetComponent, BudgetResult, BudgetStatus, BudgetValueClass,
                              CalculateBudgetInput, FinancialSummary)
 from ..models.common import Money, MoneyRange, OperationStatus
@@ -289,18 +290,29 @@ def _treatment_seed(config: AppConfig, treatment_name: Any) -> Optional[_Seed]:
         return None
     try:
         with sqlite3.connect(f"{db_file.as_uri()}?mode=ro", uri=True) as db:
-            rows = db.execute("SELECT name, full_json, last_updated FROM knowledge_entities "
+            rows = db.execute("SELECT entity_id, name, full_json, last_updated FROM knowledge_entities "
                               "WHERE category = 'treatment'").fetchall()
     except sqlite3.Error:
         logger.warning("Treatment seed ranges unavailable", exc_info=True)
         return None
-    matches = [row for row in rows if wanted <= _tokens(row[0])]
+    eligible = []
+    for entity_id, name, full_json, last_updated in rows:
+        try:
+            payload = json.loads(full_json) or {}
+        except (TypeError, ValueError):
+            payload = {}
+        if not isinstance(payload, dict):
+            payload = {}
+        # Data governance (record-level, 2026-12-04): a record not eligible for runtime use gives no seed range.
+        if data_governance.is_excluded("treatment", entity_id, name, data_governance.provenance_of(payload)):
+            continue
+        eligible.append((name, payload, last_updated))
+    matches = [row for row in eligible if wanted <= _tokens(row[0])]
     if len(matches) != 1:
         return None
-    name, full_json, last_updated = matches[0]
-    try:
-        data = (json.loads(full_json) or {}).get("data") or {}
-    except (TypeError, ValueError):
+    name, payload, last_updated = matches[0]
+    data = payload.get("data") or {}
+    if not isinstance(data, dict):
         return None
     for field in _SEED_FIELDS:
         numbers = [float(n) for n in re.findall(r"\d+(?:\.\d+)?", str(data.get(field) or "").replace(",", ""))]

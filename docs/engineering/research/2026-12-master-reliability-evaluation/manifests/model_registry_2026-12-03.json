@@ -1,0 +1,311 @@
+{
+ "generated_on": "2026-12-03",
+ "source": "ai_service/src/agentic/model_registry.py (export_registry)",
+ "records": [
+  {
+   "provider": "google",
+   "model_id": "gemini-2.5-flash-lite",
+   "configured_roles": [
+    "curator",
+    "verifier"
+   ],
+   "lifecycle": "UNVERIFIED",
+   "provider_stage": "NOT_RECORDED",
+   "selectable": true,
+   "replaced_by": null,
+   "capabilities": {
+    "structured_output": "UNVERIFIED",
+    "tool_calling": "UNVERIFIED",
+    "structured_with_tools": "UNVERIFIED",
+    "streaming": "UNVERIFIED"
+   },
+   "verification_overall": "NOT_VERIFIED",
+   "verification_by_role": {
+    "planner": "NOT_VERIFIED",
+    "verifier": "NOT_VERIFIED",
+    "curator": "NOT_VERIFIED",
+    "auditor": "NOT_VERIFIED"
+   },
+   "context_limits": null,
+   "checked_on": "2026-12-03",
+   "evidence": "https://aistudio.google.com/docs/models; https://aistudio.google.com/docs/changelog; https://aistudio.google.com/docs/structured-output",
+   "notes": "Not deprecated; since 2026-09-18 only for users who used 2.5 models before."
+  },
+  {
+   "provider": "google",
+   "model_id": "gemini-3.1-flash-lite",
+   "configured_roles": [
+    "curator",
+    "verifier"
+   ],
+   "lifecycle": "UNVERIFIED",
+   "provider_stage": "NOT_RECORDED",
+   "selectable": true,
+   "replaced_by": null,
+   "capabilities": {
+    "structured_output": "UNVERIFIED",
+    "tool_calling": "UNVERIFIED",
+    "structured_with_tools": "UNVERIFIED",
+    "streaming": "UNVERIFIED"
+   },
+   "verification_overall": "NOT_VERIFIED",
+   "verification_by_role": {
+    "planner": "NOT_VERIFIED",
+    "verifier": "NOT_VERIFIED",
+    "curator": "NOT_VERIFIED",
+    "auditor": "NOT_VERIFIED"
+   },
+   "context_limits": null,
+   "checked_on": "2026-12-03",
+   "evidence": "https://aistudio.google.com/docs/models; https://aistudio.google.com/docs/changelog; https://aistudio.google.com/docs/structured-output",
+   "notes": "Stable."
+  },
+  {
+   "provider": "google",
+   "model_id": "gemini-3.5-flash",
+   "configured_roles": [],
+   "lifecycle": "DEPRECATED",
+   "provider_stage": "DEPRECATED (auto-routed to gemini-3.6-flash)",
+   "selectable": false,
+   "replaced_by": "gemini-3.6-flash",
+   "capabilities": {
+    "structured_output": "UNVERIFIED",
+    "tool_calling": "UNVERIFIED",
+    "structured_with_tools": "UNVERIFIED",
+    "streaming": "UNVERIFIED"
+   },
+   "verification_overall": "DEPRECATED",
+   "verification_by_role": {
+    "planner": "DEPRECATED",
+    "verifier": "DEPRECATED",
+    "curator": "DEPRECATED",
+    "auditor": "DEPRECATED"
+   },
+   "context_limits": null,
+   "checked_on": "2026-12-03",
+   "evidence": "https://aistudio.google.com/docs/models; https://aistudio.google.com/docs/changelog; https://aistudio.google.com/docs/structured-output",
+   "notes": "Changelog 2026-10-08: requests are automatically routed to gemini-3.6-flash."
+  },
+  {
+   "provider": "google",
+   "model_id": "gemini-3.5-flash-lite",
+   "configured_roles": [
+    "planner",
+    "curator",
+    "verifier"
+   ],
+   "lifecycle": "UNVERIFIED",
+   "provider_stage": "NOT_RECORDED",
+   "selectable": true,
+   "replaced_by": null,
+   "capabilities": {
+    "structured_output": "UNVERIFIED",
+    "tool_calling": "VERIFIED",
+    "structured_with_tools": "UNVERIFIED",
+    "streaming": "UNVERIFIED"
+   },
+   "verification_overall": "PARTIALLY_VERIFIED",
+   "verification_by_role": {
+    "planner": "PARTIALLY_VERIFIED",
+    "verifier": "NOT_VERIFIED",
+    "curator": "NOT_VERIFIED",
+    "auditor": "NOT_VERIFIED"
+   },
+   "context_limits": "1,048,576 in / 65,536 out",
+   "checked_on": "2026-12-03",
+   "evidence": "https://aistudio.google.com/docs/models; https://aistudio.google.com/docs/changelog; https://aistudio.google.com/docs/structured-output; ai_service/evaluation/live_llm_preparation_2026_12/MODEL_COMPATIBILITY_MATRIX.md (1 Dec live record)",
+   "notes": "Stable. Tool calling observed live (18 calls, 1 Dec). Structured output combined with tools is not documented for this model and no valid structured plan was produced live."
+  },
+  {
+   "provider": "google",
+   "model_id": "gemini-3.6-flash",
+   "configured_roles": [
+    "planner"
+   ],
+   "lifecycle": "UNVERIFIED",
+   "provider_stage": "NOT_RECORDED",
+   "selectable": true,
+   "replaced_by": null,
+   "capabilities": {
+    "structured_output": "UNVERIFIED",
+    "tool_calling": "UNVERIFIED",
+    "structured_with_tools": "UNVERIFIED",
+    "streaming": "UNVERIFIED"
+   },
+   "verification_overall": "NOT_VERIFIED",
+   "verification_by_role": {
+    "planner": "NOT_VERIFIED",
+    "verifier": "NOT_VERIFIED",
+    "curator": "NOT_VERIFIED",
+    "auditor": "NOT_VERIFIED"
+   },
+   "context_limits": "1,048,576 in / 65,536 out",
+   "checked_on": "2026-12-03",
+   "evidence": "https://aistudio.google.com/docs/models; https://aistudio.google.com/docs/changelog; https://aistudio.google.com/docs/structured-output",
+   "notes": "Stable. Structured output + tools combination not named for this model."
+  },
+  {
+   "provider": "google",
+   "model_id": "gemini-3.7-flash",
+   "configured_roles": [],
+   "lifecycle": "DEPRECATED",
+   "provider_stage": "DEPRECATED (auto-routed to gemini-3.8-flash)",
+   "selectable": false,
+   "replaced_by": "gemini-3.8-flash",
+   "capabilities": {
+    "structured_output": "UNVERIFIED",
+    "tool_calling": "UNVERIFIED",
+    "structured_with_tools": "UNVERIFIED",
+    "streaming": "UNVERIFIED"
+   },
+   "verification_overall": "DEPRECATED",
+   "verification_by_role": {
+    "planner": "DEPRECATED",
+    "verifier": "DEPRECATED",
+    "curator": "DEPRECATED",
+    "auditor": "DEPRECATED"
+   },
+   "context_limits": null,
+   "checked_on": "2026-12-03",
+   "evidence": "https://aistudio.google.com/docs/models; https://aistudio.google.com/docs/changelog; https://aistudio.google.com/docs/structured-output",
+   "notes": "Changelog 2026-10-08: requests are automatically routed to gemini-3.8-flash."
+  },
+  {
+   "provider": "google",
+   "model_id": "gemini-3.8-flash",
+   "configured_roles": [
+    "planner"
+   ],
+   "lifecycle": "UNVERIFIED",
+   "provider_stage": "STABLE",
+   "selectable": true,
+   "replaced_by": null,
+   "capabilities": {
+    "structured_output": "UNVERIFIED",
+    "tool_calling": "UNVERIFIED",
+    "structured_with_tools": "UNVERIFIED",
+    "streaming": "UNVERIFIED"
+   },
+   "verification_overall": "NOT_VERIFIED",
+   "verification_by_role": {
+    "planner": "NOT_VERIFIED",
+    "verifier": "NOT_VERIFIED",
+    "curator": "NOT_VERIFIED",
+    "auditor": "NOT_VERIFIED"
+   },
+   "context_limits": null,
+   "checked_on": "2026-12-03",
+   "evidence": "https://aistudio.google.com/docs/models; https://aistudio.google.com/docs/changelog; https://aistudio.google.com/docs/structured-output",
+   "notes": "Stable. Structured outputs combined with function calling is documented (Preview) and names this model; never called by the project, so UNVERIFIED."
+  },
+  {
+   "provider": "groq",
+   "model_id": "openai/gpt-oss-120b",
+   "configured_roles": [
+    "auditor"
+   ],
+   "lifecycle": "UNVERIFIED",
+   "provider_stage": "PRODUCTION",
+   "selectable": true,
+   "replaced_by": null,
+   "capabilities": {
+    "structured_output": "UNVERIFIED",
+    "tool_calling": "UNVERIFIED",
+    "structured_with_tools": "UNSUPPORTED",
+    "streaming": "UNVERIFIED"
+   },
+   "verification_overall": "NOT_VERIFIED",
+   "verification_by_role": {
+    "planner": "UNSUPPORTED",
+    "verifier": "NOT_VERIFIED",
+    "curator": "NOT_VERIFIED",
+    "auditor": "NOT_VERIFIED"
+   },
+   "context_limits": null,
+   "checked_on": "2026-12-03",
+   "evidence": "https://console.groq.com/docs/models; https://console.groq.com/docs/deprecations; https://console.groq.com/docs/structured-outputs; https://console.groq.com/docs/tool-use",
+   "notes": "Production. Strict JSON schema listed; 'Streaming and tool use are not currently supported with Structured Outputs'."
+  },
+  {
+   "provider": "groq",
+   "model_id": "qwen/qwen3.6-27b",
+   "configured_roles": [],
+   "lifecycle": "DEPRECATED",
+   "provider_stage": "SHUT_DOWN (2026-09-14)",
+   "selectable": false,
+   "replaced_by": "qwen/qwen3.8-27b",
+   "capabilities": {
+    "structured_output": "UNVERIFIED",
+    "tool_calling": "UNVERIFIED",
+    "structured_with_tools": "UNVERIFIED",
+    "streaming": "UNVERIFIED"
+   },
+   "verification_overall": "DEPRECATED",
+   "verification_by_role": {
+    "planner": "DEPRECATED",
+    "verifier": "DEPRECATED",
+    "curator": "DEPRECATED",
+    "auditor": "DEPRECATED"
+   },
+   "context_limits": null,
+   "checked_on": "2026-12-03",
+   "evidence": "https://console.groq.com/docs/models; https://console.groq.com/docs/deprecations; https://console.groq.com/docs/structured-outputs; https://console.groq.com/docs/tool-use",
+   "notes": "Deprecated; shutdown 09/14/26 (free and developer tiers)."
+  },
+  {
+   "provider": "groq",
+   "model_id": "qwen/qwen3.8-27b",
+   "configured_roles": [],
+   "lifecycle": "UNVERIFIED",
+   "provider_stage": "PREVIEW",
+   "selectable": true,
+   "replaced_by": null,
+   "capabilities": {
+    "structured_output": "UNVERIFIED",
+    "tool_calling": "UNVERIFIED",
+    "structured_with_tools": "UNSUPPORTED",
+    "streaming": "UNVERIFIED"
+   },
+   "verification_overall": "NOT_VERIFIED",
+   "verification_by_role": {
+    "planner": "UNSUPPORTED",
+    "verifier": "NOT_VERIFIED",
+    "curator": "NOT_VERIFIED",
+    "auditor": "NOT_VERIFIED"
+   },
+   "context_limits": "131,072 context / 16,384 completion",
+   "checked_on": "2026-12-03",
+   "evidence": "https://console.groq.com/docs/models; https://console.groq.com/docs/deprecations; https://console.groq.com/docs/structured-outputs; https://console.groq.com/docs/tool-use",
+   "notes": "Preview model. Official successor of qwen3.6-27b; not configured until a compatibility test exists."
+  }
+ ],
+ "effective_configuration": {
+  "planner": [
+   "gemini-3.8-flash",
+   "gemini-3.6-flash",
+   "gemini-3.5-flash-lite"
+  ],
+  "curator": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.1-flash-lite",
+   "gemini-2.5-flash-lite"
+  ],
+  "verifier": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.1-flash-lite",
+   "gemini-2.5-flash-lite"
+  ],
+  "auditor": [
+   "openai/gpt-oss-120b"
+  ]
+ },
+ "runtime_fallback": {
+  "wired": true,
+  "verified_call_time_candidates": {
+   "planner": []
+  },
+  "current_blockers": [
+   "no_verified_fallback_candidate"
+  ]
+ }
+}

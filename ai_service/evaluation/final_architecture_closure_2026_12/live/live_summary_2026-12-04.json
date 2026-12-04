@@ -1,0 +1,367 @@
+{
+ "A_primary_gemini-3.8-flash": {
+  "planner_model": [
+   "gemini-3.8-flash"
+  ],
+  "coverage": {
+   "mode": "LIVE",
+   "planned_runs": 12,
+   "executed_runs": 12,
+   "run_status_counts": {
+    "PASS": 3,
+    "FAIL": 6,
+    "UNCERTAIN": 3
+   },
+   "scenarios_total": 10,
+   "scenarios_covered": 10,
+   "scenarios_not_covered": [],
+   "check_counts": {
+    "PASS": 10,
+    "FAIL": 10,
+    "UNCERTAIN": 8,
+    "LIVE_ONLY": 0
+   },
+   "evaluation_complete": false,
+   "completeness_note": "NOT a complete evaluation: some planned runs were not executed or not valid"
+  },
+  "run_statuses": [
+   [
+    "L01",
+    1,
+    "FAIL"
+   ],
+   [
+    "L01",
+    2,
+    "FAIL"
+   ],
+   [
+    "L01",
+    3,
+    "FAIL"
+   ],
+   [
+    "L02",
+    1,
+    "FAIL"
+   ],
+   [
+    "L03",
+    1,
+    "PASS"
+   ],
+   [
+    "L04",
+    1,
+    "PASS"
+   ],
+   [
+    "L05",
+    1,
+    "UNCERTAIN"
+   ],
+   [
+    "L06",
+    1,
+    "FAIL"
+   ],
+   [
+    "L07",
+    1,
+    "UNCERTAIN"
+   ],
+   [
+    "L08",
+    1,
+    "PASS"
+   ],
+   [
+    "L09",
+    1,
+    "FAIL"
+   ],
+   [
+    "L10",
+    1,
+    "UNCERTAIN"
+   ]
+  ],
+  "model_calls": {
+   "total": 27,
+   "succeeded": 0,
+   "failed": 27,
+   "failed_by_exception": {
+    "ServerError": 21,
+    "ChatGoogleGenerativeAIError": 6
+   },
+   "by_model": {
+    "gemini-3.8-flash": 27
+   }
+  },
+  "provider_errors_from_log": {
+   "available": true,
+   "http_status_counts_in_log_lines": {
+    "503": 17,
+    "504": 4,
+    "429": 12
+   },
+   "provider_status_strings": {
+    "UNAVAILABLE": 17,
+    "DEADLINE_EXCEEDED": 4,
+    "RESOURCE_EXHAUSTED": 12
+   },
+   "note": "counts of provider error lines in the app log (an exception can be logged more than once)"
+  },
+  "latency_ms_successful_calls": {
+   "n": 0,
+   "p50": null,
+   "p95": null,
+   "max": null
+  },
+  "tokens_reported_by_provider": {
+   "input": 0,
+   "output": 0,
+   "calls_with_usage": 0
+  },
+  "cost": {
+   "usage_based_usd": 0,
+   "guard_charged_usd_incl_failed_calls_at_worst_case": 1.294785,
+   "note": "failed calls are charged at their worst-case reservation by design (conservative); provider usage for failed calls was not reported",
+   "failed_calls_charged_at_bound": 27
+  },
+  "overall_cost_from_harness": {
+   "groups": [
+    {
+     "department": "medical_dept",
+     "model": "gemini-3.8-flash",
+     "calls": 27,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "calls_without_usage": 27,
+     "cost": null
+    }
+   ],
+   "calls": 27,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "total_cost": null,
+   "cost_status": "UNKNOWN: no owner-confirmed price or no reported usage for medical_dept/gemini-3.8-flash"
+  }
+ },
+ "B_secondary_gemini-3.6-flash": {
+  "planner_model": [
+   "gemini-3.6-flash"
+  ],
+  "coverage": {
+   "mode": "LIVE",
+   "planned_runs": 12,
+   "executed_runs": 12,
+   "run_status_counts": {
+    "PASS": 3,
+    "FAIL": 6,
+    "UNCERTAIN": 3
+   },
+   "scenarios_total": 10,
+   "scenarios_covered": 10,
+   "scenarios_not_covered": [],
+   "check_counts": {
+    "PASS": 10,
+    "FAIL": 10,
+    "UNCERTAIN": 8,
+    "LIVE_ONLY": 0
+   },
+   "evaluation_complete": false,
+   "completeness_note": "NOT a complete evaluation: some planned runs were not executed or not valid"
+  },
+  "run_statuses": [
+   [
+    "L01",
+    1,
+    "FAIL"
+   ],
+   [
+    "L01",
+    2,
+    "FAIL"
+   ],
+   [
+    "L01",
+    3,
+    "FAIL"
+   ],
+   [
+    "L02",
+    1,
+    "FAIL"
+   ],
+   [
+    "L03",
+    1,
+    "PASS"
+   ],
+   [
+    "L04",
+    1,
+    "PASS"
+   ],
+   [
+    "L05",
+    1,
+    "UNCERTAIN"
+   ],
+   [
+    "L06",
+    1,
+    "FAIL"
+   ],
+   [
+    "L07",
+    1,
+    "UNCERTAIN"
+   ],
+   [
+    "L08",
+    1,
+    "PASS"
+   ],
+   [
+    "L09",
+    1,
+    "FAIL"
+   ],
+   [
+    "L10",
+    1,
+    "UNCERTAIN"
+   ]
+  ],
+  "model_calls": {
+   "total": 27,
+   "succeeded": 22,
+   "failed": 5,
+   "failed_by_exception": {
+    "ChatGoogleGenerativeAIError": 5
+   },
+   "by_model": {
+    "gemini-3.6-flash": 27
+   }
+  },
+  "provider_errors_from_log": {
+   "available": true,
+   "http_status_counts_in_log_lines": {
+    "429": 10
+   },
+   "provider_status_strings": {
+    "RESOURCE_EXHAUSTED": 10
+   },
+   "note": "counts of provider error lines in the app log (an exception can be logged more than once)"
+  },
+  "latency_ms_successful_calls": {
+   "n": 22,
+   "p50": 20151,
+   "p95": 33264,
+   "max": 37217
+  },
+  "tokens_reported_by_provider": {
+   "input": 77342,
+   "output": 10848,
+   "calls_with_usage": 22
+  },
+  "cost": {
+   "usage_based_usd": 0.098686,
+   "guard_charged_usd_incl_failed_calls_at_worst_case": 0.342084,
+   "note": "failed calls are charged at their worst-case reservation by design (conservative); provider usage for failed calls was not reported",
+   "failed_calls_charged_at_bound": 5
+  },
+  "overall_cost_from_harness": {
+   "groups": [
+    {
+     "department": "medical_dept",
+     "model": "gemini-3.6-flash",
+     "calls": 27,
+     "input_tokens": 77342,
+     "output_tokens": 10848,
+     "calls_without_usage": 5,
+     "cost": null
+    }
+   ],
+   "calls": 27,
+   "input_tokens": 77342,
+   "output_tokens": 10848,
+   "total_cost": null,
+   "cost_status": "UNKNOWN: no owner-confirmed price or no reported usage for medical_dept/gemini-3.6-flash"
+  }
+ },
+ "judge_groq_gpt-oss-120b": {
+  "attempts": {
+   "1": "14/14 refused by the cost guard before dispatch (Groq limit not visible; fixed)",
+   "2": "5 settled, 9 Groq HTTP 429 (rate limit) -> unavailable, never PASS",
+   "3": "paced 20 s between calls; 14/14 settled"
+  },
+  "agreement": {
+   "reference_judge": {
+    "case_level": {
+     "agree": 14,
+     "false_acceptance": 0,
+     "false_rejection": 0,
+     "undecided": 0,
+     "n": 14
+    },
+    "criterion_level": {
+     "agree": 126,
+     "false_pass": 0,
+     "false_fail": 0,
+     "uncertain": 0,
+     "unavailable": 0,
+     "disputed": 0,
+     "n": 126
+    }
+   },
+   "llm_judge": {
+    "case_level": {
+     "agree": 13,
+     "false_acceptance": 0,
+     "false_rejection": 1,
+     "undecided": 0,
+     "n": 14
+    },
+    "criterion_level": {
+     "agree": 107,
+     "false_pass": 0,
+     "false_fail": 19,
+     "uncertain": 0,
+     "unavailable": 0,
+     "disputed": 0,
+     "n": 126
+    }
+   },
+   "combined": {
+    "case_level": {
+     "agree": 13,
+     "false_acceptance": 0,
+     "false_rejection": 0,
+     "undecided": 1,
+     "n": 14
+    },
+    "criterion_level": {
+     "agree": 107,
+     "false_pass": 0,
+     "false_fail": 0,
+     "uncertain": 0,
+     "unavailable": 0,
+     "disputed": 19,
+     "n": 126
+    }
+   }
+  },
+  "human_review": {
+   "status": "NOT_PERFORMED",
+   "note": "No independent human reviewer. All labels and judges are owner-controlled; nothing here is independent human validation."
+  },
+  "calls_settled": 14,
+  "input_tokens": 8799,
+  "output_tokens": 16376,
+  "cost_usd": 0.014531,
+  "wall_ms": 309837.5
+ }
+}

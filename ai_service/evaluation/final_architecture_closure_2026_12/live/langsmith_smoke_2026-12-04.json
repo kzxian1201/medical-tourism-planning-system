@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "date": "2026-12-04T01:54:18.869037+00:00",
+    "project": "gowell-smoke",
+    "evidence_class": "LIVE external LangSmith upload (redacted); demo mode, 0 LLM calls",
+    "gate": {
+      "external_allowed": true,
+      "blockers": [],
+      "langsmith_version": "0.8.18"
+    }
+  },
+  "transmitted": {
+    "requests": 2,
+    "endpoints": [
+      "GET https://api.smith.langchain.com/info",
+      "POST https://api.smith.langchain.com/runs/multipart"
+    ],
+    "bytes": 20415,
+    "markers_found": [],
+    "structure_present": {
+      "trace_id": true,
+      "dotted_order": true,
+      "run_type": true,
+      "inputs": true,
+      "outputs": true
+    }
+  },
+  "journey": {
+    "session": "smoke-9a89b952",
+    "events": 2,
+    "last_event": "interrupt",
+    "latency_ms": 246.4,
+    "llm_calls": 0
+  },
+  "server_read_back": {
+    "trace_ids_transmitted": [
+      "01a23ec2-712b-742e-8517-9d1b89c14fc9"
+    ],
+    "runs_stored": 9,
+    "trace_id_matches": true,
+    "markers_found": [],
+    "run_names": [
+      "LangGraph",
+      "_route",
+      "input_guard",
+      "medical_dept",
+      "planner",
+      "reserve",
+      "route_after_input_guard",
+      "route_after_medical"
+    ]
+  },
+  "status": "EXTERNAL_VERIFIED",
+  "local_run_report_correlation": {
+    "file": "langsmith_smoke_local_run_report.json",
+    "workflow_run_id": "01a23ec2-712b-742e-8517-9d1b89c14fc9",
+    "equals_langsmith_trace_id": true,
+    "note": "the local run report (codes, counts, timings only) carries the same id as the uploaded LangSmith trace"
+  },
+  "limitations": [
+    "one journey to the first human pause (medical options); 0 LLM calls (demo mode)",
+    "negative control (unredacted upload) deliberately not sent externally; the offline HTTP-boundary negative control (test_tracing_http_boundary_20261204) shows the capture sees unredacted payloads",
+    "zstd compression not enabled in this install; uncompressed multipart path exercised"
+  ]
+}

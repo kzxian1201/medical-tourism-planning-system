@@ -15,6 +15,10 @@ from ai_service.src.agentic.tools import medical_knowledge_base_tool as mod
 from ai_service.src.agentic.tools.medical_knowledge_base_tool import create_medical_knowledge_base_tool
 from test_tools_common import make_config
 
+# Retrieval mechanics; the record-level rights rule (2026-12-04) is proven in the governance tests.
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
+
+
 RECORDS = [
     # (entity_id, category, name, data)
     ("t_knee", "treatment", "Knee Replacement Surgery", {"specialty": "orthopaedics"}),
@@ -23,7 +27,7 @@ RECORDS = [
     ("h_pc", "hospital", "Prince Court Medical Centre", {"city": "Kuala Lumpur"}),
     ("h_mah", "hospital", "Mahkota Medical Centre", {"city": "Melaka"}),
     # Matches "medical centre" only through its data: name relevance 0.
-    ("h_gle", "hospital", "Gleneagles Hospital", {"note": "a medical centre in Kuala Lumpur"}),
+    ("h_gle", "hospital", "Synthbrook Hospital", {"note": "a medical centre in Kuala Lumpur"}),  # synthetic (was a real brand)
     # Two records with the same name: the entity id decides, stably.
     ("h_twin_b", "hospital", "Twin Clinic", {"city": "Ipoh"}),
     ("h_twin_a", "hospital", "Twin Clinic", {"city": "Ipoh"}),

@@ -28,7 +28,7 @@ class CountingMockTransport(httpx.MockTransport):
 # default, so these tests opt in to live mode for exactly these hosts; the switch
 # itself is tested in test_external_tools_switch.py.
 MOCK_LIVE_HOSTS = (
-    "api.exchangerate-api.com", "geocoding-api.open-meteo.com", "api.open-meteo.com",
+    "api.exchangerate-api.com", "open.er-api.com", "geocoding-api.open-meteo.com", "api.open-meteo.com",
     "sky-scanner3.p.rapidapi.com", "google.serper.dev", "x.google.serper.dev",
     "raw.githubusercontent.com", "api.invalid", "cdn.invalid", "elsewhere.invalid",
     "evil.invalid", "proxy.invalid",

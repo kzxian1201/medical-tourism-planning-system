@@ -11,9 +11,11 @@ Set GOWELL_E2E_EVIDENCE_DIR to keep the run reports (one folder per scenario).
 
 NOT a browser test, NOT live-model evidence, NOT Firebase or production.
 """
+import itertools
 import json
 import os
 import shutil
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -31,6 +33,15 @@ from test_e5a_workflow import (  # noqa: F401  (fixtures)
 )
 
 
+class _ReportClock(datetime):
+    DAY = datetime(2030, 1, 2, tzinfo=timezone.utc)
+    _tick = itertools.count(1)
+
+    @classmethod
+    def now(cls, tz=None):
+        return cls.DAY + timedelta(seconds=next(cls._tick))
+
+
 @pytest.fixture
 def reports(monkeypatch, tmp_path, request):
     """Run reports on, written under tmp_path; optionally copied out as evidence."""
@@ -42,6 +53,11 @@ def reports(monkeypatch, tmp_path, request):
     def init(self, thread_id, out_dir=out):
         real_init(self, thread_id, out_dir)
     monkeypatch.setattr(callbacks.RunReportHandler, "__init__", init)
+    # The report's own start time is system metadata. On the day the wall clock equals the demo's fixed
+    # treatment date (2026-12-03) it made the "no health details in reports" check fail by coincidence, so
+    # the report clock is pinned to a day that is neither; it still advances (report files are named by time).
+    monkeypatch.setattr(callbacks, "datetime", _ReportClock)
+    assert _ReportClock.DAY.date().isoformat() != scenario.TREATMENT_DATE
     yield out
     keep = os.environ.get("GOWELL_E2E_EVIDENCE_DIR")
     if keep and out.exists():

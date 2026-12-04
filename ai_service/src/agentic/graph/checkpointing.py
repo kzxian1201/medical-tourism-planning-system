@@ -55,6 +55,17 @@ class CheckpointerUnavailable(RuntimeError):
     pass
 
 
+def require_cost_guard(guard_configured: bool, demo_mode: bool) -> None:
+    """Fail fast in production when no pre-dispatch money guard is configured (2026-12-04).
+
+    The CostGuard (cost_guard.py) is off unless GOWELL_MAX_COST and owner-confirmed prices are set; in production
+    that would leave model spend unbounded. Demo mode calls no model. The cap and the prices are owner decisions:
+    nothing is defaulted here."""
+    if is_production() and not demo_mode and not guard_configured:
+        raise CheckpointerUnavailable(
+            "Production requires GOWELL_MAX_COST and owner-confirmed model prices (GOWELL_PRICING_JSON).")
+
+
 def require_persistent_store(postgres_uri: Optional[str], has_driver: bool) -> None:
     """Fail fast in production when durable checkpoints can't be set up."""
     if not is_production():

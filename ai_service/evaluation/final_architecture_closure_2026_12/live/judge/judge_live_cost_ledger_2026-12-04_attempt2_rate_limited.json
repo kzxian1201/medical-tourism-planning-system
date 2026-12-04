@@ -1,0 +1,220 @@
+{
+ "exit_code": 0,
+ "wall_ms": 15484.5,
+ "calls_settled": 5,
+ "refusals": [],
+ "input_tokens": 3211,
+ "output_tokens": 5563,
+ "cost_usd_estimated": 0.05086,
+ "pricing": {
+  "openai/gpt-oss-120b": {
+   "input_per_1m": 0.33,
+   "output_per_1m": 0.71
+  }
+ },
+ "pricing_source": "https://console.groq.com/docs/models (Production Models table), read 2026-12-04",
+ "token_usage_source": "provider usage_metadata via CostGuard ledger",
+ "ledger": [
+  {
+   "run_id": "01a23ec4-4951-741e-b598-827e8989ba88",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.00513896,
+   "in_token_bound": 6760,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-4951-741e-b598-827e8989ba88",
+   "event": "settled",
+   "charged": 0.00108395,
+   "input_tokens": 662,
+   "output_tokens": 1219
+  },
+  {
+   "run_id": "01a23ec4-5588-7764-9db7-6f1b595d469c",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.00511091,
+   "in_token_bound": 6675,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-5588-7764-9db7-6f1b595d469c",
+   "event": "settled",
+   "charged": 0.00103736,
+   "input_tokens": 637,
+   "output_tokens": 1165
+  },
+  {
+   "run_id": "01a23ec4-606d-73ce-98dd-ef16a8f03c69",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.00513929,
+   "in_token_bound": 6761,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-606d-73ce-98dd-ef16a8f03c69",
+   "event": "settled",
+   "charged": 0.00098711,
+   "input_tokens": 659,
+   "output_tokens": 1084
+  },
+  {
+   "run_id": "01a23ec4-6a56-74b7-a5b7-2838726630b2",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.0051112399999999995,
+   "in_token_bound": 6676,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-6a56-74b7-a5b7-2838726630b2",
+   "event": "settled",
+   "charged": 0.0009408,
+   "input_tokens": 637,
+   "output_tokens": 1029
+  },
+  {
+   "run_id": "01a23ec4-746a-7136-b2c9-524e37e541b5",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.00508781,
+   "in_token_bound": 6605,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-746a-7136-b2c9-524e37e541b5",
+   "event": "settled",
+   "charged": 0.00096014,
+   "input_tokens": 616,
+   "output_tokens": 1066
+  },
+  {
+   "run_id": "01a23ec4-7f37-7367-91e1-145d835a3712",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.0051086000000000005,
+   "in_token_bound": 6668,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-7f37-7367-91e1-145d835a3712",
+   "event": "settled_error",
+   "charged": 0.0051086000000000005,
+   "error": "RateLimitError"
+  },
+  {
+   "run_id": "01a23ec4-7f8d-77f7-9166-fbbe1d76cd52",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.0050558,
+   "in_token_bound": 6508,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-7f8d-77f7-9166-fbbe1d76cd52",
+   "event": "settled_error",
+   "charged": 0.0050558,
+   "error": "RateLimitError"
+  },
+  {
+   "run_id": "01a23ec4-7fdb-7630-b609-cfe1c0a44a06",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.00505811,
+   "in_token_bound": 6515,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-7fdb-7630-b609-cfe1c0a44a06",
+   "event": "settled_error",
+   "charged": 0.00505811,
+   "error": "RateLimitError"
+  },
+  {
+   "run_id": "01a23ec4-802a-76e8-9fb2-1719408565f2",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.00509837,
+   "in_token_bound": 6637,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-802a-76e8-9fb2-1719408565f2",
+   "event": "settled_error",
+   "charged": 0.00509837,
+   "error": "RateLimitError"
+  },
+  {
+   "run_id": "01a23ec4-8076-734e-8f7c-c9be4e419e89",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.005047219999999999,
+   "in_token_bound": 6482,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-8076-734e-8f7c-c9be4e419e89",
+   "event": "settled_error",
+   "charged": 0.005047219999999999,
+   "error": "RateLimitError"
+  },
+  {
+   "run_id": "01a23ec4-80c2-715e-9acb-0a3836f05eee",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.00507593,
+   "in_token_bound": 6569,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-80c2-715e-9acb-0a3836f05eee",
+   "event": "settled_error",
+   "charged": 0.00507593,
+   "error": "RateLimitError"
+  },
+  {
+   "run_id": "01a23ec4-8114-75e0-9f4c-12eb3f363767",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.00516602,
+   "in_token_bound": 6842,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-8114-75e0-9f4c-12eb3f363767",
+   "event": "settled_error",
+   "charged": 0.00516602,
+   "error": "RateLimitError"
+  },
+  {
+   "run_id": "01a23ec4-818c-713b-a60b-dbf0cfd22872",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.0051175100000000005,
+   "in_token_bound": 6695,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-818c-713b-a60b-dbf0cfd22872",
+   "event": "settled_error",
+   "charged": 0.0051175100000000005,
+   "error": "RateLimitError"
+  },
+  {
+   "run_id": "01a23ec4-81d6-7504-b4f2-f2f55397cd77",
+   "event": "reserved",
+   "model": "openai/gpt-oss-120b",
+   "bound": 0.00512312,
+   "in_token_bound": 6712,
+   "out_token_bound": 4096
+  },
+  {
+   "run_id": "01a23ec4-81d6-7504-b4f2-f2f55397cd77",
+   "event": "settled_error",
+   "charged": 0.00512312,
+   "error": "RateLimitError"
+  }
+ ]
+}

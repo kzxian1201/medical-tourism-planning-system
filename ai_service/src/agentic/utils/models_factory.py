@@ -90,6 +90,11 @@ def _load_groq(model_name: str,api_key: str,*,max_output_tokens: int,
         timeout=timeout_seconds,
     )
 
+# Provider extension point: a new provider is one loader function plus one entry in each table (and its
+# models in model_registry.py). No gateway or proxy is required.
+PROVIDER_LOADERS = {"google": "_load_gemini", "groq": "_load_groq"}
+PROVIDER_KEYS = {"google": "google_api_key", "groq": "groq_api_key"}
+
 # Model Specification
 def _get_model_candidates(role: ModelRole,config: AppConfig) -> list[tuple[str, str]]:
     """
@@ -163,18 +168,90 @@ def _build_model(provider: str,model_name: str,config: AppConfig,*,role: ModelRo
     else:
         raise ValueError(f"Unsupported model role: {role}")
 
-    if provider == "google":
-        return _load_gemini(model_name,config.api.google_api_key,max_output_tokens=max_output_tokens,
-                            timeout_seconds=config.models.request_timeout_seconds)
-
-    if provider == "groq":
-        return _load_groq(model_name,config.api.groq_api_key,max_output_tokens=max_output_tokens,
-                          timeout_seconds=config.models.request_timeout_seconds)
+    loader = PROVIDER_LOADERS.get(provider)
+    if loader is not None:
+        # Looked up by name at call time, so tests can still replace _load_gemini / _load_groq.
+        return globals()[loader](model_name, getattr(config.api, PROVIDER_KEYS[provider]),
+                                 max_output_tokens=max_output_tokens,
+                                 timeout_seconds=config.models.request_timeout_seconds)
 
     raise ModelFactoryError(
         f"Unsupported provider '{provider}' "
         f"for model '{model_name}'."
     )
+
+class DeprecatedModelError(ModelFactoryError):
+    """The requested primary model is DEPRECATED or UNSUPPORTED in the model registry."""
+    refuse_fallback = True
+
+
+def _registry_gate(role: ModelRole, candidates: list[ModelCandidate]) -> list[ModelCandidate]:
+    """Refuse a deprecated primary; keep only registered, selectable construction-time candidates."""
+    from ..model_registry import lookup
+
+    if not candidates:
+        return candidates
+    (provider, model_name), rest = candidates[0], candidates[1:]
+    record = lookup(provider, model_name)
+    if record is not None and not record.selectable:
+        hint = f"; replaced by {record.replaced_by}" if record.replaced_by else ""
+        raise DeprecatedModelError(
+            f"Model '{model_name}' for role '{role}' is {record.lifecycle.value} in the model registry{hint}.")
+    if record is None:
+        logger.warning("Model %s:%s for role %s is not in the model registry (UNVERIFIED)",
+                       provider, model_name, role)
+    kept = [candidates[0]]
+    for provider, model_name in rest:
+        record = lookup(provider, model_name)
+        if record is None or not record.selectable:
+            logger.warning("Skipping construction-time candidate %s:%s for role %s (%s)", provider, model_name,
+                           role, "not registered" if record is None else record.lifecycle.value)
+            continue
+        kept.append((provider, model_name))
+    return kept
+
+
+def build_specific_model(role: ModelRole, provider: str, model_name: str, config: AppConfig, *,
+                         runtime_fallback_reason: str) -> BaseChatModel:
+    """Build exactly this model for a call-time fallback attempt (no candidate list, no substitution).
+
+    Only graph/runtime_fallback.py calls this, and only for a candidate the registry marks VERIFIED for the role.
+    A failure to build raises; the caller then stays on the primary.
+    """
+    from ..model_registry import lookup
+    record = lookup(provider, model_name)
+    if record is None or not record.selectable:
+        raise DeprecatedModelError(f"{provider}/{model_name} is not a selectable registered model")
+    model = _build_model(provider, model_name, config, role=role)
+    _attach_attribution(model, role, provider, model_name, construction_fallback=False)
+    try:
+        model.metadata = {**model.metadata, "gowell_runtime_fallback": True,
+                          "gowell_fallback_reason": runtime_fallback_reason}
+    except Exception:
+        pass
+    logger.warning("CALL-TIME fallback model built: role=%s provider=%s model=%s reason=%s",
+                   role, provider, model_name, runtime_fallback_reason)
+    return model
+
+
+def attribution(role: str, provider: str, model_name: str, *, construction_fallback: bool) -> dict:
+    """Run metadata that reaches every callback of this model's calls (run report attribution; no secrets)."""
+    from ..model_registry import lookup
+    record = lookup(provider, model_name)
+    return {"gowell_role": role, "gowell_factory_provider": provider, "gowell_requested_model": model_name,
+            "gowell_registry_status": record.compatibility(role).value if record else "UNREGISTERED",
+            "gowell_construction_fallback": construction_fallback}
+
+
+def _attach_attribution(model, role, provider, model_name, *, construction_fallback: bool) -> None:
+    """Merge attribution into the model's LangChain metadata; never fails the build."""
+    try:
+        meta = dict(getattr(model, "metadata", None) or {})
+        meta.update(attribution(role, provider, model_name, construction_fallback=construction_fallback))
+        model.metadata = meta
+    except Exception:  # a test double or an object without metadata: attribution is best effort
+        logger.debug("Could not attach attribution metadata to %r", type(model).__name__)
+
 
 PIN_MODELS_ENV = "GOWELL_PIN_MODELS"
 
@@ -190,8 +267,17 @@ def get_model(role: ModelRole,config: Optional[AppConfig] = None,) -> BaseChatMo
     Return the first model in the role's candidate list that can be built.
 
     Note: this only falls back when a model fails to *construct* (missing key,
-    bad provider). A 429 or 5xx at call time is not handled here; runtime
-    fallback is done with LangChain's fallback middleware instead.
+    bad provider). A 429 or 5xx at call time is NOT handled here, and there is
+    no call-time fallback anywhere: create_agent has no fallback middleware
+    (graph/retry_budget.py) and a transient failure is retried on the same
+    model under the graph's OD-4 budget. The call-time fallback policy and its
+    blockers are in graph/fallback_policy.py.
+
+    Registry gate (model_registry.py, 2026-12-03): a DEPRECATED or UNSUPPORTED
+    primary is refused (no silent substitution: the requested model must stay
+    the attributable one), and a construction-time candidate is used only if
+    it is registered and selectable. An unregistered primary (an environment
+    override) is allowed and logged as UNVERIFIED.
     """
     if config is None:
         config = AppConfig.from_env()
@@ -201,19 +287,23 @@ def get_model(role: ModelRole,config: Optional[AppConfig] = None,) -> BaseChatMo
         # Bounded live evaluation: exactly the configured primary model per
         # role, so every result is attributable to one model (no fallback).
         candidates = candidates[:1]
+    candidates = _registry_gate(role, candidates)
 
     errors: list[str] = []
 
-    for provider, model_name in candidates:
+    for index, (provider, model_name) in enumerate(candidates):
         try:
             model = _build_model(provider,model_name,config,role=role,)
 
             logger.info(
-                "Selected model: role=%s provider=%s model=%s",
+                "Selected model: role=%s provider=%s model=%s%s",
                 role,
                 provider,
                 model_name,
+                "" if index == 0 else " (CONSTRUCTION-TIME fallback: the primary could not be built; "
+                                      "this is not a call-time fallback)",
             )
+            _attach_attribution(model, role, provider, model_name, construction_fallback=index > 0)
 
             return model
 

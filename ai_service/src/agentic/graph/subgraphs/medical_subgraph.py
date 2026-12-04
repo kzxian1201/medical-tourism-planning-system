@@ -1,4 +1,5 @@
 # ai_service/src/agentic/graph/subgraphs/medical_subgraph.py
+import json
 import logging
 import math
 import re
@@ -12,6 +13,7 @@ from ai_service.src.agentic.agents.medical_planning_agent import create_medical_
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.graph.state import AgentState
 from ai_service.src.agentic.graph.subgraphs.tool_outputs import collect_profile_patch
+from ai_service.src.agentic.graph.runtime_fallback import mark_fallback, planner_agents
 from ai_service.src.agentic.graph.retry_budget import (MAX_ATTEMPTS, attempt_allowed, failure_suffix,
                                                       reserve_attempt, route_retry, run_attempt, settle_attempt)
 from ai_service.src.agentic.graph.retry_classification import FailureReason, classify
@@ -338,6 +340,43 @@ def clinic_city_filter(state: AgentState, options, app_config):
     return kept, None
 
 
+# Why a planner run ended without options (production-readiness sprint, 2026-12-04). The user-facing text is
+# unchanged (NO_OPTIONS); the code goes to the workflow details, the log and the run report, so an empty plan is no
+# longer one undifferentiated failure. Codes only; no model text is recorded.
+NO_OPTIONS_STRUCTURED_OUTPUT_MISSING = "no_options_structured_output_missing"
+NO_OPTIONS_WITHOUT_KB_LOOKUP = "no_options_without_kb_lookup"
+NO_OPTIONS_ABSTAINED_NO_APPROVED_EVIDENCE = "no_options_abstained_no_approved_evidence"
+NO_OPTIONS_DESPITE_EVIDENCE = "no_options_despite_evidence"
+KB_TOOL_NAME = "medical_knowledge_base"
+
+
+def no_options_cause(output, messages) -> str:
+    """Classify an empty planner result from the run's own messages:
+
+    * no structured response at all: a structured-output (format) failure;
+    * the planner never consulted the knowledge base: a planner-behaviour problem;
+    * every knowledge-base lookup returned no usable record (none matched, or all were withheld by data
+      governance): an abstention for lack of approved evidence, which is the expected outcome with an empty live KB;
+    * at least one lookup returned records and still no option: a planning-quality problem.
+    """
+    if output is None:
+        return NO_OPTIONS_STRUCTURED_OUTPUT_MISSING
+    matches = []
+    for message in messages or []:
+        if getattr(message, "type", None) != "tool" or getattr(message, "name", None) != KB_TOOL_NAME:
+            continue
+        try:
+            payload = json.loads(message.content) if isinstance(message.content, str) else {}
+        except ValueError:
+            payload = {}
+        total = payload.get("total_matches") if isinstance(payload, dict) else None
+        matches.append(total if isinstance(total, int) else len(payload.get("results") or [])
+                       if isinstance(payload, dict) else 0)
+    if not matches:
+        return NO_OPTIONS_WITHOUT_KB_LOOKUP
+    return NO_OPTIONS_ABSTAINED_NO_APPROVED_EVIDENCE if not any(matches) else NO_OPTIONS_DESPITE_EVIDENCE
+
+
 def prohibited_provider_filter(options):
     """Data governance (2026-12-02): (kept options, number removed). An option whose clinic is a prohibited provider is
     removed, whatever the model or the KB said; other text naming one is replaced by a marker. Nothing is substituted.
@@ -354,6 +393,21 @@ def prohibited_provider_filter(options):
                 setattr(option, field, data_governance.WITHHELD_TEXT)
         kept.append(option)
     return kept, removed
+
+
+def restricted_provider_label(options) -> int:
+    """Data governance (2026-12-04): label, never remove, an option whose clinic is a RESTRICTED provider (records
+    excluded pending rights clearance). Prohibited providers are removed earlier by prohibited_provider_filter. The
+    label is system-owned text prepended once to brief_description. Returns the number labelled."""
+    labelled = 0
+    for option in options:
+        if any(data_governance.names_restricted_provider(getattr(option, f, None))
+               for f in ("clinic_name", "clinic_location")):
+            text = getattr(option, "brief_description", None) or ""
+            if not text.startswith(data_governance.RESTRICTED_PROVIDER_NOTE):
+                option.brief_description = f"{data_governance.RESTRICTED_PROVIDER_NOTE} {text}".strip()
+            labelled += 1
+    return labelled
 
 
 def treatment_intent_filter(options, requested: str):
@@ -379,7 +433,8 @@ def _attempt_limit(config: RunnableConfig) -> int:
 
 
 def create_medical_subgraph(config: AppConfig):
-    medical_agent = create_medical_agent(config)
+    # Call-time fallback (graph/runtime_fallback.py): agents for other models are built only when used.
+    role_agents = planner_agents(config, create_medical_agent(config), create_medical_agent)
     # The planner node's own `config` argument is LangGraph's RunnableConfig.
     app_config = config
 
@@ -387,7 +442,7 @@ def create_medical_subgraph(config: AppConfig):
         """Count the attempt in state (checkpointed) before it runs (OD-4)."""
         return await reserve_attempt(state, OPERATION)
 
-    async def node_medical_planner(state: AgentState, config: RunnableConfig) -> dict:
+    async def _medical_attempt(state: AgentState, config: RunnableConfig, medical_agent) -> dict:
         """One attempt: exactly one agent call under its own deadline.
 
         Only a transient provider failure is retried (by routing back to the
@@ -449,10 +504,12 @@ def create_medical_subgraph(config: AppConfig):
         output = response.get("structured_response")
         raw_options = getattr(output, "medical_plan_options", None)
         if not raw_options:
-            logging.warning("No structured medical options")
+            cause = no_options_cause(output, response.get("messages", []))
+            logging.warning("No structured medical options (cause: %s)", cause)
             settled, _ = settle_attempt(state, OPERATION, kind=FailureKind.TERMINAL, message=NO_OPTIONS)
             update.update(settled)
-            update.update(update_workflow(state, stage=STAGE, error=NO_OPTIONS, recoverable=True))
+            update.update(update_workflow(state, stage=STAGE, error=NO_OPTIONS, recoverable=True,
+                                          details={"code": cause}))
             return update
 
         # Right after parsing, while model_fields_set still says what the
@@ -467,6 +524,9 @@ def create_medical_subgraph(config: AppConfig):
         options, withheld = prohibited_provider_filter(options)
         if withheld:
             logging.warning("Data governance withheld %d plan option(s) at a prohibited provider", withheld)
+        labelled = restricted_provider_label(options)
+        if labelled:
+            logging.warning("Data governance labelled %d plan option(s) at a restricted provider", labelled)
         if not options:
             settled, _ = settle_attempt(state, OPERATION, kind=FailureKind.TERMINAL, message="prohibited provider")
             update.update(settled)
@@ -508,6 +568,17 @@ def create_medical_subgraph(config: AppConfig):
         # A budget stop or review from an earlier run no longer applies once the plans are checked.
         update.update(update_workflow(without_budget_stops(state), stage=STAGE, **gated.workflow))
         return update
+
+    async def node_medical_planner(state: AgentState, config: RunnableConfig) -> dict:
+        """Choose the agent for this attempt (primary, or a VERIFIED call-time fallback), then run it once."""
+        _, record = attempt_allowed(state, OPERATION)
+        agent, decision = role_agents.for_attempt(record)
+        if decision.use_fallback:
+            logging.warning("medical attempt %s uses call-time fallback %s/%s (%s)", record.attempts,
+                            decision.provider, decision.model_id, decision.reason)
+        update = await _medical_attempt(state, config, agent)
+        primary = role_agents.candidates[0] if role_agents.candidates else (None, None)
+        return mark_fallback(update, OPERATION, record, decision, primary)
 
     workflow = StateGraph(AgentState)
     workflow.add_node("reserve", node_medical_reserve)

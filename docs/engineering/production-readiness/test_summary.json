@@ -1,0 +1,98 @@
+{
+ "generated": "2026-12-04",
+ "evidence_class_note": "local runs; not GitHub Actions; not LIVE",
+ "runs": [
+  {
+   "suite": "backend_offline_final",
+   "passed": 3607,
+   "failed": 0,
+   "skipped": 25,
+   "log": "ai_service/evaluation/production_readiness_2026_12/regression/backend_full_offline_final_2026-12-04.log"
+  },
+  {
+   "suite": "backend_with_postgres18_final",
+   "passed": 3627,
+   "failed": 4,
+   "skipped": 1,
+   "failed_tests": [
+    "test_db01_postgres_process_restart::test_a_paused_plan_resumes_after_a_real_process_restart",
+    "test_db01_postgres_process_restart::test_an_unknown_session_is_empty_after_restart",
+    "test_r2b_persistence_and_api::test_postgres_http_select_after_restart_reverifies",
+    "test_r3_s1_redo_session::test_S1_PG3_postgres_api_redo_for_an_unknown_session_after_restart"
+   ],
+   "failure_reason": "stale pre-auth contract; first blocker SessionSchemaMissing (fail closed); OA-07",
+   "log": "ai_service/evaluation/production_readiness_2026_12/regression/backend_full_with_postgres_final_2026-12-04.log"
+  },
+  {
+   "suite": "frontend_unit",
+   "passed": 344,
+   "failed": 0,
+   "log": "ai_service/evaluation/production_readiness_2026_12/regression/frontend_tests_2026-12-04.log"
+  },
+  {
+   "suite": "tsc_strict",
+   "exit": 0,
+   "errors": 0
+  },
+  {
+   "suite": "next_build",
+   "exit": 0
+  },
+  {
+   "suite": "gen_frontend_types_check",
+   "exit": 0
+  }
+ ],
+ "intermediate": [
+  {
+   "log": "backend_full_offline_intermediate_2026-12-04.log",
+   "passed": 3600,
+   "failed": 0,
+   "skipped": 25
+  },
+  {
+   "log": "backend_full_offline_run2_1flake_2026-12-04.log",
+   "passed": 3605,
+   "failed": 1,
+   "skipped": 25,
+   "note": "redaction flake, fixed"
+  }
+ ],
+ "superseded_by_release_sprint": [
+  {
+   "suite": "backend_offline",
+   "passed": 3615,
+   "failed": 0,
+   "skipped": 25,
+   "log": "ai_service/evaluation/production_readiness_2026_12/regression/final_closure/backend_full_offline.log"
+  },
+  {
+   "suite": "backend_with_postgres18",
+   "passed": 3639,
+   "failed": 0,
+   "skipped": 1,
+   "log": "ai_service/evaluation/production_readiness_2026_12/regression/final_closure/backend_full_with_postgres.log"
+  },
+  {
+   "suite": "frontend_unit",
+   "passed": 344,
+   "failed": 0
+  },
+  {
+   "suite": "tsc_strict",
+   "errors": 0
+  },
+  {
+   "suite": "lint",
+   "exit": 0
+  },
+  {
+   "suite": "next_build",
+   "exit": 0
+  },
+  {
+   "suite": "gen_frontend_types_check",
+   "exit": 0
+  }
+ ]
+}

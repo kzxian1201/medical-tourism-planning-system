@@ -26,6 +26,10 @@ from ai_service.src.agentic.tools import medical_knowledge_base_tool as mod
 from ai_service.src.agentic.tools.medical_knowledge_base_tool import create_medical_knowledge_base_tool
 from test_tools_common import make_config
 
+# Retrieval mechanics; the record-level rights rule (2026-12-04) is proven in the governance tests.
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
+
+
 ROOT = Path(__file__).resolve().parents[3]
 REAL_DB = ROOT / "ai_service" / "src" / "db" / "medical_knowledge.db"
 EVAL_DIR = ROOT / "ai_service" / "evaluation"
@@ -229,8 +233,9 @@ async def test_every_dataset_result_carries_its_own_stored_date(kb_copy, strateg
             assert r["_date_status"] == mod.DATE_RECORDED
     if strategy == "keyword":
         # H-2: KB-27 now finds its record (kb_h2_delta.py); data governance: KB-05 and KB-16 lose their withheld
-        # record (kb_governance_delta.py)
-        assert returned == 29 + 1 - 2
+        # record (kb_governance_delta.py); 2026-12-04: the Gleneagles rows lose their 10 results (KB-06/07/08/29 one
+        # each, KB-18/19 three each)
+        assert returned == 29 + 1 - 2 - 10
     else:
         assert returned >= 29 + 1             # ranked: at least the keyword matches' worth of records
 

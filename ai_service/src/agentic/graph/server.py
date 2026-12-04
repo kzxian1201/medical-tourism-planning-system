@@ -23,7 +23,8 @@ from ai_service.src.agentic.graph.graph import create_main_graph
 from ai_service.src.agentic.env import is_production
 from ai_service.src.agentic.logger import logging
 from ai_service.src.agentic.models import UserProfile
-from ai_service.src.agentic.session_registry import MemorySessionRegistry, SessionRegistry
+from ai_service.src.agentic.session_registry import (MemorySessionRegistry, PostgresSessionRegistry,
+                                                     SessionRegistry, session_ttl_from_env)
 from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.memory import MemorySaver
 
@@ -44,6 +45,7 @@ class GraphServer:
         self.graph = None
         self._pool = None
         self._checkpointer = None
+        self._registry = None
 
     async def _postgres_checkpointer(self, uri: str):
         self._pool = AsyncConnectionPool(
@@ -90,15 +92,21 @@ class GraphServer:
     def create_session_registry(self) -> SessionRegistry:
         """The session registry for the checkpoint store in use (AUTH-OD-06).
 
-        Only the in-memory pair exists: both are lost together on restart. Plans
-        kept in a database with owners kept in memory could never be reached
-        again, so that combination is refused.
+        Owners and plans are always kept in the same kind of store, so they are lost or kept together:
+        in-memory checkpoints get the in-memory registry; PostgreSQL checkpoints get the durable PostgreSQL
+        registry (2026-12-04; its schema must have been applied by an operator, otherwise startup fails).
+        Any other combination (plans in a database, owners in memory) could leave plans nobody can reach
+        again, so it is refused.
         """
-        if not isinstance(self._checkpointer, MemorySaver):
-            raise RuntimeError(
-                "Sessions are kept in memory, so checkpoints must be too. "
-                "Start the service with POSTGRES_URI empty.")
-        return MemorySessionRegistry()
+        if isinstance(self._checkpointer, MemorySaver):
+            return MemorySessionRegistry()
+        if HAS_POSTGRES and isinstance(self._checkpointer, AsyncPostgresSaver) and self.config.storage.postgres_uri:
+            self._registry = PostgresSessionRegistry(self.config.storage.postgres_uri, ttl=session_ttl_from_env())
+            logging.info("Using the durable PostgreSQL session registry")
+            return self._registry
+        raise RuntimeError(
+            "Sessions and checkpoints must use the same store: in memory (POSTGRES_URI empty) or "
+            "PostgreSQL (POSTGRES_URI set, session registry schema applied).")
 
     async def _close_pool(self):
         if self._pool:
@@ -106,6 +114,9 @@ class GraphServer:
             self._pool = None
 
     async def shutdown(self):
+        if self._registry is not None:
+            self._registry.close()
+            self._registry = None
         await self._close_pool()
 
 

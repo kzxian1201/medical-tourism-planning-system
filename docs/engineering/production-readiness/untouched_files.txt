@@ -1,0 +1,11 @@
+# Intentionally untouched (see 13_FINAL_CHANGE_INVENTORY.md)
+positioning docs (README updated in the release sprint)
+frontend/** (sources, UI strings)
+docs/engineering/research/** (incl. 2026-12-final-closure, MANIFEST 119/119)
+ai_service/evaluation/** historical folders (only production_readiness_2026_12 is new)
+frozen RAG v1/v2 scripts
+ai_service/src/data/* seed data, KB file (sha 0784932f...), policies/runtime_record_register.json
+model registry, fallback policy, retry classification, CostGuard algorithm
+auth / token verification, route inventory
+.github/workflows/dependency-gate.yml (ci.yml gained a backend-postgres job in the release sprint)
+ai_service/migrations/retry_ledger/*

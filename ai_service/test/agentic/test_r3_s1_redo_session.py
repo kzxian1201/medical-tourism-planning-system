@@ -196,20 +196,36 @@ async def test_S1_PG2_postgres_redo_for_an_unknown_session_writes_nothing(postgr
 
 
 @needs_postgres
-def test_S1_PG3_postgres_api_redo_for_an_unknown_session_after_restart(postgres_env, agents):
+def test_S1_PG3_postgres_api_redo_for_an_unknown_session_after_restart(postgres_env, agents, monkeypatch):
+    # Final closure (2026-12-04): ported to the authenticated API contract (durable registry, operator migration on
+    # a fresh schema). "Unknown" now has two real forms, and both are checked:
+    #   - a session the server issued before the restart but that has no checkpoint: the original assertions hold
+    #     unchanged (one error event saying the session was not found, nothing written, no agent run);
+    #   - a session id the server never issued: refused at the API with one 404 before any graph access
+    #     (the current contract; see test_auth_api and DB-02), nothing written, no agent run.
     from ai_service.main import app as pg_app
-    session = f"s1-pg-api-{uuid.uuid4().hex[:8]}"
-    with TestClient(pg_app):                                          # a server run, then a restart
-        pass
-    with TestClient(pg_app) as client:
-        from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
-        assert isinstance(client.app.state.graph_server._checkpointer, AsyncPostgresSaver)   # not the fallback
-        events = api_send(client, session, json.dumps({"type": "redo", "target_node": "logistics_dept"}))
-        snapshot = state_of(client, session)
+    from postgres_support import issue_session, migrated_schema, point_app_at, thread_of
+    with migrated_schema("s1pg3") as uri:
+        point_app_at(monkeypatch, uri)
+        with TestClient(pg_app) as client:                            # a server run, then a restart
+            session = issue_session(client)
+        with TestClient(pg_app) as client:
+            from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+            assert isinstance(client.app.state.graph_server._checkpointer, AsyncPostgresSaver)   # not the fallback
+            events = api_send(client, session, json.dumps({"type": "redo", "target_node": "logistics_dept"}))
+            snapshot = state_of(client, thread_of(client, session))
+
+            never_issued = str(uuid.uuid4())
+            body = {"session_id": never_issued, "user_input": json.dumps({"type": "redo",
+                                                                          "target_node": "logistics_dept"})}
+            with client.stream("POST", "/chat/stream", json=body) as response:
+                refused_status = response.status_code
+                refused_events = [l for l in response.iter_lines() if l.startswith("data: ")]
 
     assert [e.type for e in events] == ["error"]                      # no status, interrupt or result
     assert says_session_not_found(events[0].content)
     assert has_no_checkpoint(snapshot)
+    assert refused_status == 404 and refused_events == []
     assert agent_calls(agents) == (0, 0, 0)
 
 

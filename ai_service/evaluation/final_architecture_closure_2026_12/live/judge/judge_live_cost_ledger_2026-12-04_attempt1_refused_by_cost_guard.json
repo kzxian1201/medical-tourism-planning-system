@@ -1,0 +1,160 @@
+{
+ "exit_code": 0,
+ "wall_ms": 932.6,
+ "calls_settled": 0,
+ "refusals": [
+  {
+   "run_id": "01a23ec3-5974-711b-96d4-668f8f2b661f",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5977-7178-b458-7c6c5777bf8b",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5978-748d-864f-41e3c3ffae50",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5978-748d-864f-41e4014b23a7",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5978-748d-864f-41e59cd8e51f",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5979-755b-bf09-3392dfd12974",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5979-755b-bf09-33937e8fca71",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5979-755b-bf09-3394a2170d7c",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-597a-742c-b35b-da0245335e78",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-597a-742c-b35b-da033c650fc6",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-597a-742c-b35b-da0421f97ab0",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-597b-744f-8c1e-70654f2f9563",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-597b-744f-8c1e-7066af63bad8",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-597b-744f-8c1e-70678512dc3d",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  }
+ ],
+ "input_tokens": 0,
+ "output_tokens": 0,
+ "cost_usd_estimated": 0.0,
+ "pricing": {
+  "openai/gpt-oss-120b": {
+   "input_per_1m": 0.33,
+   "output_per_1m": 0.71
+  }
+ },
+ "pricing_source": "https://console.groq.com/docs/models (Production Models table), read 2026-12-04",
+ "token_usage_source": "provider usage_metadata via CostGuard ledger",
+ "ledger": [
+  {
+   "run_id": "01a23ec3-5974-711b-96d4-668f8f2b661f",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5977-7178-b458-7c6c5777bf8b",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5978-748d-864f-41e3c3ffae50",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5978-748d-864f-41e4014b23a7",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5978-748d-864f-41e59cd8e51f",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5979-755b-bf09-3392dfd12974",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5979-755b-bf09-33937e8fca71",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-5979-755b-bf09-3394a2170d7c",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-597a-742c-b35b-da0245335e78",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-597a-742c-b35b-da033c650fc6",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-597a-742c-b35b-da0421f97ab0",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-597b-744f-8c1e-70654f2f9563",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-597b-744f-8c1e-7066af63bad8",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  },
+  {
+   "run_id": "01a23ec3-597b-744f-8c1e-70678512dc3d",
+   "event": "refused",
+   "reason": "no max_output_tokens on the request: output can't be bounded"
+  }
+ ]
+}

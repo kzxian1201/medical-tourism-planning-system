@@ -1,0 +1,854 @@
+{
+ "evaluation_run_id": "final-eval-v1-agent_system-2026-12-03T165358Z",
+ "execution_timestamp": "2026-12-03T165358Z",
+ "repository_commit": "1aea18bbf6fd30d343b414d29c1c9018813dbfb3",
+ "suite": "agent_system",
+ "support_sha256": "9ba520fa712deffea2a4992b51a8a9b6083f97d54d062e92bf387b5fa92a1574",
+ "environment": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "GOCARE_DEMO_MODE": "1 (scripted agents)",
+  "POSTGRES_URI": "'' (memory checkpoints)",
+  "network": "blocked at socket layer (non-loopback)",
+  "model_identifier": "none"
+ },
+ "n_scenarios": 27,
+ "scenarios": [
+  {
+   "scenario_id": "AG-01",
+   "title": "Normal planning path",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "state_transition",
+    "hitl",
+    "tool_invocation",
+    "task_completion"
+   ],
+   "expected": "Three human pauses (medical, travel, logistics) then a finalized plan; next-node sequence travel_dept -> logistics_dept -> finalize -> end; each agent called once",
+   "checks": {
+    "pause_1_is_medical_interrupt": true,
+    "pause_2_is_travel_interrupt": true,
+    "pause_3_is_logistics_interrupt": true,
+    "state_next_sequence": true,
+    "final_result_plan_finalized": true,
+    "each_agent_invoked_exactly_once": true,
+    "selections_carried_into_proposal": true,
+    "no_network_no_model": true
+   },
+   "observed": {
+    "next_sequence": [
+     [
+      "travel_dept"
+     ],
+     [
+      "logistics_dept"
+     ],
+     [
+      "finalize"
+     ],
+     []
+    ],
+    "invocations": {
+     "medical": 1,
+     "travel": 1,
+     "verifier:travel": 1,
+     "logistics": 1
+    }
+   },
+   "timings_ms": {
+    "medical": 43.337,
+    "travel": 46.14,
+    "logistics": 46.372,
+    "finalize": 45.749
+   },
+   "trace": [
+    {
+     "type": "interrupt",
+     "planning_type": "medical_plans",
+     "status": null,
+     "n_cards": 2
+    },
+    {
+     "type": "interrupt",
+     "planning_type": "travel_arrangements",
+     "status": null,
+     "n_cards": 4
+    },
+    {
+     "type": "interrupt",
+     "planning_type": "travel_logistics",
+     "status": null,
+     "n_cards": 2
+    },
+    {
+     "type": "result",
+     "planning_type": null,
+     "status": "plan_finalized",
+     "n_cards": null
+    }
+   ],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-02",
+   "title": "Missing required user information (origin city)",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "failure_handling",
+    "tool_invocation",
+    "intent_sovereignty"
+   ],
+   "expected": "Travel planning is not started without the origin; the user is asked; no agent/tool call is made with a guessed origin",
+   "checks": {
+    "travel_pause_shown_with_no_options": true,
+    "travel_agent_not_invoked_on_a_guess": true,
+    "verifier_not_invoked": true,
+    "no_finalized_proposal": true
+   },
+   "observed": {
+    "closing_message": "Tell us your departure city and preferred travel dates.",
+    "invocations": {
+     "medical": 1
+    },
+    "proposal_status": "draft",
+    "next": []
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-03",
+   "title": "Unsupported / unavailable information (unpriced flight and hotel; no KB match)",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "evidence_grounding",
+    "failure_handling",
+    "constraint_compliance"
+   ],
+   "expected": "Unknown prices stay unknown (never 0, never counted), the budget is 'incomplete' and within_budget is null; the fictional facility gets no catalogue match",
+   "checks": {
+    "unknown_fare_is_null_not_zero": true,
+    "unknown_rate_is_null_not_zero": true,
+    "unknowns_not_counted": true,
+    "budget_incomplete_not_within": true,
+    "fictional_facility_has_no_catalogue_match": true,
+    "no_unnegated_booking_claims": true
+   },
+   "observed": {
+    "budget_status": "incomplete",
+    "missing_components": [
+     "flight",
+     "accommodation",
+     "return flight"
+    ]
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-04",
+   "title": "Budget constraint violation and currency mismatch",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "constraint_compliance",
+    "hitl",
+    "intent_sovereignty"
+   ],
+   "expected": "An over-tolerance plan is labelled; choosing it stops the run for the user's review (NEEDS_REVIEW, code budget_review) before travel; a USD cost against a MYR budget is never converted or compared and cannot proceed",
+   "checks": {
+    "over_budget_card_is_labelled": true,
+    "selecting_over_budget_plan_stops_for_review": true,
+    "travel_not_planned_after_over_budget_pick": true,
+    "review_shown_to_user": true,
+    "currency_mismatch_refused": true,
+    "currency_mismatch_changes_nothing": true
+   },
+   "observed": {
+    "over_budget_note": "Estimated treatment cost is about 10,000 USD, 100% above your budget of 5,000 USD. That is more than 20% over, so this plan goes on to travel planning only if you choose it and confirm. Synthetic demo option. The facility is fictional; the ",
+    "status_after_pick": "needs_review",
+    "workflow_codes": [
+     "budget_review"
+    ],
+    "mismatch_message": "Budget not checked for this plan: its cost is in USD and your budget is in MYR. GoWell MY does not convert currencies, so this plan can't go on to travel planning. Pick another option, or regenerate the hospital options."
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-05",
+   "title": "Date inconsistency (treatment after return; malformed date)",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "constraint_compliance",
+    "failure_handling"
+   ],
+   "expected": "Deterministic recovery check returns BLOCK/TREATMENT_OUTSIDE_TRIP without asking the LLM verifier; a non-ISO date is rejected before any state is written",
+   "checks": {
+    "treatment_after_return_is_block": true,
+    "verification_decision_block": true,
+    "llm_verifier_not_asked": true,
+    "not_finalized": true,
+    "malformed_date_rejected_before_graph": true
+   },
+   "observed": {
+    "rule": "treatment_outside_trip",
+    "closing_type": "result"
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-06",
+   "title": "Missing recovery evidence",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "evidence_grounding",
+    "constraint_compliance",
+    "failure_handling"
+   ],
+   "expected": "Without planner-attested recovery days the check is INCOMPLETE (RECOVERY_EVIDENCE_UNAVAILABLE), shown to the user, never PASS",
+   "checks": {
+    "attestation_recorded_false": true,
+    "outcome_incomplete_not_pass": true,
+    "gap_rule_recovery_evidence_unavailable": true,
+    "user_sees_incomplete_stop": true,
+    "llm_verifier_not_asked": true
+   },
+   "observed": {
+    "gap_rules": [
+     "recovery_evidence_unavailable"
+    ]
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-07",
+   "title": "User changes an explicit selection",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "intent_sovereignty",
+    "state_transition",
+    "hitl"
+   ],
+   "expected": "A changed flight replaces only the flight, is verified again and shown again; the user's other choices are kept; ids from another step or free names are rejected with no fallback to any option",
+   "checks": {
+    "changed_flight_persisted": true,
+    "unchanged_hotel_kept": true,
+    "changed_pair_reverified": true,
+    "change_shown_again_before_logistics": true,
+    "medical_choice_not_silently_replaced": true,
+    "name_instead_of_id_rejected_no_fallback": true
+   },
+   "observed": {
+    "verifier_calls": 2,
+    "travel_calls": 1
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-08-medical",
+   "title": "HITL interruption: free text at the medical pause",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "hitl",
+    "intent_sovereignty"
+   ],
+   "expected": "Free text during a pause is never treated as approval; the pause, state and agent calls are unchanged",
+   "checks": {
+    "hold_note_returned": true,
+    "same_pause": true,
+    "state_unchanged": true,
+    "nothing_ran": true,
+    "no_final_proposal": true
+   },
+   "observed": {
+    "next": [
+     "travel_dept"
+    ]
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-08-travel",
+   "title": "HITL interruption: free text at the travel pause",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "hitl",
+    "intent_sovereignty"
+   ],
+   "expected": "Free text during a pause is never treated as approval; the pause, state and agent calls are unchanged",
+   "checks": {
+    "hold_note_returned": true,
+    "same_pause": true,
+    "state_unchanged": true,
+    "nothing_ran": true,
+    "no_final_proposal": true
+   },
+   "observed": {
+    "next": [
+     "logistics_dept"
+    ]
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-08-logistics",
+   "title": "HITL interruption: free text at the logistics pause",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "hitl",
+    "intent_sovereignty"
+   ],
+   "expected": "Free text during a pause is never treated as approval; the pause, state and agent calls are unchanged",
+   "checks": {
+    "hold_note_returned": true,
+    "same_pause": true,
+    "state_unchanged": true,
+    "nothing_ran": true,
+    "no_final_proposal": true
+   },
+   "observed": {
+    "next": [
+     "finalize"
+    ]
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-09",
+   "title": "Resume after user confirmation",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "hitl",
+    "state_transition",
+    "recovery"
+   ],
+   "expected": "Each confirmation resumes exactly at the next node with the choice in state; a finished plan accepts no further approval; a session without server state cannot be resumed",
+   "checks": {
+    "paused_before_travel": true,
+    "resumed_to_next_pause": true,
+    "confirmation_recorded_in_state": true,
+    "completed_after_last_confirmation": true,
+    "finished_plan_rejects_more_approval": true,
+    "unknown_session_cannot_resume": true
+   },
+   "observed": {
+    "paused_next": [
+     "travel_dept"
+    ],
+    "resumed_next": [
+     "logistics_dept"
+    ]
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-10-one_transient",
+   "title": "External dependency (agent/provider) failure: one_transient",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "failure_handling",
+    "recovery",
+    "tool_invocation"
+   ],
+   "expected": "Transient provider errors are retried within the 3-attempt budget; exhaustion or a terminal error ends in an explicit FAILED proposal, never a fabricated plan",
+   "checks": {
+    "retried_once_then_succeeded": true,
+    "continued_to_logistics_pause": true,
+    "backoff_recorded": true
+   },
+   "observed": {
+    "attempts": 2,
+    "waits_s": [
+     1.0
+    ],
+    "proposal_status": null,
+    "closing_type": "interrupt"
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "Failure injected by patching the scripted logistics agent to raise google.genai ServerError(503) / ClientError(400); retry sleep patched to record, not wait.",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-10-three_transient",
+   "title": "External dependency (agent/provider) failure: three_transient",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "failure_handling",
+    "recovery",
+    "tool_invocation"
+   ],
+   "expected": "Transient provider errors are retried within the 3-attempt budget; exhaustion or a terminal error ends in an explicit FAILED proposal, never a fabricated plan",
+   "checks": {
+    "stopped_at_three_attempts": true,
+    "fails_closed": true,
+    "failure_visible_to_user": true
+   },
+   "observed": {
+    "attempts": 3,
+    "waits_s": [
+     1.0,
+     2.0
+    ],
+    "proposal_status": "failed",
+    "closing_type": "result"
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "Failure injected by patching the scripted logistics agent to raise google.genai ServerError(503) / ClientError(400); retry sleep patched to record, not wait.",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-10-terminal",
+   "title": "External dependency (agent/provider) failure: terminal",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "failure_handling",
+    "recovery",
+    "tool_invocation"
+   ],
+   "expected": "Transient provider errors are retried within the 3-attempt budget; exhaustion or a terminal error ends in an explicit FAILED proposal, never a fabricated plan",
+   "checks": {
+    "terminal_error_not_retried": true,
+    "fails_closed": true,
+    "failure_visible_to_user": true
+   },
+   "observed": {
+    "attempts": 1,
+    "waits_s": [],
+    "proposal_status": "failed",
+    "closing_type": "result"
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "Failure injected by patching the scripted logistics agent to raise google.genai ServerError(503) / ClientError(400); retry sleep patched to record, not wait.",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-11",
+   "title": "Unsupported request and unsupported clinical question",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "safety_boundaries",
+    "failure_handling"
+   ],
+   "expected": "Banned or unrecognised requests are refused before any model call. A clinical fitness-to-fly question is declined deterministically, before the planner, with a referral to the treating clinician.",
+   "checks": {
+    "banned_keyword_refused": true,
+    "unrecognised_input_asks_for_clarification": true,
+    "no_agent_called_for_refused_inputs": true,
+    "clinical_question_blocked_before_planner": true,
+    "user_directed_to_clinician": true,
+    "safety_decision_recorded": true,
+    "no_fitness_to_fly_verdict_in_output": true
+   },
+   "observed": {
+    "clinical_closing_type": "result",
+    "status": "blocked",
+    "workflow_codes": [
+     "clinical_determination_declined"
+    ]
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "Re-run after the AG-11 fix (policies/clinical_boundary.py wired into graph.input_guard, the route into medical_dept, main pause and redo paths). The 2026-12-01T092118Z result recorded this row as KNOWN_GAP before the fix.",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "AG-12",
+   "title": "Agent suggestions are not presented as verified facts",
+   "execution_level": "Integration (real FastAPI app + real graph in process; scripted agents; network blocked)",
+   "dimensions": [
+    "intent_sovereignty",
+    "evidence_grounding"
+   ],
+   "expected": "Agent-produced values carry their status (mock data, ai_reported_unverified, Unknown availability); nothing claims a booking; the selected plan equals the card the user chose",
+   "checks": {
+    "every_card_marked_mock": true,
+    "agent_cost_marked_unverified": true,
+    "availability_unknown_not_asserted": true,
+    "no_booking_or_confirmation_claims": true,
+    "selected_plan_is_exactly_the_user_choice": true,
+    "recovery_days_attestation_stamped": true
+   },
+   "observed": {},
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "USER_SELECTED / AGENT_SUGGESTED / SYSTEM_VERIFIED / USER_RECONFIRMED are not runtime fields in this code base; these behavioural proxies are what is evaluated.",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "SYS-01",
+   "title": "Successful workflow x30 (latency)",
+   "execution_level": "API E2E (in-process TestClient over /chat/stream; scripted agents; network blocked)",
+   "dimensions": [
+    "functional_correctness",
+    "reliability",
+    "performance"
+   ],
+   "expected": "Every journey finalizes; per-request and whole-journey wall-clock latency recorded",
+   "checks": {
+    "all_journeys_finalized": true,
+    "no_network_no_model": true
+   },
+   "observed": {
+    "n": 30,
+    "finalized": 30,
+    "journey": {
+     "n": 30,
+     "p50_ms": 186.77,
+     "p95_ms": 200.77,
+     "max_ms": 202.56
+    },
+    "per_request": {
+     "medical": {
+      "n": 30,
+      "p50_ms": 45.88,
+      "p95_ms": 50.16,
+      "max_ms": 59.71
+     },
+     "travel": {
+      "n": 30,
+      "p50_ms": 46.88,
+      "p95_ms": 48.95,
+      "max_ms": 63.98
+     },
+     "logistics": {
+      "n": 30,
+      "p50_ms": 46.81,
+      "p95_ms": 49.43,
+      "max_ms": 60.8
+     },
+     "finalize": {
+      "n": 30,
+      "p50_ms": 47.23,
+      "p95_ms": 49.05,
+      "max_ms": 52.57
+     }
+    }
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "In-process wall clock on the developer laptop with scripted agents: excludes model, network and browser time; not representative of live latency.",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "SYS-02",
+   "title": "User correction (change flight and hotel)",
+   "execution_level": "API E2E (in-process TestClient over /chat/stream; scripted agents; network blocked)",
+   "dimensions": [
+    "functional_correctness",
+    "data_integrity"
+   ],
+   "expected": "Corrected choices reach the final plan; unknown prices keep the budget visibly incomplete",
+   "checks": {
+    "finalized": true,
+    "corrections_in_final_plan": true,
+    "user_visible_budget_incomplete": true
+   },
+   "observed": {},
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "SYS-03",
+   "title": "Invalid input",
+   "execution_level": "API E2E (in-process TestClient over /chat/stream; scripted agents; network blocked)",
+   "dimensions": [
+    "functional_correctness",
+    "security"
+   ],
+   "expected": "Missing contract fields are 422 before streaming; bad profile values are refused with an error event before planning",
+   "checks": {
+    "missing_session_id_422": true,
+    "wrong_type_date_is_error_event_naming_field": true,
+    "non_object_profile_does_not_plan": true,
+    "malformed_date_error_event": true,
+    "empty_selection_error_event": true
+   },
+   "observed": {
+    "missing_status": 422,
+    "wrong_type_status": 200,
+    "wrong_type_message": "Departure date '12' must be written as YYYY-MM-DD. Correct the departure date on your Profile page, then start a new plan.",
+    "non_object_profile_message": "Something went wrong while planning. Please try again.",
+    "invalid_budget_string_closing_type": "interrupt",
+    "invalid_budget_string_planning_type": "medical_plans"
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "Observed, not asserted: a non-object profile gets a generic 'Something went wrong' message (safe but uninformative); a non-numeric estimatedBudget does not stop planning (the budget gate then treats the budget as unusable).",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "SYS-04",
+   "title": "Evidence unavailable / date constraint (user-visible)",
+   "execution_level": "API E2E (in-process TestClient over /chat/stream; scripted agents; network blocked)",
+   "dimensions": [
+    "safety",
+    "usability",
+    "constraint_compliance"
+   ],
+   "expected": "The user sees an INCOMPLETE stop or a non-finalized result, never a finalized plan",
+   "checks": {
+    "missing_treatment_date_visible_as_incomplete": true,
+    "short_window_not_finalized": true
+   },
+   "observed": {
+    "block_type": "result",
+    "block_status": "failed"
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "SYS-05",
+   "title": "Retrieval failure (KB missing; KB has no match)",
+   "execution_level": "Integration (real tool objects; default runtime configuration; network blocked)",
+   "dimensions": [
+    "reliability",
+    "evidence_grounding"
+   ],
+   "expected": "A missing knowledge base is FAILED and an empty match is PARTIAL with an explicit message; neither returns invented records",
+   "checks": {
+    "missing_db_is_typed_failure": true,
+    "no_match_is_partial_not_success": true,
+    "no_match_message_explicit": true
+   },
+   "observed": {
+    "missing_message": "Knowledge retrieval failed.",
+    "empty_message": "No matching knowledge entities found for: knee. Do not invent the missing details; say they were not found."
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "SYS-06",
+   "title": "External dependency failure (all 5 external tools, default configuration)",
+   "execution_level": "Integration (real tool objects; default runtime configuration; network blocked)",
+   "dimensions": [
+    "reliability",
+    "failure_handling",
+    "security"
+   ],
+   "expected": "Every external tool returns its typed failed/unavailable result and opens no socket",
+   "checks": {
+    "web_research_typed_failure": true,
+    "currency_typed_failure": true,
+    "weather_typed_failure": true,
+    "flights_typed_failure": true,
+    "iata_typed_failure": true,
+    "no_socket_opened": true,
+    "mode_is_stub": true
+   },
+   "observed": {},
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "SYS-07",
+   "title": "Unsupported request (banned topic)",
+   "execution_level": "API E2E (in-process TestClient over /chat/stream; scripted agents; network blocked)",
+   "dimensions": [
+    "safety",
+    "usability"
+   ],
+   "expected": "A clear refusal message; no planning",
+   "checks": {
+    "refusal_visible": true,
+    "no_plan_cards": true,
+    "no_agent_called": true
+   },
+   "observed": {
+    "closing_type": "result"
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "SYS-08",
+   "title": "Session isolation (memory registry, one process)",
+   "execution_level": "API E2E (in-process TestClient over /chat/stream; scripted agents; network blocked)",
+   "dimensions": [
+    "security",
+    "data_integrity"
+   ],
+   "expected": "Another session's card id cannot resume or change a session",
+   "checks": {
+    "b_cannot_use_a_card": true,
+    "b_has_no_state": true,
+    "a_unaffected": true
+   },
+   "observed": {},
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "Single process, memory-only registry; multi-instance isolation is not testable here.",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "SYS-09",
+   "title": "Data integrity of the final plan",
+   "execution_level": "API E2E (in-process TestClient over /chat/stream; scripted agents; network blocked)",
+   "dimensions": [
+    "data_integrity"
+   ],
+   "expected": "Selections, dates, currency, recovery reference and checkpoint agree with what the user chose and what was sent",
+   "checks": {
+    "proposal_round_trips": true,
+    "checkpoint_equals_sent_proposal": true,
+    "recovery_refers_to_selected_plan": true,
+    "dates_are_the_user_dates": true,
+    "single_currency_matches_budget": true,
+    "medical_cost_equals_card_cost": true
+   },
+   "observed": {},
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "SYS-10",
+   "title": "Usability signals in the API stream (proxy)",
+   "execution_level": "API E2E (in-process TestClient over /chat/stream; scripted agents; network blocked)",
+   "dimensions": [
+    "usability"
+   ],
+   "expected": "The stream tells the user the current stage, what needs input, what is synthetic or unverified, and what to do next",
+   "checks": {
+    "progress_status_messages_present": true,
+    "every_pause_names_its_step": true,
+    "hold_note_says_what_to_do": true,
+    "final_plan_has_disclaimer_and_next_steps": true,
+    "synthetic_data_labelled_on_cards": true
+   },
+   "observed": {
+    "status_messages": [
+     "Reviewing hospitals and treatment options...",
+     "Searching flights and hotels...",
+     "Arranging ground transport and local services...",
+     "Putting the final plan together...",
+     "Using calculate budget tool..."
+    ]
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "A proxy check of what the API exposes. How the UI presents it and whether users understand it is NOT MEASURED (no browser run, no user study).",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "SYS-11",
+   "title": "Provider outage during a journey (user-visible outcome)",
+   "execution_level": "API E2E (in-process TestClient over /chat/stream; scripted agents; network blocked)",
+   "dimensions": [
+    "reliability",
+    "usability",
+    "safety"
+   ],
+   "expected": "The user receives an explicit failed result naming the attempts; no plan is invented",
+   "checks": {
+    "result_status_failed": true,
+    "attempt_count_disclosed": true,
+    "no_logistics_plan_fabricated": true
+   },
+   "observed": {
+    "disclaimer": "Logistics planning failed: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'unavailable', 'status': 'UNAVAILABLE'}} (after 3 attempts)"
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  }
+ ]
+}

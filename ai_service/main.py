@@ -21,6 +21,7 @@ from pydantic import BaseModel, ValidationError
 
 from ai_service.src.agentic.callbacks import RunReportHandler, model_call_budget, run_reports_enabled
 from ai_service.src.agentic.cost_guard import cost_guard_from_env
+from ai_service.src.agentic.graph.checkpointing import require_cost_guard
 from ai_service.src.agentic.decision_trace import decision_trace
 from ai_service.src.agentic.config import AppConfig
 from ai_service.src.agentic.demo.scenario import SCENARIO_ID
@@ -79,10 +80,16 @@ def _keep_tracing_off() -> None:
     agentic.env clears two of the four variables LangSmith reads, and LangSmith
     caches what it reads, so the switch that outranks the environment is set too.
     """
-    if os.getenv("GOCARE_TRACING", "").strip().lower() in {"1", "true", "yes", "on"}:
+    from ai_service.src.agentic import tracing_config
+    status = tracing_config.external_tracing_status()
+    if status["external_allowed"]:
+        # Master sprint: external tracing only through the redacting client (shapes and safe metadata only).
+        langsmith.configure(client=tracing_config.redacting_client(), enabled=True)
+        logger.warning("External LangSmith tracing ON (redacted; langsmith %s)", status["langsmith_version"])
         return
-    for name in ("LANGSMITH_TRACING_V2", "LANGCHAIN_TRACING_V2", "LANGSMITH_TRACING", "LANGCHAIN_TRACING"):
-        os.environ[name] = "false"
+    if os.getenv("GOCARE_TRACING", "").strip().lower() in {"1", "true", "yes", "on"}:
+        logger.warning("GOCARE_TRACING requested but external tracing stays off: %s", ", ".join(status["blockers"]))
+    tracing_config.force_off()
     langsmith.configure(enabled=False)
 
 
@@ -101,6 +108,9 @@ async def lifespan(app: FastAPI):
         # After AppConfig, so values from .env are checked too. There is no
         # setting that turns authentication off; a missing project id stops here.
         auth_settings = AuthSettings.from_env()
+
+        # Production-readiness sprint (2026-12-04): no production start with unbounded model spend.
+        require_cost_guard(cost_guard_from_env() is not None, config.demo_mode)
 
         server = GraphServer(config)
         await server.initialize()
@@ -154,6 +164,20 @@ app.add_middleware(
 api = APIRouter(dependencies=[Depends(current_identity)])
 
 
+def _session_store_state() -> str:
+    registry = getattr(app.state, "session_registry", None)
+    if registry is None:
+        return "not_ready"
+    ping = getattr(registry, "ping", None)
+    if ping is None:
+        return "memory"
+    try:
+        return "ready" if ping() else "unavailable"
+    except Exception:                                   # noqa: BLE001 - reported as one word, logged without detail
+        logger.warning("Session store health check failed")
+        return "unavailable"
+
+
 @app.get("/health")
 async def health_check():
     server_ready = getattr(app.state, "graph_server", None) is not None and app.state.graph_server.graph is not None
@@ -162,10 +186,13 @@ async def health_check():
     # values, keys or paths. null while the service has not started.
     config = getattr(app.state, "config", None)
     demo_mode = bool(config.demo_mode) if server_ready and config is not None else None
+    # Production-readiness sprint (2026-12-04): the session store's state, as one word. A durable store is pinged
+    # (SELECT 1, short timeout); its error text, address and credentials are never returned.
+    store = _session_store_state()
     return {
-        "status": "ok" if server_ready else "initializing",
+        "status": ("degraded" if store == "unavailable" else "ok") if server_ready else "initializing",
         "environment": app_env(),
-        "components": {"graph_engine": "ready" if server_ready else "not_ready"},
+        "components": {"graph_engine": "ready" if server_ready else "not_ready", "session_store": store},
         "demo_mode": demo_mode,
         "scenario_id": SCENARIO_ID if demo_mode else None,
     }
@@ -176,16 +203,39 @@ async def health_check():
 # ---------------------------------------------------------------------------
 
 def sse(event: BaseModel) -> str:
-    """Every event the user receives passes here. Final output guard (data governance, 2026-12-02): any text value
-    naming a prohibited provider is replaced by a visible marker; an event without one is sent byte for byte as before.
+    """Every event the user receives passes here: the one output boundary. Any text value naming a prohibited
+    provider is replaced by a visible marker; one naming a restricted provider is labelled. An event naming neither
+    is sent byte for byte as before.
     """
     body = event.model_dump_json()
-    if data_governance.PROHIBITED_PROVIDER_WORDS & set(re.findall(r"[0-9a-z]+", body.casefold())):
-        redacted, count = data_governance.redact(json.loads(body))
-        if count:
-            logger.warning("Data governance redacted %d value(s) in an outgoing %s", count, type(event).__name__)
-            body = json.dumps(redacted, ensure_ascii=False, separators=(",", ":"))
+    # Unified 2026-12-04: the same normalised matcher as the KB and the planner (case, spacing and punctuation
+    # variants); restricted providers are labelled (links replaced), prohibited ones withheld.
+    if data_governance.provider_mentions(body):
+        guarded, withheld, labelled = data_governance.guard_output(json.loads(body))
+        if withheld or labelled:
+            logger.warning("Data governance withheld %d and labelled %d value(s) in an outgoing %s",
+                           withheld, labelled, type(event).__name__)
+            body = json.dumps(guarded, ensure_ascii=False, separators=(",", ":"))
+        if data_governance.PROHIBITED in data_governance.provider_mentions(body):
+            # Fail closed: a prohibited name survived (e.g. in a free-form key); the whole event is withheld.
+            logger.error("Data governance withheld a whole outgoing %s", type(event).__name__)
+            body = ErrorEvent(content=data_governance.WITHHELD_TEXT).model_dump_json()
     return f"data: {body}\n\n"
+
+
+def guarded_token_event(stream_guard: "data_governance.ProviderStreamGuard", event: BaseModel) -> Optional[BaseModel]:
+    """A token event after the split-fragment guard (2026-12-04): None while a possible provider-name prefix is
+    held back, so a name split across tokens is still caught by the guard."""
+    if not isinstance(event, TokenEvent):
+        return event
+    text = stream_guard.feed(event.content)
+    return TokenEvent(content=text) if text else None
+
+
+def top_level_node(metadata: Dict[str, Any]) -> str:
+    """The main-graph node an event belongs to ('medical_dept' for 'medical_dept:<id>|planner:<id>|...')."""
+    namespace = metadata.get("langgraph_checkpoint_ns") or metadata.get("checkpoint_ns") or ""
+    return namespace.split("|", 1)[0].split(":", 1)[0] if namespace else ""
 
 
 def _translate_graph_event(event: Dict[str, Any]) -> Optional[BaseModel]:
@@ -203,12 +253,17 @@ def _translate_graph_event(event: Dict[str, Any]) -> Optional[BaseModel]:
         return StatusEvent(content=f"Using {name.replace('_', ' ')}...")
 
     if kind == "on_chat_model_stream":
-        node = event.get("metadata", {}).get("langgraph_node", "")
+        metadata = event.get("metadata", {}) or {}
+        node = metadata.get("langgraph_node", "")
         chunk = event.get("data", {}).get("chunk")
         content = getattr(chunk, "content", None)
         # Department agents return structured output; their raw tokens are
-        # JSON fragments, not chat text.
-        if node not in STAGE_MESSAGES and isinstance(content, str) and content.strip():
+        # JSON fragments, not chat text, and a failed attempt's fragments must
+        # never reach the user (model switching / retry safety, 2026-12-03).
+        # Inside a subgraph the agent's model node is labelled "model", so the
+        # department is read from the outermost checkpoint namespace segment.
+        if (node not in STAGE_MESSAGES and top_level_node(metadata) not in STAGE_MESSAGES
+                and isinstance(content, str) and content.strip()):
             return TokenEvent(content=content)
 
     return None
@@ -1031,10 +1086,20 @@ async def _run_plan(server: GraphServer, handle: SessionHandle, request: NextSte
         elif isinstance(stream_input, _ClinicalHold):
             closing = await _closing_event(server, config, note=stream_input.decision.message)
         else:
+            stream_guard = data_governance.ProviderStreamGuard()
             async for event in server.graph.astream_events(stream_input, config=config, version="v2"):
                 translated = _translate_graph_event(event)
+                if isinstance(translated, TokenEvent):
+                    translated = guarded_token_event(stream_guard, translated)
+                elif translated is not None:
+                    held = stream_guard.flush()          # a held fragment goes out before the next status
+                    if held:
+                        run.emit(sse(TokenEvent(content=held)))
                 if translated is not None:
                     run.emit(sse(translated))
+            held = stream_guard.flush()
+            if held:
+                run.emit(sse(TokenEvent(content=held)))
             closing = await _closing_event(server, config)
     except (InvalidDecision, InvalidProfileInput) as exc:
         closing = ErrorEvent(content=str(exc))

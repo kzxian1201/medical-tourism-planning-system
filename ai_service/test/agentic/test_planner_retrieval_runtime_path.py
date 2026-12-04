@@ -25,7 +25,11 @@ from ai_service.src.agentic.graph.workflow_state import TOOL_LIMIT_CODE, workflo
 from ai_service.src.agentic.tools import kb_retrieval as kr
 from test_graph_flow import CONFIG, agents, run, start_dated  # noqa: F401  (fixture)
 
-HOSPITALS = [("hosp_kl_a", "Gleneagles Hospital Kuala Lumpur", {"city": "Kuala Lumpur",
+# Retrieval mechanics; the record-level rights rule (2026-12-04) is proven in the governance tests.
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
+
+
+HOSPITALS = [("hosp_kl_a", "Synthbrook Hospital Kuala Lumpur", {"city": "Kuala Lumpur",
                                                                 "key_specializations": ["Orthopaedics"]}),
              ("hosp_pen_a", "Island Hospital", {"city": "George Town", "state": "Penang"})]
 TREATMENTS = [("tr_knee", "Knee Replacement Surgery", {"associated_specialties": ["Orthopedics"],
@@ -71,7 +75,7 @@ def plan_message(*options):
     return AIMessage(content=json.dumps({"medical_plan_options": list(options)}))
 
 
-KNEE_PLAN = {"id": "p1", "treatment_name": "Knee Replacement Surgery", "clinic_name": "Gleneagles Hospital Kuala Lumpur",
+KNEE_PLAN = {"id": "p1", "treatment_name": "Knee Replacement Surgery", "clinic_name": "Synthbrook Hospital Kuala Lumpur",
              "clinic_location": "Kuala Lumpur",
              "estimated_cost": {"min": 3000, "max": 3000, "currency": "USD"}, "required_recovery_days": 7}
 

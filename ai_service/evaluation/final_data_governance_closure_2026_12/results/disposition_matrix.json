@@ -1,0 +1,29 @@
+{
+  "kb_sha256": "0784932f63534f09ab27072d2d2e70657b32b5609dfa4e586dbf7a2e4e591534",
+  "total_records": 6667,
+  "by_category": {
+    "accommodation": {
+      "EXCLUDED_PENDING_RIGHTS_CLEARANCE": 8
+    },
+    "airport": {
+      "EXCLUDED_PENDING_RIGHTS_CLEARANCE": 6632
+    },
+    "doctor": {
+      "WITHHELD_PERSONAL_DATA": 7
+    },
+    "hospital": {
+      "EXCLUDED_PENDING_RIGHTS_CLEARANCE": 7,
+      "EXCLUDED_PROHIBITED": 1
+    },
+    "metadata": {
+      "EXCLUDED_PENDING_RIGHTS_CLEARANCE": 2
+    },
+    "treatment": {
+      "EXCLUDED_PENDING_RIGHTS_CLEARANCE": 5
+    },
+    "visa": {
+      "EXCLUDED_PENDING_RIGHTS_CLEARANCE": 5
+    }
+  },
+  "active_records": 0
+}

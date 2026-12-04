@@ -91,11 +91,18 @@ def input_token_bound(messages: List[List[Any]], invocation_params: Dict[str, An
             + OVERHEAD_TOKENS_PER_TOOL * (len(tools) if isinstance(tools, list) else 1))
 
 
-def output_token_bound(invocation_params: Dict[str, Any]) -> Optional[int]:
+def output_token_bound(invocation_params: Dict[str, Any], metadata: Optional[Dict[str, Any]] = None) -> Optional[int]:
+    """The request's output-token limit. Falls back to LangChain's standard ``ls_max_tokens`` tracing metadata
+    (2026-12-04): langchain_groq 1.1.1 sends ``max_tokens`` to the provider but leaves it out of
+    ``invocation_params``, so a Groq call could never be bounded and was always refused. Still fail closed: no
+    positive integer limit in either place means None (refused)."""
     for key in OUTPUT_LIMIT_KEYS:
         value = (invocation_params or {}).get(key)
         if isinstance(value, int) and not isinstance(value, bool) and value > 0:
             return value
+    value = (metadata or {}).get("ls_max_tokens")
+    if isinstance(value, int) and not isinstance(value, bool) and value > 0:
+        return value
     return None
 
 
@@ -161,7 +168,7 @@ class CostGuard(BaseCallbackHandler):
         # C6: a zero (or negative) price is not an owner-confirmed price; it would make every bound 0.
         if rate_in is None or rate_out is None or rate_in <= 0 or rate_out <= 0:
             self._refuse(run_id, metadata, f"no owner-confirmed price for model {model!r}")
-        out_bound = output_token_bound(params)
+        out_bound = output_token_bound(params, metadata)
         if out_bound is None:
             self._refuse(run_id, metadata, "no max_output_tokens on the request: output can't be bounded")
         in_bound = input_token_bound(messages, params)
@@ -237,5 +244,9 @@ def cost_guard_from_env() -> Optional[CostGuard]:
         raise ValueError(f"{MAX_COST_ENV} / {PRICING_ENV} are malformed") from None
     if not isinstance(pricing, dict):
         raise ValueError(f"{PRICING_ENV} must be a JSON object")
+    if "records" in pricing:
+        # pricing_registry.py records with effective periods: today's prices (unpriced models stay refused).
+        from .pricing_registry import PricingRegistry
+        pricing = PricingRegistry.from_obj(pricing).flat()
     thinking = (os.getenv(THINKING_ENV) or "").strip().lower() in {"1", "true", "yes", "on"}
     return CostGuard(max_cost, pricing, thinking)

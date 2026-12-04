@@ -60,3 +60,22 @@ def existing_suite_identity(request):
     yield
     main.app.dependency_overrides.pop(current_identity, None)
     server.MemorySessionRegistry = original
+
+
+@pytest.fixture
+def kb_rights_gate_neutral(monkeypatch):
+    """Retrieval-MECHANICS tests only (2026-12-04 record-level data governance).
+
+    Since 2026-12-04 every runtime seed record is quarantined (fail-closed: no record establishes usage rights), so
+    tests of ranking, dates, schema compatibility, catalogue matching or IC-1/IC-2 logic would see an empty KB. This
+    fixture neutralises ONLY the fail-closed rights rule (`runtime_eligibility_reason` and the register's
+    RIGHTS_NOT_ESTABLISHED entries). The doctor-category, KPJ (PROHIBITED) and Gleneagles (EXCLUDED_PENDING_RIGHTS_
+    CLEARANCE) rules stay active. The real policy is proven without this fixture in
+    test_data_governance_exclusion.py and test_record_level_governance_20261204.py.
+    """
+    from ai_service.src.agentic.policies import data_governance as dg
+
+    monkeypatch.setattr(dg, "runtime_eligibility_reason", lambda provenance: None)
+    monkeypatch.setattr(dg, "REGISTER_EXCLUSIONS", {k: v for k, v in dg.REGISTER_EXCLUSIONS.items()
+                                                    if v != dg.RIGHTS_NOT_ESTABLISHED})
+    yield

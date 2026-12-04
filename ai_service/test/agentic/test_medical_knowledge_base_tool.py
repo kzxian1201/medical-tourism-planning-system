@@ -9,6 +9,10 @@ from ai_service.src.agentic.tools import medical_knowledge_base_tool as mod
 from ai_service.src.agentic.tools.medical_knowledge_base_tool import create_medical_knowledge_base_tool
 from test_tools_common import make_config
 
+# Retrieval mechanics; the record-level rights rule (2026-12-04) is proven in the governance tests.
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
+
+
 
 async def create_db(path):
     async with aiosqlite.connect(path) as db:

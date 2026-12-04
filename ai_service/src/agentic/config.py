@@ -214,9 +214,12 @@ class ModelConfig:
         Model names can be overridden through environment
         variables without changing application code.
     """
-    # Primary Gemini models
-    planner_primary: str = "gemini-3.7-flash"
-    planner_fallbacks: List[str] = field(default_factory=lambda: ["gemini-3.6-flash","gemini-3.5-flash","gemini-3.5-flash-lite"])
+    # Primary Gemini models. Model statuses and evidence: model_registry.py.
+    # 2026-12-03: gemini-3.7-flash and gemini-3.5-flash are deprecated (Gemini changelog 2026-10-08; requests
+    # were auto-routed to gemini-3.8-flash / gemini-3.6-flash). The planner default now names the model that
+    # actually served those requests; it is UNVERIFIED for the planner call shape (never called by the project).
+    planner_primary: str = "gemini-3.8-flash"
+    planner_fallbacks: List[str] = field(default_factory=lambda: ["gemini-3.6-flash","gemini-3.5-flash-lite"])
     curator_primary: str = "gemini-3.5-flash-lite"
     curator_fallbacks: List[str] = field(default_factory=lambda: ["gemini-3.1-flash-lite","gemini-2.5-flash-lite"])
     verifier_primary: str = "gemini-3.5-flash-lite"
@@ -224,7 +227,10 @@ class ModelConfig:
 
     # Independent auditor
     auditor_primary: str = "openai/gpt-oss-120b"
-    auditor_fallbacks: List[str] = field(default_factory=lambda: ["qwen/qwen3.6-27b"])
+    # qwen/qwen3.6-27b was shut down on Groq (2026-09-14). Its successor qwen/qwen3.8-27b is a Preview model
+    # with no project compatibility evidence, so no auditor fallback is configured (fail safe: the auditor is
+    # optional and offline).
+    auditor_fallbacks: List[str] = field(default_factory=list)
 
 
     # Generation limits

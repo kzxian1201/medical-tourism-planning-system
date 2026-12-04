@@ -29,6 +29,11 @@ from ai_service.src.agentic.tools.calculate_budget_tool import (
 from test_graph_flow import CONFIG, agents, app, run, start_dated, travel_output  # noqa: F401
 from test_tools_common import make_config
 
+# Seed-range mechanics on a fixture KB; the record-level rights rule (2026-12-04) is proven in
+# test_record_level_governance_20261204.py (the real seed treatment records give no seed range).
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
+
+
 AI = BudgetValueClass.AI_REPORTED_UNVERIFIED
 
 

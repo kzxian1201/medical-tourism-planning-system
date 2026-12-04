@@ -111,6 +111,26 @@ def _safety(values: Mapping[str, Any]) -> Optional[Dict[str, Any]]:
     return None
 
 
+def _planner_candidates() -> list:
+    from .config import ModelConfig
+    models = ModelConfig.from_env()
+    return [("google", models.planner_primary), *[("google", m) for m in models.planner_fallbacks]]
+
+
+def _retry_detail(retry: Mapping[str, Any]) -> Dict[str, Any]:
+    """Per operation (medical, logistics): attempts, failure codes, and what the fallback policy decided."""
+    if not retry:
+        return {}
+    from .graph.fallback_policy import trace_for
+    from .models.retry import RetryRecord
+    try:
+        ledger = {step: RetryRecord.model_validate(rec) for step, rec in retry.items()}
+        # Every ledger operation today is a department planner.
+        return trace_for(ledger, roles={}, candidates_by_role={"planner": _planner_candidates()})
+    except Exception:  # a trace must never break the request
+        return {"error": "retry_detail_unavailable"}
+
+
 def decision_trace(values: Mapping[str, Any], next_nodes: Any = ()) -> Dict[str, Any]:
     """The system decisions in a graph state snapshot (values) and its pending nodes."""
     travel = values.get("travel_verification")
@@ -123,6 +143,9 @@ def decision_trace(values: Mapping[str, Any], next_nodes: Any = ()) -> Dict[str,
         "recovery": _recovery(travel),
         "currency_evidence_records": len(values.get("currency_evidence") or {}),
         "retries": {step: _plain(_get(rec, "outcome")) for step, rec in retry.items()},
+        # Sprint 2026-12-03: attempts, failure reasons/categories and the fallback policy's decision per
+        # operation (codes only). "retries" above keeps its old shape for existing readers.
+        "retry_detail": _retry_detail(retry),
         "proposal": _proposal(values),
         "safety": _safety(values),
     }

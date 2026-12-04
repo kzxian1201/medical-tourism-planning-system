@@ -35,6 +35,10 @@ from test_e5a_workflow import (CHANGE_TRAVEL, api, demo_env, guards, new_session
                                real_model_paths, run_journey, state_of)
 from test_graph_flow import CONFIG, agents, app, profile, run, start_dated, travel_output  # noqa: F401
 
+# Retrieval mechanics; the record-level rights rule (2026-12-04) is proven in the governance tests.
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
+
+
 
 def option(name="KL Ortho Centre", location="Kuala Lumpur", plan_id="p1", treatment="Knee replacement"):
     return MedicalPlanOption(id=plan_id, treatment_name=treatment, clinic_name=name, clinic_location=location,
@@ -147,8 +151,10 @@ async def test_missing_clinic_city_is_kept_but_visibly_unresolved(app, agents):
 
 
 @pytest.mark.asyncio
-async def test_catalogue_clinic_in_johor_claimed_as_kl_is_a_conflict(seed_kb_app, agents):
-    snap = await _medical(seed_kb_app, agents, [option(name="Gleneagles Hospital Medini Johor", location="Kuala Lumpur")],
+async def test_catalogue_clinic_in_melaka_claimed_as_kl_is_a_conflict(seed_kb_app, agents):
+    # 2026-12-04: was the Gleneagles Medini Johor record, now EXCLUDED_PENDING_RIGHTS_CLEARANCE; the same rule is shown
+    # with another catalogue hospital outside Kuala Lumpur (Mahkota Medical Centre, Melaka).
+    snap = await _medical(seed_kb_app, agents, [option(name="Mahkota Medical Centre", location="Kuala Lumpur")],
                           medicalDestinationCity="Kuala Lumpur")
     assert not snap.values.get("medical_plan_options")
     assert workflow_of(snap.values).errors[-1].details.get("code") == isov.CITY_MISMATCH_CODE

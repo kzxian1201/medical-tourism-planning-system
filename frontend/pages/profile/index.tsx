@@ -11,8 +11,8 @@ import MultiSelectPillBoxField from '../../components/ui/MultiSelectPillBoxField
 import Dialog from '../../components/ui/Dialog';
 import { deleteField } from 'firebase/firestore';
 
-import treatmentsData from '../../../ai_service/src/data/treatments.json';
-import accommodationsData from '../../../ai_service/src/data/accommodations.json';
+// Pick-list vocabulary is project-authored (2026-12-04): the quarantined seed files are no longer imported.
+import { MEDICAL_PURPOSE_OPTIONS, ACCESSIBILITY_OPTIONS } from '../../lib/profileVocabulary';
 
 const DIETARY_OPTIONS = [
   { value: 'Halal', label: 'Halal' },
@@ -85,15 +85,8 @@ const ProfilePage: React.FC = () => {
   const [initialLoad, setInitialLoad] = useState<boolean>(true);
   const [showRequired, setShowRequired] = useState<boolean>(false);
 
-  const specialties = Array.from(
-    new Set(treatmentsData.flatMap(t => t.associated_specialties))
-  ).map(s => ({ value: s, label: s }));
-  const treatments = treatmentsData.map(t => ({ value: t.name, label: t.name }));
-  const medicalPurposeOptions = [...specialties, ...treatments];
-
-  const dynamicAccessibilityOptions = Array.from(new Set(
-    accommodationsData.flatMap(c => c.accommodations.flatMap(a => a.accessibility_features))
-  )).map(f => ({ value: f, label: f }));
+  const medicalPurposeOptions = MEDICAL_PURPOSE_OPTIONS;
+  const dynamicAccessibilityOptions = ACCESSIBILITY_OPTIONS;
 
   useEffect(() => {
     if (authReady && !userId) router.push('/login');

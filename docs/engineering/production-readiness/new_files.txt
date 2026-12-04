@@ -1,0 +1,10 @@
+ai_service/migrations/session_registry/0001_create_session_registry.sql
+ai_service/migrations/session_registry/0001_rollback.sql
+ai_service/test/agentic/test_db02_durable_session_registry.py
+ai_service/test/agentic/test_output_safety_boundary_20261204.py
+ai_service/test/agentic/test_empty_kb_abstention_20261204.py
+ai_service/test/agentic/test_production_cost_guard_gate_20261204.py
+ai_service/evaluation/production_readiness_2026_12/regression/* (raw logs, RAM checks)
+docs/engineering/production-readiness/* (this package)
+ai_service/test/agentic/postgres_support.py
+ai_service/evaluation/production_readiness_2026_12/regression/final_closure/*

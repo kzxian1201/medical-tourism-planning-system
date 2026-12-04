@@ -2,7 +2,7 @@
 
 GoWell MY is a planning workspace for healthcare-related trips within Malaysia, or to Malaysia from abroad. The user has already chosen the service or procedure they are travelling for. GoWell MY helps them organise the trip around that choice: facility options, flights and accommodation, local logistics, and an estimate of what the trip may cost. The user confirms each stage before the next one begins.
 
-This is a portfolio engineering project, at Portfolio v1.0 (November 2026). It can be demonstrated with documented limitations. It is not ready for a pilot or for production, it has not been used with real patients, and it contains no verified real provider data.
+**Production-oriented Agentic AI engineering project: Engineering Demo Ready (December 2026).** The label describes the state of the engineering and its evidence, not approval to deploy. The workflow, its rules and its fail-closed controls are tested end to end with scripted models, and sessions survive a restart on PostgreSQL. It is not ready for a pilot or for production: no provider record is approved for live use, no live planning run has completed, and there is no deployment environment. It has not been used with real patients.
 
 ## Contents
 
@@ -182,7 +182,7 @@ Older rule classes (accessibility, freshness, provenance, visa) have unit tests 
 
 ### Retrieval
 
-The knowledge base is a small, read-only SQLite store built from seed files: 8 hospitals, 5 treatments, 7 doctors, 5 visa rules and 8 accommodations, plus airport data. The planner reaches it through a lookup tool that returns at most three records from one category. By default the tool ranks records with BM25, using SQLite's built-in full-text index. `GOWELL_KB_RETRIEVAL=keyword` switches back to the earlier keyword lookup, which requires every query word to match. A record for a different treatment is removed before the top three are chosen. Records withheld for data-rights reasons (one prohibited provider, and all doctor entries) are never returned, in any retrieval mode. Text that names the prohibited provider, in a returned record or in a model's answer, is replaced with a visible notice before it reaches the user, and a treatment option at that provider is withheld without a substitute. If no returned record contains every query word, the result is marked partial, and the planner is told not to present any record as the one requested. A separate strict name matcher decides the source labels.
+The knowledge base is a small, read-only SQLite store built from seed files: 8 hospitals, 5 treatments, 7 doctors, 5 visa rules and 8 accommodations, plus airport data. The planner reaches it through a lookup tool that returns at most three records from one category. By default the tool ranks records with BM25, using SQLite's built-in full-text index. `GOWELL_KB_RETRIEVAL=keyword` switches back to the earlier keyword lookup, which requires every query word to match. A record for a different treatment is removed before the top three are chosen. Every record also carries a data-governance disposition (section 4), checked per record on every read. Only records marked `LIVE_APPROVED` can be returned at runtime, and today there are none, so a live lookup returns nothing and the planner is expected to say so rather than invent an option. Text that names the prohibited provider, in a returned record or in a model's answer, is replaced with a visible notice before it reaches the user, and a treatment option at that provider is withheld without a substitute. A provider whose data rights are pending is labelled as unverified wherever it is named, and links to it are removed. If no returned record contains every query word, the result is marked partial, and the planner is told not to present any record as the one requested. A separate strict name matcher decides the source labels.
 
 There are no embeddings and no vector store in the runtime. An earlier ChromaDB vector store was removed in April 2026. BM25 replaced keyword lookup as the default on 2 December 2026, after an offline benchmark of planner-style queries over the knowledge base. On that benchmark keyword lookup missed most natural phrasings (section 5). Dense and hybrid retrieval scored slightly higher offline but aren't used, because the runtime has no embedding model.
 
@@ -195,9 +195,11 @@ The retrieval metrics in section 5 measure only the first.
 
 ### State and persistence
 
-Sessions and LangGraph checkpoints live in memory, in a single process. A paused plan can be resumed within that process, but everything is lost on restart, and multiple workers would each have their own sessions.
+With `POSTGRES_URI` empty, sessions and LangGraph checkpoints live in memory and are lost on restart.
 
-Setting `POSTGRES_URI` does not give working PostgreSQL persistence. The session registry is memory-only, and `create_session_registry` rejects any checkpointer that isn't in memory. A reachable database therefore makes start-up fail. Production mode requires PostgreSQL, so a production start fails as well. This is deliberate for now: it refuses to start rather than pair in-memory session ownership with checkpoints stored in a database.
+With `POSTGRES_URI` set, both are stored in PostgreSQL: the LangGraph checkpointer and a durable session registry that maps each verified user to their sessions. The two are always paired, so session ownership and plans are kept or lost together; any other combination is refused at start-up. The registry's table is created by an operator from [`ai_service/migrations/session_registry/`](ai_service/migrations/session_registry/) (a draft awaiting SQL review, with a rollback script); the application only checks that it exists and refuses to start without it. It stores only ids, timestamps and a status. Tests against a real PostgreSQL 18 database show a paused plan resuming after a process restart, another user getting a 404, and deleted or expired sessions becoming unreachable. That evidence comes from a local throwaway database, not a staging environment.
+
+The service is still single-worker: the one-run-per-session lock and the cost ledger are held in process memory.
 
 ### Technology stack
 
@@ -226,11 +228,23 @@ Having a source is not the same as having permission to use it:
 - **Prohibited.** One provider's website is classed as prohibited for automated collection after a rights incident. That provider's seed record is still stored in the knowledge base, but code withholds it from every runtime lookup. The doctor entries are withheld the same way, because their personal names are of unknown origin.
 - **Evaluation only.** A 43-document corpus of openly licensed public data was collected for evaluation: data.gov.my and World Bank under CC BY 4.0, and Wikipedia under CC BY-SA 4.0. It includes the Ministry of Health hospital-beds dataset. None of it is in the runtime.
 - **No permissioned provider data.** About thirty provider and government pages were checked against the seed claims, but none is cleared for runtime use. No right to redistribute the seed data has been established either, and the licence of the public airport list in the knowledge base isn't recorded.
-- **Limits of the filter.** The prohibited provider is recognised from a reviewed list of names, so another brand name or a misspelling would not be caught.
+- **Limits of the filter.** Provider names are matched after normalising case, spacing, punctuation and accents, so "K.P.J." or "Glen Eagles" are caught. Misspellings, other brand names and descriptions that never name the provider are not.
 
 Each source's licence, counts, hashes and limits are in [`ai_service/evaluation/final_regression_audit_2026_12/FINAL_DATA_PROVENANCE_MATRIX.md`](ai_service/evaluation/final_regression_audit_2026_12/FINAL_DATA_PROVENANCE_MATRIX.md).
 
-The recovery-evidence registry is empty, so outside demo mode every recovery check reports "incomplete". Travel tools (flights, hotels, weather) are stubbed unless `EXTERNAL_TOOLS=live` is set, and that live mode hasn't been evaluated.
+Every runtime record has one disposition in a register ([`ai_service/src/agentic/policies/runtime_record_register.json`](ai_service/src/agentic/policies/runtime_record_register.json)):
+
+| Disposition | Meaning | Records |
+|---|---|---|
+| `LIVE_APPROVED` | Traceable source, field evidence, usage rights, freshness and an explicit owner approval | 0 |
+| `QUARANTINED_PENDING_RIGHTS` | Seed and airport records whose origin or rights aren't established | 6,659 |
+| `EXCLUDED_PROHIBITED` | The prohibited provider | 1 |
+| `WITHHELD_PERSONAL_DATA` | The doctor entries | 7 |
+| `STAGED_EVALUATION_ONLY` | Synthetic or openly licensed evaluation data; never served at runtime | (outside the runtime register) |
+
+Only `LIVE_APPROVED` records reach users. Being publicly visible on a website is not the same as being permitted for redistribution or operational medical use, so no record has been promoted.
+
+The recovery-evidence registry is empty, so outside demo mode every recovery check reports "incomplete". Travel tools are stubbed unless `EXTERNAL_TOOLS=live` is set. In live probes on 4 December 2026, web search (Serper) and currency conversion worked, and search results are now scored for relevance so that a provider "success" with irrelevant results isn't treated as useful. Flight search is blocked: there is no authorised provider or test credential.
 
 ### How the application presents uncertainty
 
@@ -266,6 +280,17 @@ The application limits what a model's output can change, but it doesn't make the
 
 ### What was run, and where the figures come from
 
+**Latest runs (4 December 2026, developer machine, Windows; evidence in [`docs/engineering/production-readiness/`](docs/engineering/production-readiness/)):**
+
+| Check | Result |
+|---|---|
+| Backend suite, offline (`ai_service/test`) | 3,615 passed, 0 failed, 25 skipped (24 need PostgreSQL, 1 is the unauthorised live-model test) |
+| Backend suite with a real PostgreSQL 18 database (local, throwaway) | 3,639 passed, 0 failed, 1 skipped (the live-model test) |
+| Frontend tests; `tsc --strict`; production build; contract check | 344 passed; `tsc` 0 errors; lint passed; build succeeded; contract current |
+| Live models, bounded (USD 3 cap per run) | Gemini 3.8 Flash: 0 of 27 calls succeeded (provider 503, 504 and 429 errors). Gemini 3.6 Flash: 22 of 27 calls succeeded with tool calls and structured output, but no run produced plan options, and quota ran out. With no live-approved records an empty plan is the expected outcome, but these runs predate the diagnostic codes that now tell an abstention apart from a planner defect. Neither model is qualified as a planner, and runtime fallback stays off. |
+| LLM judge (Groq `openai/gpt-oss-120b`) | 14 calls; agreed with the reference label in 13 of 14 cases (one false rejection, no false acceptance); estimated cost about USD 0.015 from provider-reported tokens. A small sample, and the labels have not been reviewed by a person. |
+| LangSmith tracing | One demo-mode journey (no model calls) traced to LangSmith with synthetic sensitive markers absent from what was sent and stored. This shows the redaction boundary, not observability of a live workflow. |
+
 The figures below come from the evidence packages in [`ai_service/evaluation/`](ai_service/evaluation/), on the code of 2 December 2026. The latest package is `final_governance_closure_2026_12/`, which records the data-governance changes and the final runs. Each row is a separate run with its own scope, so the rows shouldn't be added together. Earlier results, including those in [`docs/assessment/FINAL_PROJECT_CLOSURE_EVALUATION.md`](docs/assessment/FINAL_PROJECT_CLOSURE_EVALUATION.md), are kept as history.
 
 | Check | Run | Result |
@@ -281,7 +306,7 @@ The figures below come from the evidence packages in [`ai_service/evaluation/`](
 
 **How the core journey is tested.** The full journey (intent check, healthcare, travel, logistics, final plan) is exercised by the backend suite through the real FastAPI application and LangGraph graph. Only the model calls are scripted, and network access is blocked. The same suite covers the pauses, the rejection of free text and wrong-step choices, the over-budget review, the currency refusal, the missing-recovery-evidence stop and a failing agent. These tests are listed in [`ai_service/test/agentic/test_ws_f_e2e_acceptance.py`](ai_service/test/agentic/test_ws_f_e2e_acceptance.py).
 
-**Continuous integration.** GitHub Actions run `46143506716` passed the backend and frontend jobs on commit `02c6f3e`. That is historical evidence. The CI result for the current commit hasn't been checked here. In clean CI, some tests that need the git-ignored knowledge base or Windows are skipped, so the CI counts differ from the local run above (a CI-equivalent run of `02c6f3e` gave 2,908 passed and 25 skipped).
+**Continuous integration.** GitHub Actions run `46143506716` passed the backend and frontend jobs on commit `02c6f3e`. That is historical evidence; the result for later commits is on the repository's Actions page. Since 4 December 2026 a `backend-postgres` job also runs the PostgreSQL tests against a `postgres:18` service on every push. In clean CI, some tests that need the git-ignored knowledge base or Windows are skipped, so the CI counts differ from the local run above (a CI-equivalent run of `02c6f3e` gave 2,908 passed and 25 skipped).
 
 ### What these results do and don't establish
 
@@ -291,7 +316,7 @@ The figures below come from the evidence packages in [`ai_service/evaluation/`](
 | BM25 retrieves the intended knowledge-base record far more often than keyword lookup on planner-style queries. The question sets were written by the developer or an AI evaluator and haven't been independently reviewed. | The factual accuracy of generated plans. The live answer checks covered only the open evaluation corpus. Retrieval metrics say nothing about whether a provider record is true. |
 | The journey works on synthetic data | Whether real provider data is reliable |
 | The offline API and graph tests pass, and 12 signed-out browser tests passed on 1 December | That a signed-in user can complete the journey in a real browser: the four signed-in Playwright tests in `e2e/` need a Firebase test account and haven't been run |
-| The single-process, in-memory state works | Persistence or recovery after a restart |
+| Sessions and paused plans survive a process restart on a local PostgreSQL database, with per-user isolation | Persistence in a deployed environment, backups, or multi-worker operation |
 
 The evidence layers, the synthetic scenario categories and a proposed (not yet run) comparison against general-purpose AI assistants are in [`docs/evaluation/evaluation-plan-v1.md`](docs/evaluation/evaluation-plan-v1.md). Of the six scenario categories, five pass offline. Accessibility handling is covered by code-level tests (section 3), not by an evaluated scenario. [`docs/assessment/TEST_RESULT_INDEX.md`](docs/assessment/TEST_RESULT_INDEX.md) indexes every result by mode.
 
@@ -303,16 +328,18 @@ The open gaps, grouped by area:
 |---|---|
 | Data | No verified or permissioned provider data; real-named seed records of unknown origin (the prohibited provider's record and the doctor entries are withheld at runtime, not removed); an empty recovery-evidence registry (section 4) |
 | Product | USD budgets only, which matters most for domestic travellers; one-way flight search, so the budget is never complete; accessibility checked only against unverified evidence; refused or unclear requests shown in the itinerary layout instead of a dedicated notice |
-| Persistence | Finished plans are not saved; sessions are in memory and lost on restart; PostgreSQL can't be enabled; no multi-worker support (section 3) |
-| Verification | No completed live planning run; no signed-in browser test on the current code; Firestore security rules not re-verified on the current code |
+| Persistence | PostgreSQL persistence works but is tested only on a local throwaway database; the migration is a draft awaiting review; saved checkpoints are never purged (no retention policy yet); single worker only (section 3) |
+| Verification | No completed live planning run (primary model blocked by the provider, no live-approved data); no signed-in browser test on the current code; Firestore security rules not re-verified on the current code |
 | Privacy | The privacy and terms pages are drafts without legal review; consent isn't recorded; account deletion leaves the profile photo and backend planning data behind; logs aren't redacted |
 | Operations | No deployment pipeline, monitoring, rollback, inbound rate limiting or incident process; no medical or legal review |
 
 | Readiness level | Decision |
 |---|---|
-| Portfolio demonstration | Ready, with the documented limitations |
-| Controlled pilot | Not ready. It would need permissioned data, a live-model evaluation, a signed-in end-to-end test, working persistence, consent and legal review, the deletion fixes, and monitoring. |
-| Production | Not ready. It would need everything a pilot needs, plus a service that can start in production mode, multi-instance support, operations, and medical and legal governance. |
+| Engineering demonstration | Ready, with the documented limitations (verdict `ENGINEERING_DEMO_READY`) |
+| Controlled pilot | Not ready. It would need permissioned data, a live-model evaluation, a signed-in end-to-end test, persistence in a deployed environment, consent and legal review, the deletion fixes, and monitoring. |
+| Production | Not ready. It would need everything a pilot needs, plus a deployment environment, multi-instance support, rate limiting, operations, and medical and legal governance. |
+
+The current verdict, the gap register and the owner actions that remain are in [`docs/engineering/production-readiness/`](docs/engineering/production-readiness/).
 
 The full register, with severities, is [`docs/assessment/09_GAP_REGISTER_AND_READINESS.md`](docs/assessment/09_GAP_REGISTER_AND_READINESS.md).
 
@@ -353,13 +380,13 @@ Configuration comes from environment variables or a local `.env` file, which mus
 | Variable | Purpose |
 |---|---|
 | `GOCARE_FIREBASE_PROJECT_ID` | Firebase project whose ID tokens the backend accepts |
-| `GOCARE_ENV` | `dev` or `production` (production currently can't start; see section 3) |
+| `GOCARE_ENV` | `dev` or `production`. Production needs PostgreSQL with the session migration applied, plus `GOWELL_MAX_COST` and owner-confirmed model prices (`GOWELL_PRICING_JSON`); without them it refuses to start. |
 | `GOCARE_DEMO_MODE` | `on` runs the scripted agents and the synthetic scenario. It needs no model keys and is refused in production. |
 | `GOOGLE_API_KEY` | Gemini key for live mode. A placeholder is enough in demo mode. |
 | `GROQ_API_KEY`, `SERPER_API_KEY`, `RAPID_API_KEY` | Optional live-mode model and tool keys |
 | `EXTERNAL_TOOLS` | `live` enables external tool calls. Anything else keeps them stubbed. |
 | `CORS_ORIGINS` | Allowed frontend origins (default: `http://localhost:3000` and `http://127.0.0.1:3000`) |
-| `POSTGRES_URI` | Leave empty. A reachable database stops start-up (section 3). |
+| `POSTGRES_URI` | Empty keeps sessions in memory. Set, it stores sessions and checkpoints in PostgreSQL; apply the session migration first (section 3). |
 
 The active knowledge base (`ai_service/src/db/medical_knowledge.db`) is git-ignored and not included. Demo mode and the offline tests run without it.
 
@@ -376,7 +403,7 @@ Set `NEXT_PUBLIC_BACKEND_BASE_URL` and the `NEXT_PUBLIC_FIREBASE_*` settings in 
 
 ### Running the tests
 
-These are the commands CI runs ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), plus lint, which CI doesn't run:
+These are the commands CI runs ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)), plus lint, which CI doesn't run. CI also runs the PostgreSQL tests in a separate job:
 
 ```bash
 # Backend (repository root)

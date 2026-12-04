@@ -14,6 +14,7 @@ import json
 import logging
 import os
 import time
+import uuid
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from importlib import metadata
@@ -56,6 +57,9 @@ def _node_path(meta: Dict[str, Any], node: str) -> str:
     return "/".join(parts) if parts else node
 
 
+UNKNOWN_MODEL = "UNKNOWN"
+
+
 @dataclass
 class _Span:
     name: str
@@ -80,6 +84,99 @@ class _ModelCall(_Span):
     run_id: Optional[str] = None
     # True when the provider reported token usage for this call.
     usage_reported: bool = False
+    # Sprint 2026-12-03 (structured observability). requested_model is what we asked for (ls_model_name);
+    # actual_model is only ever what the provider said served the call, else UNKNOWN (never a copy of
+    # requested_model). response_id only when the provider supplied one (not a LangChain-generated id).
+    provider: Optional[str] = None
+    requested_model: Optional[str] = None
+    actual_model: str = UNKNOWN_MODEL
+    response_id: Optional[str] = None
+    # The nth run of the enclosing graph node within this report (for a retried planner node: the attempt
+    # seen by this run; a resumed run starts again at 1 - the authoritative count is decisions.retry_detail).
+    node_run_seq: Optional[int] = None
+    status: str = "running"
+    error_category: Optional[str] = None
+    # Owner-priced estimate (GOWELL_PRICING_JSON); None when tokens or a price are missing.
+    estimated_cost: Optional[float] = None
+    cost_basis: Optional[str] = None
+    # Master sprint: where the numbers come from. A cost is never provider-reported (no provider reports one).
+    usage_source: str = "NOT_AVAILABLE"
+    cost_kind: str = "ESTIMATED"
+    provider_reported_cost: str = "NOT_AVAILABLE"
+    cost_currency: Optional[str] = None
+    price_source: Optional[str] = None
+    price_verification: Optional[str] = None
+    price_effective_from: Optional[str] = None
+    # From the model factory's attribution metadata (models_factory.attribution); None for other models.
+    role: Optional[str] = None
+    registry_status: Optional[str] = None
+    construction_fallback: Optional[bool] = None
+    runtime_fallback: Optional[bool] = None
+    fallback_reason: Optional[str] = None
+    # Time to the first streamed token (None when the call did not stream: then ms is the only latency).
+    first_token_at: Optional[float] = None
+
+    @property
+    def ttft_ms(self) -> Optional[int]:
+        return None if self.first_token_at is None else round((self.first_token_at - self.started) * 1000)
+
+
+# Providers whose LangChain integration fills response_metadata["model_name"] from the server's own field
+# (langchain-google-genai: GenerateContentResponse.model_version). langchain-groq copies the requested
+# name there, so it is not evidence of the served model.
+SERVER_REPORTED_MODEL_PROVIDERS = {"google_genai"}
+_LANGCHAIN_ID_PREFIXES = ("lc_run", "run-")
+
+
+def actual_model_of(message: Any) -> str:
+    """The model the provider says served the call, or UNKNOWN."""
+    meta = getattr(message, "response_metadata", None) or {}
+    name = meta.get("model_name")
+    if meta.get("model_provider") in SERVER_REPORTED_MODEL_PROVIDERS and isinstance(name, str) and name.strip():
+        return name.strip()
+    return UNKNOWN_MODEL
+
+
+def response_id_of(message: Any) -> Optional[str]:
+    """A provider response id, if the message carries one that LangChain did not generate."""
+    value = getattr(message, "id", None)
+    if isinstance(value, str) and value and not value.startswith(_LANGCHAIN_ID_PREFIXES):
+        return value
+    return None
+
+
+def _pricing():
+    """The owner-set price table (pricing_registry.py); empty when unset or malformed (never raises)."""
+    from .cost_guard import PRICING_ENV
+    from .pricing_registry import PricingRegistry
+    return PricingRegistry.parse(os.getenv(PRICING_ENV))
+
+
+def estimate_cost(pricing, call: "_ModelCall", day: Optional[str] = None) -> None:
+    """Fill estimated_cost / cost_basis and the price provenance. No usage or no positive finite price: no number.
+
+    `pricing` is a PricingRegistry or the legacy {model: {input_per_1m, output_per_1m}} dict. Token counts are
+    provider-reported (usage_metadata) or absent; the cost is always an ESTIMATE (no provider reports a cost).
+    """
+    from .pricing_registry import PricingRegistry
+    registry = pricing if isinstance(pricing, PricingRegistry) else PricingRegistry.from_obj(pricing or {})
+    call.usage_source = "provider_reported" if call.usage_reported else "NOT_AVAILABLE"
+    if not call.usage_reported:
+        call.estimated_cost, call.cost_basis = None, "no_usage_reported"
+        return
+    if call.actual_model != UNKNOWN_MODEL:
+        model, basis = call.actual_model, "actual_model"
+    else:
+        model, basis = call.requested_model, "requested_model_actual_unknown"
+    day = day or datetime.now(timezone.utc).date().isoformat()
+    price = registry.price_for(model, day)
+    if price is None:
+        call.estimated_cost, call.cost_basis = None, "unpriced"
+        return
+    call.estimated_cost = (call.input_tokens * price.input_per_1m + call.output_tokens * price.output_per_1m) / 1_000_000
+    call.cost_basis = basis
+    call.cost_currency, call.price_source = price.currency, price.source
+    call.price_verification, call.price_effective_from = price.verification, price.effective_from
 
 
 def model_call_path(metadata: Optional[Dict[str, Any]]) -> Optional[str]:
@@ -114,6 +211,10 @@ class RunReport:
     # Why the run ended where it did (decision_trace.py): gate outcomes, codes
     # and counts read from the graph state after the run. Never health details.
     decisions: Dict[str, Any] = field(default_factory=dict)
+    # Sprint 2026-12-03: a random id per report (no user data), and the LangChain run id of the outermost run.
+    trace_id: str = ""
+    workflow_run_id: Optional[str] = None
+    schema_version: int = 2
 
 
 MODEL_CALL_CAP_ENV = "GOWELL_MODEL_CALL_CAP"
@@ -211,26 +312,36 @@ class RunReportHandler(BaseCallbackHandler):
     def __init__(self, thread_id: str, out_dir: Path = REPORT_DIR):
         self.thread_id = thread_id
         self.out_dir = Path(out_dir)
-        self.report = RunReport(thread_id=thread_id, started_at=datetime.now(timezone.utc).isoformat())
+        self.report = RunReport(thread_id=thread_id, started_at=datetime.now(timezone.utc).isoformat(),
+                                trace_id=uuid.uuid4().hex)
         self.path: Optional[Path] = None
         self._root: Optional[UUID] = None
         self._t0 = time.perf_counter()
         self._nodes: Dict[UUID, _Span] = {}
         self._models: Dict[UUID, _ModelCall] = {}
         self._tools: Dict[UUID, _Span] = {}
+        self._node_ns: Dict[str, int] = {}          # node checkpoint namespace -> run sequence of its path
+        self._node_seq: Dict[str, int] = {}         # node path -> runs seen so far
+        self._pricing = _pricing()
 
     # -- graph nodes -------------------------------------------------------
 
     def on_chain_start(self, serialized, inputs, *, run_id, parent_run_id=None, metadata=None, **kwargs):
         if self._root is None and parent_run_id is None:
             self._root = run_id
+            self.report.workflow_run_id = str(run_id)
             return
         meta = metadata or {}
         node = meta.get("langgraph_node")
         # A node's own run is the one named after it; inner chains share the
         # metadata but have other names.
         if node and kwargs.get("name") == node:
-            self._nodes[run_id] = _Span(name=_node_path(meta, node), started=time.perf_counter())
+            path = _node_path(meta, node)
+            self._nodes[run_id] = _Span(name=path, started=time.perf_counter())
+            self._node_seq[path] = self._node_seq.get(path, 0) + 1
+            namespace = meta.get("langgraph_checkpoint_ns") or ""
+            if namespace:
+                self._node_ns[namespace] = self._node_seq[path]
 
     def on_chain_end(self, outputs, *, run_id, **kwargs):
         if run_id == self._root:
@@ -254,25 +365,63 @@ class RunReportHandler(BaseCallbackHandler):
         meta = metadata or {}
         model = meta.get("ls_model_name") or (serialized or {}).get("name") or "unknown"
         self._models[run_id] = _ModelCall(name=model, node=meta.get("langgraph_node"), started=time.perf_counter(),
-                                          path=model_call_path(meta), run_id=str(run_id))
+                                          path=model_call_path(meta), run_id=str(run_id),
+                                          provider=meta.get("ls_provider"), requested_model=model,
+                                          node_run_seq=self._enclosing_seq(meta.get("langgraph_checkpoint_ns")),
+                                          role=meta.get("gowell_role"),
+                                          registry_status=meta.get("gowell_registry_status"),
+                                          construction_fallback=meta.get("gowell_construction_fallback"),
+                                          runtime_fallback=meta.get("gowell_runtime_fallback"),
+                                          fallback_reason=meta.get("gowell_fallback_reason"))
+
+    def _enclosing_seq(self, namespace: Optional[str]) -> Optional[int]:
+        """Run sequence of the innermost recorded node whose namespace contains this call."""
+        if not namespace:
+            return None
+        best, best_len = None, -1
+        for node_ns, seq in self._node_ns.items():
+            if (namespace == node_ns or namespace.startswith(node_ns + "|")) and len(node_ns) > best_len:
+                best, best_len = seq, len(node_ns)
+        return best
+
+    def on_llm_new_token(self, token, *, run_id, **kwargs):
+        call = self._models.get(run_id)
+        if call is not None and call.first_token_at is None:
+            call.first_token_at = time.perf_counter()
 
     def on_llm_end(self, response, *, run_id, **kwargs):
         call = self._models.get(run_id)
         if call is None:
             return
         call.ended = time.perf_counter()
+        call.status = "ok"
         for generations in response.generations:
             for gen in generations:
-                usage = getattr(getattr(gen, "message", None), "usage_metadata", None) or {}
+                message = getattr(gen, "message", None)
+                usage = getattr(message, "usage_metadata", None) or {}
                 if usage:
                     call.usage_reported = True
                 call.input_tokens += usage.get("input_tokens", 0)
                 call.output_tokens += usage.get("output_tokens", 0)
+                served = actual_model_of(message)
+                if served != UNKNOWN_MODEL:
+                    call.actual_model = served
+                call.response_id = call.response_id or response_id_of(message)
+        try:
+            estimate_cost(self._pricing, call)
+        except Exception:  # an estimate must never break a request
+            call.estimated_cost, call.cost_basis = None, "estimate_failed"
 
     def on_llm_error(self, error, *, run_id, **kwargs):
         call = self._models.get(run_id)
         if call is not None:
             call.ended, call.error = time.perf_counter(), type(error).__name__
+            call.status = "error"
+            try:
+                from .graph.retry_classification import classify
+                call.error_category = classify(error).reason.value
+            except Exception:  # classification must never break the request
+                call.error_category = "unknown"
 
     # -- tools -------------------------------------------------------------
 
@@ -307,7 +456,17 @@ class RunReportHandler(BaseCallbackHandler):
             row["error"] = span.error
         if isinstance(span, _ModelCall):
             row.update(input_tokens=span.input_tokens, output_tokens=span.output_tokens, path=span.path,
-                       run_id=span.run_id, usage_reported=span.usage_reported)
+                       run_id=span.run_id, usage_reported=span.usage_reported, provider=span.provider,
+                       requested_model=span.requested_model, actual_model=span.actual_model,
+                       response_id=span.response_id, node_run_seq=span.node_run_seq, status=span.status,
+                       error_category=span.error_category, estimated_cost=span.estimated_cost,
+                       cost_basis=span.cost_basis, usage_source=span.usage_source, cost_kind=span.cost_kind,
+                       provider_reported_cost=span.provider_reported_cost, cost_currency=span.cost_currency,
+                       price_source=span.price_source, price_verification=span.price_verification,
+                       price_effective_from=span.price_effective_from, role=span.role, registry_status=span.registry_status,
+                       construction_fallback=span.construction_fallback,
+                       runtime_fallback=span.runtime_fallback, fallback_reason=span.fallback_reason,
+                       ttft_ms=span.ttft_ms)
         return row
 
     def _finish(self, status: str, error: Optional[str] = None) -> None:
@@ -323,6 +482,9 @@ class RunReportHandler(BaseCallbackHandler):
             "input_tokens": sum(c.input_tokens for c in self._models.values()),
             "output_tokens": sum(c.output_tokens for c in self._models.values()),
         }
+        priced = [c.estimated_cost for c in self._models.values() if c.estimated_cost is not None]
+        # Only a complete sum is a total; a partial one would understate the cost.
+        r.totals["estimated_cost"] = (sum(priced) if self._models and len(priced) == len(self._models) else None)
         r.versions = _versions()
         self._write()
 

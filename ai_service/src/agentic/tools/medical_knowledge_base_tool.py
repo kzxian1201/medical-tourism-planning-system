@@ -313,8 +313,10 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                     continue
 
                 record_id = str(payload.get("entity_id", entity_id))
-                if data_governance.is_excluded(row_category, record_id, payload.get("name", name)):
-                    # Data governance (R-2): removed before matching or ranking; never a candidate in any strategy.
+                if data_governance.is_excluded(row_category, record_id, payload.get("name", name),
+                                               data_governance.provenance_of(payload)):
+                    # Data governance (R-2; record-level eligibility 2026-12-04): removed before matching or ranking;
+                    # never a candidate in any strategy.
                     withheld.append(record_id)
                     continue
 
@@ -399,13 +401,19 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                                  len(rejected), rejected)
                 candidates = kept
                 total = len(candidates)
+            # Data governance (2026-12-04): a hospital query that names an excluded provider gets no records, so no
+            # other provider is substituted for it.
+            provider_excluded = category == "hospital" and data_governance.names_excluded_provider(query)
+            if provider_excluded:
+                candidates, total = [], 0
             candidates = candidates[:TOP_K]
             logging.info("[Medical KB] category=%r strategy=%s: %d match(es), returning top %d",
                          category, strategy, total, len(candidates))
 
             if withheld:
                 logging.info("[Medical KB] data governance withheld %d record(s): %s", len(withheld), withheld)
-            withheld_note = (" " + data_governance.EXCLUDED_RECORDS_NOTE.format(n=len(withheld))) if withheld else ""
+            withheld_note = (" " + data_governance.EXCLUDED_PROVIDER_QUERY_MESSAGE if provider_excluded else "") + (
+                (" " + data_governance.EXCLUDED_RECORDS_NOTE.format(n=len(withheld))) if withheld else "")
             rejected_note = withheld_note + (
                 f" {len(rejected)} treatment record(s) were left out because they are a different procedure "
                 f"from {query!r} ({', '.join(rejected)}); do not offer them as that treatment."

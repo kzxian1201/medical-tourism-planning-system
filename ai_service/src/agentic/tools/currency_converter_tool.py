@@ -2,7 +2,8 @@
 from __future__ import annotations
 import json
 import logging
-from typing import Any
+from datetime import datetime, timezone
+from typing import Any, Optional
 from langchain_core.tools import tool
 from ..config import AppConfig
 from ..models import CurrencyConverterInput
@@ -10,7 +11,13 @@ from . import async_http
 
 logger = logging.getLogger(__name__)
 
-EXCHANGE_RATE_API = ("https://api.exchangerate-api.com/v4/latest/{base_currency}")
+# Documented open-access endpoint (no key; attribution required; updates once per day; rate limited).
+# Until 2026-12-04 the tool called the undocumented legacy v4 path, whose response asked callers to upgrade.
+EXCHANGE_RATE_API = ("https://open.er-api.com/v6/latest/{base_currency}")
+PROVIDER = "ExchangeRate-API (open access)"
+ATTRIBUTION = "Rates By Exchange Rate API (https://www.exchangerate-api.com)"
+# A rate older than this is reported as stale (the provider updates once per day).
+STALE_AFTER_HOURS = 48
 CURRENCY_CODE_LENGTH = 3
 def _normalize_currency(value: str) -> str:
     return value.strip().upper()
@@ -27,7 +34,32 @@ def _error_response(message: str) -> str:
         ensure_ascii=False,
     )
 
-def _success_response(*,amount: float,base_currency: str,target_currency: str,rate: float) -> str:
+def _rate_time(data: dict[str, Any]) -> Optional[datetime]:
+    """The provider's own rate timestamp, or None when it does not state one (never invented)."""
+    value = data.get("time_last_update_unix", data.get("time_last_updated"))
+    try:
+        return datetime.fromtimestamp(int(value), tz=timezone.utc) if value is not None else None
+    except (TypeError, ValueError, OverflowError, OSError):
+        return None
+
+
+def _provenance(data: Optional[dict[str, Any]], url: Optional[str]) -> dict[str, Any]:
+    """Source, timestamps and freshness of a rate (2026-12-04 external-tool contract). Unknown stays None."""
+    retrieved = datetime.now(timezone.utc)
+    if data is None:
+        return {"provider": "identity (same currency, no lookup)", "source_url": None, "attribution": None,
+                "rate_timestamp_utc": None, "retrieved_at_utc": retrieved.isoformat(), "stale": False,
+                "verification_status": "deterministic"}
+    stamp = _rate_time(data)
+    return {"provider": PROVIDER, "source_url": url, "attribution": ATTRIBUTION,
+            "rate_timestamp_utc": stamp.isoformat() if stamp else None,
+            "retrieved_at_utc": retrieved.isoformat(),
+            "stale": None if stamp is None else (retrieved - stamp).total_seconds() > STALE_AFTER_HOURS * 3600,
+            "verification_status": "external_unverified"}
+
+
+def _success_response(*,amount: float,base_currency: str,target_currency: str,rate: float,
+                      provenance: Optional[dict[str, Any]] = None) -> str:
     converted_amount = amount * rate
 
     return json.dumps(
@@ -44,6 +76,7 @@ def _success_response(*,amount: float,base_currency: str,target_currency: str,ra
                 f"{converted_amount:,.2f} "
                 f"{target_currency}"
             ),
+            **(provenance or {}),
         },
         ensure_ascii=False,
     )
@@ -104,6 +137,7 @@ def create_currency_converter_tool(config: AppConfig):
                 base_currency=base,
                 target_currency=target,
                 rate=1.0,
+                provenance=_provenance(None, None),
             )
 
         # API configuration
@@ -146,6 +180,10 @@ def create_currency_converter_tool(config: AppConfig):
         except ValueError:
             logger.error("Currency API returned invalid JSON.")
             return _error_response("Currency exchange service returned invalid data.")
+
+        if not isinstance(data, dict) or data.get("result", "success") != "success":
+            logger.error("Currency API reported an error result.")
+            return _error_response("Currency exchange service returned an error.")
 
         rates = data.get("rates")
 
@@ -192,6 +230,7 @@ def create_currency_converter_tool(config: AppConfig):
             base_currency=base,
             target_currency=target,
             rate=rate,
+            provenance=_provenance(data, url),
         )
 
     return currency_converter

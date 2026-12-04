@@ -23,6 +23,10 @@ from ai_service.src.agentic.tools.medical_knowledge_base_tool import create_medi
 from test_graph_flow import CONFIG, agents, app, medical_option, run, start_dated  # noqa: F401
 from test_tools_common import make_config
 
+# Retrieval mechanics; the record-level rights rule (2026-12-04) is proven in the governance tests.
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
+
+
 
 def _rebuilt_config(tmp_path):
     source = tmp_path / "old.db"

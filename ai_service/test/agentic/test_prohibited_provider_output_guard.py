@@ -33,7 +33,11 @@ from ai_service.src.agentic.tools import kb_retrieval as kr
 from ai_service.src.agentic.tools import medical_knowledge_base_tool as kbt
 from test_graph_flow import CONFIG, run, start_dated  # noqa: F401
 from test_planner_retrieval_runtime_path import (  # noqa: F401  (fixtures)
+
     KNEE_PLAN, agents, build_kb, plan_message, real_planner, trace)
+
+# Retrieval mechanics; the record-level rights rule (2026-12-04) is proven in the governance tests.
+pytestmark = pytest.mark.usefixtures("kb_rights_gate_neutral")
 
 REAL_DB = Path(__file__).resolve().parents[2] / "src" / "db" / "medical_knowledge.db"
 KPJ_PLAN = {**KNEE_PLAN, "id": "p-kpj", "clinic_name": "KPJ Damansara Specialist Hospital",
@@ -110,7 +114,7 @@ async def test_mixed_options_keep_the_permitted_provider_unchanged(real_planner,
     await run(app, start_dated("I need a knee replacement in Kuala Lumpur"))
     snap = await app.aget_state(CONFIG)
     options = snap.values["medical_plan_options"]
-    assert [o.clinic_name for o in options] == ["Gleneagles Hospital Kuala Lumpur"]
+    assert [o.clinic_name for o in options] == ["Synthbrook Hospital Kuala Lumpur"]
     assert snap.next == ("travel_dept",)
 
 
@@ -121,7 +125,7 @@ async def test_a_mention_inside_a_permitted_option_is_replaced(real_planner, tmp
     await run(app, start_dated("I need a knee replacement in Kuala Lumpur"))
     snap = await app.aget_state(CONFIG)
     option = snap.values["medical_plan_options"][0]
-    assert option.clinic_name == "Gleneagles Hospital Kuala Lumpur"
+    assert option.clinic_name == "Synthbrook Hospital Kuala Lumpur"
     assert dg.WITHHELD_TEXT in option.brief_description and _no_kpj(option.model_dump_json())
 
 

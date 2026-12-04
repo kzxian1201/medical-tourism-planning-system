@@ -1,0 +1,45 @@
+{
+ "generated": "2026-12-04",
+ "blocked": [
+  {
+   "dependency": "Gemini test-project quota/capacity",
+   "blocks": "primary/secondary qualification, live E2E",
+   "owner_action": "OA-03"
+  },
+  {
+   "dependency": "Rights evidence + human approval",
+   "blocks": "live KB",
+   "owner_action": "OA-06"
+  },
+  {
+   "dependency": "Authorised flight provider",
+   "blocks": "flight search",
+   "owner_action": "OA-05"
+  },
+  {
+   "dependency": "Hosting/staging/managed PG/monitoring",
+   "blocks": "staging, SLO, ops",
+   "owner_action": "OA-09"
+  },
+  {
+   "dependency": "Production Firebase project",
+   "blocks": "real auth",
+   "owner_action": "OA-10"
+  },
+  {
+   "dependency": "Independent security/privacy/clinical review",
+   "blocks": "pilot",
+   "owner_action": "OA-08"
+  },
+  {
+   "dependency": "Human judge review",
+   "blocks": "judge validity",
+   "owner_action": "OA-04"
+  },
+  {
+   "dependency": "SQL review of session_registry migration",
+   "blocks": "durable deployment",
+   "owner_action": "OA-02"
+  }
+ ]
+}
