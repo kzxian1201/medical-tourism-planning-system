@@ -14,3 +14,9 @@ ai_service/evaluation/agent_eval/results/agent_eval_v2_2026-11-23_offline.json e
 ai_service/evaluation/rag_v1_1/rag_eval_dataset_v1_1.json eol=crlf
 ai_service/evaluation/rag_v1_2/rag_eval_dataset_v1_2.json eol=crlf
 ai_service/evaluation/data_provenance_v1/normalised_hospital_beds_2024.json eol=crlf
+
+# 2026-12-05 evidence pinned the same way (pins in test_moh_beds_restricted_readiness_20261205.py and
+# moh_beds_restricted_readiness_2026_12_05/build_restricted_candidate.py).
+ai_service/evaluation/final_evidence_consolidation_2026_12_05/data/live_candidate_moh_beds_2024.json eol=crlf
+ai_service/evaluation/moh_beds_restricted_readiness_2026_12_05/restricted_candidate_moh_beds_2024.json eol=crlf
+ai_service/src/agentic/policies/runtime_record_register.json eol=crlf
