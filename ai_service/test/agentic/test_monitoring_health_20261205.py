@@ -77,6 +77,9 @@ def test_external_configuration_makes_no_request_and_never_passes_a_missing_key(
     assert rows["external_config_flight"].status == BLOCKED
 
 
+# The Active KB is git-ignored and not reproducible from tracked data; skip only when it is absent.
+@pytest.mark.skipif(not checks.KB_PATH.is_file(),
+                    reason="Active KB fixture absent: ai_service/src/db/medical_knowledge.db (git-ignored, not reproducible from tracked data)")
 def test_governance_kb_check_passes_on_the_real_register():
     out = checks.governance_kb()
     assert out.status == PASS, out.evidence
