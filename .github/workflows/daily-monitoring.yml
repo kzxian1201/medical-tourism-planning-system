@@ -1,0 +1,66 @@
+name: Daily monitoring
+
+# Deterministic health checks (2026-12-05): configuration, secret scan, data governance (staged / prohibited /
+# withheld never eligible), API contract, auth and security, RAG and governance, agent workflow, PostgreSQL
+# persistence, frontend types and tests. No model call and no external request; no secret is passed to the job.
+# The JSON report (with the health decision) is uploaded as an artifact. Automation reports only: it never changes
+# models, prompts, data approvals, safety rules, dependencies or deployments.
+
+on:
+  schedule:
+    - cron: "17 1 * * *"      # 01:17 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-monitoring
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: gowell_test
+          POSTGRES_DB: gowell_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U gowell_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      GOOGLE_API_KEY: dummy          # config needs a value; the monitor treats "dummy" as not configured
+      GOCARE_ENV: dev
+      GOCARE_RUN_REPORTS: "0"
+      LANGCHAIN_TRACING_V2: "false"
+      LANGSMITH_TRACING: "false"
+      PYTHONDONTWRITEBYTECODE: "1"
+      GOCARE_TEST_POSTGRES_URI: postgresql://gowell_test@localhost:5432/gowell_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      - name: Daily checks
+        run: python -m ai_service.evaluation.monitoring.daily
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-monitoring-report
+          path: ai_service/evaluation/monitoring/reports/daily_*.json
+          retention-days: 30

@@ -58,6 +58,10 @@ class KnowledgeBaseOutput(AgenticBaseModel):
     # Data governance (2026-12-02): record ids withheld before ranking (prohibited source); a withheld category.
     withheld_by_governance: List[str] = Field(default_factory=list)
     withheld_category: Optional[str] = None
+    # Aggregate statistics (2026-12-05): how many aggregate records were removed because this lookup is not an
+    # explicit macro-statistics use (a count only: their ids never reach a planner); the purpose the lookup ran under.
+    excluded_aggregate: int = 0
+    purpose: str = data_governance.PROVIDER_EVIDENCE
 
 
 # Default retrieval method unchanged (Q7: no method change without approval); only made
@@ -196,9 +200,27 @@ def _rank_key(candidate) -> tuple:
     matched, relevance, entity, _ = candidate
     return (-matched, -relevance, entity.name.casefold(), entity.entity_id)
 
-def create_medical_knowledge_base_tool(config: AppConfig):
+AGGREGATE_NOT_ENABLED_MESSAGE = (
+    "Aggregate statistics are not available to this component: they are historical jurisdiction-level counts, not "
+    "hospital, treatment, price, appointment or availability evidence. No record was searched.")
+AGGREGATE_QUERY_REFUSED_MESSAGE = (
+    "This query asks about {use}, which aggregate statistics cannot answer (they are historical 2024 public-sector "
+    "counts per state, not hospitals, treatments, prices, appointments or current availability). No record was "
+    "searched.")
+AGGREGATE_RESULTS_NOTE = (
+    "These are historical aggregate public-sector statistics (jurisdiction level, as at the stated reporting date). "
+    "Do not present them as a hospital, a treatment capability, a price, an appointment or current bed "
+    "availability; keep each record's attribution. ")
+
+
+def create_medical_knowledge_base_tool(config: AppConfig, *, allow_aggregate_statistics: bool = False):
     """
     Create the deterministic medical knowledge retrieval tool.
+
+    ``allow_aggregate_statistics`` (2026-12-05) is False for every runtime component: aggregate records are then never
+    returned, in any category. A component that explicitly supports historical jurisdiction-level statistics passes
+    True; it may then search AGGREGATE_CATEGORY, and only with a query that passes
+    ``data_governance.macro_statistics_query``.
 
     The factory binds application database configuration to a LangChain
     structured tool responsible for retrieving persisted medical-tourism
@@ -271,6 +293,24 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                         retrieval_strategy=strategy,
                     )
                 category = resolved
+                purpose = data_governance.PROVIDER_EVIDENCE
+                if category == data_governance.AGGREGATE_CATEGORY:
+                    allowed, use = data_governance.macro_statistics_query(query)
+                    if not (allow_aggregate_statistics and allowed):
+                        logging.info("[Medical KB] aggregate statistics refused (enabled=%s, use=%s)",
+                                     allow_aggregate_statistics, use)
+                        return KnowledgeBaseOutput(
+                            status=OperationStatus.PARTIAL,
+                            results=[],
+                            message=(AGGREGATE_NOT_ENABLED_MESSAGE if not allow_aggregate_statistics else
+                                     AGGREGATE_QUERY_REFUSED_MESSAGE.format(use=str(use).replace("_", " "))),
+                            total_matches=0,
+                            query_terms=terms,
+                            requested_category=requested_category,
+                            category=category,
+                            retrieval_strategy=strategy,
+                        )
+                    purpose = data_governance.MACRO_STATISTICS
                 if data_governance.withheld_category(category):
                     # Data governance (R-3): the whole category is withheld; no record is read or returned.
                     logging.info("[Medical KB] category=%r withheld by data governance", category)
@@ -300,7 +340,9 @@ def create_medical_knowledge_base_tool(config: AppConfig):
             candidates: List[tuple[int, int, KnowledgeEntity, Dict[str, Any]]] = []
             pool: List[tuple[KnowledgeEntity, Dict[str, Any]]] = []
             unsupported_by_id: Dict[str, List[str]] = {}
+            aggregate_by_id: Dict[str, tuple] = {}
             withheld: List[str] = []
+            excluded_aggregate: List[str] = []
 
             for (entity_id,row_category,name,full_json,last_updated,conflict_warning) in rows:
                 try:
@@ -313,12 +355,20 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                     continue
 
                 record_id = str(payload.get("entity_id", entity_id))
-                if data_governance.is_excluded(row_category, record_id, payload.get("name", name),
-                                               data_governance.provenance_of(payload)):
+                reason = data_governance.exclusion_reason(row_category, record_id, payload.get("name", name),
+                                                          data_governance.provenance_of(payload), purpose)
+                if reason == data_governance.AGGREGATE_NOT_PROVIDER_EVIDENCE:
+                    # Aggregate statistics (2026-12-05): never a hospital, treatment, price, appointment or
+                    # availability candidate, whatever its approval; removed before matching or ranking.
+                    excluded_aggregate.append(record_id)
+                    continue
+                if reason:
                     # Data governance (R-2; record-level eligibility 2026-12-04): removed before matching or ranking;
                     # never a candidate in any strategy.
                     withheld.append(record_id)
                     continue
+                aggregate_ctx = (data_governance.aggregate_context(data_governance.provenance_of(payload))
+                                 if purpose == data_governance.MACRO_STATISTICS else None)
 
                 entity_data = payload.get("data", {})
                 if not isinstance(entity_data, dict):
@@ -346,6 +396,9 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                 claims = payload.get("claims") if isinstance(payload.get("claims"), dict) else {}
                 unsupported = [f for f in claims.get("unsupported_fields") or [] if isinstance(f, str)]
                 unsupported_by_id[str(payload.get("entity_id", entity_id))] = unsupported
+                if aggregate_ctx is not None:
+                    aggregate_by_id[record_id] = (aggregate_ctx, data_governance.aggregate_statistic_summary(
+                        entity_data, data_governance.provenance_of(payload)))
 
                 # The stored record date (column, then full_json); unknown stays None.
                 stored_date = record_date(str(row_category or ""),
@@ -412,6 +465,9 @@ def create_medical_knowledge_base_tool(config: AppConfig):
 
             if withheld:
                 logging.info("[Medical KB] data governance withheld %d record(s): %s", len(withheld), withheld)
+            if excluded_aggregate:
+                logging.info("[Medical KB] %d aggregate statistics record(s) not used as provider evidence",
+                             len(excluded_aggregate))
             withheld_note = (" " + data_governance.EXCLUDED_PROVIDER_QUERY_MESSAGE if provider_excluded else "") + (
                 (" " + data_governance.EXCLUDED_RECORDS_NOTE.format(n=len(withheld))) if withheld else "")
             rejected_note = withheld_note + (
@@ -431,6 +487,8 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                     total_matches=0,
                     rejected_incompatible=rejected,
                     withheld_by_governance=withheld,
+                    excluded_aggregate=len(excluded_aggregate),
+                    purpose=purpose,
                     query_terms=terms,
                     requested_category=requested_category,
                     category=category,
@@ -461,6 +519,11 @@ def create_medical_knowledge_base_tool(config: AppConfig):
 
                 if entity.conflict_warning:
                     result["_ATTENTION_CONFLICT"] = entity.conflict_warning
+                if entity.entity_id in aggregate_by_id:
+                    # Permitted aggregate use: source, licence attribution, year and reporting basis travel with it.
+                    ctx, summary = aggregate_by_id[entity.entity_id]
+                    result["_aggregate_context"] = ctx
+                    result["_summary"] = summary
                 if strategy != kb_retrieval.KEYWORD:
                     # IC-1: a ranked result is a candidate; say how much of the query it actually contains.
                     text = f"{entity.name} {kb_retrieval.flatten(entity_data)}".casefold()
@@ -478,7 +541,8 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                 status=OperationStatus.SUCCESS if full_match else OperationStatus.PARTIAL,
                 results=result_dicts,
                 matched_entities=[entity for _, _, entity, _ in candidates],
-                message=unresolved_note + (
+                message=(AGGREGATE_RESULTS_NOTE if purpose == data_governance.MACRO_STATISTICS else "")
+                + unresolved_note + (
                     (f"Retrieved {len(candidates)} matching "
                      "knowledge entities."
                      if strategy == kb_retrieval.KEYWORD else
@@ -492,6 +556,8 @@ def create_medical_knowledge_base_tool(config: AppConfig):
                 ),
                 rejected_incompatible=rejected,
                 withheld_by_governance=withheld,
+                excluded_aggregate=len(excluded_aggregate),
+                purpose=purpose,
                 total_matches=total,
                 top_k=TOP_K,
                 truncated=total > len(candidates),

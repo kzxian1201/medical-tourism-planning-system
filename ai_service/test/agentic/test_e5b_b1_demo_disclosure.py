@@ -25,7 +25,8 @@ from test_e5_demo_mode import model_doubles  # noqa: F401  (fixture)
 from test_e5a_workflow import (FULL_RUN, assert_isolated, demo_env, guards, no_network,  # noqa: F401
                                real_model_paths, run_journey, new_session)
 
-HEALTH_KEYS = {"status", "environment", "components", "demo_mode", "scenario_id"}
+HEALTH_KEYS = {"status", "environment", "components", "demo_mode", "scenario_id",
+               "runtime"}   # 2026-12-05: runtime profile identity (fixed vocabulary; see test_runtime_profile_20261205)
 
 
 @pytest.fixture

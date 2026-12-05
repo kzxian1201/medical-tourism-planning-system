@@ -1,0 +1,69 @@
+{
+ "run_id": "unified-evaluation-2026-12-05",
+ "generated_utc": "2026-12-05T12:37:06+00:00",
+ "git_commit": "e5bc7914241b26cb355ad6adbb1206ddd3a2fcdb",
+ "working_tree_dirty": true,
+ "runtime_identity_offline_runs": {
+  "profile": "OFFLINE_EVALUATION",
+  "environment": "dev",
+  "execution": "scripted_replay",
+  "model_states": {
+   "planner": "SCRIPTED",
+   "curator": "SCRIPTED",
+   "verifier": "SCRIPTED"
+  },
+  "tool_state": "MOCK",
+  "dataset_live_approved": 0,
+  "cost_guard": false,
+  "durable_sessions": false,
+  "violations": []
+ },
+ "governance_policy_version": "2.2",
+ "datasets": {
+  "runtime_kb": {
+   "path": "ai_service/src/db/medical_knowledge.db",
+   "sha256": "0784932f63534f09ab27072d2d2e70657b32b5609dfa4e586dbf7a2e4e591534",
+   "live_approved_records": 0,
+   "lifecycle": "QUARANTINED (all runtime records not LIVE_APPROVED)"
+  },
+  "runtime_register": {
+   "sha256": "f2190ff28abf2471715a8fb89b902e2227fadb9c2275cb5a533fc89a652be6ff"
+  },
+  "rag_benchmark": {
+   "dataset_version": "final-eval-v1.0",
+   "chunks_sha256": "5332413aac6e284e04a001147643477f7124beec524d3ac09f13fe7cc6be1378",
+   "ground_truth_sha256": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+   "lifecycle": "STAGED_EVALUATION_ONLY"
+  },
+  "moh_beds_candidate": {
+   "sha256": "7b48b5a94c7c2bda94b9440ba62b63f09594a5d7104a92ee7af6669ba747e846",
+   "raw_csv_sha256": "97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862",
+   "lifecycle": "QUARANTINED_PENDING_RIGHTS (approval_evidence only); restricted aggregate candidate"
+  }
+ },
+ "models": {
+  "hosted_calls_made": 0,
+  "local_model_calls_made": 0,
+  "scripted_agents": "ai_service/src/agentic/demo (GOCARE_DEMO_MODE=1) for agent/system scenarios"
+ },
+ "tools": {
+  "mode": "MOCK (EXTERNAL_TOOLS unset: every outbound tool request refused); network blocked at socket layer in scenario tests"
+ },
+ "evaluations": {
+  "rag_ablation": {
+   "category": "deterministic offline + local precomputed bi-encoder vectors",
+   "result": "ai_service/evaluation/unified_evaluation_2026_12_05/rag/rag_ablation_2026-12-05.json",
+   "sha256": "b6a245308014e2f57968cda52db57073687e64cf67fd0c3c03f0d09e51132dbc",
+   "reproduces": "ai_service/evaluation/final_engineering_completion_2026_12/rag_ablation/results/rag_ablation_2026-12-04.json (0 numeric differences)"
+  },
+  "agent_system": {
+   "category": "deterministic offline: real FastAPI app + real LangGraph graph; scripted agents; network blocked",
+   "results": [
+    "ai_service/evaluation/unified_evaluation_2026_12_05/agent_system/agent_system_2026-12-05T123026Z.json",
+    "ai_service/evaluation/unified_evaluation_2026_12_05/agent_system/junit_final_eval_v1.xml",
+    "ai_service/evaluation/unified_evaluation_2026_12_05/agent_system/security_2026-12-05T123027Z.json"
+   ]
+  }
+ },
+ "secrets": "no key, token, password or connection string is recorded in this folder"
+}

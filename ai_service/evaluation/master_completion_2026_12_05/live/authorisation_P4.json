@@ -1,0 +1,20 @@
+{
+ "decision": "LIVE_RUN_AUTHORISED",
+ "authorised_by": "Owner (sprint instruction 2026-12-05 'Master Engineering Completion, Data Activation & Live Evaluation Sprint': USD 10 and 150 external requests aggregate, 25 per scenario); file written by the AI-assisted session on that instruction",
+ "authorised_on": "2026-12-05",
+ "expires_on": "2026-12-05",
+ "verifier_model": "gemini-3.5-flash-lite",
+ "max_total_calls": 27,
+ "max_scenario_calls": 25,
+ "max_cost": 1.5,
+ "pricing_source": "https://aistudio.google.com/docs/pricing, Standard paid tier, read 2026-12-04 (recorded in final_architecture_closure_2026_12/live/authorisation_A.json); gemini-3.8/3.6-flash USD 0.75 in / 3.75 out (incl. thinking) through 2026-12-31; gemini-3.5-flash-lite USD 0.30 / 2.50",
+ "output_limit_includes_thinking": true,
+ "scenario_set_sha256": "dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa",
+ "planner_model": "gemini-3.5-flash-lite",
+ "pricing": {
+  "gemini-3.5-flash-lite": {
+   "input_per_1m": 0.3,
+   "output_per_1m": 2.5
+  }
+ }
+}

@@ -194,3 +194,108 @@ def export_registry(registry: Optional[Dict[Tuple[str, str], ModelRecord]] = Non
             "notes": r.notes,
         })
     return rows
+
+
+# -- Qualification and environment admission (2026-12-05) ------------------------------------------------------
+# Capability statuses (above) say what a model CAN do by documentation or evidence. Qualification says whether the
+# project's Model Admission evaluation has admitted it for a role and environment. Only the owner changes a status
+# to QUALIFIED_FOR_*; automation never does (monitoring only reports).
+
+class QualificationStatus(str, Enum):
+    NOT_EVALUATED = "NOT_EVALUATED"
+    EVALUATION_BLOCKED = "EVALUATION_BLOCKED"          # e.g. provider quota: not a quality verdict
+    QUALIFIED_FOR_STAGING = "QUALIFIED_FOR_STAGING"
+    QUALIFIED_FOR_PRODUCTION = "QUALIFIED_FOR_PRODUCTION"
+    REJECTED = "REJECTED"
+    DEPRECATED = "DEPRECATED"
+
+
+LOCAL_PROVIDERS = frozenset({"ollama"})                 # local staging runtime; never production
+CLOUD_EVAL_ENV = "GOWELL_CLOUD_EVAL"                     # explicit cloud-evaluation lane in staging (default off)
+ADMISSION_SCENARIOS = "live_bounded_v1 scenarios_v1.json sha256 dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa"
+_EVID_1205 = "ai_service/evaluation/master_completion_2026_12_05/FINAL_EVIDENCE_PACKAGE.md section D"
+
+
+@dataclass(frozen=True)
+class Qualification:
+    status: QualificationStatus
+    evaluated_on: Optional[str]
+    scenario_set: Optional[str]
+    evidence: str
+    note: str = ""
+
+
+Q = QualificationStatus
+# Keyed by (provider, model_id, role). Anything absent is NOT_EVALUATED (DEPRECATED if the record is deprecated).
+QUALIFICATIONS: Dict[Tuple[str, str, str], Qualification] = {
+    ("google", "gemini-3.8-flash", "planner"): Qualification(
+        Q.EVALUATION_BLOCKED, "2026-12-05", ADMISSION_SCENARIOS, _EVID_1205,
+        "19/42 calls; test-project quota (HTTP 429). Not a quality verdict."),
+    ("google", "gemini-3.6-flash", "planner"): Qualification(
+        Q.EVALUATION_BLOCKED, "2026-12-05", ADMISSION_SCENARIOS, _EVID_1205,
+        "8/27 calls (quota); one no_options_despite_evidence."),
+    ("google", "gemini-3.5-flash-lite", "planner"): Qualification(
+        Q.REJECTED, "2026-12-05", ADMISSION_SCENARIOS, _EVID_1205,
+        "KB skipped in 3 of 4 L01/L02 runs; 2 unsupported claims in its one grounded option."),
+    ("groq", "openai/gpt-oss-120b", "planner"): Qualification(
+        Q.REJECTED, "2026-12-03", None, _GROQ_DOCS,
+        "Provider documents no structured output together with tool use (planner call shape)."),
+    # 2026-12-05 local staging (Ollama 0.40.21, CPU): the factory probe passed (structured output, tool call, timeout,
+    # grounded answer) but the 10-scenario graph pass was stopped by the 3 GB RAM floor after 18 requests / 21 calls
+    # (travel planning failed once; no complete plan). Staging use stays allowed; never production (local).
+    ("ollama", "llama3.2:1b", "planner"): Qualification(
+        Q.EVALUATION_BLOCKED, "2026-12-05", "live_bounded_v1 (L01-L10), partial",
+        "ai_service/evaluation/final_evidence_consolidation_2026_12_05/ollama/",
+        "Resource gate stopped the graph pass; not a quality verdict. Local models are never production-admitted."),
+}
+
+
+def qualification(provider: str, model_id: str, role: str) -> Qualification:
+    found = QUALIFICATIONS.get((provider, model_id, role))
+    if found is not None:
+        return found
+    record = lookup(provider, model_id)
+    if record is not None and record.lifecycle is D:
+        return Qualification(Q.DEPRECATED, record.checked_on, None, record.evidence, record.notes)
+    return Qualification(Q.NOT_EVALUATED, None, None, "no admission evaluation recorded")
+
+
+def admission(environment: str, provider: str, model_id: str, role: str,
+              cloud_eval: bool = False) -> Tuple[bool, str]:
+    """Whether `environment` may build this model for `role` as the configured primary. (admitted, reason)
+
+    prod     only QUALIFIED_FOR_PRODUCTION; a local provider never.
+    staging  a local provider (any status but REJECTED/DEPRECATED); a cloud model only in the explicit
+             evaluation lane (GOWELL_CLOUD_EVAL=1) or when QUALIFIED_FOR_STAGING / _PRODUCTION.
+    dev      anything not DEPRECATED, and not REJECTED outside the evaluation lane.
+    """
+    status = qualification(provider, model_id, role).status
+    if status is Q.DEPRECATED or (status is Q.REJECTED and not cloud_eval):
+        # A REJECTED model may be re-evaluated, but only in the explicit evaluation lane.
+        return False, f"{status.value} for role {role}"
+    local = provider in LOCAL_PROVIDERS
+    if environment == "prod":
+        if local:
+            return False, "a local model is never admitted in production"
+        if status is not Q.QUALIFIED_FOR_PRODUCTION:
+            return False, f"{status.value}: production needs QUALIFIED_FOR_PRODUCTION"
+        return True, status.value
+    if environment == "staging":
+        if local or status in (Q.QUALIFIED_FOR_STAGING, Q.QUALIFIED_FOR_PRODUCTION):
+            return True, status.value
+        if cloud_eval:
+            return True, f"{status.value} (cloud evaluation lane)"
+        return False, f"{status.value}: a cloud model in staging needs {CLOUD_EVAL_ENV}=1 or staging qualification"
+    return True, status.value
+
+
+def export_qualifications() -> list:
+    rows = []
+    keys = {(p, m, role) for (p, m), r in REGISTRY.items() for role in r.roles} | set(QUALIFICATIONS)
+    for provider, model_id, role in sorted(keys):
+        q = qualification(provider, model_id, role)
+        rows.append({"provider": provider, "model_id": model_id, "role": role, "status": q.status.value,
+                     "evaluated_on": q.evaluated_on, "scenario_set": q.scenario_set, "evidence": q.evidence,
+                     "note": q.note,
+                     "admitted": {env: admission(env, provider, model_id, role)[0] for env in ("dev", "staging", "prod")}})
+    return rows

@@ -1,0 +1,129 @@
+{
+ "evidence_class": "LOCAL_STAGING (real local inference; not cloud qualification)",
+ "started_utc": "2026-12-05T06:40:19+00:00",
+ "environment": "staging",
+ "free_gb_before": 3.51,
+ "steps": {
+  "factory_selection": {
+   "ok": true,
+   "error": null,
+   "seconds": 1.41,
+   "class": "ChatOpenAI"
+  },
+  "cold_load_and_first_call": {
+   "ok": true,
+   "error": null,
+   "seconds": 0.8,
+   "reply": "Yes",
+   "usage": {
+    "input_tokens": 32,
+    "output_tokens": 2,
+    "total_tokens": 34,
+    "input_token_details": {
+     "cache_read": 20
+    },
+    "output_token_details": {}
+   }
+  },
+  "warm_call": {
+   "ok": true,
+   "error": null,
+   "seconds": 0.09,
+   "usage": {
+    "input_tokens": 32,
+    "output_tokens": 2,
+    "total_tokens": 34,
+    "input_token_details": {
+     "cache_read": 31
+    },
+    "output_token_details": {}
+   }
+  },
+  "structured_output": {
+   "ok": true,
+   "error": null,
+   "schema_error": null,
+   "seconds": 4.88,
+   "parsed": {
+    "supported_facts": [
+     "Selangor had 7,376 public-sector beds of type 'hospital_moh' as at 31 December 2024.",
+     "The dataset has no hospital names, services, prices or availability."
+    ],
+    "unknown_fields": [
+     "hospital names",
+     "services",
+     "prices",
+     "availability"
+    ],
+    "treatment_capability_verified": false
+   },
+   "grounding_checks": {
+    "capability_claimed_verified": false,
+    "invented_price_figure": false,
+    "invented_named_hospital": false,
+    "bed_count_matches_evidence": true,
+    "unknowns_listed": 4
+   },
+   "usage": {
+    "input_tokens": 137,
+    "output_tokens": 94,
+    "total_tokens": 231,
+    "input_token_details": {
+     "cache_read": 20
+    },
+    "output_token_details": {}
+   }
+  },
+  "tool_calling": {
+   "ok": true,
+   "error": null,
+   "seconds": 0.67,
+   "tool_calls": [
+    {
+     "name": "lookup_state_beds",
+     "args": {
+      "state": "Selangor"
+     }
+    }
+   ]
+  },
+  "timeout_handling": {
+   "ok": true,
+   "error": "APITimeoutError: Request timed out.",
+   "seconds": 0.08
+  }
+ },
+ "ollama": {
+  "status": "OK",
+  "models": [
+   "llama3.2:1b"
+  ],
+  "model_count": 1
+ },
+ "model": {
+  "provider": "ollama",
+  "model_id": "llama3.2:1b"
+ },
+ "admission": {
+  "dev": [
+   true,
+   "NOT_EVALUATED"
+  ],
+  "staging": [
+   true,
+   "NOT_EVALUATED"
+  ],
+  "prod": [
+   false,
+   "a local model is never admitted in production"
+  ]
+ },
+ "resources": {
+  "samples": 3,
+  "min_free_gb": 3.455,
+  "peak_ollama_ws_gb": 1.626,
+  "peak_cpu_percent": 60.0,
+  "gate_breached": false
+ },
+ "finished_utc": "2026-12-05T06:40:28+00:00"
+}

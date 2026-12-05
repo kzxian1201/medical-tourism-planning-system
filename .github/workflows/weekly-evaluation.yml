@@ -1,0 +1,60 @@
+name: Weekly evaluation
+
+# Weekly evaluation (2026-12-05) reusing the existing runners: data governance, the frozen RAG ablation compared
+# with the accepted baseline, the scripted 10-scenario agent pass (MOCK, not live), PostgreSQL persistence and the
+# model qualification registry. The cloud-model lane needs an owner authorisation file and credentials and is
+# therefore reported BLOCKED here: no secret is passed to this job and no model or tool request is made. A live
+# lane is run manually under a dated owner authorisation (see FINAL_ENGINEERING_EVIDENCE.md, section 6).
+
+on:
+  schedule:
+    - cron: "41 2 * * 1"      # Mondays 02:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-evaluation
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: gowell_test
+          POSTGRES_DB: gowell_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U gowell_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      GOOGLE_API_KEY: dummy
+      GOCARE_ENV: dev
+      GOCARE_RUN_REPORTS: "0"
+      LANGCHAIN_TRACING_V2: "false"
+      LANGSMITH_TRACING: "false"
+      PYTHONDONTWRITEBYTECODE: "1"
+      GOCARE_TEST_POSTGRES_URI: postgresql://gowell_test@localhost:5432/gowell_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Weekly evaluation
+        # Exit 0 for HEALTHY / BLOCKED / INSUFFICIENT_DATA (reported in the artifact), 1 for DEGRADED / FAILED.
+        run: python -m ai_service.evaluation.monitoring.weekly
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-evaluation-report
+          path: ai_service/evaluation/monitoring/reports/weekly_*.json
+          retention-days: 90

@@ -61,6 +61,8 @@ from ai_service.src.agentic.session_registry import SessionHandle, SessionNotFou
 from ai_service.src.agentic.session_runs import Run, RunManager, RunState, SessionBusy, fence_checkpointer
 from ai_service.src.auth import AuthSettings, VerifiedIdentity, current_identity
 from ai_service.src.auth.firebase_verifier import FirebaseTokenVerifier
+from ai_service.src.rate_limit import (ACTIVE_RUN_MESSAGE, Limiter, RatePolicy, RequestLimitMiddleware, check_user_rate,
+                                       per_user, too_many)
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("main")
@@ -93,10 +95,30 @@ def _keep_tracing_off() -> None:
     langsmith.configure(enabled=False)
 
 
+def _run_limit_seconds() -> float:
+    """GOWELL_RUN_LIMIT_SECONDS (default 900, the existing supervisor limit). Live runs to the first pause were
+    measured at up to 118 s (2026-12-05), so a 120 s limit would cut real runs; lower it only with that in mind."""
+    from ai_service.src.agentic.session_runs import RUN_LIMIT_SECONDS
+    raw = os.getenv("GOWELL_RUN_LIMIT_SECONDS", "").strip()
+    try:
+        value = float(raw) if raw else float(RUN_LIMIT_SECONDS)
+    except ValueError:
+        raise ValueError("GOWELL_RUN_LIMIT_SECONDS must be a number of seconds") from None
+    if not 30 <= value <= RUN_LIMIT_SECONDS:
+        raise ValueError(f"GOWELL_RUN_LIMIT_SECONDS must be between 30 and {RUN_LIMIT_SECONDS}")
+    return value
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    logger.info("Starting GoWell MY AI service (env=%s)", app_env())
     try:
+        # 2026-12-05: an unknown GOCARE_ENV/ENV stops start-up first, as an auth configuration error (the
+        # agentic side no longer treats it as development either).
+        from ai_service.src.auth.settings import strict_environment
+        strict_environment()
+        logger.info("Starting GoWell MY AI service (env=%s)", app_env())
+        # 2026-12-05: request limits (process-local; ai_service/src/rate_limit.py). A malformed limit stops start-up.
+        app.state.rate_limiter = Limiter(RatePolicy.from_env())
         _keep_tracing_off()
         config = AppConfig.from_env()
         config.validate()
@@ -111,6 +133,13 @@ async def lifespan(app: FastAPI):
 
         # Production-readiness sprint (2026-12-04): no production start with unbounded model spend.
         require_cost_guard(cost_guard_from_env() is not None, config.demo_mode)
+        # 2026-12-05 unified evaluation sprint: a named GOWELL_RUNTIME_PROFILE must be known and satisfied, or
+        # start-up stops. The identity (fixed vocabulary, no secrets) is logged and shown on /health.
+        from ai_service.src.agentic.runtime_profile import validate as validate_runtime_profile
+        runtime_identity = validate_runtime_profile(config)
+        logger.info("Runtime profile=%s execution=%s tools=%s models=%s live_approved_records=%s",
+                    runtime_identity.profile, runtime_identity.execution, runtime_identity.tool_state,
+                    runtime_identity.model_states, runtime_identity.dataset_live_approved)
 
         server = GraphServer(config)
         await server.initialize()
@@ -118,9 +147,10 @@ async def lifespan(app: FastAPI):
         app.state.graph_server = server
         app.state.session_registry = server.create_session_registry()
         fence_checkpointer(server.checkpointer)
-        app.state.runs = RunManager()
+        app.state.runs = RunManager(limit=_run_limit_seconds())
         app.state.token_verifier = FirebaseTokenVerifier(auth_settings)
         app.state.config = config
+        app.state.runtime_identity = runtime_identity
         logger.info("Service ready")
         yield
     except Exception:
@@ -150,6 +180,8 @@ if cors_origins:
 else:
     allow_origins = ["http://localhost:3000", "http://127.0.0.1:3000"]
 
+# Request limits inside CORS, so a 429/413 still carries the CORS headers the browser needs to read it.
+app.add_middleware(RequestLimitMiddleware, public_paths=("/health",))
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allow_origins,
@@ -189,12 +221,15 @@ async def health_check():
     # Production-readiness sprint (2026-12-04): the session store's state, as one word. A durable store is pinged
     # (SELECT 1, short timeout); its error text, address and credentials are never returned.
     store = _session_store_state()
+    identity = getattr(app.state, "runtime_identity", None)
     return {
         "status": ("degraded" if store == "unavailable" else "ok") if server_ready else "initializing",
         "environment": app_env(),
         "components": {"graph_engine": "ready" if server_ready else "not_ready", "session_store": store},
         "demo_mode": demo_mode,
         "scenario_id": SCENARIO_ID if demo_mode else None,
+        # 2026-12-05: runtime profile identity (profile, execution kind, tool state): fixed words, never config values.
+        "runtime": identity.public() if server_ready and identity is not None else None,
     }
 
 
@@ -1058,7 +1093,7 @@ def _log_failure(handle: SessionHandle, exc: BaseException) -> None:
 
 
 @api.post("/sessions", status_code=201, responses={401: {}, 503: {}})
-async def create_session(identity: VerifiedIdentity = Depends(current_identity)) -> SessionCreated:
+async def create_session(identity: VerifiedIdentity = Depends(per_user("sessions"))) -> SessionCreated:
     _ready_server()
     return SessionCreated(session_id=app.state.session_registry.create(identity).session_id)
 
@@ -1129,11 +1164,25 @@ def _stopped_events(run: Run) -> List[str]:
     return [sse(ErrorEvent(content=note)), DONE]
 
 
-@api.post("/chat/stream", responses={401: {}, 403: {}, 404: {}, 409: {}, 503: {"description": NOT_READY_MESSAGE}})
+@api.post("/chat/stream", responses={401: {}, 403: {}, 404: {}, 409: {}, 429: {},
+                                      503: {"description": NOT_READY_MESSAGE}})
 async def chat_stream_endpoint(request: NextStepRequest, identity: VerifiedIdentity = Depends(current_identity)):
     server = _ready_server()
     handle = _authorized_session(request, identity)
     request = _with_verified_identity(request, identity, handle)
+    # 2026-12-05: per-user planner-run rate, counted only for a request that would start a run in an authorized
+    # session (unknown ids are 404 above and are bounded by the per-IP ceiling instead).
+    check_user_rate(app, "chat", identity.uid)
+
+    # 2026-12-05: at most N active planner runs per verified user across all of their sessions (default 1), so a
+    # new session id does not bypass it. Refused before the session is taken: no run, no lock, no checkpoint.
+    # A request for a session that is already running keeps its existing answer (409, below); the per-user gate
+    # applies to starting a run in another session. No await between here and runs.start, so the count is exact.
+    limiter = getattr(app.state, "rate_limiter", None)
+    runs = app.state.runs
+    if (limiter is not None and runs is not None and not runs.holds(handle.thread_id)
+            and not limiter.try_start_run(identity.uid, handle.thread_id, runs)):
+        raise too_many(5, ACTIVE_RUN_MESSAGE)
 
     # The session is taken here, before any response exists, and given back by
     # the run when it has really ended (session_runs), never by the response.

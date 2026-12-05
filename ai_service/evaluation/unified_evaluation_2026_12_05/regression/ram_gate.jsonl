@@ -1,0 +1,5 @@
+{"at":"2026-12-05T12:29:40Z","step":"rag_ablation","gate_gb":3.0,"free_gb":3.17}
+{"at":"2026-12-05T12:30:13Z","step":"agent_system_scenarios","gate_gb":3.0,"free_gb":3.15}
+{"at":"2026-12-05T12:30:59Z","step":"backend_full_offline","gate_gb":3.0,"free_gb":3,"command":".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider -rs ai_service/test","decision":"STARTED"}
+{"at":"2026-12-05T12:34:36Z","step":"backend_full_offline","free_gb":3.6,"decision":"FINISHED","exit_code":0}
+{"at":"2026-12-05T12:35:40Z","step":"postgres_modules","gate_gb":3.0,"free_gb":3.11}

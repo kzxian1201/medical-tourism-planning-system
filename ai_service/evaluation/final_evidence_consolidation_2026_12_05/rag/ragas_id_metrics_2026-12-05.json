@@ -1,0 +1,109 @@
+{
+ "evidence_class": "DETERMINISTIC (Ragas ID-based metrics; no LLM, no embeddings, no network)",
+ "ragas_version": "0.4.4",
+ "metrics": {
+  "IDBasedContextPrecision": "|retrieved ∩ reference| / |retrieved| (0 when nothing is retrieved)",
+  "IDBasedContextRecall": "|retrieved ∩ reference| / |reference|"
+ },
+ "inputs": {
+  "ablation_file": "rag_ablation_2026-12-05-consolidation.json",
+  "ablation_sha256": "4190ce6dd06a7b7ecc97beb3f145ea3020990a4aaed12fed6c124cc4e57281c4",
+  "ground_truth_sha256": "f51ccc351d1df66e6412e0e8b1a1ae7891b929a3b67d16ac5888ef3f40f8c488",
+  "ground_truth_version": "final-eval-v1.0-queries",
+  "chunks_sha256": "5332413aac6e284e04a001147643477f7124beec524d3ac09f13fe7cc6be1378",
+  "n_chunks": 101
+ },
+ "n_queries_scored": 36,
+ "n_unanswerable_excluded": 5,
+ "not_computed": {
+  "Faithfulness": "LLM-judged; no authorised cloud evaluator; 1B local model not a credible judge",
+  "AnswerRelevancy": "LLM + embeddings; same reason",
+  "LLM ContextPrecision/Recall": "same reason; the ID-based variants answer the same question exactly against the author-written chunk ids"
+ },
+ "results_nl": {
+  "KW_R0": {
+   "k3": {
+    "ragas_id_context_precision": 0.0,
+    "ragas_id_context_recall": 0.0,
+    "project_strict_precision": 0.0,
+    "queries_with_nothing_retrieved": 36
+   },
+   "k5": {
+    "ragas_id_context_precision": 0.0,
+    "ragas_id_context_recall": 0.0,
+    "project_strict_precision": 0.0,
+    "queries_with_nothing_retrieved": 36
+   }
+  },
+  "KW_OVERLAP": {
+   "k3": {
+    "ragas_id_context_precision": 0.3333,
+    "ragas_id_context_recall": 0.8105,
+    "project_strict_precision": 0.3333,
+    "queries_with_nothing_retrieved": 0
+   },
+   "k5": {
+    "ragas_id_context_precision": 0.2167,
+    "ragas_id_context_recall": 0.8276,
+    "project_strict_precision": 0.2167,
+    "queries_with_nothing_retrieved": 0
+   }
+  },
+  "TFIDF": {
+   "k3": {
+    "ragas_id_context_precision": 0.3426,
+    "ragas_id_context_recall": 0.8627,
+    "project_strict_precision": 0.3426,
+    "queries_with_nothing_retrieved": 0
+   },
+   "k5": {
+    "ragas_id_context_precision": 0.2167,
+    "ragas_id_context_recall": 0.8922,
+    "project_strict_precision": 0.2167,
+    "queries_with_nothing_retrieved": 0
+   }
+  },
+  "BM25": {
+   "k3": {
+    "ragas_id_context_precision": 0.3241,
+    "ragas_id_context_recall": 0.8211,
+    "project_strict_precision": 0.3241,
+    "queries_with_nothing_retrieved": 0
+   },
+   "k5": {
+    "ragas_id_context_precision": 0.2222,
+    "ragas_id_context_recall": 0.8799,
+    "project_strict_precision": 0.2222,
+    "queries_with_nothing_retrieved": 0
+   }
+  },
+  "DENSE": {
+   "k3": {
+    "ragas_id_context_precision": 0.3704,
+    "ragas_id_context_recall": 0.8984,
+    "project_strict_precision": 0.3704,
+    "queries_with_nothing_retrieved": 0
+   },
+   "k5": {
+    "ragas_id_context_precision": 0.2389,
+    "ragas_id_context_recall": 0.9295,
+    "project_strict_precision": 0.2389,
+    "queries_with_nothing_retrieved": 0
+   }
+  },
+  "HYBRID": {
+   "k3": {
+    "ragas_id_context_precision": 0.3796,
+    "ragas_id_context_recall": 0.9216,
+    "project_strict_precision": 0.3796,
+    "queries_with_nothing_retrieved": 0
+   },
+   "k5": {
+    "ragas_id_context_precision": 0.2444,
+    "ragas_id_context_recall": 0.9387,
+    "project_strict_precision": 0.2444,
+    "queries_with_nothing_retrieved": 0
+   }
+  }
+ }
+}

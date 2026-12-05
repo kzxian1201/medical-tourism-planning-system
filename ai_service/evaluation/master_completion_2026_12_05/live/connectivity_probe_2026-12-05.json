@@ -1,0 +1,33 @@
+{
+ "evidence_class": "REAL_LIVE",
+ "requests": 3,
+ "rows": [
+  {
+   "model": "gemini-3.8-flash",
+   "at": "2026-12-05T03:48:04.578298+00:00",
+   "status": "SUCCESS",
+   "text": "OK",
+   "input_tokens": 8,
+   "output_tokens": 58,
+   "latency_ms": 4135
+  },
+  {
+   "model": "gemini-3.6-flash",
+   "at": "2026-12-05T03:48:08.713114+00:00",
+   "status": "SUCCESS",
+   "text": "OK",
+   "input_tokens": 8,
+   "output_tokens": 60,
+   "latency_ms": 678
+  },
+  {
+   "model": "gemini-3.5-flash-lite",
+   "at": "2026-12-05T03:48:09.390827+00:00",
+   "status": "SUCCESS",
+   "text": "OK",
+   "input_tokens": 8,
+   "output_tokens": 1,
+   "latency_ms": 6552
+  }
+ ]
+}

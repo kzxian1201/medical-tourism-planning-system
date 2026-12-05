@@ -259,7 +259,11 @@ def test_at30_a_request_during_a_run_is_refused_without_touching_the_checkpoint(
     scenario_run(test)
 
 
-def test_other_sessions_of_the_same_user_are_independent(scenario_run):
+def test_other_sessions_of_the_same_user_are_independent(scenario_run, monkeypatch):
+    # 2026-12-05: the per-user active-run limit (default 1, rate_limit.py) is raised here so that session state
+    # independence is still checked; the default refusal is test_rate_limit_20261205.py::test_one_active_run_per_user.
+    monkeypatch.setenv("GOWELL_MAX_ACTIVE_RUNS_PER_USER", "2")
+
     async def test(s):
         one, two = await s.create(), await s.create()
         s.gate.hold("medical")
@@ -269,6 +273,28 @@ def test_other_sessions_of_the_same_user_are_independent(scenario_run):
         assert (await s.say(two, scenario.DEMO_REQUEST)).closing["type"] == "interrupt"
         s.gate.release.set()
         await first
+    scenario_run(test)
+
+
+def test_one_active_run_per_user_across_sessions_by_default(scenario_run):
+    """2026-12-05 rate limits: a second session of the same user cannot start a run while the first runs (429 with
+    Retry-After, no run, no checkpoint write); the same session stays 409; another user is unaffected."""
+    async def test(s):
+        one, two = await s.create(), await s.create()
+        other_user = await s.create("uid-B")
+        s.gate.hold("medical")
+        first = asyncio.create_task(s.call(one, scenario.DEMO_REQUEST).run())
+        await s.gate.entered.wait()
+        before = len(s.calls)
+        refused = await s.say(two, scenario.DEMO_REQUEST)
+        assert refused.status == 429 and json.loads(refused.text) == {"detail": main.ACTIVE_RUN_MESSAGE}
+        assert len(s.calls) == before and not s.runs.holds(s.thread(two))
+        assert (await s.say(one, "hello")).status == 409                       # same session: unchanged answer
+        s.gate.label = None
+        assert (await s.say(other_user, scenario.DEMO_REQUEST, "uid-B")).closing["type"] == "interrupt"
+        s.gate.release.set()
+        await first
+        assert (await s.say(two, scenario.DEMO_REQUEST)).closing["type"] == "interrupt"   # free again afterwards
     scenario_run(test)
 
 

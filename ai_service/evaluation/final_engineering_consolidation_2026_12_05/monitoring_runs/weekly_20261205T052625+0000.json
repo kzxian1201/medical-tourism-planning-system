@@ -1,0 +1,372 @@
+{
+ "report": "weekly",
+ "monitor_version": "monitoring-1.0 (2026-12-05)",
+ "timestamp_utc": "2026-12-05T05:26:25+00:00",
+ "commit_sha": "e5bc7914241b26cb355ad6adbb1206ddd3a2fcdb",
+ "working_tree_dirty": true,
+ "environment": "dev",
+ "python": "3.11.9",
+ "kb_sha256": "0784932f63534f09ab27072d2d2e70657b32b5609dfa4e586dbf7a2e4e591534",
+ "register_version": "1.1",
+ "admission_scenarios_sha256": "dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa",
+ "checks": [
+  {
+   "check_id": "data_governance_kb",
+   "category": "rag_data_governance",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "6667 records: {'QUARANTINED_PENDING_RIGHTS': 6659, 'WITHHELD_PERSONAL_DATA': 7, 'EXCLUDED_PROHIBITED': 1}; kb sha matches register: True",
+   "counts": {
+    "QUARANTINED_PENDING_RIGHTS": 6659,
+    "WITHHELD_PERSONAL_DATA": 7,
+    "EXCLUDED_PROHIBITED": 1
+   },
+   "duration_s": null,
+   "evidence": {
+    "violations": [],
+    "register_version": "1.1"
+   }
+  },
+  {
+   "check_id": "rag_regression",
+   "category": "rag_data_governance",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "quality metrics identical to the accepted baseline: True; runtime method unchanged (BM25)",
+   "counts": {},
+   "duration_s": 6.1,
+   "evidence": {
+    "nl_first_stage": {
+     "KW_R0": {
+      "precision@3": 0.0,
+      "recall@3": 0.0,
+      "mrr@3": 0.0,
+      "ndcg@3": 0.0
+     },
+     "BM25": {
+      "precision@3": 0.3241,
+      "recall@3": 0.8211,
+      "mrr@3": 0.7963,
+      "ndcg@3": 0.7845
+     },
+     "DENSE": {
+      "precision@3": 0.3704,
+      "recall@3": 0.8984,
+      "mrr@3": 0.838,
+      "ndcg@3": 0.8499
+     },
+     "HYBRID": {
+      "precision@3": 0.3796,
+      "recall@3": 0.9216,
+      "mrr@3": 0.9306,
+      "ndcg@3": 0.9177
+     }
+    },
+    "p50_latency_ms": {
+     "BM25": 1.5373,
+     "DENSE": 0.0257,
+     "HYBRID": 1.6194
+    },
+    "n_queries": 41,
+    "n_chunks": 101
+   }
+  },
+  {
+   "check_id": "agent_dry_pass",
+   "category": "agent_workflow",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "scripted agents, stubbed tools (MOCK, not live): {'PASS': 10}",
+   "counts": {
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "duration_s": 2.7,
+   "evidence": {
+    "coverage": {
+     "mode": "DRY",
+     "planned_runs": 10,
+     "executed_runs": 10,
+     "run_status_counts": {
+      "PASS": 10
+     },
+     "scenarios_total": 10,
+     "scenarios_covered": 10,
+     "scenarios_not_covered": [],
+     "check_counts": {
+      "PASS": 18,
+      "FAIL": 0,
+      "UNCERTAIN": 0,
+      "LIVE_ONLY": 2
+     },
+     "evaluation_complete": false,
+     "completeness_note": "NOT a complete evaluation: dry pass (no model)"
+    }
+   }
+  },
+  {
+   "check_id": "persistence_postgres",
+   "category": "database_persistence",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "{'passed': 55, 'failed': 0, 'errors': 0, 'skipped': 0}",
+   "counts": {
+    "passed": 55,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "duration_s": 21.5,
+   "evidence": {
+    "modules": [
+     "test_db02_durable_session_registry.py",
+     "test_db01_postgres_process_restart.py",
+     "test_r2b_persistence_and_api.py",
+     "test_r3_s1_redo_session.py",
+     "test_wave0_1c_retry_ledger_migration.py"
+    ]
+   }
+  },
+  {
+   "check_id": "model_qualification_registry",
+   "category": "llm",
+   "status": "PASS",
+   "critical": false,
+   "optional": false,
+   "classification": null,
+   "detail": "11 (model, role) entries: {'NOT_EVALUATED': 7, 'REJECTED': 2, 'EVALUATION_BLOCKED': 2}; production-qualified: 0",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {
+    "qualifications": [
+     {
+      "provider": "google",
+      "model_id": "gemini-2.5-flash-lite",
+      "role": "curator",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-2.5-flash-lite",
+      "role": "verifier",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.1-flash-lite",
+      "role": "curator",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.1-flash-lite",
+      "role": "verifier",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.5-flash-lite",
+      "role": "curator",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.5-flash-lite",
+      "role": "planner",
+      "status": "REJECTED",
+      "evaluated_on": "2026-12-05",
+      "scenario_set": "live_bounded_v1 scenarios_v1.json sha256 dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa",
+      "evidence": "ai_service/evaluation/master_completion_2026_12_05/FINAL_EVIDENCE_PACKAGE.md section D",
+      "note": "KB skipped in 3 of 4 L01/L02 runs; 2 unsupported claims in its one grounded option.",
+      "admitted": {
+       "dev": false,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.5-flash-lite",
+      "role": "verifier",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.6-flash",
+      "role": "planner",
+      "status": "EVALUATION_BLOCKED",
+      "evaluated_on": "2026-12-05",
+      "scenario_set": "live_bounded_v1 scenarios_v1.json sha256 dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa",
+      "evidence": "ai_service/evaluation/master_completion_2026_12_05/FINAL_EVIDENCE_PACKAGE.md section D",
+      "note": "8/27 calls (quota); one no_options_despite_evidence.",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.8-flash",
+      "role": "planner",
+      "status": "EVALUATION_BLOCKED",
+      "evaluated_on": "2026-12-05",
+      "scenario_set": "live_bounded_v1 scenarios_v1.json sha256 dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa",
+      "evidence": "ai_service/evaluation/master_completion_2026_12_05/FINAL_EVIDENCE_PACKAGE.md section D",
+      "note": "19/42 calls; test-project quota (HTTP 429). Not a quality verdict.",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-120b",
+      "role": "auditor",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-120b",
+      "role": "planner",
+      "status": "REJECTED",
+      "evaluated_on": "2026-12-03",
+      "scenario_set": null,
+      "evidence": "https://console.groq.com/docs/models; https://console.groq.com/docs/deprecations; https://console.groq.com/docs/structured-outputs; https://console.groq.com/docs/tool-use",
+      "note": "Provider documents no structured output together with tool use (planner call shape).",
+      "admitted": {
+       "dev": false,
+       "staging": false,
+       "prod": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "check_id": "cloud_model_admission",
+   "category": "llm",
+   "status": "BLOCKED",
+   "critical": true,
+   "optional": false,
+   "classification": "MISSING_CONFIGURATION",
+   "detail": "not authorised for this run (GOWELL_LIVE_EVAL is not 1); no cloud call made",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {}
+  },
+  {
+   "check_id": "local_model_admission",
+   "category": "llm",
+   "status": "NOT_CONFIGURED",
+   "critical": false,
+   "optional": true,
+   "classification": "MISSING_CONFIGURATION",
+   "detail": "GOWELL_LOCAL_EVAL=1 and LOCAL_EVAL_MODEL not set",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {}
+  },
+  {
+   "check_id": "external_tool_probes",
+   "category": "external_integrations",
+   "status": "BLOCKED",
+   "critical": false,
+   "optional": false,
+   "classification": "MISSING_CONFIGURATION",
+   "detail": "not authorised for this run (GOWELL_TOOL_PROBES is not 1); no request made",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {}
+  }
+ ],
+ "decision": {
+  "health": "BLOCKED",
+  "critical_failures": [],
+  "non_critical_failures": [],
+  "blocked": [
+   "cloud_model_admission"
+  ],
+  "insufficient_data": [],
+  "regressions_since_previous": [],
+  "recommendations": [
+   "cloud_model_admission: provide the missing configuration (not authorised for this run (GOWELL_LIVE_EVAL is not 1); no cloud call made)",
+   "external_tool_probes: provide the missing configuration (not authorised for this run (GOWELL_TOOL_PROBES is not 1); no request made)"
+  ],
+  "remediation_policy": "advice only: no automatic model, prompt, data, safety, dependency or deploy change"
+ }
+}

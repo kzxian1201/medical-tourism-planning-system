@@ -50,7 +50,8 @@ def test_dotenv_values_do_not_override_process_env(fresh_env, tmp_path):
         (None, "dev", "dev"),
         (None, "production", "prod"),
         ("dev", "production", "dev"),
-        ("staging", None, "dev"),
+        ("staging", None, "staging"),      # explicit staging environment (2026-12-05); was silently "dev"
+        (None, "staging", "staging"),
     ],
 )
 def test_app_env(fresh_env, gocare_env, legacy_env, expected):
@@ -64,3 +65,20 @@ def test_app_env(fresh_env, gocare_env, legacy_env, expected):
 def test_log_dir_is_inside_project():
     logger = importlib.import_module("ai_service.src.agentic.logger")
     assert logger.LOG_DIR_PATH == env.PROJECT_ROOT / "log"
+
+
+@pytest.mark.parametrize("gocare_env, legacy_env", [("stage", None), ("Prodution", None), (None, "prd"), (" ", None)])
+def test_unknown_environment_is_an_error_not_development(fresh_env, gocare_env, legacy_env):
+    """Fail closed (2026-12-05): a misspelt name never silently becomes development."""
+    if gocare_env:
+        fresh_env.setenv("GOCARE_ENV", gocare_env)
+    if legacy_env:
+        fresh_env.setenv("ENV", legacy_env)
+    with pytest.raises(env.UnknownEnvironmentError):
+        env.app_env()
+
+
+def test_production_is_never_inferred_from_an_api_key(fresh_env):
+    fresh_env.setenv("GOOGLE_API_KEY", "x")
+    fresh_env.setenv("GROQ_API_KEY", "x")
+    assert env.app_env() == "dev" and not env.is_production() and not env.is_staging()

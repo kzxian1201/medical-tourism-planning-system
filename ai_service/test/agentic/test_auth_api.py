@@ -211,7 +211,7 @@ def test_at22_emulator_variable_after_start(world, monkeypatch):
 @pytest.mark.parametrize("name, value", [
     ("GOCARE_FIREBASE_PROJECT_ID", ""), ("FIREBASE_AUTH_EMULATOR_HOST", "127.0.0.1:9099"),
     ("GOOGLE_APPLICATION_CREDENTIALS", "x.json"), ("FIREBASE_CONFIG", "{}"), ("GOCARE_ENV", "Prodution"),
-    ("ENV", "staging"),
+    ("ENV", "stage"),
 ])
 def test_at22_at23_start_up_is_refused(demo_env, no_network, endpoint, monkeypatch, name, value):
     monkeypatch.setenv(name, value)

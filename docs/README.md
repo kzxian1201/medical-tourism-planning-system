@@ -6,6 +6,10 @@ This index was added during the repository consolidation of 2026-11-26, updated 
 - Historical records are kept as written. They describe the repository *at their own date*. Some carry a short status note at the top that points to the current document.
 - Older documents may name paths that have since moved. The file mapping `14_FILE_MAPPING.csv`, in the evidence package `v1.0-evidence-20261123/repo-consolidation-20261126/`, resolves them. That package is kept outside the repository.
 
+## Latest status (5 December 2026)
+
+The current engineering status and evidence are in the main [`README.md`](../README.md) and in [`ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md`](../ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md). The December evidence packages are indexed in [`ai_service/evaluation/README.md`](../ai_service/evaluation/README.md). The documents below date from 2026-11-28 to 2026-12-01; where they differ from the main README, the README is current.
+
 ## Start here (current, Portfolio v1.0)
 
 | Document | Content |
@@ -46,4 +50,4 @@ The assessment folder (`assessment/00` to `10`) is the validation of record of 2
 | `execution/<date>/` | Execution programmes, 2026-11-20 to 2026-11-23 |
 | `archive/root-notes/` | Notes moved out of the repository root: `github_self_hosted_runner_setup_notes.sh`, formerly `scripts.sh`. It is not an executable script, because its first line is a Python docstring. |
 
-Owner decisions and evidence packages from after 2026-11-23 are kept outside the repository, in `v1.0-evidence-20261123/`.
+Owner decisions and evidence packages from 2026-11-23 to 2026-11-30 are kept outside the repository, in `v1.0-evidence-20261123/`. December 2026 evidence packages are in the repository, under `ai_service/evaluation/`.

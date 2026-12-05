@@ -16,6 +16,8 @@ import statistics
 import time
 from pathlib import Path
 
+import pytest
+
 from fastapi.testclient import TestClient
 
 from ai_service.src.agentic.demo import scenario
@@ -27,6 +29,15 @@ from test_ws_f_e2e_acceptance import load_reports, reports  # noqa: F401  (fixtu
 N = 30
 WARN_N = 20   # below this many samples a p95 is not reported as meaningful
 
+
+
+@pytest.fixture(autouse=True)
+def evaluation_rate_limits(monkeypatch):
+    """2026-12-05: a benchmark client sends runs faster than the per-user demo limits (ai_service/src/rate_limit.py);
+    it gets the evaluation harness's documented rates. The limits themselves: test_rate_limit_20261205.py."""
+    from ai_service.evaluation.live_bounded_v1.harness import EVALUATION_RATE_LIMITS
+    for name, value in EVALUATION_RATE_LIMITS.items():
+        monkeypatch.setenv(name, value)
 
 def pct(values):
     s = sorted(values)

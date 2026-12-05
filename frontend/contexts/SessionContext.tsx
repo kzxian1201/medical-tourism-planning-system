@@ -5,6 +5,7 @@ import { getAuth, onAuthStateChanged, signOut as firebaseSignOut, signInWithEmai
 import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, getDocs, Timestamp, deleteDoc, onSnapshot,Firestore, deleteField, FieldValue} from 'firebase/firestore';
 import { getStorage, ref, uploadBytes, getDownloadURL, FirebaseStorage } from 'firebase/storage';
 import { createBackendSession, messageForError, TokenSource } from '../lib/backendClient';
+import { deleteAccountData } from '../lib/accountData';
 
 const firebaseConfig = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -488,10 +489,9 @@ export const SessionProvider: React.FC<{children: ReactNode}> = ({ children }) =
             const reauth = await reauthenticateUser(email, password);
             if (!reauth.success) return reauth;
 
-            const sessionsCollectionRef = collection(dbInstance, `artifacts/${appId}/users/${firebaseUserId}/sessions`);
-            const querySnapshot = await getDocs(query(sessionsCollectionRef));
-            await Promise.all(querySnapshot.docs.map(d => deleteDoc(doc(sessionsCollectionRef, d.id))));
-            await deleteDoc(doc(dbInstance, 'artifacts', appId, 'users', firebaseUserId, 'profile', 'public'));
+            // Sessions, public profile, then the profile photo (best effort; lib/accountData.ts, which the Firebase
+            // Emulator test runs). Then the auth user.
+            await deleteAccountData(dbInstance, storageInstance, appId, firebaseUserId);
 
             if (authInstance.currentUser) {
                 await authInstance.currentUser.delete();

@@ -56,13 +56,14 @@ def test_a_conflicting_project_stops_start_up(name):
     ({}, "dev"), ({"GOCARE_ENV": ""}, "dev"), ({"GOCARE_ENV": "dev"}, "dev"), ({"GOCARE_ENV": " PROD "}, "prod"),
     ({"GOCARE_ENV": "production"}, "prod"), ({"ENV": "production"}, "prod"),
     ({"GOCARE_ENV": "dev", "ENV": "prod"}, "dev"),
+    ({"GOCARE_ENV": "staging"}, "staging"),          # explicit staging environment (2026-12-05)
 ])
 def test_known_environments(environ, expected):
     assert strict_environment(environ) == expected
 
 
 @pytest.mark.parametrize("environ", [
-    {"GOCARE_ENV": "Prodution"}, {"GOCARE_ENV": "staging"}, {"GOCARE_ENV": "development"}, {"GOCARE_ENV": " "},
+    {"GOCARE_ENV": "Prodution"}, {"GOCARE_ENV": "stage"}, {"GOCARE_ENV": "development"}, {"GOCARE_ENV": " "},
     {"ENV": "prd"}, {"GOCARE_ENV": "dev", "ENV": "prd"}, {"GOCARE_ENV": "prod,dev"},
 ])
 def test_unknown_environments_stop_start_up(environ):

@@ -153,6 +153,13 @@ def load_authorisation(path: Optional[Path], today: Optional[date] = None,
                                   scenario_sha256=scenario_sha256 or scenarios_sha256())
 
 
+# 2026-12-05: the harness is one scripted client that runs scenarios back to back, faster than the per-user demo
+# limits (3 sessions and 10 planner runs a minute, ai_service/src/rate_limit.py). It raises those two rates for its
+# own process; the per-IP, auth-failure, body-size and one-active-run limits stay at their defaults. Model-call and
+# cost caps are unchanged and still bound the run.
+EVALUATION_RATE_LIMITS = {"GOWELL_RATE_SESSIONS": "60/60", "GOWELL_RATE_CHAT": "300/60"}
+
+
 def live_environment(auth: Authorisation) -> Dict[str, str]:
     """Settings a live run uses. No credential is set here: the live pass resolves
     GOWELL_TEST_GOOGLE_API_KEY first (credentials.apply_to_process) and refuses without it."""
@@ -169,6 +176,10 @@ def live_environment(auth: Authorisation) -> Dict[str, str]:
         "ENABLE_MODEL_SUMMARIZATION": "0",           # D-1: now really off (no summariser in the agents)
         "GOCARE_RUN_REPORTS": "1",
         "POSTGRES_URI": "",
+        # 2026-12-05: a live pass is the explicit cloud-evaluation lane (model_registry.admission). Only this
+        # owner-authorised runner sets it; it lets a REJECTED or unqualified model be re-evaluated, never served.
+        "GOWELL_CLOUD_EVAL": "1",
+        **EVALUATION_RATE_LIMITS,
     }
 
 

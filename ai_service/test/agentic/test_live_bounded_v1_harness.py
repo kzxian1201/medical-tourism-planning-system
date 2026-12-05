@@ -142,6 +142,12 @@ def stubbed(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def evaluation_rate_limits(monkeypatch):
+    for name, value in harness.EVALUATION_RATE_LIMITS.items():
+        monkeypatch.setenv(name, value)
+
+
+@pytest.fixture(autouse=True)
 def fresh_guards():
     ModelCallBudget.reset()
     CostGuard.reset()
@@ -282,6 +288,43 @@ def _prepare_live_process(monkeypatch, settings):
     return app
 
 
+KB_MODE_ENV = "GOWELL_LIVE_EVAL_KB_MODE"
+KB_MODES = ("governed", "rights_neutral_evaluation")
+
+
+def _apply_kb_mode(monkeypatch) -> str:
+    """The knowledge-base policy a live pass runs under (master completion sprint, 2026-12-05).
+
+    governed (default): the real runtime policy; with 0 LIVE_APPROVED records the planner can only abstain.
+    rights_neutral_evaluation: EVALUATION ONLY, never a runtime setting. Neutralises only the fail-closed
+    rights rule, exactly as the offline `kb_rights_gate_neutral` fixture does, so the live planner's ability to
+    build a plan from retrieved records can be measured. The prohibited, restricted and doctor rules stay active.
+    Results from this mode are labelled and never count as evidence that the data may be served.
+    """
+    mode = os.environ.get(KB_MODE_ENV, "governed")
+    if mode not in KB_MODES:
+        pytest.fail(f"refused: {KB_MODE_ENV} must be one of {KB_MODES}")
+    if mode == "rights_neutral_evaluation":
+        from ai_service.src.agentic.policies import data_governance as dg
+        monkeypatch.setattr(dg, "runtime_eligibility_reason", lambda provenance: None)
+        monkeypatch.setattr(dg, "REGISTER_EXCLUSIONS", {k: v for k, v in dg.REGISTER_EXCLUSIONS.items()
+                                                        if v != dg.RIGHTS_NOT_ESTABLISHED})
+    return mode
+
+
+def test_H3_kb_mode_defaults_to_governed_and_neutral_mode_keeps_prohibited_rules(monkeypatch):
+    from ai_service.src.agentic.policies import data_governance as dg
+    monkeypatch.delenv(KB_MODE_ENV, raising=False)
+    assert _apply_kb_mode(monkeypatch) == "governed"
+    assert dg.runtime_eligibility_reason({}) is not None             # fail-closed rule untouched
+    monkeypatch.setenv(KB_MODE_ENV, "rights_neutral_evaluation")
+    assert _apply_kb_mode(monkeypatch) == "rights_neutral_evaluation"
+    assert dg.runtime_eligibility_reason({}) is None
+    assert dg.RIGHTS_NOT_ESTABLISHED not in dg.REGISTER_EXCLUSIONS.values()
+    assert dg.names_prohibited_provider("KPJ Damansara Specialist Hospital")   # prohibited rule still active
+    assert dg.withheld_category("doctor") is not None                           # doctors still withheld
+
+
 @pytest.mark.skipif(_authorised() is None, reason="REAL GEMINI API CALLS NOT AUTHORISED (needs GOWELL_LIVE_EVAL=1 "
                                                    "and a valid owner authorisation file)")
 def test_H3_live_pass(monkeypatch, reports, production_evidence, stubbed):     # pragma: no cover - not run
@@ -293,12 +336,13 @@ def test_H3_live_pass(monkeypatch, reports, production_evidence, stubbed):     #
     if not process_env.isolated_mode_active() or process_env.dotenv_loaded:
         # WS-10: a live run must start isolated, so the production key was never parsed.
         pytest.fail("refused: start the live run with GOWELL_ISOLATED_TEST_ENV=1 (see harness.live_command)")
+    kb_mode = _apply_kb_mode(monkeypatch)
     app = _prepare_live_process(monkeypatch, harness.live_environment(auth))
     spec = harness.load_scenarios()
     with TestClient(app) as client:
         out = run_scenarios(client, reports, spec, live=True, per_scenario_cap=auth.max_scenario_calls,
                             global_cap=auth.max_total_calls, max_cost=auth.max_cost, pricing=auth.pricing)
-    _keep("live_pass_results.json", {"mode": "LIVE", **out, "cost_guard_ledger": CostGuard.ledger,
+    _keep("live_pass_results.json", {"mode": "LIVE", "kb_mode": kb_mode, **out, "cost_guard_ledger": CostGuard.ledger,
                                      "cost_guard_spent": CostGuard.spent})
     assert ModelCallBudget.used <= auth.max_total_calls and CostGuard.spent <= auth.max_cost
 
@@ -321,3 +365,51 @@ def test_H3_runs_after_global_cap_exhaustion_are_blocked_not_failed(api, guards,
     assert (cov["executed_runs"], cov["scenarios_covered"], cov["evaluation_complete"]) == (0, 0, False)
     assert cov["run_status_counts"] == {harness.BLOCKED_BY_GLOBAL_CAP: 12} and cov["check_counts"]["FAIL"] == 0
     assert stubbed[1] == []
+
+
+# ---------------------------------------------------------------------------
+# LOCAL staging pass (2026-12-05): the same scenarios against a local Ollama model. Skipped unless
+# GOWELL_LOCAL_EVAL=1, LOCAL_EVAL_MODEL is set and Ollama answers on loopback. No cloud call, no cost.
+# Results are LOCAL STAGING evidence only: never a cloud qualification or production evidence.
+# ---------------------------------------------------------------------------
+
+LOCAL_EVAL_FLAG, LOCAL_EVAL_MODEL = "GOWELL_LOCAL_EVAL", "LOCAL_EVAL_MODEL"
+LOCAL_CALL_CAP = 150
+
+
+def _local_ready():
+    if os.environ.get(LOCAL_EVAL_FLAG) != "1" or not os.environ.get(LOCAL_EVAL_MODEL):
+        return False
+    from ai_service.src.agentic.local_models import OK, ollama_status
+    return ollama_status(os.environ.get("OLLAMA_BASE_URL", "http://127.0.0.1:11434/v1"))["status"] == OK
+
+
+def local_environment(model: str) -> dict:
+    return {"GOCARE_ENV": "staging", "GOCARE_DEMO_MODE": "0", "PLANNER_PROVIDER": "ollama", "PLANNER_MODEL": model,
+            "VERIFIER_PROVIDER": "ollama", "VERIFIER_MODEL": model, "CURATOR_PROVIDER": "ollama",
+            "CURATOR_MODEL": model, "GOWELL_PIN_MODELS": "1", "GOWELL_MODEL_CALL_CAP": str(LOCAL_CALL_CAP),
+            "ENABLE_MODEL_SUMMARIZATION": "0", "GOCARE_RUN_REPORTS": "1", "POSTGRES_URI": "",
+            "GOOGLE_API_KEY": "", "GROQ_API_KEY": "", **harness.EVALUATION_RATE_LIMITS}   # no cloud credential
+
+
+def test_H3_local_environment_is_staging_local_only_and_credential_free():
+    env = local_environment("m")
+    assert env["GOCARE_ENV"] == "staging" and "GOWELL_CLOUD_EVAL" not in env
+    assert {env[f"{r}_PROVIDER"] for r in ("PLANNER", "VERIFIER", "CURATOR")} == {"ollama"}
+    assert env["GOOGLE_API_KEY"] == env["GROQ_API_KEY"] == ""
+
+
+@pytest.mark.skipif(not _local_ready(), reason="LOCAL STAGING PASS NOT CONFIGURED (needs GOWELL_LOCAL_EVAL=1, "
+                                               "LOCAL_EVAL_MODEL and a reachable local Ollama)")
+def test_H3_local_staging_pass(monkeypatch, reports, production_evidence, stubbed):     # pragma: no cover
+    kb_mode = _apply_kb_mode(monkeypatch)
+    for name, value in local_environment(os.environ[LOCAL_EVAL_MODEL]).items():
+        monkeypatch.setenv(name, value)
+    from ai_service.src.agentic.utils import models_factory
+    models_factory.clear_model_caches()
+    from ai_service.main import app
+    spec = harness.load_scenarios()
+    with TestClient(app) as client:
+        out = run_scenarios(client, reports, spec, live=True, per_scenario_cap=25, global_cap=LOCAL_CALL_CAP)
+    _keep("local_staging_pass_results.json", {"mode": "LOCAL_STAGING (Ollama; not cloud qualification)",
+                                              "model": os.environ[LOCAL_EVAL_MODEL], "kb_mode": kb_mode, **out})

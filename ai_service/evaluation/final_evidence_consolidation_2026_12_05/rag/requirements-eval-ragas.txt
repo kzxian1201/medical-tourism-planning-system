@@ -1,0 +1,5 @@
+# Separate evaluation environment for the optional Ragas lane (2026-12-05). NOT a runtime or CI dependency.
+# Ragas 0.4.4 adds ~29 packages (pandas, pyarrow, datasets, scipy, ...) that the application does not need, so it is
+# kept out of requirements.txt / requirements-dev.txt.
+#   python -m venv .venv-ragas && .venv-ragas/Scripts/pip install -r <this file>   (keep .venv-ragas out of Git, e.g. .git/info/exclude)
+ragas==0.4.4

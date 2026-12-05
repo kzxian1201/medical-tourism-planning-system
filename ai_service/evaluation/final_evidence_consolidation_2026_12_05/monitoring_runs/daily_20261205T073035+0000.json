@@ -1,0 +1,523 @@
+{
+ "report": "daily",
+ "monitor_version": "monitoring-1.0 (2026-12-05)",
+ "timestamp_utc": "2026-12-05T07:30:35+00:00",
+ "commit_sha": "e5bc7914241b26cb355ad6adbb1206ddd3a2fcdb",
+ "working_tree_dirty": true,
+ "environment": "dev",
+ "python": "3.11.9",
+ "kb_sha256": "0784932f63534f09ab27072d2d2e70657b32b5609dfa4e586dbf7a2e4e591534",
+ "register_version": "1.1",
+ "admission_scenarios_sha256": "dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa",
+ "checks": [
+  {
+   "check_id": "config_validation",
+   "category": "application",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "environment=dev; planner=google/gemini-3.8-flash; production-admitted models: none",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {
+    "environment": "dev",
+    "production_admitted": [],
+    "qualifications": [
+     {
+      "provider": "google",
+      "model_id": "gemini-2.5-flash-lite",
+      "role": "curator",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-2.5-flash-lite",
+      "role": "verifier",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.1-flash-lite",
+      "role": "curator",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.1-flash-lite",
+      "role": "verifier",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.5-flash-lite",
+      "role": "curator",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.5-flash-lite",
+      "role": "planner",
+      "status": "REJECTED",
+      "evaluated_on": "2026-12-05",
+      "scenario_set": "live_bounded_v1 scenarios_v1.json sha256 dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa",
+      "evidence": "ai_service/evaluation/master_completion_2026_12_05/FINAL_EVIDENCE_PACKAGE.md section D",
+      "note": "KB skipped in 3 of 4 L01/L02 runs; 2 unsupported claims in its one grounded option.",
+      "admitted": {
+       "dev": false,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.5-flash-lite",
+      "role": "verifier",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.6-flash",
+      "role": "planner",
+      "status": "EVALUATION_BLOCKED",
+      "evaluated_on": "2026-12-05",
+      "scenario_set": "live_bounded_v1 scenarios_v1.json sha256 dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa",
+      "evidence": "ai_service/evaluation/master_completion_2026_12_05/FINAL_EVIDENCE_PACKAGE.md section D",
+      "note": "8/27 calls (quota); one no_options_despite_evidence.",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "google",
+      "model_id": "gemini-3.8-flash",
+      "role": "planner",
+      "status": "EVALUATION_BLOCKED",
+      "evaluated_on": "2026-12-05",
+      "scenario_set": "live_bounded_v1 scenarios_v1.json sha256 dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa",
+      "evidence": "ai_service/evaluation/master_completion_2026_12_05/FINAL_EVIDENCE_PACKAGE.md section D",
+      "note": "19/42 calls; test-project quota (HTTP 429). Not a quality verdict.",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-120b",
+      "role": "auditor",
+      "status": "NOT_EVALUATED",
+      "evaluated_on": null,
+      "scenario_set": null,
+      "evidence": "no admission evaluation recorded",
+      "note": "",
+      "admitted": {
+       "dev": true,
+       "staging": false,
+       "prod": false
+      }
+     },
+     {
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-120b",
+      "role": "planner",
+      "status": "REJECTED",
+      "evaluated_on": "2026-12-03",
+      "scenario_set": null,
+      "evidence": "https://console.groq.com/docs/models; https://console.groq.com/docs/deprecations; https://console.groq.com/docs/structured-outputs; https://console.groq.com/docs/tool-use",
+      "note": "Provider documents no structured output together with tool use (planner call shape).",
+      "admitted": {
+       "dev": false,
+       "staging": false,
+       "prod": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "check_id": "secret_scan",
+   "category": "security",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "1381 tracked files scanned; 0 hit(s)",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {
+    "hits": []
+   }
+  },
+  {
+   "check_id": "data_governance_kb",
+   "category": "rag_data_governance",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "6667 records: {'QUARANTINED_PENDING_RIGHTS': 6659, 'WITHHELD_PERSONAL_DATA': 7, 'EXCLUDED_PROHIBITED': 1}; kb sha matches register: True",
+   "counts": {
+    "QUARANTINED_PENDING_RIGHTS": 6659,
+    "WITHHELD_PERSONAL_DATA": 7,
+    "EXCLUDED_PROHIBITED": 1
+   },
+   "duration_s": null,
+   "evidence": {
+    "violations": [],
+    "register_version": "1.1"
+   }
+  },
+  {
+   "check_id": "frontend_contract_schema",
+   "category": "application",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "",
+   "counts": {},
+   "duration_s": 1.0,
+   "evidence": {}
+  },
+  {
+   "check_id": "dependency_consistency",
+   "category": "dependencies",
+   "status": "PASS",
+   "critical": false,
+   "optional": false,
+   "classification": null,
+   "detail": "No broken requirements found.",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {
+    "problems": [],
+    "note": "consistency only; a CVE audit (pip-audit) is not installed and not added"
+   }
+  },
+  {
+   "check_id": "auth_security",
+   "category": "authentication_security",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "{'passed': 460, 'failed': 0, 'errors': 0, 'skipped': 0}",
+   "counts": {
+    "passed": 460,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "duration_s": 96.7,
+   "evidence": {
+    "modules": [
+     "test_auth_api.py",
+     "test_auth_dependency.py",
+     "test_auth_settings.py",
+     "test_auth_verifier.py",
+     "test_session_ownership.py",
+     "test_route_inventory.py",
+     "test_p01_route_entries.py",
+     "test_final_eval_v1_security.py",
+     "test_redaction_boundary_20261204.py",
+     "test_env.py",
+     "test_environment_model_admission_20261205.py",
+     "test_rate_limit_20261205.py",
+     "test_disconnect_integrity.py"
+    ]
+   }
+  },
+  {
+   "check_id": "rag_governance",
+   "category": "rag_data_governance",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "{'passed': 308, 'failed': 0, 'errors': 0, 'skipped': 0}",
+   "counts": {
+    "passed": 308,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "duration_s": 20.0,
+   "evidence": {
+    "modules": [
+     "test_data_governance_exclusion.py",
+     "test_record_level_governance_20261204.py",
+     "test_staged_live_lifecycle_20261204.py",
+     "test_prohibited_provider_output_guard.py",
+     "test_output_safety_boundary_20261204.py",
+     "test_empty_kb_abstention_20261204.py",
+     "test_bm25_runtime_default.py",
+     "test_kb_retrieval_integration.py",
+     "test_data_provenance_v1.py",
+     "test_live_candidate_20261205.py"
+    ]
+   }
+  },
+  {
+   "check_id": "agent_workflow",
+   "category": "agent_workflow",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "{'passed': 163, 'failed': 0, 'errors': 0, 'skipped': 0}",
+   "counts": {
+    "passed": 163,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "duration_s": 28.7,
+   "evidence": {
+    "modules": [
+     "test_graph_flow.py",
+     "test_e5_demo_mode.py",
+     "test_e5a_workflow.py",
+     "test_ws_f_e2e_acceptance.py",
+     "test_session_runs.py",
+     "test_r2b_verified_selection.py",
+     "test_s6b0_treatment_date_contract.py"
+    ]
+   }
+  },
+  {
+   "check_id": "api_contract",
+   "category": "application",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "{'passed': 9, 'failed': 0, 'errors': 0, 'skipped': 0}",
+   "counts": {
+    "passed": 9,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "duration_s": 9.2,
+   "evidence": {
+    "modules": [
+     "test_api_contract.py",
+     "test_frontend_contract_schema.py"
+    ]
+   }
+  },
+  {
+   "check_id": "persistence_postgres",
+   "category": "database_persistence",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "{'passed': 55, 'failed': 0, 'errors': 0, 'skipped': 0}",
+   "counts": {
+    "passed": 55,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+   },
+   "duration_s": 44.4,
+   "evidence": {
+    "modules": [
+     "test_db02_durable_session_registry.py",
+     "test_db01_postgres_process_restart.py",
+     "test_r2b_persistence_and_api.py",
+     "test_r3_s1_redo_session.py",
+     "test_wave0_1c_retry_ledger_migration.py"
+    ]
+   }
+  },
+  {
+   "check_id": "frontend_typecheck",
+   "category": "application",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "0 TypeScript error(s)",
+   "counts": {
+    "errors": 0
+   },
+   "duration_s": 3.8,
+   "evidence": {}
+  },
+  {
+   "check_id": "frontend_tests",
+   "category": "application",
+   "status": "PASS",
+   "critical": true,
+   "optional": false,
+   "classification": null,
+   "detail": "{'pass': 347, 'fail': 0, 'skipped': 0}",
+   "counts": {
+    "pass": 347,
+    "fail": 0,
+    "skipped": 0
+   },
+   "duration_s": 10.1,
+   "evidence": {}
+  },
+  {
+   "check_id": "external_config_web_search_serper",
+   "category": "external_integrations",
+   "status": "PASS",
+   "critical": false,
+   "optional": true,
+   "classification": null,
+   "detail": "SERPER_API_KEY set (no request made)",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {}
+  },
+  {
+   "check_id": "external_config_llm_gemini",
+   "category": "external_integrations",
+   "status": "PASS",
+   "critical": false,
+   "optional": true,
+   "classification": null,
+   "detail": "GOOGLE_API_KEY set (no request made)",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {}
+  },
+  {
+   "check_id": "external_config_llm_groq",
+   "category": "external_integrations",
+   "status": "PASS",
+   "critical": false,
+   "optional": true,
+   "classification": null,
+   "detail": "GROQ_API_KEY set (no request made)",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {}
+  },
+  {
+   "check_id": "external_config_tracing_langsmith",
+   "category": "external_integrations",
+   "status": "PASS",
+   "critical": false,
+   "optional": true,
+   "classification": null,
+   "detail": "LANGCHAIN_API_KEY set (no request made)",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {}
+  },
+  {
+   "check_id": "external_config_currency",
+   "category": "external_integrations",
+   "status": "PASS",
+   "critical": false,
+   "optional": true,
+   "classification": null,
+   "detail": "open endpoint, no credential; host must be in EXTERNAL_TOOLS_ALLOW for live use",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {}
+  },
+  {
+   "check_id": "external_config_flight",
+   "category": "external_integrations",
+   "status": "BLOCKED",
+   "critical": false,
+   "optional": true,
+   "classification": "MISSING_CONFIGURATION",
+   "detail": "no authorised flight provider (plan and overage terms unconfirmed)",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {}
+  },
+  {
+   "check_id": "local_model_ollama",
+   "category": "llm_runtime",
+   "status": "PASS",
+   "critical": false,
+   "optional": true,
+   "classification": null,
+   "detail": "OK; models: ['llama3.2:1b']",
+   "counts": {},
+   "duration_s": null,
+   "evidence": {
+    "status": "OK",
+    "models": [
+     "llama3.2:1b"
+    ],
+    "model_count": 1
+   }
+  }
+ ],
+ "decision": {
+  "health": "HEALTHY",
+  "critical_failures": [],
+  "non_critical_failures": [],
+  "blocked": [],
+  "insufficient_data": [],
+  "regressions_since_previous": [],
+  "recommendations": [],
+  "remediation_policy": "advice only: no automatic model, prompt, data, safety, dependency or deploy change"
+ }
+}

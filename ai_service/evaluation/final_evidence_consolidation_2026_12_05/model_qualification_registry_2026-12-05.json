@@ -1,0 +1,182 @@
+[
+ {
+  "provider": "google",
+  "model_id": "gemini-2.5-flash-lite",
+  "role": "curator",
+  "status": "NOT_EVALUATED",
+  "evaluated_on": null,
+  "scenario_set": null,
+  "evidence": "no admission evaluation recorded",
+  "note": "",
+  "admitted": {
+   "dev": true,
+   "staging": false,
+   "prod": false
+  }
+ },
+ {
+  "provider": "google",
+  "model_id": "gemini-2.5-flash-lite",
+  "role": "verifier",
+  "status": "NOT_EVALUATED",
+  "evaluated_on": null,
+  "scenario_set": null,
+  "evidence": "no admission evaluation recorded",
+  "note": "",
+  "admitted": {
+   "dev": true,
+   "staging": false,
+   "prod": false
+  }
+ },
+ {
+  "provider": "google",
+  "model_id": "gemini-3.1-flash-lite",
+  "role": "curator",
+  "status": "NOT_EVALUATED",
+  "evaluated_on": null,
+  "scenario_set": null,
+  "evidence": "no admission evaluation recorded",
+  "note": "",
+  "admitted": {
+   "dev": true,
+   "staging": false,
+   "prod": false
+  }
+ },
+ {
+  "provider": "google",
+  "model_id": "gemini-3.1-flash-lite",
+  "role": "verifier",
+  "status": "NOT_EVALUATED",
+  "evaluated_on": null,
+  "scenario_set": null,
+  "evidence": "no admission evaluation recorded",
+  "note": "",
+  "admitted": {
+   "dev": true,
+   "staging": false,
+   "prod": false
+  }
+ },
+ {
+  "provider": "google",
+  "model_id": "gemini-3.5-flash-lite",
+  "role": "curator",
+  "status": "NOT_EVALUATED",
+  "evaluated_on": null,
+  "scenario_set": null,
+  "evidence": "no admission evaluation recorded",
+  "note": "",
+  "admitted": {
+   "dev": true,
+   "staging": false,
+   "prod": false
+  }
+ },
+ {
+  "provider": "google",
+  "model_id": "gemini-3.5-flash-lite",
+  "role": "planner",
+  "status": "REJECTED",
+  "evaluated_on": "2026-12-05",
+  "scenario_set": "live_bounded_v1 scenarios_v1.json sha256 dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa",
+  "evidence": "ai_service/evaluation/master_completion_2026_12_05/FINAL_EVIDENCE_PACKAGE.md section D",
+  "note": "KB skipped in 3 of 4 L01/L02 runs; 2 unsupported claims in its one grounded option.",
+  "admitted": {
+   "dev": false,
+   "staging": false,
+   "prod": false
+  }
+ },
+ {
+  "provider": "google",
+  "model_id": "gemini-3.5-flash-lite",
+  "role": "verifier",
+  "status": "NOT_EVALUATED",
+  "evaluated_on": null,
+  "scenario_set": null,
+  "evidence": "no admission evaluation recorded",
+  "note": "",
+  "admitted": {
+   "dev": true,
+   "staging": false,
+   "prod": false
+  }
+ },
+ {
+  "provider": "google",
+  "model_id": "gemini-3.6-flash",
+  "role": "planner",
+  "status": "EVALUATION_BLOCKED",
+  "evaluated_on": "2026-12-05",
+  "scenario_set": "live_bounded_v1 scenarios_v1.json sha256 dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa",
+  "evidence": "ai_service/evaluation/master_completion_2026_12_05/FINAL_EVIDENCE_PACKAGE.md section D",
+  "note": "8/27 calls (quota); one no_options_despite_evidence.",
+  "admitted": {
+   "dev": true,
+   "staging": false,
+   "prod": false
+  }
+ },
+ {
+  "provider": "google",
+  "model_id": "gemini-3.8-flash",
+  "role": "planner",
+  "status": "EVALUATION_BLOCKED",
+  "evaluated_on": "2026-12-05",
+  "scenario_set": "live_bounded_v1 scenarios_v1.json sha256 dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa",
+  "evidence": "ai_service/evaluation/master_completion_2026_12_05/FINAL_EVIDENCE_PACKAGE.md section D",
+  "note": "19/42 calls; test-project quota (HTTP 429). Not a quality verdict.",
+  "admitted": {
+   "dev": true,
+   "staging": false,
+   "prod": false
+  }
+ },
+ {
+  "provider": "groq",
+  "model_id": "openai/gpt-oss-120b",
+  "role": "auditor",
+  "status": "NOT_EVALUATED",
+  "evaluated_on": null,
+  "scenario_set": null,
+  "evidence": "no admission evaluation recorded",
+  "note": "",
+  "admitted": {
+   "dev": true,
+   "staging": false,
+   "prod": false
+  }
+ },
+ {
+  "provider": "groq",
+  "model_id": "openai/gpt-oss-120b",
+  "role": "planner",
+  "status": "REJECTED",
+  "evaluated_on": "2026-12-03",
+  "scenario_set": null,
+  "evidence": "https://console.groq.com/docs/models; https://console.groq.com/docs/deprecations; https://console.groq.com/docs/structured-outputs; https://console.groq.com/docs/tool-use",
+  "note": "Provider documents no structured output together with tool use (planner call shape).",
+  "admitted": {
+   "dev": false,
+   "staging": false,
+   "prod": false
+  }
+ },
+ {
+  "provider": "ollama",
+  "model_id": "llama3.2:1b",
+  "role": "planner",
+  "status": "EVALUATION_BLOCKED",
+  "evaluated_on": "2026-12-05",
+  "scenario_set": "live_bounded_v1 (L01-L10), partial",
+  "evidence": "ai_service/evaluation/final_evidence_consolidation_2026_12_05/ollama/",
+  "note": "Resource gate stopped the graph pass; not a quality verdict. Local models are never production-admitted.",
+  "admitted": {
+   "dev": true,
+   "staging": true,
+   "prod": false
+  }
+ }
+]

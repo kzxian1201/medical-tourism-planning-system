@@ -1,8 +1,8 @@
 # GoWell MY
 
-GoWell MY is a planning workspace for healthcare-related trips within Malaysia, or to Malaysia from abroad. The user has already chosen the service or procedure they are travelling for. GoWell MY helps them organise the trip around that choice: facility options, flights and accommodation, local logistics, and an estimate of what the trip may cost. The user confirms each stage before the next one begins.
+GoWell MY is a Malaysia-focused agentic AI system for planning medical-tourism trips: healthcare-related travel within Malaysia, or to Malaysia from abroad. The user has already chosen the service or procedure they are travelling for. GoWell MY helps them organise the trip around that choice: facility options, flights and accommodation, local logistics, and an estimate of what the trip may cost. The user confirms each stage before the next one begins.
 
-**Production-oriented Agentic AI engineering project: Engineering Demo Ready (December 2026).** The label describes the state of the engineering and its evidence, not approval to deploy. The workflow, its rules and its fail-closed controls are tested end to end with scripted models, and sessions survive a restart on PostgreSQL. It is not ready for a pilot or for production: no provider record is approved for live use, no live planning run has completed, and there is no deployment environment. It has not been used with real patients.
+**Agentic AI engineering project: Engineering Demo Ready (status of 5 December 2026).** The label describes the state of the engineering and its evidence, not approval to deploy. The workflow, its rules and its fail-closed controls are tested end to end with scripted models, and sessions survive a restart on a local PostgreSQL database. It is not ready for a pilot or for production: no provider record is approved for live use, no hosted model is qualified, no live planning run has completed, and there is no deployment environment. It has not been used with real patients.
 
 ## Contents
 
@@ -179,6 +179,8 @@ Older rule classes (accessibility, freshness, provenance, visa) have unit tests 
 | An external call | Each one has an explicit timeout. |
 | A model call | A call cap and a pre-dispatch cost guard limit them. |
 | No model available | The run fails, and no plan is produced. |
+| Too many requests | Per-user and per-IP limits answer 429 with `Retry-After` (`ai_service/src/rate_limit.py`). The counters are per process, so they hold only for a single worker. |
+| An external tool unavailable | The tool returns a typed "unavailable" result. No adapter turns a failure into invented data; the insurance figure is an internal estimate labelled `ESTIMATE_ONLY`. |
 
 ### Retrieval
 
@@ -201,6 +203,27 @@ With `POSTGRES_URI` set, both are stored in PostgreSQL: the LangGraph checkpoint
 
 The service is still single-worker: the one-run-per-session lock and the cost ledger are held in process memory.
 
+### Environments, lifecycles and runtime profiles
+
+Three lifecycles decide what a run may use. Each has one source of truth in the code:
+
+| Lifecycle | States | Source of truth |
+|---|---|---|
+| Data | `LIVE_APPROVED` (served at runtime); `STAGED_EVALUATION_ONLY` (evaluation runners only); quarantined, prohibited or withheld (never served) | `policies/data_governance.py` and `runtime_record_register.json` |
+| Model | scripted (demo mode); local staging (Ollama); hosted, evaluation only; `QUALIFIED_FOR_PRODUCTION` (set only by the owner, none today) | `model_registry.py`, checked per environment when models are built |
+| External tools | mock (default: every outbound request refused); live (`EXTERNAL_TOOLS=live` plus an exact host allow-list) | `tools/async_http.py` |
+
+`GOCARE_ENV` selects `dev`, `staging` or `production`. `GOWELL_RUNTIME_PROFILE` optionally names what a run is for ([`ai_service/src/agentic/runtime_profile.py`](ai_service/src/agentic/runtime_profile.py)). A profile grants nothing: it only refuses configurations that don't match, and start-up stops if the configuration violates it. Unset, behaviour is unchanged. No profile runs in production.
+
+| Profile | Requires | Today |
+|---|---|---|
+| `OFFLINE_EVALUATION` | Scripted or local models only; mock tools | Used for the 5 December evaluation |
+| `LIVE_MODEL_EVALUATION` | A hosted model for every role, the authorised evaluation lane (`GOWELL_LIVE_EVAL=1`, `GOWELL_CLOUD_EVAL=1`), a cost cap (`GOWELL_MAX_COST`); mock tools | Valid configuration; a run needs the owner's authorisation and test-project quota |
+| `LIVE_TOOL_EVALUATION` | A production-like full journey: live tools with an allow-list, at least one `LIVE_APPROVED` record, every model `QUALIFIED_FOR_PRODUCTION`, a cost cap | Refused: no live-approved data and no qualified model |
+| `WHOLE_SYSTEM_EVALUATION` | An isolated test database (`POSTGRES_URI`); a cost cap with a hosted model; live tools only under the conditions above | Valid with a throwaway database |
+
+`LIVE_TOOL_EVALUATION` is not a test of a single tool adapter. Such a test needs no profile: it runs with `EXTERNAL_TOOLS=live` and an explicit allow-list, under the owner's authorisation. `/health` reports the profile, whether the agents are scripted, local or hosted, and whether tools are mocked; it shows no keys, hosts or paths.
+
 ### Technology stack
 
 | Layer | Technology |
@@ -209,7 +232,7 @@ The service is still single-worker: the one-run-per-session lock and the cost le
 | Identity and user data | Firebase Authentication, Cloud Firestore |
 | Backend | Python 3.11, FastAPI, Server-Sent Events |
 | Workflow | LangGraph (`StateGraph`, interrupts, checkpoints); LangChain agents with structured output |
-| Models | Google Gemini via `langchain-google-genai`; Groq optional |
+| Models | Google Gemini via `langchain-google-genai`; Groq optional; Ollama optional for local staging |
 | Knowledge base | SQLite; BM25 ranking (FTS5) by default, keyword lookup as an option |
 | Contract | Pydantic → JSON Schema → generated TypeScript types |
 | Testing and CI | pytest, Node's test runner, `tsc --strict`, ESLint, Playwright (browser harness), GitHub Actions |
@@ -227,6 +250,7 @@ The knowledge base is seed data from 2024. Its hospitals and hotels carry the na
 Having a source is not the same as having permission to use it:
 - **Prohibited.** One provider's website is classed as prohibited for automated collection after a rights incident. That provider's seed record is still stored in the knowledge base, but code withholds it from every runtime lookup. The doctor entries are withheld the same way, because their personal names are of unknown origin.
 - **Evaluation only.** A 43-document corpus of openly licensed public data was collected for evaluation: data.gov.my and World Bank under CC BY 4.0, and Wikipedia under CC BY-SA 4.0. It includes the Ministry of Health hospital-beds dataset. None of it is in the runtime.
+- **Restricted candidate.** The Ministry of Health Hospital Beds 2024 data (68 aggregate records) is prepared as a restricted candidate: it passes every technical promotion check except owner approval, and it is not in the knowledge base or the runtime register. If ever approved, it may only answer explicit bed-statistics questions, through an allowlist query check; it can never stand as evidence for a provider, treatment, price or availability. The CC BY 4.0 statement is on the dataset page, but the portal's terms are unconfirmed and there has been no legal review. Evidence: [`ai_service/evaluation/moh_beds_restricted_readiness_2026_12_05/`](ai_service/evaluation/moh_beds_restricted_readiness_2026_12_05/).
 - **No permissioned provider data.** About thirty provider and government pages were checked against the seed claims, but none is cleared for runtime use. No right to redistribute the seed data has been established either, and the licence of the public airport list in the knowledge base isn't recorded.
 - **Limits of the filter.** Provider names are matched after normalising case, spacing, punctuation and accents, so "K.P.J." or "Glen Eagles" are caught. Misspellings, other brand names and descriptions that never name the provider are not.
 
@@ -242,7 +266,7 @@ Every runtime record has one disposition in a register ([`ai_service/src/agentic
 | `WITHHELD_PERSONAL_DATA` | The doctor entries | 7 |
 | `STAGED_EVALUATION_ONLY` | Synthetic or openly licensed evaluation data; never served at runtime | (outside the runtime register) |
 
-Only `LIVE_APPROVED` records reach users. Being publicly visible on a website is not the same as being permitted for redistribution or operational medical use, so no record has been promoted.
+Only `LIVE_APPROVED` records reach users. Promotion needs every technical check and an explicit owner approval; the gate rejects approvals recorded by automation. Passing technical validation, or being stored in this repository, does not make a dataset live-approved. Being publicly visible on a website is not the same as being permitted for redistribution or operational medical use, so no record has been promoted.
 
 The recovery-evidence registry is empty, so outside demo mode every recovery check reports "incomplete". Travel tools are stubbed unless `EXTERNAL_TOOLS=live` is set. In live probes on 4 December 2026, web search (Serper) and currency conversion worked, and search results are now scored for relevance so that a provider "success" with irrelevant results isn't treated as useful. Flight search is blocked: there is no authorised provider or test credential.
 
@@ -280,18 +304,29 @@ The application limits what a model's output can change, but it doesn't make the
 
 ### What was run, and where the figures come from
 
-**Latest runs (4 December 2026, developer machine, Windows; evidence in [`docs/engineering/production-readiness/`](docs/engineering/production-readiness/)):**
+**Latest runs (5 December 2026, developer machine, Windows, offline; evidence in [`ai_service/evaluation/unified_evaluation_2026_12_05/`](ai_service/evaluation/unified_evaluation_2026_12_05/), report [`UNIFIED_EVALUATION_REPORT.md`](ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md)).** Each row is a separate run; don't add them together.
+
+| Check | Kind | Result |
+|---|---|---|
+| Backend suite (`ai_service/test`) | Offline; no network, no credential | 3,860 passed, 0 failed, 26 skipped (24 need PostgreSQL, 1 hosted-model test not authorised, 1 local-model test not configured) |
+| PostgreSQL-dependent modules, separate run | Local throwaway PostgreSQL 18, deleted afterwards | 76 passed, 0 skipped (the 24 tests skipped above plus the rest of those modules and the monitoring tests) |
+| Runtime-profile tests; demo-mode tests | Offline (also inside the backend suite) | 40 passed; 73 passed |
+| Frontend tests; `tsc --strict`; contract check | Offline | 347 passed; 0 errors; contract current |
+| Retrieval ablation: 6 methods, 41 queries over the open corpus | Offline retrieval only. Dense vectors were precomputed on 1 December 2026 with a local MiniLM (ONNX) model; no embedding or generative model ran on 5 December | Hybrid (BM25 + dense, reciprocal rank fusion) led every top-3 and top-5 metric (nDCG@3 0.918, MRR@3 0.931); BM25 led candidate recall@10 (0.985 against 0.971); the strict keyword lookup found nothing for natural-language questions. Identical to the 4 December run |
+| Agent and system scenarios | Real FastAPI app and LangGraph graph; **scripted agents, mocked tools**, network blocked | 30 of 30 scenarios, 137 of 137 checks: pauses, free text held, unknown cost not zero, missing recovery evidence, provider failures, all five tools failing closed, sign-in and session ownership. Not evidence of live model reasoning or live API calls |
+
+No hosted model, live external API, MCP server or real Firebase sign-in was used in these runs.
+
+**Earlier runs with real services (4–5 December):**
 
 | Check | Result |
 |---|---|
-| Backend suite, offline (`ai_service/test`) | 3,615 passed, 0 failed, 25 skipped (24 need PostgreSQL, 1 is the unauthorised live-model test) |
-| Backend suite with a real PostgreSQL 18 database (local, throwaway) | 3,639 passed, 0 failed, 1 skipped (the live-model test) |
-| Frontend tests; `tsc --strict`; production build; contract check | 344 passed; `tsc` 0 errors; lint passed; build succeeded; contract current |
 | Live models, bounded (USD 3 cap per run) | Gemini 3.8 Flash: 0 of 27 calls succeeded (provider 503, 504 and 429 errors). Gemini 3.6 Flash: 22 of 27 calls succeeded with tool calls and structured output, but no run produced plan options, and quota ran out. With no live-approved records an empty plan is the expected outcome, but these runs predate the diagnostic codes that now tell an abstention apart from a planner defect. Neither model is qualified as a planner, and runtime fallback stays off. |
 | LLM judge (Groq `openai/gpt-oss-120b`) | 14 calls; agreed with the reference label in 13 of 14 cases (one false rejection, no false acceptance); estimated cost about USD 0.015 from provider-reported tokens. A small sample, and the labels have not been reviewed by a person. |
+| Live models, bounded re-run (5 December) | 98 calls across Gemini 3.8 Flash, 3.6 Flash and 3.5 Flash-Lite; most failures were the test project's quota (HTTP 429). Under the real data policy the planner abstained, as expected with no live-approved records. In an evaluation-only mode that lifts just the rights rule (the prohibited, restricted and doctor rules stay on), Gemini 3.5 Flash-Lite produced one grounded option from the knowledge base and reached the travel pause; its recovery days and accessibility wording were not supported by the record. No model is qualified as a planner. Evidence: [`ai_service/evaluation/master_completion_2026_12_05/`](ai_service/evaluation/master_completion_2026_12_05/). |
 | LangSmith tracing | One demo-mode journey (no model calls) traced to LangSmith with synthetic sensitive markers absent from what was sent and stored. This shows the redaction boundary, not observability of a live workflow. |
 
-The figures below come from the evidence packages in [`ai_service/evaluation/`](ai_service/evaluation/), on the code of 2 December 2026. The latest package is `final_governance_closure_2026_12/`, which records the data-governance changes and the final runs. Each row is a separate run with its own scope, so the rows shouldn't be added together. Earlier results, including those in [`docs/assessment/FINAL_PROJECT_CLOSURE_EVALUATION.md`](docs/assessment/FINAL_PROJECT_CLOSURE_EVALUATION.md), are kept as history.
+**History.** The figures below come from the evidence packages in [`ai_service/evaluation/`](ai_service/evaluation/), on the code of 2 December 2026. The latest package is `final_governance_closure_2026_12/`, which records the data-governance changes and the final runs. Each row is a separate run with its own scope, so the rows shouldn't be added together. Earlier results, including those in [`docs/assessment/FINAL_PROJECT_CLOSURE_EVALUATION.md`](docs/assessment/FINAL_PROJECT_CLOSURE_EVALUATION.md), are kept as history.
 
 | Check | Run | Result |
 |---|---|---|
@@ -312,7 +347,7 @@ The figures below come from the evidence packages in [`ai_service/evaluation/`](
 
 | These results do establish | They do not establish |
 |---|---|
-| The workflow, rules, pauses and contracts around the models behave as designed when the model calls are scripted | Live planning quality. The one bounded live run measured latency and tokens for grounded answers, but no live planning journey completed, and paid-tier cost hasn't been measured. |
+| The workflow, rules, pauses, runtime profiles and contracts around the models behave as designed when the model calls are scripted | Live planning quality. The one bounded live run measured latency and tokens for grounded answers, but no live planning journey completed, and paid-tier cost hasn't been measured. |
 | BM25 retrieves the intended knowledge-base record far more often than keyword lookup on planner-style queries. The question sets were written by the developer or an AI evaluator and haven't been independently reviewed. | The factual accuracy of generated plans. The live answer checks covered only the open evaluation corpus. Retrieval metrics say nothing about whether a provider record is true. |
 | The journey works on synthetic data | Whether real provider data is reliable |
 | The offline API and graph tests pass, and 12 signed-out browser tests passed on 1 December | That a signed-in user can complete the journey in a real browser: the four signed-in Playwright tests in `e2e/` need a Firebase test account and haven't been run |
@@ -329,9 +364,9 @@ The open gaps, grouped by area:
 | Data | No verified or permissioned provider data; real-named seed records of unknown origin (the prohibited provider's record and the doctor entries are withheld at runtime, not removed); an empty recovery-evidence registry (section 4) |
 | Product | USD budgets only, which matters most for domestic travellers; one-way flight search, so the budget is never complete; accessibility checked only against unverified evidence; refused or unclear requests shown in the itinerary layout instead of a dedicated notice |
 | Persistence | PostgreSQL persistence works but is tested only on a local throwaway database; the migration is a draft awaiting review; saved checkpoints are never purged (no retention policy yet); single worker only (section 3) |
-| Verification | No completed live planning run (primary model blocked by the provider, no live-approved data); no signed-in browser test on the current code; Firestore security rules not re-verified on the current code |
-| Privacy | The privacy and terms pages are drafts without legal review; consent isn't recorded; account deletion leaves the profile photo and backend planning data behind; logs aren't redacted |
-| Operations | No deployment pipeline, monitoring, rollback, inbound rate limiting or incident process; no medical or legal review |
+| Verification | No hosted-model evaluation on the current code and no qualified model; no completed live planning run; no live external tool or MCP run in a journey; flight search blocked (no provider); no signed-in browser test with a real Firebase account; Firestore security rules not re-verified on the current code |
+| Privacy | The privacy and terms pages are drafts without legal review; consent isn't recorded; account deletion now also tries to delete the profile photo (not verified against a live Firebase project) but leaves backend planning data behind; logs aren't redacted |
+| Operations | No deployment pipeline, production monitoring, rollback or incident process; rate limits are per process and suit a single worker only; scheduled daily and weekly workflows run deterministic checks only and haven't run on GitHub yet; no medical or legal review |
 
 | Readiness level | Decision |
 |---|---|
@@ -339,7 +374,7 @@ The open gaps, grouped by area:
 | Controlled pilot | Not ready. It would need permissioned data, a live-model evaluation, a signed-in end-to-end test, persistence in a deployed environment, consent and legal review, the deletion fixes, and monitoring. |
 | Production | Not ready. It would need everything a pilot needs, plus a deployment environment, multi-instance support, rate limiting, operations, and medical and legal governance. |
 
-The current verdict, the gap register and the owner actions that remain are in [`docs/engineering/production-readiness/`](docs/engineering/production-readiness/).
+The owner authorisations that remain (hosted-model evaluation, live tools, the hospital-beds decision, a Firebase test account) are listed in section H of the [unified evaluation report](ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md). The 4 December verdict and gap register are in [`docs/engineering/production-readiness/`](docs/engineering/production-readiness/).
 
 The full register, with severities, is [`docs/assessment/09_GAP_REGISTER_AND_READINESS.md`](docs/assessment/09_GAP_REGISTER_AND_READINESS.md).
 
@@ -356,7 +391,7 @@ A 5-minute walkthrough was recorded on 28 November 2026. It shows:
 - **the real frontend**, signed out, as a production build with the demo-mode banner;
 - **a replay of real backend runs** with scripted models: a full journey, a stop for missing recovery evidence, an over-budget review, a currency refusal, a clarifying question and free text sent at a pause.
 
-The video isn't published in this repository. The replay page opens directly in a browser with no backend: [`artifacts/demo/replay-20261128/site/index.html`](artifacts/demo/replay-20261128/site/index.html). [`artifacts/demo/GoWell_MY_Demo_Recording_Notes.md`](artifacts/demo/GoWell_MY_Demo_Recording_Notes.md) explains how the recording was made. [`artifacts/demo/GoWell_MY_Demo_Script.md`](artifacts/demo/GoWell_MY_Demo_Script.md) is the script for a signed-in demo.
+In demo mode `/health` reports `"runtime": {"execution": "scripted_replay", "tools": "mock", ...}`, so a recording can't be mistaken for a live model. The video isn't published in this repository. The replay page opens directly in a browser with no backend: [`artifacts/demo/replay-20261128/site/index.html`](artifacts/demo/replay-20261128/site/index.html). [`artifacts/demo/GoWell_MY_Demo_Recording_Notes.md`](artifacts/demo/GoWell_MY_Demo_Recording_Notes.md) explains how the recording was made. [`artifacts/demo/GoWell_MY_Demo_Script.md`](artifacts/demo/GoWell_MY_Demo_Script.md) is the script for a signed-in demo.
 
 ### Prerequisites
 
@@ -380,12 +415,14 @@ Configuration comes from environment variables or a local `.env` file, which mus
 | Variable | Purpose |
 |---|---|
 | `GOCARE_FIREBASE_PROJECT_ID` | Firebase project whose ID tokens the backend accepts |
-| `GOCARE_ENV` | `dev` or `production`. Production needs PostgreSQL with the session migration applied, plus `GOWELL_MAX_COST` and owner-confirmed model prices (`GOWELL_PRICING_JSON`); without them it refuses to start. |
+| `GOCARE_ENV` | `dev` (default), `staging` or `production`; any other value stops start-up. Production needs PostgreSQL with the session migration applied, plus `GOWELL_MAX_COST` and owner-confirmed model prices (`GOWELL_PRICING_JSON`); without them it refuses to start. It also builds only models marked `QUALIFIED_FOR_PRODUCTION` in `ai_service/src/agentic/model_registry.py`, and none is, so a production start is refused. Staging builds local models; a cloud model only with `GOWELL_CLOUD_EVAL=1`. |
+| `PLANNER_PROVIDER`, `VERIFIER_PROVIDER`, `CURATOR_PROVIDER` | `google` (default), `groq` or `ollama`. `ollama` uses a local Ollama server (`OLLAMA_BASE_URL`, loopback only) for staging; it is optional and never needed for the tests. |
 | `GOCARE_DEMO_MODE` | `on` runs the scripted agents and the synthetic scenario. It needs no model keys and is refused in production. |
 | `GOOGLE_API_KEY` | Gemini key for live mode. A placeholder is enough in demo mode. |
 | `GROQ_API_KEY`, `SERPER_API_KEY`, `RAPID_API_KEY` | Optional live-mode model and tool keys |
 | `EXTERNAL_TOOLS` | `live` enables external tool calls. Anything else keeps them stubbed. |
 | `CORS_ORIGINS` | Allowed frontend origins (default: `http://localhost:3000` and `http://127.0.0.1:3000`) |
+| `GOWELL_RATE_LIMIT`, `GOWELL_RATE_SESSIONS`, `GOWELL_RATE_CHAT`, `GOWELL_RATE_AUTH_FAILURES`, `GOWELL_RATE_IP`, `GOWELL_MAX_ACTIVE_RUNS_PER_USER`, `GOWELL_MAX_BODY_BYTES`, `GOWELL_TRUSTED_PROXIES`, `GOWELL_RUN_LIMIT_SECONDS` | Request limits (`ai_service/src/rate_limit.py`). Defaults: 3 new sessions and 10 planner runs a minute per signed-in user, 1 active run per user, 10 refused sign-ins a minute per IP, 120 requests a minute per IP, 1 MiB request bodies, a 900-second run limit. Over a limit the API answers 429 with `Retry-After`. Counters are per process and reset on restart, so they suit the single-worker demo only. |
 | `POSTGRES_URI` | Empty keeps sessions in memory. Set, it stores sessions and checkpoints in PostgreSQL; apply the session migration first (section 3). |
 
 The active knowledge base (`ai_service/src/db/medical_knowledge.db`) is git-ignored and not included. Demo mode and the offline tests run without it.
@@ -416,7 +453,16 @@ npx tsc --noEmit -p tsconfig.json --strict
 npm run lint
 ```
 
-The PostgreSQL tests run only when `GOCARE_TEST_POSTGRES_URI` points to a throwaway database. The Playwright browser journey in `e2e/` needs a real Firebase sign-in and isn't run in CI.
+The PostgreSQL tests run only when `GOCARE_TEST_POSTGRES_URI` points to a throwaway database. The Playwright browser journey in `e2e/` needs a real Firebase sign-in and isn't run in CI. Two scheduled workflows (`daily-monitoring.yml`, `weekly-evaluation.yml`) run deterministic checks with no secrets and no model or tool calls.
+
+To reproduce the 5 December offline evaluation (no network or keys needed):
+
+```bash
+# Retrieval ablation (uses the committed precomputed vectors)
+python -m ai_service.evaluation.final_engineering_completion_2026_12.rag_ablation.run_ablation --date 2026-12-05 --out <output folder>
+# Agent and system scenarios (scripted agents, network blocked)
+python -m pytest ai_service/test/agentic/test_final_eval_v1_scenarios.py ai_service/test/agentic/test_final_eval_v1_security.py
+```
 
 ## 8. Project Evolution and Documentation
 
@@ -457,6 +503,9 @@ None of these later capabilities is claimed for the original project. Against th
 | [`docs/assessment/EXECUTIVE_SUMMARY.md`](docs/assessment/EXECUTIVE_SUMMARY.md) | Validation summary of 2026-11-28 |
 | [`docs/assessment/TEST_RESULT_INDEX.md`](docs/assessment/TEST_RESULT_INDEX.md) | Every test and evaluation result, by mode |
 | [`docs/assessment/09_GAP_REGISTER_AND_READINESS.md`](docs/assessment/09_GAP_REGISTER_AND_READINESS.md) | Gap register and readiness |
+| [`ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md`](ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md) | Latest evaluation (5 December 2026): runtime profiles, results by category, authorisations still needed |
+| [`ai_service/evaluation/moh_beds_restricted_readiness_2026_12_05/EVIDENCE_PACKAGE.md`](ai_service/evaluation/moh_beds_restricted_readiness_2026_12_05/EVIDENCE_PACKAGE.md) | Hospital-beds restricted candidate and the owner decision it awaits |
+| [`ai_service/evaluation/README.md`](ai_service/evaluation/README.md) | Evaluation packages, newest first |
 | [`docs/README.md`](docs/README.md) | Full documentation index |
 
 ## License

@@ -1,0 +1,2 @@
+# Generated monitoring reports (local runs and CI artifacts); kept out of Git.
+*.json

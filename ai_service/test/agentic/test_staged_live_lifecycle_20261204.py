@@ -248,8 +248,11 @@ def test_gate_neutralising_fixture_is_test_only_and_used_only_by_designated_modu
     # Inline neutralisation (module-scoped, not the fixture) only where an evaluation runs the production tool over
     # the evaluation corpus or a negative-control harness; plus the fixture's own definition.
     inline = re.compile(r'setattr\(\s*(dg|data_governance)\s*,\s*"runtime_eligibility_reason"')
+    # test_live_bounded_v1_harness.py (added 2026-12-05): the live evaluation runner's opt-in
+    # GOWELL_LIVE_EVAL_KB_MODE=rights_neutral_evaluation (default governed), with its own test proving the default.
     assert {p.name for p in tests if inline.search(p.read_text(encoding="utf-8"))} == {
-        "conftest.py", "test_agent_arch_harness.py", "test_rag_ablation_20261204.py"}
+        "conftest.py", "test_agent_arch_harness.py", "test_rag_ablation_20261204.py",
+        "test_live_bounded_v1_harness.py"}
     # The real-governance modules never use it.
     for name in ("test_record_level_governance_20261204.py", "test_data_governance_exclusion.py"):
         assert not usage.search((ROOT / "ai_service" / "test" / "agentic" / name).read_text("utf-8"))

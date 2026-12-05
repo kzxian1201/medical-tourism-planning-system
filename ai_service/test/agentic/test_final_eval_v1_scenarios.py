@@ -48,6 +48,15 @@ API_E2E = "API E2E (in-process TestClient over /chat/stream; scripted agents; ne
 TOOL_INTEG = "Integration (real tool objects; default runtime configuration; network blocked)"
 
 
+@pytest.fixture(autouse=True)
+def evaluation_rate_limits(monkeypatch):
+    """2026-12-05: a benchmark client sends runs faster than the per-user demo limits (ai_service/src/rate_limit.py);
+    it gets the evaluation harness's documented rates. The limits themselves: test_rate_limit_20261205.py."""
+    from ai_service.evaluation.live_bounded_v1.harness import EVALUATION_RATE_LIMITS
+    for name, value in EVALUATION_RATE_LIMITS.items():
+        monkeypatch.setenv(name, value)
+
+
 @pytest.fixture(scope="module")
 def rec():
     r = Recorder("agent_system")

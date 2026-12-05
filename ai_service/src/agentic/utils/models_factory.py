@@ -90,10 +90,37 @@ def _load_groq(model_name: str,api_key: str,*,max_output_tokens: int,
         timeout=timeout_seconds,
     )
 
+LOOPBACK_HOSTS = {"127.0.0.1", "localhost", "::1"}
+
+
+def _load_ollama(model_name: str, base_url: str, *, max_output_tokens: int,
+                 timeout_seconds: Optional[float] = None) -> BaseChatModel:
+    """Local staging runtime (2026-12-05): an Ollama model through its OpenAI-compatible endpoint.
+
+    Uses the already-installed langchain_openai client (no new dependency, no LiteLLM). Loopback only: a
+    remote URL would send prompts off the machine, so it is refused. Ollama ignores the API key; a fixed
+    placeholder is sent. Nothing is downloaded here: `ollama pull <model>` is a manual, optional step.
+    """
+    from urllib.parse import urlparse
+    from langchain_openai import ChatOpenAI
+
+    host = urlparse(base_url or "").hostname
+    if host not in LOOPBACK_HOSTS:
+        raise ModelFactoryError("OLLAMA_BASE_URL must point at this machine (127.0.0.1, localhost or ::1)")
+    logger.info("Initializing local Ollama model: %s", model_name)
+    return ChatOpenAI(model=model_name, base_url=base_url, api_key="ollama-local", temperature=0.1,
+                      max_tokens=max_output_tokens, max_retries=GROQ_SDK_RETRIES, timeout=timeout_seconds)
+
+
+class ModelNotAdmittedError(ModelFactoryError):
+    """The environment does not admit this primary model (model_registry.admission). Never falls back."""
+    refuse_fallback = True
+
+
 # Provider extension point: a new provider is one loader function plus one entry in each table (and its
 # models in model_registry.py). No gateway or proxy is required.
-PROVIDER_LOADERS = {"google": "_load_gemini", "groq": "_load_groq"}
-PROVIDER_KEYS = {"google": "google_api_key", "groq": "groq_api_key"}
+PROVIDER_LOADERS = {"google": "_load_gemini", "groq": "_load_groq", "ollama": "_load_ollama"}
+PROVIDER_KEYS = {"google": "google_api_key", "groq": "groq_api_key", "ollama": "ollama_base_url"}
 
 # Model Specification
 def _get_model_candidates(role: ModelRole,config: AppConfig) -> list[tuple[str, str]]:
@@ -107,6 +134,12 @@ def _get_model_candidates(role: ModelRole,config: AppConfig) -> list[tuple[str, 
     Groq is reserved primarily for independent auditing.
     """
     models = config.models
+
+    # 2026-12-05: a non-default provider for planner/curator/verifier is exactly one candidate (no cloud
+    # fallback behind a local model, no Gemini fallback behind another provider).
+    provider = getattr(models, f"{role}_provider", "google")
+    if role in ("planner", "curator", "verifier") and provider != "google":
+        return [(provider, getattr(models, f"{role}_primary"))]
 
     if role == "planner":
         return [
@@ -200,9 +233,24 @@ def _registry_gate(role: ModelRole, candidates: list[ModelCandidate]) -> list[Mo
     if record is None:
         logger.warning("Model %s:%s for role %s is not in the model registry (UNVERIFIED)",
                        provider, model_name, role)
+    # Environment admission (2026-12-05): production builds only QUALIFIED_FOR_PRODUCTION models, staging only
+    # local models or the explicit cloud-evaluation lane; an unadmitted primary is refused, never substituted.
+    from ..env import app_env
+    from ..model_registry import CLOUD_EVAL_ENV, admission
+    environment = app_env()
+    cloud_eval = os.getenv(CLOUD_EVAL_ENV, "").strip().lower() in {"1", "true", "yes", "on"}
+    admitted, reason = admission(environment, provider, model_name, role, cloud_eval=cloud_eval)
+    if not admitted:
+        raise ModelNotAdmittedError(
+            f"Model '{provider}/{model_name}' for role '{role}' is not admitted in environment '{environment}': {reason}")
     kept = [candidates[0]]
     for provider, model_name in rest:
         record = lookup(provider, model_name)
+        if record is not None and record.selectable and not admission(
+                environment, provider, model_name, role, cloud_eval=cloud_eval)[0]:
+            logger.warning("Skipping construction-time candidate %s:%s for role %s (not admitted in %s)",
+                           provider, model_name, role, environment)
+            continue
         if record is None or not record.selectable:
             logger.warning("Skipping construction-time candidate %s:%s for role %s (%s)", provider, model_name,
                            role, "not registered" if record is None else record.lifecycle.value)

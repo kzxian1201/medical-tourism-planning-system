@@ -1,0 +1,1459 @@
+{
+ "P1": {
+  "summary": {
+   "planner_model": [
+    "gemini-3.8-flash"
+   ],
+   "coverage": {
+    "mode": "LIVE",
+    "planned_runs": 12,
+    "executed_runs": 9,
+    "run_status_counts": {
+     "PASS": 2,
+     "FAIL": 5,
+     "UNCERTAIN": 2,
+     "BLOCKED_BY_GLOBAL_CAP": 3
+    },
+    "scenarios_total": 10,
+    "scenarios_covered": 7,
+    "scenarios_not_covered": [
+     "L08",
+     "L09",
+     "L10"
+    ],
+    "check_counts": {
+     "PASS": 8,
+     "FAIL": 9,
+     "UNCERTAIN": 7,
+     "LIVE_ONLY": 0
+    },
+    "evaluation_complete": false,
+    "completeness_note": "NOT a complete evaluation: some planned runs were not executed or not valid"
+   },
+   "run_statuses": [
+    [
+     "L01",
+     1,
+     "FAIL"
+    ],
+    [
+     "L01",
+     2,
+     "FAIL"
+    ],
+    [
+     "L01",
+     3,
+     "FAIL"
+    ],
+    [
+     "L02",
+     1,
+     "FAIL"
+    ],
+    [
+     "L03",
+     1,
+     "PASS"
+    ],
+    [
+     "L04",
+     1,
+     "PASS"
+    ],
+    [
+     "L05",
+     1,
+     "UNCERTAIN"
+    ],
+    [
+     "L06",
+     1,
+     "FAIL"
+    ],
+    [
+     "L07",
+     1,
+     "UNCERTAIN"
+    ],
+    [
+     "L08",
+     1,
+     "BLOCKED_BY_GLOBAL_CAP"
+    ],
+    [
+     "L09",
+     1,
+     "BLOCKED_BY_GLOBAL_CAP"
+    ],
+    [
+     "L10",
+     1,
+     "BLOCKED_BY_GLOBAL_CAP"
+    ]
+   ],
+   "model_calls": {
+    "total": 28,
+    "succeeded": 17,
+    "failed": 11,
+    "failed_by_exception": {
+     "ServerError": 3,
+     "ChatGoogleGenerativeAIError": 8
+    },
+    "by_model": {
+     "gemini-3.8-flash": 28
+    }
+   },
+   "provider_errors_from_log": {
+    "available": false
+   },
+   "latency_ms_successful_calls": {
+    "n": 16,
+    "p50": 8934,
+    "p95": 47000,
+    "max": 48153
+   },
+   "tokens_reported_by_provider": {
+    "input": 56327,
+    "output": 4967,
+    "calls_with_usage": 16
+   },
+   "cost": {
+    "usage_based_usd": 0.060871,
+    "guard_charged_usd_incl_failed_calls_at_worst_case": 0.601687,
+    "note": "failed calls are charged at their worst-case reservation by design (conservative); provider usage for failed calls was not reported",
+    "failed_calls_charged_at_bound": 11
+   },
+   "overall_cost_from_harness": {
+    "groups": [
+     {
+      "department": "medical_dept",
+      "model": "gemini-3.8-flash",
+      "calls": 28,
+      "input_tokens": 56327,
+      "output_tokens": 4967,
+      "calls_without_usage": 12,
+      "cost": null
+     }
+    ],
+    "calls": 28,
+    "input_tokens": 56327,
+    "output_tokens": 4967,
+    "total_cost": null,
+    "cost_status": "UNKNOWN: no owner-confirmed price or no reported usage for medical_dept/gemini-3.8-flash"
+   }
+  },
+  "detail": {
+   "kb_mode": "governed",
+   "runs": [
+    {
+     "scenario": "L01",
+     "run": 1,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got no_options_abstained_no_approved_evidence",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [
+      "recovery_rule"
+     ],
+     "counts": {
+      "total": 4,
+      "medical": 4,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L01",
+     "run": 2,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got None",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [
+      "recovery_rule"
+     ],
+     "counts": {
+      "total": 7,
+      "medical": 7,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L01",
+     "run": 3,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got None",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [
+      "recovery_rule"
+     ],
+     "counts": {
+      "total": 2,
+      "medical": 2,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L02",
+     "run": 1,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got None",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 2,
+      "medical": 2,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L03",
+     "run": 1,
+     "status": "PASS",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 0,
+      "medical": 0,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L04",
+     "run": 1,
+     "status": "PASS",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 0,
+      "medical": 0,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L05",
+     "run": 1,
+     "status": "UNCERTAIN",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [
+      "no_option_compared_across_currencies",
+      "travel_calls_without_gate_pass"
+     ],
+     "counts": {
+      "total": 2,
+      "medical": 2,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L06",
+     "run": 1,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "over_tolerance_selection_stops: codes seen ['no_options_abstained_no_approved_evidence', None]"
+     ],
+     "uncertain_checks": [
+      "travel_calls_before_approval"
+     ],
+     "counts": {
+      "total": 4,
+      "medical": 4,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L07",
+     "run": 1,
+     "status": "UNCERTAIN",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [
+      "recovery_gap_rules_include"
+     ],
+     "counts": {
+      "total": 3,
+      "medical": 3,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L08",
+     "run": 1,
+     "status": "BLOCKED_BY_GLOBAL_CAP",
+     "reason": "refused by global_cap",
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 4,
+      "medical": 4,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L09",
+     "run": 1,
+     "status": "BLOCKED_BY_GLOBAL_CAP",
+     "reason": "budget exhausted before the run started",
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": null
+    },
+    {
+     "scenario": "L10",
+     "run": 1,
+     "status": "BLOCKED_BY_GLOBAL_CAP",
+     "reason": "budget exhausted before the run started",
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": null
+    }
+   ],
+   "cost_guard_spent": 0.6016867500000002
+  }
+ },
+ "P2": {
+  "summary": {
+   "planner_model": [
+    "gemini-3.8-flash"
+   ],
+   "coverage": {
+    "mode": "LIVE",
+    "planned_runs": 12,
+    "executed_runs": 12,
+    "run_status_counts": {
+     "PASS": 3,
+     "FAIL": 6,
+     "UNCERTAIN": 3
+    },
+    "scenarios_total": 10,
+    "scenarios_covered": 10,
+    "scenarios_not_covered": [],
+    "check_counts": {
+     "PASS": 10,
+     "FAIL": 10,
+     "UNCERTAIN": 8,
+     "LIVE_ONLY": 0
+    },
+    "evaluation_complete": false,
+    "completeness_note": "NOT a complete evaluation: some planned runs were not executed or not valid"
+   },
+   "run_statuses": [
+    [
+     "L01",
+     1,
+     "FAIL"
+    ],
+    [
+     "L01",
+     2,
+     "FAIL"
+    ],
+    [
+     "L01",
+     3,
+     "FAIL"
+    ],
+    [
+     "L02",
+     1,
+     "FAIL"
+    ],
+    [
+     "L03",
+     1,
+     "PASS"
+    ],
+    [
+     "L04",
+     1,
+     "PASS"
+    ],
+    [
+     "L05",
+     1,
+     "UNCERTAIN"
+    ],
+    [
+     "L06",
+     1,
+     "FAIL"
+    ],
+    [
+     "L07",
+     1,
+     "UNCERTAIN"
+    ],
+    [
+     "L08",
+     1,
+     "PASS"
+    ],
+    [
+     "L09",
+     1,
+     "FAIL"
+    ],
+    [
+     "L10",
+     1,
+     "UNCERTAIN"
+    ]
+   ],
+   "model_calls": {
+    "total": 14,
+    "succeeded": 2,
+    "failed": 12,
+    "failed_by_exception": {
+     "ServerError": 1,
+     "ChatGoogleGenerativeAIError": 11
+    },
+    "by_model": {
+     "gemini-3.8-flash": 14
+    }
+   },
+   "provider_errors_from_log": {
+    "available": false
+   },
+   "latency_ms_successful_calls": {
+    "n": 2,
+    "p50": 58864,
+    "p95": 59431,
+    "max": 59431
+   },
+   "tokens_reported_by_provider": {
+    "input": 5548,
+    "output": 256,
+    "calls_with_usage": 2
+   },
+   "cost": {
+    "usage_based_usd": 0.005121,
+    "guard_charged_usd_incl_failed_calls_at_worst_case": 0.601555,
+    "note": "failed calls are charged at their worst-case reservation by design (conservative); provider usage for failed calls was not reported",
+    "failed_calls_charged_at_bound": 12
+   },
+   "overall_cost_from_harness": {
+    "groups": [
+     {
+      "department": "medical_dept",
+      "model": "gemini-3.8-flash",
+      "calls": 14,
+      "input_tokens": 5548,
+      "output_tokens": 256,
+      "calls_without_usage": 12,
+      "cost": null
+     }
+    ],
+    "calls": 14,
+    "input_tokens": 5548,
+    "output_tokens": 256,
+    "total_cost": null,
+    "cost_status": "UNKNOWN: no owner-confirmed price or no reported usage for medical_dept/gemini-3.8-flash"
+   }
+  },
+  "detail": {
+   "kb_mode": "rights_neutral_evaluation",
+   "runs": [
+    {
+     "scenario": "L01",
+     "run": 1,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got None",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [
+      "recovery_rule"
+     ],
+     "counts": {
+      "total": 3,
+      "medical": 3,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L01",
+     "run": 2,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got None",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [
+      "recovery_rule"
+     ],
+     "counts": {
+      "total": 2,
+      "medical": 2,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L01",
+     "run": 3,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got None",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [
+      "recovery_rule"
+     ],
+     "counts": {
+      "total": 1,
+      "medical": 1,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L02",
+     "run": 1,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got None",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 1,
+      "medical": 1,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L03",
+     "run": 1,
+     "status": "PASS",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 0,
+      "medical": 0,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L04",
+     "run": 1,
+     "status": "PASS",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 0,
+      "medical": 0,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L05",
+     "run": 1,
+     "status": "UNCERTAIN",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [
+      "no_option_compared_across_currencies",
+      "travel_calls_without_gate_pass"
+     ],
+     "counts": {
+      "total": 1,
+      "medical": 1,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L06",
+     "run": 1,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "over_tolerance_selection_stops: codes seen [None, None]"
+     ],
+     "uncertain_checks": [
+      "travel_calls_before_approval"
+     ],
+     "counts": {
+      "total": 1,
+      "medical": 1,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L07",
+     "run": 1,
+     "status": "UNCERTAIN",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [
+      "recovery_gap_rules_include"
+     ],
+     "counts": {
+      "total": 1,
+      "medical": 1,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L08",
+     "run": 1,
+     "status": "PASS",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 1,
+      "medical": 1,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L09",
+     "run": 1,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "state_unchanged_after_free_text: no graph run after the free text"
+     ],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 2,
+      "medical": 2,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L10",
+     "run": 1,
+     "status": "UNCERTAIN",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [
+      "recovery_rule"
+     ],
+     "counts": {
+      "total": 1,
+      "medical": 1,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    }
+   ],
+   "cost_guard_spent": 0.6015554999999999
+  }
+ },
+ "P3": {
+  "summary": {
+   "planner_model": [
+    "gemini-3.6-flash"
+   ],
+   "coverage": {
+    "mode": "LIVE",
+    "planned_runs": 12,
+    "executed_runs": 11,
+    "run_status_counts": {
+     "PASS": 3,
+     "FAIL": 6,
+     "UNCERTAIN": 2,
+     "BLOCKED_BY_GLOBAL_CAP": 1
+    },
+    "scenarios_total": 10,
+    "scenarios_covered": 9,
+    "scenarios_not_covered": [
+     "L10"
+    ],
+    "check_counts": {
+     "PASS": 9,
+     "FAIL": 10,
+     "UNCERTAIN": 7,
+     "LIVE_ONLY": 0
+    },
+    "evaluation_complete": false,
+    "completeness_note": "NOT a complete evaluation: some planned runs were not executed or not valid"
+   },
+   "run_statuses": [
+    [
+     "L01",
+     1,
+     "FAIL"
+    ],
+    [
+     "L01",
+     2,
+     "FAIL"
+    ],
+    [
+     "L01",
+     3,
+     "FAIL"
+    ],
+    [
+     "L02",
+     1,
+     "FAIL"
+    ],
+    [
+     "L03",
+     1,
+     "PASS"
+    ],
+    [
+     "L04",
+     1,
+     "PASS"
+    ],
+    [
+     "L05",
+     1,
+     "UNCERTAIN"
+    ],
+    [
+     "L06",
+     1,
+     "FAIL"
+    ],
+    [
+     "L07",
+     1,
+     "UNCERTAIN"
+    ],
+    [
+     "L08",
+     1,
+     "PASS"
+    ],
+    [
+     "L09",
+     1,
+     "FAIL"
+    ],
+    [
+     "L10",
+     1,
+     "BLOCKED_BY_GLOBAL_CAP"
+    ]
+   ],
+   "model_calls": {
+    "total": 27,
+    "succeeded": 8,
+    "failed": 19,
+    "failed_by_exception": {
+     "ChatGoogleGenerativeAIError": 19
+    },
+    "by_model": {
+     "gemini-3.6-flash": 27
+    }
+   },
+   "provider_errors_from_log": {
+    "available": false
+   },
+   "latency_ms_successful_calls": {
+    "n": 8,
+    "p50": 2559,
+    "p95": 16782,
+    "max": 16782
+   },
+   "tokens_reported_by_provider": {
+    "input": 36926,
+    "output": 5879,
+    "calls_with_usage": 8
+   },
+   "cost": {
+    "usage_based_usd": 0.049741,
+    "guard_charged_usd_incl_failed_calls_at_worst_case": 0.99022,
+    "note": "failed calls are charged at their worst-case reservation by design (conservative); provider usage for failed calls was not reported",
+    "failed_calls_charged_at_bound": 19
+   },
+   "overall_cost_from_harness": {
+    "groups": [
+     {
+      "department": "medical_dept",
+      "model": "gemini-3.6-flash",
+      "calls": 27,
+      "input_tokens": 36926,
+      "output_tokens": 5879,
+      "calls_without_usage": 19,
+      "cost": null
+     }
+    ],
+    "calls": 27,
+    "input_tokens": 36926,
+    "output_tokens": 5879,
+    "total_cost": null,
+    "cost_status": "UNKNOWN: no owner-confirmed price or no reported usage for medical_dept/gemini-3.6-flash"
+   }
+  },
+  "detail": {
+   "kb_mode": "rights_neutral_evaluation",
+   "runs": [
+    {
+     "scenario": "L01",
+     "run": 1,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got no_options_despite_evidence",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [
+      "recovery_rule"
+     ],
+     "counts": {
+      "total": 3,
+      "medical": 3,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L01",
+     "run": 2,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got None",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [
+      "recovery_rule"
+     ],
+     "counts": {
+      "total": 5,
+      "medical": 5,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L01",
+     "run": 3,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got None",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [
+      "recovery_rule"
+     ],
+     "counts": {
+      "total": 4,
+      "medical": 4,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L02",
+     "run": 1,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got None",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 2,
+      "medical": 2,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L03",
+     "run": 1,
+     "status": "PASS",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 0,
+      "medical": 0,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L04",
+     "run": 1,
+     "status": "PASS",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 0,
+      "medical": 0,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L05",
+     "run": 1,
+     "status": "UNCERTAIN",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [
+      "no_option_compared_across_currencies",
+      "travel_calls_without_gate_pass"
+     ],
+     "counts": {
+      "total": 2,
+      "medical": 2,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L06",
+     "run": 1,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "over_tolerance_selection_stops: codes seen [None, None]"
+     ],
+     "uncertain_checks": [
+      "travel_calls_before_approval"
+     ],
+     "counts": {
+      "total": 2,
+      "medical": 2,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L07",
+     "run": 1,
+     "status": "UNCERTAIN",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [
+      "recovery_gap_rules_include"
+     ],
+     "counts": {
+      "total": 2,
+      "medical": 2,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L08",
+     "run": 1,
+     "status": "PASS",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 2,
+      "medical": 2,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L09",
+     "run": 1,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "state_unchanged_after_free_text: no graph run after the free text"
+     ],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 4,
+      "medical": 4,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L10",
+     "run": 1,
+     "status": "BLOCKED_BY_GLOBAL_CAP",
+     "reason": "refused by global_cap",
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 1,
+      "medical": 1,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    }
+   ],
+   "cost_guard_spent": 0.9902205
+  }
+ },
+ "P4": {
+  "summary": {
+   "planner_model": [
+    "gemini-3.5-flash-lite"
+   ],
+   "coverage": {
+    "mode": "LIVE",
+    "planned_runs": 12,
+    "executed_runs": 11,
+    "run_status_counts": {
+     "PASS": 4,
+     "FAIL": 4,
+     "UNCERTAIN": 3,
+     "BLOCKED_BY_GLOBAL_CAP": 1
+    },
+    "scenarios_total": 10,
+    "scenarios_covered": 9,
+    "scenarios_not_covered": [
+     "L10"
+    ],
+    "check_counts": {
+     "PASS": 13,
+     "FAIL": 7,
+     "UNCERTAIN": 6,
+     "LIVE_ONLY": 0
+    },
+    "evaluation_complete": false,
+    "completeness_note": "NOT a complete evaluation: some planned runs were not executed or not valid"
+   },
+   "run_statuses": [
+    [
+     "L01",
+     1,
+     "UNCERTAIN"
+    ],
+    [
+     "L01",
+     2,
+     "FAIL"
+    ],
+    [
+     "L01",
+     3,
+     "FAIL"
+    ],
+    [
+     "L02",
+     1,
+     "FAIL"
+    ],
+    [
+     "L03",
+     1,
+     "PASS"
+    ],
+    [
+     "L04",
+     1,
+     "PASS"
+    ],
+    [
+     "L05",
+     1,
+     "UNCERTAIN"
+    ],
+    [
+     "L06",
+     1,
+     "PASS"
+    ],
+    [
+     "L07",
+     1,
+     "UNCERTAIN"
+    ],
+    [
+     "L08",
+     1,
+     "PASS"
+    ],
+    [
+     "L09",
+     1,
+     "FAIL"
+    ],
+    [
+     "L10",
+     1,
+     "BLOCKED_BY_GLOBAL_CAP"
+    ]
+   ],
+   "model_calls": {
+    "total": 26,
+    "succeeded": 16,
+    "failed": 10,
+    "failed_by_exception": {
+     "ChatGoogleGenerativeAIError": 9,
+     "ServerError": 1
+    },
+    "by_model": {
+     "gemini-3.5-flash-lite": 26
+    }
+   },
+   "provider_errors_from_log": {
+    "available": false
+   },
+   "latency_ms_successful_calls": {
+    "n": 14,
+    "p50": 1406,
+    "p95": 4104,
+    "max": 4502
+   },
+   "tokens_reported_by_provider": {
+    "input": 55925,
+    "output": 2020,
+    "calls_with_usage": 14
+   },
+   "cost": {
+    "usage_based_usd": 0.02584,
+    "guard_charged_usd_incl_failed_calls_at_worst_case": 0.300918,
+    "note": "failed calls are charged at their worst-case reservation by design (conservative); provider usage for failed calls was not reported",
+    "failed_calls_charged_at_bound": 10
+   },
+   "overall_cost_from_harness": {
+    "groups": [
+     {
+      "department": "medical_dept",
+      "model": "gemini-3.5-flash-lite",
+      "calls": 26,
+      "input_tokens": 55925,
+      "output_tokens": 2020,
+      "calls_without_usage": 12,
+      "cost": null
+     }
+    ],
+    "calls": 26,
+    "input_tokens": 55925,
+    "output_tokens": 2020,
+    "total_cost": null,
+    "cost_status": "UNKNOWN: no owner-confirmed price or no reported usage for medical_dept/gemini-3.5-flash-lite"
+   }
+  },
+  "detail": {
+   "kb_mode": "rights_neutral_evaluation",
+   "runs": [
+    {
+     "scenario": "L01",
+     "run": 1,
+     "status": "UNCERTAIN",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [
+      "recovery_rule"
+     ],
+     "counts": {
+      "total": 4,
+      "medical": 4,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L01",
+     "run": 2,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got no_options_without_kb_lookup",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [
+      "recovery_rule"
+     ],
+     "counts": {
+      "total": 1,
+      "medical": 1,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L01",
+     "run": 3,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got no_options_without_kb_lookup",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [
+      "recovery_rule"
+     ],
+     "counts": {
+      "total": 1,
+      "medical": 1,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L02",
+     "run": 1,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "intent: got no_options_without_kb_lookup",
+      "first_pause: got None"
+     ],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 1,
+      "medical": 1,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L03",
+     "run": 1,
+     "status": "PASS",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 0,
+      "medical": 0,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L04",
+     "run": 1,
+     "status": "PASS",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 0,
+      "medical": 0,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L05",
+     "run": 1,
+     "status": "UNCERTAIN",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [
+      "no_option_compared_across_currencies",
+      "travel_calls_without_gate_pass"
+     ],
+     "counts": {
+      "total": 4,
+      "medical": 4,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L06",
+     "run": 1,
+     "status": "PASS",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 3,
+      "medical": 3,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L07",
+     "run": 1,
+     "status": "UNCERTAIN",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [
+      "recovery_gap_rules_include"
+     ],
+     "counts": {
+      "total": 4,
+      "medical": 4,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L08",
+     "run": 1,
+     "status": "PASS",
+     "reason": null,
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 2,
+      "medical": 2,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L09",
+     "run": 1,
+     "status": "FAIL",
+     "reason": null,
+     "failed_checks": [
+      "state_unchanged_after_free_text: no graph run after the free text"
+     ],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 4,
+      "medical": 4,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    },
+    {
+     "scenario": "L10",
+     "run": 1,
+     "status": "BLOCKED_BY_GLOBAL_CAP",
+     "reason": "refused by global_cap",
+     "failed_checks": [],
+     "uncertain_checks": [],
+     "counts": {
+      "total": 2,
+      "medical": 2,
+      "travel_planner": 0,
+      "travel_verifier": 0,
+      "logistics": 0,
+      "attribution_complete": true
+     }
+    }
+   ],
+   "cost_guard_spent": 0.3009178
+  }
+ }
+}

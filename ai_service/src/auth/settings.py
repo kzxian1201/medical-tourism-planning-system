@@ -13,7 +13,7 @@ from typing import Mapping, Optional
 PROJECT_ID_VAR = "GOCARE_FIREBASE_PROJECT_ID"
 EMULATOR_VAR = "FIREBASE_AUTH_EMULATOR_HOST"
 ENVIRONMENT_VARS = ("GOCARE_ENV", "ENV")
-KNOWN_ENVIRONMENTS = {"dev": "dev", "prod": "prod", "production": "prod"}
+KNOWN_ENVIRONMENTS = {"dev": "dev", "staging": "staging", "prod": "prod", "production": "prod"}   # same names as agentic.env (2026-12-05)
 
 # The verifier needs no credential and takes no option from the environment.
 # One of these being set means somebody expects different behaviour.
@@ -50,7 +50,7 @@ def strict_environment(environ: Optional[Mapping[str, str]] = None) -> str:
             continue
         value = KNOWN_ENVIRONMENTS.get(raw.strip().lower())
         if value is None:
-            raise AuthConfigurationError(f"{name} is not a known environment (dev, prod or production)")
+            raise AuthConfigurationError(f"{name} is not a known environment (dev, staging or prod)")
         chosen = chosen or value
     return chosen or "dev"
 

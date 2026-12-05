@@ -1,0 +1,45 @@
+Test summary for the 2026-12-05 unified evaluation, extracted verbatim from the local logs in this folder.
+The raw .log files are git-ignored (repository convention: they contain machine-specific paths).
+
+1. Full backend suite, offline:  pytest -q -p no:cacheprovider -rs ai_service/test
+   3860 passed, 26 skipped, 603 warnings in 214.15s (0:03:34)
+   Skipped tests:
+     SKIPPED [1] ai_service/test/agentic/test_db01_postgres_process_restart.py:102: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_db01_postgres_process_restart.py:124: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_db02_durable_session_registry.py:119: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_db02_durable_session_registry.py:125: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_db02_durable_session_registry.py:140: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_db02_durable_session_registry.py:157: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_db02_durable_session_registry.py:176: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_db02_durable_session_registry.py:193: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_db02_durable_session_registry.py:214: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_db02_durable_session_registry.py:271: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_db02_durable_session_registry.py:305: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_live_bounded_v1_harness.py:328: REAL GEMINI API CALLS NOT AUTHORISED (needs GOWELL_LIVE_EVAL=1 and a valid owner authorisation file)
+     SKIPPED [1] ai_service/test/agentic/test_live_bounded_v1_harness.py:402: LOCAL STAGING PASS NOT CONFIGURED (needs GOWELL_LOCAL_EVAL=1, LOCAL_EVAL_MODEL and a reachable local Ollama)
+     SKIPPED [1] ai_service/test/agentic/test_r2b_persistence_and_api.py:203: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_r2b_persistence_and_api.py:253: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_r2b_persistence_and_api.py:274: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_r3_s1_redo_session.py:150: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [3] ai_service/test/agentic/test_r3_s1_redo_session.py:180: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_r3_s1_redo_session.py:198: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_r3_s1_redo_session.py:232: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_wave0_1c_retry_ledger_migration.py:102: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_wave0_1c_retry_ledger_migration.py:115: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_wave0_1c_retry_ledger_migration.py:132: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+     SKIPPED [1] ai_service/test/agentic/test_wave0_1c_retry_ledger_migration.py:141: set GOCARE_TEST_POSTGRES_URI to a throwaway database
+
+2. PostgreSQL-dependent modules + monitoring, separate run against a local throwaway PostgreSQL 18 (deleted afterwards):
+   76 passed, 33 warnings in 20.92s
+
+3. Frontend:  node --import ./test/support/register.mjs --test test/*.test.mjs
+   # tests 347
+   # pass 347
+   # fail 0
+   # cancelled 0
+   # skipped 0
+
+4. npx tsc --noEmit -p tsconfig.json --strict: exit 0, no output (frontend_tsc.log is empty)
+5. python scripts/gen_frontend_types.py --check: exit 0, no output (contract_check.log is empty)
+
+6. Re-run on the same working tree before the repository consolidation commit (2026-12-05): backend 3860 passed, 0 failed, 26 skipped; frontend 347/347; tsc 0 errors; contract check exit 0; lint clean.

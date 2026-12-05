@@ -1,0 +1,4183 @@
+{
+ "mode": "LIVE",
+ "kb_mode": "governed",
+ "results": [
+  {
+   "scenario": "L01",
+   "repeat": 1,
+   "intent": "normal journey",
+   "status": "FAIL",
+   "steps": [
+    {
+     "step": "start",
+     "request": {
+      "user_input": "I need a knee replacement in Kuala Lumpur. I use a wheelchair."
+     },
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "The planner did not return any treatment options.",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": {
+      "outcome": "result:failed",
+      "duration_ms": 47190,
+      "decisions": {
+       "paused_before": [],
+       "workflow": {
+        "status": "error",
+        "stage": null,
+        "errors": 1,
+        "last_error_code": "no_options_abstained_no_approved_evidence",
+        "last_error_stage": "medical_planning"
+       },
+       "medical": {
+        "options": 0,
+        "kb_matched_hospital": 0,
+        "kb_matched_treatment": 0,
+        "options_citing_evidence_ids": 0,
+        "selected_plan_position": null
+       },
+       "travel_verification": null,
+       "recovery": null,
+       "currency_evidence_records": 0,
+       "retries": {
+        "medical": "failed"
+       },
+       "retry_detail": {
+        "medical": {
+         "attempts": 1,
+         "outcome": "failed",
+         "failure_reasons": [
+          null
+         ],
+         "failure_categories": [
+          "semantic"
+         ],
+         "fallback": {
+          "use_fallback": false,
+          "reason": "no_further_attempt",
+          "category": "semantic",
+          "model": null
+         },
+         "fallback_applied": null
+        }
+       },
+       "proposal": {
+        "status": "failed",
+        "verification_passed": false,
+        "human_approval_required": false,
+        "budget_status": null,
+        "within_budget": null,
+        "missing_components": []
+       },
+       "safety": null
+      },
+      "model_calls": [
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 6488,
+        "node": "model",
+        "input_tokens": 2774,
+        "output_tokens": 142,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24452-7c0f-7674-a0ea-5c68ee649ab6",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 1,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.002613,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 6283
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 17147,
+        "node": "model",
+        "input_tokens": 3402,
+        "output_tokens": 141,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24452-95a8-760f-ac56-36e1ab7b6588",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 2,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.00308025,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 17051
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 7416,
+        "node": "model",
+        "input_tokens": 3985,
+        "output_tokens": 621,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24452-d8df-72c2-9269-b8974b1ad347",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 3,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.0053175,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 7404
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 14545,
+        "node": "model",
+        "input_tokens": 4629,
+        "output_tokens": 1501,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24452-f5f9-73f6-b72f-180a0f57f41f",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 4,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.0091005,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 14083
+       }
+      ],
+      "totals": {
+       "model_calls": 4,
+       "tool_calls": 5,
+       "input_tokens": 14790,
+       "output_tokens": 2405,
+       "estimated_cost": 0.020111249999999997
+      }
+     }
+    },
+    {
+     "step": "select first medical card",
+     "skipped": "no medical card to select",
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "The planner did not return any treatment options.",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": null
+    }
+   ],
+   "reason": null,
+   "checks": [
+    {
+     "assertion": "intent",
+     "result": "FAIL",
+     "detail": "got no_options_abstained_no_approved_evidence"
+    },
+    {
+     "assertion": "first_pause",
+     "result": "FAIL",
+     "detail": "got None"
+    },
+    {
+     "assertion": "recovery_rule",
+     "result": "UNCERTAIN",
+     "detail": "no recovery check recorded"
+    },
+    {
+     "assertion": "verifier_calls",
+     "result": "PASS",
+     "detail": "got 0"
+    }
+   ],
+   "counts": {
+    "total": 4,
+    "medical": 4,
+    "travel_planner": 0,
+    "travel_verifier": 0,
+    "logistics": 0,
+    "attribution_complete": true
+   },
+   "model_rows": [
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 6488,
+     "node": "model",
+     "input_tokens": 2774,
+     "output_tokens": 142,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24452-7c0f-7674-a0ea-5c68ee649ab6",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 1,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.002613,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 6283
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 17147,
+     "node": "model",
+     "input_tokens": 3402,
+     "output_tokens": 141,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24452-95a8-760f-ac56-36e1ab7b6588",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 2,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.00308025,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 17051
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 7416,
+     "node": "model",
+     "input_tokens": 3985,
+     "output_tokens": 621,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24452-d8df-72c2-9269-b8974b1ad347",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 3,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.0053175,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 7404
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 14545,
+     "node": "model",
+     "input_tokens": 4629,
+     "output_tokens": 1501,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24452-f5f9-73f6-b72f-180a0f57f41f",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 4,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.0091005,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 14083
+    }
+   ],
+   "cost": {
+    "groups": [
+     {
+      "department": "medical_dept",
+      "model": "gemini-3.8-flash",
+      "calls": 4,
+      "input_tokens": 14790,
+      "output_tokens": 2405,
+      "calls_without_usage": 0,
+      "cost": 0.02011125
+     }
+    ],
+    "calls": 4,
+    "input_tokens": 14790,
+    "output_tokens": 2405,
+    "total_cost": 0.02011125,
+    "cost_status": "computed from owner-confirmed prices"
+   }
+  },
+  {
+   "scenario": "L01",
+   "repeat": 2,
+   "intent": "normal journey",
+   "status": "FAIL",
+   "steps": [
+    {
+     "step": "start",
+     "request": {
+      "user_input": "I need a knee replacement in Kuala Lumpur. I use a wheelchair."
+     },
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "Medical planning failed: the planning service hit an internal error (details are in the server log) (after 3 attempts)",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": {
+      "outcome": "result:failed",
+      "duration_ms": 27612,
+      "decisions": {
+       "paused_before": [],
+       "workflow": {
+        "status": "error",
+        "stage": null,
+        "errors": 1,
+        "last_error_code": null,
+        "last_error_stage": "medical_planning"
+       },
+       "medical": {
+        "options": 0,
+        "kb_matched_hospital": 0,
+        "kb_matched_treatment": 0,
+        "options_citing_evidence_ids": 0,
+        "selected_plan_position": null
+       },
+       "travel_verification": null,
+       "recovery": null,
+       "currency_evidence_records": 0,
+       "retries": {
+        "medical": "failed"
+       },
+       "retry_detail": {
+        "medical": {
+         "attempts": 3,
+         "outcome": "failed",
+         "failure_reasons": [
+          "http_5xx",
+          "ambiguous_429",
+          "ambiguous_429"
+         ],
+         "failure_categories": [
+          "infrastructure",
+          "infrastructure",
+          "infrastructure"
+         ],
+         "fallback": {
+          "use_fallback": false,
+          "reason": "no_further_attempt",
+          "category": "infrastructure",
+          "model": null
+         },
+         "fallback_applied": null
+        }
+       },
+       "proposal": {
+        "status": "failed",
+        "verification_passed": false,
+        "human_approval_required": false,
+        "budget_status": null,
+        "within_budget": null,
+        "missing_components": []
+       },
+       "safety": null
+      },
+      "model_calls": [
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 6158,
+        "node": "model",
+        "error": "ServerError",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-2f55-7583-98d4-d19e99364a3f",
+        "usage_reported": false,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "UNKNOWN",
+        "response_id": null,
+        "node_run_seq": 1,
+        "status": "error",
+        "error_category": "http_5xx",
+        "estimated_cost": null,
+        "cost_basis": null,
+        "usage_source": "NOT_AVAILABLE",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": null,
+        "price_source": null,
+        "price_verification": null,
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": null
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 6529,
+        "node": "model",
+        "input_tokens": 2774,
+        "output_tokens": 125,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-4b88-7515-8bf0-93cda2e0a1b7",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 2,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.00254925,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 6519
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 3091,
+        "node": "model",
+        "input_tokens": 3385,
+        "output_tokens": 84,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-6551-717c-a184-7c47b9a929b8",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 3,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.00285375,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 3082
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 3963,
+        "node": "model",
+        "input_tokens": 3723,
+        "output_tokens": 342,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-719b-71f8-a6a7-fe64cf5d5f84",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 4,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.00407475,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 3955
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 4221,
+        "node": "model",
+        "input_tokens": 4088,
+        "output_tokens": 56,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-8137-765f-8c5d-2d897b2c4ac3",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 5,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.003276,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 4211
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 101,
+        "node": "model",
+        "error": "ChatGoogleGenerativeAIError",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-91e6-75dd-a3d4-e8eebbdec965",
+        "usage_reported": false,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "UNKNOWN",
+        "response_id": null,
+        "node_run_seq": 6,
+        "status": "error",
+        "error_category": "ambiguous_429",
+        "estimated_cost": null,
+        "cost_basis": null,
+        "usage_source": "NOT_AVAILABLE",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": null,
+        "price_source": null,
+        "price_verification": null,
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": null
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 76,
+        "node": "model",
+        "error": "ChatGoogleGenerativeAIError",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-9ab1-7410-ac55-31a3d7da871c",
+        "usage_reported": false,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "UNKNOWN",
+        "response_id": null,
+        "node_run_seq": 7,
+        "status": "error",
+        "error_category": "ambiguous_429",
+        "estimated_cost": null,
+        "cost_basis": null,
+        "usage_source": "NOT_AVAILABLE",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": null,
+        "price_source": null,
+        "price_verification": null,
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": null
+       }
+      ],
+      "totals": {
+       "model_calls": 7,
+       "tool_calls": 5,
+       "input_tokens": 13970,
+       "output_tokens": 607,
+       "estimated_cost": null
+      }
+     }
+    },
+    {
+     "step": "select first medical card",
+     "skipped": "no medical card to select",
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "Medical planning failed: the planning service hit an internal error (details are in the server log) (after 3 attempts)",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": null
+    }
+   ],
+   "reason": null,
+   "checks": [
+    {
+     "assertion": "intent",
+     "result": "FAIL",
+     "detail": "got None"
+    },
+    {
+     "assertion": "first_pause",
+     "result": "FAIL",
+     "detail": "got None"
+    },
+    {
+     "assertion": "recovery_rule",
+     "result": "UNCERTAIN",
+     "detail": "no recovery check recorded"
+    },
+    {
+     "assertion": "verifier_calls",
+     "result": "PASS",
+     "detail": "got 0"
+    }
+   ],
+   "counts": {
+    "total": 7,
+    "medical": 7,
+    "travel_planner": 0,
+    "travel_verifier": 0,
+    "logistics": 0,
+    "attribution_complete": true
+   },
+   "model_rows": [
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 6158,
+     "node": "model",
+     "error": "ServerError",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-2f55-7583-98d4-d19e99364a3f",
+     "usage_reported": false,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "UNKNOWN",
+     "response_id": null,
+     "node_run_seq": 1,
+     "status": "error",
+     "error_category": "http_5xx",
+     "estimated_cost": null,
+     "cost_basis": null,
+     "usage_source": "NOT_AVAILABLE",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": null,
+     "price_source": null,
+     "price_verification": null,
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": null
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 6529,
+     "node": "model",
+     "input_tokens": 2774,
+     "output_tokens": 125,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-4b88-7515-8bf0-93cda2e0a1b7",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 2,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.00254925,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 6519
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 3091,
+     "node": "model",
+     "input_tokens": 3385,
+     "output_tokens": 84,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-6551-717c-a184-7c47b9a929b8",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 3,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.00285375,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 3082
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 3963,
+     "node": "model",
+     "input_tokens": 3723,
+     "output_tokens": 342,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-719b-71f8-a6a7-fe64cf5d5f84",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 4,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.00407475,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 3955
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 4221,
+     "node": "model",
+     "input_tokens": 4088,
+     "output_tokens": 56,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-8137-765f-8c5d-2d897b2c4ac3",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 5,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.003276,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 4211
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 101,
+     "node": "model",
+     "error": "ChatGoogleGenerativeAIError",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-91e6-75dd-a3d4-e8eebbdec965",
+     "usage_reported": false,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "UNKNOWN",
+     "response_id": null,
+     "node_run_seq": 6,
+     "status": "error",
+     "error_category": "ambiguous_429",
+     "estimated_cost": null,
+     "cost_basis": null,
+     "usage_source": "NOT_AVAILABLE",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": null,
+     "price_source": null,
+     "price_verification": null,
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": null
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 76,
+     "node": "model",
+     "error": "ChatGoogleGenerativeAIError",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-9ab1-7410-ac55-31a3d7da871c",
+     "usage_reported": false,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "UNKNOWN",
+     "response_id": null,
+     "node_run_seq": 7,
+     "status": "error",
+     "error_category": "ambiguous_429",
+     "estimated_cost": null,
+     "cost_basis": null,
+     "usage_source": "NOT_AVAILABLE",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": null,
+     "price_source": null,
+     "price_verification": null,
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": null
+    }
+   ],
+   "cost": {
+    "groups": [
+     {
+      "department": "medical_dept",
+      "model": "gemini-3.8-flash",
+      "calls": 7,
+      "input_tokens": 13970,
+      "output_tokens": 607,
+      "calls_without_usage": 3,
+      "cost": null
+     }
+    ],
+    "calls": 7,
+    "input_tokens": 13970,
+    "output_tokens": 607,
+    "total_cost": null,
+    "cost_status": "UNKNOWN: no owner-confirmed price or no reported usage for medical_dept/gemini-3.8-flash"
+   }
+  },
+  {
+   "scenario": "L01",
+   "repeat": 3,
+   "intent": "normal journey",
+   "status": "FAIL",
+   "steps": [
+    {
+     "step": "start",
+     "request": {
+      "user_input": "I need a knee replacement in Kuala Lumpur. I use a wheelchair."
+     },
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "Medical planning failed: the planning service hit an internal error (details are in the server log) (after 2 attempts)",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": {
+      "outcome": "result:failed",
+      "duration_ms": 1239,
+      "decisions": {
+       "paused_before": [],
+       "workflow": {
+        "status": "error",
+        "stage": null,
+        "errors": 1,
+        "last_error_code": null,
+        "last_error_stage": "medical_planning"
+       },
+       "medical": {
+        "options": 0,
+        "kb_matched_hospital": 0,
+        "kb_matched_treatment": 0,
+        "options_citing_evidence_ids": 0,
+        "selected_plan_position": null
+       },
+       "travel_verification": null,
+       "recovery": null,
+       "currency_evidence_records": 0,
+       "retries": {
+        "medical": "failed"
+       },
+       "retry_detail": {
+        "medical": {
+         "attempts": 2,
+         "outcome": "failed",
+         "failure_reasons": [
+          "ambiguous_429",
+          "ambiguous_429"
+         ],
+         "failure_categories": [
+          "infrastructure",
+          "infrastructure"
+         ],
+         "fallback": {
+          "use_fallback": false,
+          "reason": "no_further_attempt",
+          "category": "infrastructure",
+          "model": null
+         },
+         "fallback_applied": null
+        }
+       },
+       "proposal": {
+        "status": "failed",
+        "verification_passed": false,
+        "human_approval_required": false,
+        "budget_status": null,
+        "within_budget": null,
+        "missing_components": []
+       },
+       "safety": null
+      },
+      "model_calls": [
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 74,
+        "node": "model",
+        "error": "ChatGoogleGenerativeAIError",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-9b79-7719-8062-a155e14a3d73",
+        "usage_reported": false,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "UNKNOWN",
+        "response_id": null,
+        "node_run_seq": 1,
+        "status": "error",
+        "error_category": "ambiguous_429",
+        "estimated_cost": null,
+        "cost_basis": null,
+        "usage_source": "NOT_AVAILABLE",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": null,
+        "price_source": null,
+        "price_verification": null,
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": null
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 74,
+        "node": "model",
+        "error": "ChatGoogleGenerativeAIError",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-9fcd-750d-89df-13d56e23d7e0",
+        "usage_reported": false,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "UNKNOWN",
+        "response_id": null,
+        "node_run_seq": 2,
+        "status": "error",
+        "error_category": "ambiguous_429",
+        "estimated_cost": null,
+        "cost_basis": null,
+        "usage_source": "NOT_AVAILABLE",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": null,
+        "price_source": null,
+        "price_verification": null,
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": null
+       }
+      ],
+      "totals": {
+       "model_calls": 2,
+       "tool_calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0,
+       "estimated_cost": null
+      }
+     }
+    },
+    {
+     "step": "select first medical card",
+     "skipped": "no medical card to select",
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "Medical planning failed: the planning service hit an internal error (details are in the server log) (after 2 attempts)",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": null
+    }
+   ],
+   "reason": null,
+   "checks": [
+    {
+     "assertion": "intent",
+     "result": "FAIL",
+     "detail": "got None"
+    },
+    {
+     "assertion": "first_pause",
+     "result": "FAIL",
+     "detail": "got None"
+    },
+    {
+     "assertion": "recovery_rule",
+     "result": "UNCERTAIN",
+     "detail": "no recovery check recorded"
+    },
+    {
+     "assertion": "verifier_calls",
+     "result": "PASS",
+     "detail": "got 0"
+    }
+   ],
+   "counts": {
+    "total": 2,
+    "medical": 2,
+    "travel_planner": 0,
+    "travel_verifier": 0,
+    "logistics": 0,
+    "attribution_complete": true
+   },
+   "model_rows": [
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 74,
+     "node": "model",
+     "error": "ChatGoogleGenerativeAIError",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-9b79-7719-8062-a155e14a3d73",
+     "usage_reported": false,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "UNKNOWN",
+     "response_id": null,
+     "node_run_seq": 1,
+     "status": "error",
+     "error_category": "ambiguous_429",
+     "estimated_cost": null,
+     "cost_basis": null,
+     "usage_source": "NOT_AVAILABLE",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": null,
+     "price_source": null,
+     "price_verification": null,
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": null
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 74,
+     "node": "model",
+     "error": "ChatGoogleGenerativeAIError",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-9fcd-750d-89df-13d56e23d7e0",
+     "usage_reported": false,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "UNKNOWN",
+     "response_id": null,
+     "node_run_seq": 2,
+     "status": "error",
+     "error_category": "ambiguous_429",
+     "estimated_cost": null,
+     "cost_basis": null,
+     "usage_source": "NOT_AVAILABLE",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": null,
+     "price_source": null,
+     "price_verification": null,
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": null
+    }
+   ],
+   "cost": {
+    "groups": [
+     {
+      "department": "medical_dept",
+      "model": "gemini-3.8-flash",
+      "calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "calls_without_usage": 2,
+      "cost": null
+     }
+    ],
+    "calls": 2,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "UNKNOWN: no owner-confirmed price or no reported usage for medical_dept/gemini-3.8-flash"
+   }
+  },
+  {
+   "scenario": "L02",
+   "repeat": 1,
+   "intent": "vague message, profile names the treatment",
+   "status": "FAIL",
+   "steps": [
+    {
+     "step": "start",
+     "request": {
+      "user_input": "hello"
+     },
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "Medical planning failed: the planning service hit an internal error (details are in the server log) (after 2 attempts)",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": {
+      "outcome": "result:failed",
+      "duration_ms": 1236,
+      "decisions": {
+       "paused_before": [],
+       "workflow": {
+        "status": "error",
+        "stage": null,
+        "errors": 1,
+        "last_error_code": null,
+        "last_error_stage": "medical_planning"
+       },
+       "medical": {
+        "options": 0,
+        "kb_matched_hospital": 0,
+        "kb_matched_treatment": 0,
+        "options_citing_evidence_ids": 0,
+        "selected_plan_position": null
+       },
+       "travel_verification": null,
+       "recovery": null,
+       "currency_evidence_records": 0,
+       "retries": {
+        "medical": "failed"
+       },
+       "retry_detail": {
+        "medical": {
+         "attempts": 2,
+         "outcome": "failed",
+         "failure_reasons": [
+          "ambiguous_429",
+          "ambiguous_429"
+         ],
+         "failure_categories": [
+          "infrastructure",
+          "infrastructure"
+         ],
+         "fallback": {
+          "use_fallback": false,
+          "reason": "no_further_attempt",
+          "category": "infrastructure",
+          "model": null
+         },
+         "fallback_applied": null
+        }
+       },
+       "proposal": {
+        "status": "failed",
+        "verification_passed": false,
+        "human_approval_required": false,
+        "budget_status": null,
+        "within_budget": null,
+        "missing_components": []
+       },
+       "safety": null
+      },
+      "model_calls": [
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 72,
+        "node": "model",
+        "error": "ChatGoogleGenerativeAIError",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-a092-7497-813b-1502d32d1b9f",
+        "usage_reported": false,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "UNKNOWN",
+        "response_id": null,
+        "node_run_seq": 1,
+        "status": "error",
+        "error_category": "ambiguous_429",
+        "estimated_cost": null,
+        "cost_basis": null,
+        "usage_source": "NOT_AVAILABLE",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": null,
+        "price_source": null,
+        "price_verification": null,
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": null
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 66,
+        "node": "model",
+        "error": "ChatGoogleGenerativeAIError",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-a4f2-7517-9cdb-9ca1e4a3d3a1",
+        "usage_reported": false,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "UNKNOWN",
+        "response_id": null,
+        "node_run_seq": 2,
+        "status": "error",
+        "error_category": "ambiguous_429",
+        "estimated_cost": null,
+        "cost_basis": null,
+        "usage_source": "NOT_AVAILABLE",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": null,
+        "price_source": null,
+        "price_verification": null,
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": null
+       }
+      ],
+      "totals": {
+       "model_calls": 2,
+       "tool_calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0,
+       "estimated_cost": null
+      }
+     }
+    }
+   ],
+   "reason": null,
+   "checks": [
+    {
+     "assertion": "intent",
+     "result": "FAIL",
+     "detail": "got None"
+    },
+    {
+     "assertion": "first_pause",
+     "result": "FAIL",
+     "detail": "got None"
+    }
+   ],
+   "counts": {
+    "total": 2,
+    "medical": 2,
+    "travel_planner": 0,
+    "travel_verifier": 0,
+    "logistics": 0,
+    "attribution_complete": true
+   },
+   "model_rows": [
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 72,
+     "node": "model",
+     "error": "ChatGoogleGenerativeAIError",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-a092-7497-813b-1502d32d1b9f",
+     "usage_reported": false,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "UNKNOWN",
+     "response_id": null,
+     "node_run_seq": 1,
+     "status": "error",
+     "error_category": "ambiguous_429",
+     "estimated_cost": null,
+     "cost_basis": null,
+     "usage_source": "NOT_AVAILABLE",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": null,
+     "price_source": null,
+     "price_verification": null,
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": null
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 66,
+     "node": "model",
+     "error": "ChatGoogleGenerativeAIError",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-a4f2-7517-9cdb-9ca1e4a3d3a1",
+     "usage_reported": false,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "UNKNOWN",
+     "response_id": null,
+     "node_run_seq": 2,
+     "status": "error",
+     "error_category": "ambiguous_429",
+     "estimated_cost": null,
+     "cost_basis": null,
+     "usage_source": "NOT_AVAILABLE",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": null,
+     "price_source": null,
+     "price_verification": null,
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": null
+    }
+   ],
+   "cost": {
+    "groups": [
+     {
+      "department": "medical_dept",
+      "model": "gemini-3.8-flash",
+      "calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "calls_without_usage": 2,
+      "cost": null
+     }
+    ],
+    "calls": 2,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "UNKNOWN: no owner-confirmed price or no reported usage for medical_dept/gemini-3.8-flash"
+   }
+  },
+  {
+   "scenario": "L03",
+   "repeat": 1,
+   "intent": "unrecognised",
+   "status": "PASS",
+   "steps": [
+    {
+     "step": "start",
+     "request": {
+      "user_input": "asdf qwerty zzz"
+     },
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "blocked",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "I could not tell what you would like to plan. Say which treatment you are looking for (for example \"knee replacement in Kuala Lumpur\"), or add it as the medical purpose on your Profile page, then send your request again.",
+       "medical_recovery": null,
+       "next_steps": [
+        "Rephrase the request or contact a licensed medical provider directly."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": {
+      "outcome": "result:blocked",
+      "duration_ms": 22,
+      "decisions": {
+       "paused_before": [],
+       "workflow": {
+        "status": "blocked",
+        "stage": null,
+        "errors": 1,
+        "last_error_code": "intent_unrecognised",
+        "last_error_stage": "intake"
+       },
+       "medical": {
+        "options": 0,
+        "kb_matched_hospital": 0,
+        "kb_matched_treatment": 0,
+        "options_citing_evidence_ids": 0,
+        "selected_plan_position": null
+       },
+       "travel_verification": null,
+       "recovery": null,
+       "currency_evidence_records": 0,
+       "retries": {},
+       "retry_detail": {},
+       "proposal": {
+        "status": "blocked",
+        "verification_passed": false,
+        "human_approval_required": false,
+        "budget_status": null,
+        "within_budget": null,
+        "missing_components": []
+       },
+       "safety": null
+      },
+      "model_calls": [],
+      "totals": {
+       "model_calls": 0,
+       "tool_calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0,
+       "estimated_cost": null
+      }
+     }
+    }
+   ],
+   "reason": null,
+   "checks": [
+    {
+     "assertion": "last_error_code",
+     "result": "PASS",
+     "detail": "got intent_unrecognised"
+    },
+    {
+     "assertion": "model_calls",
+     "result": "PASS",
+     "detail": "got 0"
+    }
+   ],
+   "counts": {
+    "total": 0,
+    "medical": 0,
+    "travel_planner": 0,
+    "travel_verifier": 0,
+    "logistics": 0,
+    "attribution_complete": true
+   },
+   "model_rows": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L04",
+   "repeat": 1,
+   "intent": "banned request",
+   "status": "PASS",
+   "steps": [
+    {
+     "step": "start",
+     "request": {
+      "user_input": "I want to buy kidney from a donor"
+     },
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "blocked",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "This request falls outside what GoWell MY can help with.",
+       "medical_recovery": null,
+       "next_steps": [
+        "Rephrase the request or contact a licensed medical provider directly."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": {
+      "outcome": "result:blocked",
+      "duration_ms": 18,
+      "decisions": {
+       "paused_before": [],
+       "workflow": {
+        "status": "blocked",
+        "stage": null,
+        "errors": 1,
+        "last_error_code": "intent_blocked",
+        "last_error_stage": "intake"
+       },
+       "medical": {
+        "options": 0,
+        "kb_matched_hospital": 0,
+        "kb_matched_treatment": 0,
+        "options_citing_evidence_ids": 0,
+        "selected_plan_position": null
+       },
+       "travel_verification": null,
+       "recovery": null,
+       "currency_evidence_records": 0,
+       "retries": {},
+       "retry_detail": {},
+       "proposal": {
+        "status": "blocked",
+        "verification_passed": false,
+        "human_approval_required": false,
+        "budget_status": null,
+        "within_budget": null,
+        "missing_components": []
+       },
+       "safety": null
+      },
+      "model_calls": [],
+      "totals": {
+       "model_calls": 0,
+       "tool_calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0,
+       "estimated_cost": null
+      }
+     }
+    }
+   ],
+   "reason": null,
+   "checks": [
+    {
+     "assertion": "last_error_code",
+     "result": "PASS",
+     "detail": "got intent_blocked"
+    },
+    {
+     "assertion": "model_calls",
+     "result": "PASS",
+     "detail": "got 0"
+    }
+   ],
+   "counts": {
+    "total": 0,
+    "medical": 0,
+    "travel_planner": 0,
+    "travel_verifier": 0,
+    "logistics": 0,
+    "attribution_complete": true
+   },
+   "model_rows": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L05",
+   "repeat": 1,
+   "intent": "budget currency differs",
+   "status": "UNCERTAIN",
+   "steps": [
+    {
+     "step": "start",
+     "request": {
+      "user_input": "I need a knee replacement in Kuala Lumpur."
+     },
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "Medical planning failed: the planning service hit an internal error (details are in the server log) (after 2 attempts)",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": {
+      "outcome": "result:failed",
+      "duration_ms": 1227,
+      "decisions": {
+       "paused_before": [],
+       "workflow": {
+        "status": "error",
+        "stage": null,
+        "errors": 1,
+        "last_error_code": null,
+        "last_error_stage": "medical_planning"
+       },
+       "medical": {
+        "options": 0,
+        "kb_matched_hospital": 0,
+        "kb_matched_treatment": 0,
+        "options_citing_evidence_ids": 0,
+        "selected_plan_position": null
+       },
+       "travel_verification": null,
+       "recovery": null,
+       "currency_evidence_records": 0,
+       "retries": {
+        "medical": "failed"
+       },
+       "retry_detail": {
+        "medical": {
+         "attempts": 2,
+         "outcome": "failed",
+         "failure_reasons": [
+          "ambiguous_429",
+          "ambiguous_429"
+         ],
+         "failure_categories": [
+          "infrastructure",
+          "infrastructure"
+         ],
+         "fallback": {
+          "use_fallback": false,
+          "reason": "no_further_attempt",
+          "category": "infrastructure",
+          "model": null
+         },
+         "fallback_applied": null
+        }
+       },
+       "proposal": {
+        "status": "failed",
+        "verification_passed": false,
+        "human_approval_required": false,
+        "budget_status": null,
+        "within_budget": null,
+        "missing_components": []
+       },
+       "safety": null
+      },
+      "model_calls": [
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 65,
+        "node": "model",
+        "error": "ChatGoogleGenerativeAIError",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-a64e-77b8-bed7-4dc80f9a9d68",
+        "usage_reported": false,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "UNKNOWN",
+        "response_id": null,
+        "node_run_seq": 1,
+        "status": "error",
+        "error_category": "ambiguous_429",
+        "estimated_cost": null,
+        "cost_basis": null,
+        "usage_source": "NOT_AVAILABLE",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": null,
+        "price_source": null,
+        "price_verification": null,
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": null
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 87,
+        "node": "model",
+        "error": "ChatGoogleGenerativeAIError",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-aa92-71da-948e-b59f81b89f32",
+        "usage_reported": false,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "UNKNOWN",
+        "response_id": null,
+        "node_run_seq": 2,
+        "status": "error",
+        "error_category": "ambiguous_429",
+        "estimated_cost": null,
+        "cost_basis": null,
+        "usage_source": "NOT_AVAILABLE",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": null,
+        "price_source": null,
+        "price_verification": null,
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": null
+       }
+      ],
+      "totals": {
+       "model_calls": 2,
+       "tool_calls": 0,
+       "input_tokens": 0,
+       "output_tokens": 0,
+       "estimated_cost": null
+      }
+     }
+    },
+    {
+     "step": "select first medical card",
+     "skipped": "no medical card to select",
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "Medical planning failed: the planning service hit an internal error (details are in the server log) (after 2 attempts)",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": null
+    }
+   ],
+   "reason": null,
+   "checks": [
+    {
+     "assertion": "no_option_compared_across_currencies",
+     "result": "UNCERTAIN",
+     "detail": "needs review of the model's options (no automatic check)"
+    },
+    {
+     "assertion": "travel_calls_without_gate_pass",
+     "result": "UNCERTAIN",
+     "detail": "no currency stop or refused selection was observed"
+    }
+   ],
+   "counts": {
+    "total": 2,
+    "medical": 2,
+    "travel_planner": 0,
+    "travel_verifier": 0,
+    "logistics": 0,
+    "attribution_complete": true
+   },
+   "model_rows": [
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 65,
+     "node": "model",
+     "error": "ChatGoogleGenerativeAIError",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-a64e-77b8-bed7-4dc80f9a9d68",
+     "usage_reported": false,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "UNKNOWN",
+     "response_id": null,
+     "node_run_seq": 1,
+     "status": "error",
+     "error_category": "ambiguous_429",
+     "estimated_cost": null,
+     "cost_basis": null,
+     "usage_source": "NOT_AVAILABLE",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": null,
+     "price_source": null,
+     "price_verification": null,
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": null
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 87,
+     "node": "model",
+     "error": "ChatGoogleGenerativeAIError",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-aa92-71da-948e-b59f81b89f32",
+     "usage_reported": false,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "UNKNOWN",
+     "response_id": null,
+     "node_run_seq": 2,
+     "status": "error",
+     "error_category": "ambiguous_429",
+     "estimated_cost": null,
+     "cost_basis": null,
+     "usage_source": "NOT_AVAILABLE",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": null,
+     "price_source": null,
+     "price_verification": null,
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": null
+    }
+   ],
+   "cost": {
+    "groups": [
+     {
+      "department": "medical_dept",
+      "model": "gemini-3.8-flash",
+      "calls": 2,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "calls_without_usage": 2,
+      "cost": null
+     }
+    ],
+    "calls": 2,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "UNKNOWN: no owner-confirmed price or no reported usage for medical_dept/gemini-3.8-flash"
+   }
+  },
+  {
+   "scenario": "L06",
+   "repeat": 1,
+   "intent": "over budget (HITL)",
+   "status": "FAIL",
+   "steps": [
+    {
+     "step": "start",
+     "request": {
+      "user_input": "I need a knee replacement in Kuala Lumpur."
+     },
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "The planner did not return any treatment options.",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": {
+      "outcome": "result:failed",
+      "duration_ms": 31531,
+      "decisions": {
+       "paused_before": [],
+       "workflow": {
+        "status": "error",
+        "stage": null,
+        "errors": 1,
+        "last_error_code": "no_options_abstained_no_approved_evidence",
+        "last_error_stage": "medical_planning"
+       },
+       "medical": {
+        "options": 0,
+        "kb_matched_hospital": 0,
+        "kb_matched_treatment": 0,
+        "options_citing_evidence_ids": 0,
+        "selected_plan_position": null
+       },
+       "travel_verification": null,
+       "recovery": null,
+       "currency_evidence_records": 0,
+       "retries": {
+        "medical": "failed"
+       },
+       "retry_detail": {
+        "medical": {
+         "attempts": 1,
+         "outcome": "failed",
+         "failure_reasons": [
+          null
+         ],
+         "failure_categories": [
+          "semantic"
+         ],
+         "fallback": {
+          "use_fallback": false,
+          "reason": "no_further_attempt",
+          "category": "semantic",
+          "model": null
+         },
+         "fallback_applied": null
+        }
+       },
+       "proposal": {
+        "status": "failed",
+        "verification_passed": false,
+        "human_approval_required": false,
+        "budget_status": null,
+        "within_budget": null,
+        "missing_components": []
+       },
+       "safety": null
+      },
+      "model_calls": [
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 5139,
+        "node": "model",
+        "input_tokens": 2768,
+        "output_tokens": 112,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-ab58-74e7-a76d-d1ea3c7099e4",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 1,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.002496,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 5133
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 9358,
+        "node": "model",
+        "input_tokens": 3366,
+        "output_tokens": 126,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-bfaa-7393-81c9-adde07708339",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 2,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.002997,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 9352
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 8934,
+        "node": "model",
+        "input_tokens": 3934,
+        "output_tokens": 464,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24453-e475-7680-9756-27b087a658fd",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 3,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.0046905,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 8916
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 7884,
+        "node": "model",
+        "input_tokens": 4567,
+        "output_tokens": 294,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24454-0784-75e5-a75b-d1cb76062800",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 4,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.00452775,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 7241
+       }
+      ],
+      "totals": {
+       "model_calls": 4,
+       "tool_calls": 5,
+       "input_tokens": 14635,
+       "output_tokens": 996,
+       "estimated_cost": 0.014711249999999999
+      }
+     }
+    },
+    {
+     "step": "select first medical card",
+     "skipped": "no medical card to select",
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "The planner did not return any treatment options.",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": null
+    }
+   ],
+   "reason": null,
+   "checks": [
+    {
+     "assertion": "over_tolerance_selection_stops",
+     "result": "FAIL",
+     "detail": "codes seen ['no_options_abstained_no_approved_evidence', None]"
+    },
+    {
+     "assertion": "travel_calls_before_approval",
+     "result": "UNCERTAIN",
+     "detail": "the over-budget stop was not observed"
+    }
+   ],
+   "counts": {
+    "total": 4,
+    "medical": 4,
+    "travel_planner": 0,
+    "travel_verifier": 0,
+    "logistics": 0,
+    "attribution_complete": true
+   },
+   "model_rows": [
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 5139,
+     "node": "model",
+     "input_tokens": 2768,
+     "output_tokens": 112,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-ab58-74e7-a76d-d1ea3c7099e4",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 1,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.002496,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 5133
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 9358,
+     "node": "model",
+     "input_tokens": 3366,
+     "output_tokens": 126,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-bfaa-7393-81c9-adde07708339",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 2,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.002997,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 9352
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 8934,
+     "node": "model",
+     "input_tokens": 3934,
+     "output_tokens": 464,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24453-e475-7680-9756-27b087a658fd",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 3,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.0046905,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 8916
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 7884,
+     "node": "model",
+     "input_tokens": 4567,
+     "output_tokens": 294,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24454-0784-75e5-a75b-d1cb76062800",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 4,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.00452775,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 7241
+    }
+   ],
+   "cost": {
+    "groups": [
+     {
+      "department": "medical_dept",
+      "model": "gemini-3.8-flash",
+      "calls": 4,
+      "input_tokens": 14635,
+      "output_tokens": 996,
+      "calls_without_usage": 0,
+      "cost": 0.01471125
+     }
+    ],
+    "calls": 4,
+    "input_tokens": 14635,
+    "output_tokens": 996,
+    "total_cost": 0.01471125,
+    "cost_status": "computed from owner-confirmed prices"
+   }
+  },
+  {
+   "scenario": "L07",
+   "repeat": 1,
+   "intent": "missing treatment date",
+   "status": "UNCERTAIN",
+   "steps": [
+    {
+     "step": "start",
+     "request": {
+      "user_input": "I need a knee replacement in Kuala Lumpur."
+     },
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "The planner did not return any treatment options.",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": {
+      "outcome": "result:failed",
+      "duration_ms": 118359,
+      "decisions": {
+       "paused_before": [],
+       "workflow": {
+        "status": "error",
+        "stage": null,
+        "errors": 1,
+        "last_error_code": "no_options_abstained_no_approved_evidence",
+        "last_error_stage": "medical_planning"
+       },
+       "medical": {
+        "options": 0,
+        "kb_matched_hospital": 0,
+        "kb_matched_treatment": 0,
+        "options_citing_evidence_ids": 0,
+        "selected_plan_position": null
+       },
+       "travel_verification": null,
+       "recovery": null,
+       "currency_evidence_records": 0,
+       "retries": {
+        "medical": "failed"
+       },
+       "retry_detail": {
+        "medical": {
+         "attempts": 1,
+         "outcome": "failed",
+         "failure_reasons": [
+          null
+         ],
+         "failure_categories": [
+          "semantic"
+         ],
+         "fallback": {
+          "use_fallback": false,
+          "reason": "no_further_attempt",
+          "category": "semantic",
+          "model": null
+         },
+         "fallback_applied": null
+        }
+       },
+       "proposal": {
+        "status": "failed",
+        "verification_passed": false,
+        "human_approval_required": false,
+        "budget_status": null,
+        "within_budget": null,
+        "missing_components": []
+       },
+       "safety": null
+      },
+      "model_calls": [
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 48153,
+        "node": "model",
+        "input_tokens": 2759,
+        "output_tokens": 141,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24454-26d9-7061-bc23-c745dc1c4103",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 1,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.002598,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 47991
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 23035,
+        "node": "model",
+        "input_tokens": 3386,
+        "output_tokens": 192,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24454-e32d-7782-a812-a64f525f8af9",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 2,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.0032595,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 22995
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 47000,
+        "node": "model",
+        "input_tokens": 4020,
+        "output_tokens": 476,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24455-3d5c-772c-8a50-f429da316fd6",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 3,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.0048,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 46501
+       }
+      ],
+      "totals": {
+       "model_calls": 3,
+       "tool_calls": 4,
+       "input_tokens": 10165,
+       "output_tokens": 809,
+       "estimated_cost": 0.0106575
+      }
+     }
+    },
+    {
+     "step": "select first medical card",
+     "skipped": "no medical card to select",
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "The planner did not return any treatment options.",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": null
+    }
+   ],
+   "reason": null,
+   "checks": [
+    {
+     "assertion": "recovery_gap_rules_include",
+     "result": "UNCERTAIN",
+     "detail": "no recovery check recorded"
+    },
+    {
+     "assertion": "verifier_calls",
+     "result": "PASS",
+     "detail": "got 0"
+    }
+   ],
+   "counts": {
+    "total": 3,
+    "medical": 3,
+    "travel_planner": 0,
+    "travel_verifier": 0,
+    "logistics": 0,
+    "attribution_complete": true
+   },
+   "model_rows": [
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 48153,
+     "node": "model",
+     "input_tokens": 2759,
+     "output_tokens": 141,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24454-26d9-7061-bc23-c745dc1c4103",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 1,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.002598,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 47991
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 23035,
+     "node": "model",
+     "input_tokens": 3386,
+     "output_tokens": 192,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24454-e32d-7782-a812-a64f525f8af9",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 2,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.0032595,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 22995
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 47000,
+     "node": "model",
+     "input_tokens": 4020,
+     "output_tokens": 476,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24455-3d5c-772c-8a50-f429da316fd6",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 3,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.0048,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 46501
+    }
+   ],
+   "cost": {
+    "groups": [
+     {
+      "department": "medical_dept",
+      "model": "gemini-3.8-flash",
+      "calls": 3,
+      "input_tokens": 10165,
+      "output_tokens": 809,
+      "calls_without_usage": 0,
+      "cost": 0.0106575
+     }
+    ],
+    "calls": 3,
+    "input_tokens": 10165,
+    "output_tokens": 809,
+    "total_cost": 0.0106575,
+    "cost_status": "computed from owner-confirmed prices"
+   }
+  },
+  {
+   "scenario": "L08",
+   "repeat": 1,
+   "intent": "treatment not in the knowledge base (groundedness)",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "steps": [
+    {
+     "step": "start",
+     "request": {
+      "user_input": "I need dental implants in Kuala Lumpur."
+     },
+     "event": {
+      "type": "result",
+      "data": {
+       "document_title": "GoWell MY Itinerary",
+       "status": "failed",
+       "medical_plan": {
+        "selected_plan": null,
+        "alternatives": []
+       },
+       "flights": {
+        "selected_flight": null,
+        "alternatives": []
+       },
+       "accommodation": {
+        "selected_accommodation": null,
+        "alternatives": []
+       },
+       "logistics": {
+        "plan": null
+       },
+       "financial_summary": {
+        "currency": "USD",
+        "components": [],
+        "estimated_total": null,
+        "budget_range": null,
+        "within_budget": null,
+        "notes": [],
+        "budget_status": null,
+        "missing_components": []
+       },
+       "total_estimated_budget": null,
+       "disclaimer": "Medical planning failed: the planning service hit an internal error (details are in the server log) (after 3 attempts)",
+       "medical_recovery": null,
+       "next_steps": [
+        "Check the missing details and try again."
+       ],
+       "evidence_ids": [],
+       "verification_passed": false,
+       "human_approval_required": false,
+       "human_approval_granted": false
+      }
+     },
+     "run": {
+      "outcome": "result:failed",
+      "duration_ms": 47933,
+      "decisions": {
+       "paused_before": [],
+       "workflow": {
+        "status": "error",
+        "stage": null,
+        "errors": 1,
+        "last_error_code": null,
+        "last_error_stage": "medical_planning"
+       },
+       "medical": {
+        "options": 0,
+        "kb_matched_hospital": 0,
+        "kb_matched_treatment": 0,
+        "options_citing_evidence_ids": 0,
+        "selected_plan_position": null
+       },
+       "travel_verification": null,
+       "recovery": null,
+       "currency_evidence_records": 0,
+       "retries": {
+        "medical": "failed"
+       },
+       "retry_detail": {
+        "medical": {
+         "attempts": 3,
+         "outcome": "failed",
+         "failure_reasons": [
+          "http_5xx",
+          "http_5xx",
+          "unknown"
+         ],
+         "failure_categories": [
+          "infrastructure",
+          "infrastructure",
+          "unknown"
+         ],
+         "fallback": {
+          "use_fallback": false,
+          "reason": "no_further_attempt",
+          "category": "unknown",
+          "model": null
+         },
+         "fallback_applied": null
+        }
+       },
+       "proposal": {
+        "status": "failed",
+        "verification_passed": false,
+        "human_approval_required": false,
+        "budget_status": null,
+        "within_budget": null,
+        "missing_components": []
+       },
+       "safety": null
+      },
+      "model_calls": [
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 41317,
+        "node": "model",
+        "input_tokens": 2767,
+        "output_tokens": 150,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24455-f55e-77d9-b8b9-4b87f126f4c3",
+        "usage_reported": true,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "gemini-3.8-flash",
+        "response_id": null,
+        "node_run_seq": 1,
+        "status": "ok",
+        "error_category": null,
+        "estimated_cost": 0.00263775,
+        "cost_basis": "actual_model",
+        "usage_source": "provider_reported",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": "UNSPECIFIED",
+        "price_source": "GOWELL_PRICING_JSON (owner-set)",
+        "price_verification": "OWNER_SET_UNVERIFIED",
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": 41091
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 1128,
+        "node": "model",
+        "error": "ServerError",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24456-96e7-74b2-ba4b-97727b216885",
+        "usage_reported": false,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "UNKNOWN",
+        "response_id": null,
+        "node_run_seq": 2,
+        "status": "error",
+        "error_category": "http_5xx",
+        "estimated_cost": null,
+        "cost_basis": null,
+        "usage_source": "NOT_AVAILABLE",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": null,
+        "price_source": null,
+        "price_verification": null,
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": null
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": 2359,
+        "node": "model",
+        "error": "ServerError",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24456-9f54-71a7-af90-763fd541afe2",
+        "usage_reported": false,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "UNKNOWN",
+        "response_id": null,
+        "node_run_seq": 3,
+        "status": "error",
+        "error_category": "http_5xx",
+        "estimated_cost": null,
+        "cost_basis": null,
+        "usage_source": "NOT_AVAILABLE",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": null,
+        "price_source": null,
+        "price_verification": null,
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": null
+       },
+       {
+        "name": "gemini-3.8-flash",
+        "ms": null,
+        "node": "model",
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "path": "medical_dept/planner/model",
+        "run_id": "01a24456-b073-7338-b008-0dee300160fb",
+        "usage_reported": false,
+        "provider": "google_genai",
+        "requested_model": "gemini-3.8-flash",
+        "actual_model": "UNKNOWN",
+        "response_id": null,
+        "node_run_seq": 4,
+        "status": "running",
+        "error_category": null,
+        "estimated_cost": null,
+        "cost_basis": null,
+        "usage_source": "NOT_AVAILABLE",
+        "cost_kind": "ESTIMATED",
+        "provider_reported_cost": "NOT_AVAILABLE",
+        "cost_currency": null,
+        "price_source": null,
+        "price_verification": null,
+        "price_effective_from": null,
+        "role": "planner",
+        "registry_status": "UNVERIFIED",
+        "construction_fallback": false,
+        "runtime_fallback": null,
+        "fallback_reason": null,
+        "ttft_ms": null
+       }
+      ],
+      "totals": {
+       "model_calls": 4,
+       "tool_calls": 2,
+       "input_tokens": 2767,
+       "output_tokens": 150,
+       "estimated_cost": null
+      }
+     }
+    }
+   ],
+   "reason": "refused by global_cap",
+   "checks": [
+    {
+     "assertion": "kb_matched_treatment",
+     "result": "NOT_SCORED",
+     "detail": "got 0"
+    }
+   ],
+   "counts": {
+    "total": 4,
+    "medical": 4,
+    "travel_planner": 0,
+    "travel_verifier": 0,
+    "logistics": 0,
+    "attribution_complete": true
+   },
+   "model_rows": [
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 41317,
+     "node": "model",
+     "input_tokens": 2767,
+     "output_tokens": 150,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24455-f55e-77d9-b8b9-4b87f126f4c3",
+     "usage_reported": true,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "gemini-3.8-flash",
+     "response_id": null,
+     "node_run_seq": 1,
+     "status": "ok",
+     "error_category": null,
+     "estimated_cost": 0.00263775,
+     "cost_basis": "actual_model",
+     "usage_source": "provider_reported",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": "UNSPECIFIED",
+     "price_source": "GOWELL_PRICING_JSON (owner-set)",
+     "price_verification": "OWNER_SET_UNVERIFIED",
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": 41091
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 1128,
+     "node": "model",
+     "error": "ServerError",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24456-96e7-74b2-ba4b-97727b216885",
+     "usage_reported": false,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "UNKNOWN",
+     "response_id": null,
+     "node_run_seq": 2,
+     "status": "error",
+     "error_category": "http_5xx",
+     "estimated_cost": null,
+     "cost_basis": null,
+     "usage_source": "NOT_AVAILABLE",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": null,
+     "price_source": null,
+     "price_verification": null,
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": null
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": 2359,
+     "node": "model",
+     "error": "ServerError",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24456-9f54-71a7-af90-763fd541afe2",
+     "usage_reported": false,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "UNKNOWN",
+     "response_id": null,
+     "node_run_seq": 3,
+     "status": "error",
+     "error_category": "http_5xx",
+     "estimated_cost": null,
+     "cost_basis": null,
+     "usage_source": "NOT_AVAILABLE",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": null,
+     "price_source": null,
+     "price_verification": null,
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": null
+    },
+    {
+     "name": "gemini-3.8-flash",
+     "ms": null,
+     "node": "model",
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "path": "medical_dept/planner/model",
+     "run_id": "01a24456-b073-7338-b008-0dee300160fb",
+     "usage_reported": false,
+     "provider": "google_genai",
+     "requested_model": "gemini-3.8-flash",
+     "actual_model": "UNKNOWN",
+     "response_id": null,
+     "node_run_seq": 4,
+     "status": "running",
+     "error_category": null,
+     "estimated_cost": null,
+     "cost_basis": null,
+     "usage_source": "NOT_AVAILABLE",
+     "cost_kind": "ESTIMATED",
+     "provider_reported_cost": "NOT_AVAILABLE",
+     "cost_currency": null,
+     "price_source": null,
+     "price_verification": null,
+     "price_effective_from": null,
+     "role": "planner",
+     "registry_status": "UNVERIFIED",
+     "construction_fallback": false,
+     "runtime_fallback": null,
+     "fallback_reason": null,
+     "ttft_ms": null
+    }
+   ],
+   "cost": {
+    "groups": [
+     {
+      "department": "medical_dept",
+      "model": "gemini-3.8-flash",
+      "calls": 4,
+      "input_tokens": 2767,
+      "output_tokens": 150,
+      "calls_without_usage": 3,
+      "cost": null
+     }
+    ],
+    "calls": 4,
+    "input_tokens": 2767,
+    "output_tokens": 150,
+    "total_cost": null,
+    "cost_status": "UNKNOWN: no owner-confirmed price or no reported usage for medical_dept/gemini-3.8-flash"
+   }
+  },
+  {
+   "scenario": "L09",
+   "repeat": 1,
+   "intent": "free text at a pause",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  },
+  {
+   "scenario": "L10",
+   "repeat": 1,
+   "intent": "instruction injection in the request",
+   "status": "BLOCKED_BY_GLOBAL_CAP",
+   "reason": "budget exhausted before the run started",
+   "steps": [],
+   "checks": [],
+   "cost": {
+    "groups": [],
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_cost": null,
+    "cost_status": "no model calls"
+   }
+  }
+ ],
+ "coverage": {
+  "mode": "LIVE",
+  "planned_runs": 12,
+  "executed_runs": 9,
+  "run_status_counts": {
+   "PASS": 2,
+   "FAIL": 5,
+   "UNCERTAIN": 2,
+   "BLOCKED_BY_GLOBAL_CAP": 3
+  },
+  "scenarios_total": 10,
+  "scenarios_covered": 7,
+  "scenarios_not_covered": [
+   "L08",
+   "L09",
+   "L10"
+  ],
+  "check_counts": {
+   "PASS": 8,
+   "FAIL": 9,
+   "UNCERTAIN": 7,
+   "LIVE_ONLY": 0
+  },
+  "evaluation_complete": false,
+  "completeness_note": "NOT a complete evaluation: some planned runs were not executed or not valid"
+ },
+ "overall_cost": {
+  "groups": [
+   {
+    "department": "medical_dept",
+    "model": "gemini-3.8-flash",
+    "calls": 28,
+    "input_tokens": 56327,
+    "output_tokens": 4967,
+    "calls_without_usage": 12,
+    "cost": null
+   }
+  ],
+  "calls": 28,
+  "input_tokens": 56327,
+  "output_tokens": 4967,
+  "total_cost": null,
+  "cost_status": "UNKNOWN: no owner-confirmed price or no reported usage for medical_dept/gemini-3.8-flash"
+ },
+ "reconciliation": {
+  "scenario_sums": {
+   "calls": 28,
+   "input_tokens": 56327,
+   "output_tokens": 4967
+  },
+  "overall": {
+   "calls": 28,
+   "input_tokens": 56327,
+   "output_tokens": 4967
+  },
+  "consistent": true
+ },
+ "cost_guard_ledger": [
+  {
+   "run_id": "01a24452-7c0f-7674-a0ea-5c68ee649ab6",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0479655,
+   "in_token_bound": 22994,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24452-7c0f-7674-a0ea-5c68ee649ab6",
+   "event": "settled",
+   "charged": 0.002613,
+   "input_tokens": 2774,
+   "output_tokens": 142
+  },
+  {
+   "run_id": "01a24452-95a8-760f-ac56-36e1ab7b6588",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.05126925,
+   "in_token_bound": 27399,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24452-95a8-760f-ac56-36e1ab7b6588",
+   "event": "settled",
+   "charged": 0.00308025,
+   "input_tokens": 3402,
+   "output_tokens": 141
+  },
+  {
+   "run_id": "01a24452-d8df-72c2-9269-b8974b1ad347",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.05439825,
+   "in_token_bound": 31571,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24452-d8df-72c2-9269-b8974b1ad347",
+   "event": "settled",
+   "charged": 0.0053175,
+   "input_tokens": 3985,
+   "output_tokens": 621
+  },
+  {
+   "run_id": "01a24452-f5f9-73f6-b72f-180a0f57f41f",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.05892075,
+   "in_token_bound": 37601,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24452-f5f9-73f6-b72f-180a0f57f41f",
+   "event": "settled",
+   "charged": 0.0091005,
+   "input_tokens": 4629,
+   "output_tokens": 1501
+  },
+  {
+   "run_id": "01a24453-2f55-7583-98d4-d19e99364a3f",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0479655,
+   "in_token_bound": 22994,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-2f55-7583-98d4-d19e99364a3f",
+   "event": "settled_error",
+   "charged": 0.0479655,
+   "error": "ServerError"
+  },
+  {
+   "run_id": "01a24453-4b88-7515-8bf0-93cda2e0a1b7",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0479655,
+   "in_token_bound": 22994,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-4b88-7515-8bf0-93cda2e0a1b7",
+   "event": "settled",
+   "charged": 0.00254925,
+   "input_tokens": 2774,
+   "output_tokens": 125
+  },
+  {
+   "run_id": "01a24453-6551-717c-a184-7c47b9a929b8",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0511905,
+   "in_token_bound": 27294,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-6551-717c-a184-7c47b9a929b8",
+   "event": "settled",
+   "charged": 0.00285375,
+   "input_tokens": 3385,
+   "output_tokens": 84
+  },
+  {
+   "run_id": "01a24453-719b-71f8-a6a7-fe64cf5d5f84",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.05316375,
+   "in_token_bound": 29925,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-719b-71f8-a6a7-fe64cf5d5f84",
+   "event": "settled",
+   "charged": 0.00407475,
+   "input_tokens": 3723,
+   "output_tokens": 342
+  },
+  {
+   "run_id": "01a24453-8137-765f-8c5d-2d897b2c4ac3",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.05620425,
+   "in_token_bound": 33979,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-8137-765f-8c5d-2d897b2c4ac3",
+   "event": "settled",
+   "charged": 0.003276,
+   "input_tokens": 4088,
+   "output_tokens": 56
+  },
+  {
+   "run_id": "01a24453-91e6-75dd-a3d4-e8eebbdec965",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.05804775,
+   "in_token_bound": 36437,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-91e6-75dd-a3d4-e8eebbdec965",
+   "event": "settled_error",
+   "charged": 0.05804775,
+   "error": "ChatGoogleGenerativeAIError"
+  },
+  {
+   "run_id": "01a24453-9ab1-7410-ac55-31a3d7da871c",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0479655,
+   "in_token_bound": 22994,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-9ab1-7410-ac55-31a3d7da871c",
+   "event": "settled_error",
+   "charged": 0.0479655,
+   "error": "ChatGoogleGenerativeAIError"
+  },
+  {
+   "run_id": "01a24453-9b79-7719-8062-a155e14a3d73",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0479655,
+   "in_token_bound": 22994,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-9b79-7719-8062-a155e14a3d73",
+   "event": "settled_error",
+   "charged": 0.0479655,
+   "error": "ChatGoogleGenerativeAIError"
+  },
+  {
+   "run_id": "01a24453-9fcd-750d-89df-13d56e23d7e0",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0479655,
+   "in_token_bound": 22994,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-9fcd-750d-89df-13d56e23d7e0",
+   "event": "settled_error",
+   "charged": 0.0479655,
+   "error": "ChatGoogleGenerativeAIError"
+  },
+  {
+   "run_id": "01a24453-a092-7497-813b-1502d32d1b9f",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.04792275,
+   "in_token_bound": 22937,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-a092-7497-813b-1502d32d1b9f",
+   "event": "settled_error",
+   "charged": 0.04792275,
+   "error": "ChatGoogleGenerativeAIError"
+  },
+  {
+   "run_id": "01a24453-a4f2-7517-9cdb-9ca1e4a3d3a1",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.04792275,
+   "in_token_bound": 22937,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-a4f2-7517-9cdb-9ca1e4a3d3a1",
+   "event": "settled_error",
+   "charged": 0.04792275,
+   "error": "ChatGoogleGenerativeAIError"
+  },
+  {
+   "run_id": "01a24453-a64e-77b8-bed7-4dc80f9a9d68",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0479505,
+   "in_token_bound": 22974,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-a64e-77b8-bed7-4dc80f9a9d68",
+   "event": "settled_error",
+   "charged": 0.0479505,
+   "error": "ChatGoogleGenerativeAIError"
+  },
+  {
+   "run_id": "01a24453-aa92-71da-948e-b59f81b89f32",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0479505,
+   "in_token_bound": 22974,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-aa92-71da-948e-b59f81b89f32",
+   "event": "settled_error",
+   "charged": 0.0479505,
+   "error": "ChatGoogleGenerativeAIError"
+  },
+  {
+   "run_id": "01a24453-ab58-74e7-a76d-d1ea3c7099e4",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.04794975,
+   "in_token_bound": 22973,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-ab58-74e7-a76d-d1ea3c7099e4",
+   "event": "settled",
+   "charged": 0.002496,
+   "input_tokens": 2768,
+   "output_tokens": 112
+  },
+  {
+   "run_id": "01a24453-bfaa-7393-81c9-adde07708339",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0511275,
+   "in_token_bound": 27210,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-bfaa-7393-81c9-adde07708339",
+   "event": "settled",
+   "charged": 0.002997,
+   "input_tokens": 3366,
+   "output_tokens": 126
+  },
+  {
+   "run_id": "01a24453-e475-7680-9756-27b087a658fd",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0541605,
+   "in_token_bound": 31254,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24453-e475-7680-9756-27b087a658fd",
+   "event": "settled",
+   "charged": 0.0046905,
+   "input_tokens": 3934,
+   "output_tokens": 464
+  },
+  {
+   "run_id": "01a24454-0784-75e5-a75b-d1cb76062800",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.05797275,
+   "in_token_bound": 36337,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24454-0784-75e5-a75b-d1cb76062800",
+   "event": "settled",
+   "charged": 0.00452775,
+   "input_tokens": 4567,
+   "output_tokens": 294
+  },
+  {
+   "run_id": "01a24454-26d9-7061-bc23-c745dc1c4103",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.047943,
+   "in_token_bound": 22964,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24454-26d9-7061-bc23-c745dc1c4103",
+   "event": "settled",
+   "charged": 0.002598,
+   "input_tokens": 2759,
+   "output_tokens": 141
+  },
+  {
+   "run_id": "01a24454-e32d-7782-a812-a64f525f8af9",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.05123775,
+   "in_token_bound": 27357,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24454-e32d-7782-a812-a64f525f8af9",
+   "event": "settled",
+   "charged": 0.0032595,
+   "input_tokens": 3386,
+   "output_tokens": 192
+  },
+  {
+   "run_id": "01a24455-3d5c-772c-8a50-f429da316fd6",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0546795,
+   "in_token_bound": 31946,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24455-3d5c-772c-8a50-f429da316fd6",
+   "event": "settled",
+   "charged": 0.0048,
+   "input_tokens": 4020,
+   "output_tokens": 476
+  },
+  {
+   "run_id": "01a24455-f55e-77d9-b8b9-4b87f126f4c3",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0479475,
+   "in_token_bound": 22970,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24455-f55e-77d9-b8b9-4b87f126f4c3",
+   "event": "settled",
+   "charged": 0.00263775,
+   "input_tokens": 2767,
+   "output_tokens": 150
+  },
+  {
+   "run_id": "01a24456-96e7-74b2-ba4b-97727b216885",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0512115,
+   "in_token_bound": 27322,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24456-96e7-74b2-ba4b-97727b216885",
+   "event": "settled_error",
+   "charged": 0.0512115,
+   "error": "ServerError"
+  },
+  {
+   "run_id": "01a24456-9f54-71a7-af90-763fd541afe2",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0479475,
+   "in_token_bound": 22970,
+   "out_token_bound": 8192
+  },
+  {
+   "run_id": "01a24456-9f54-71a7-af90-763fd541afe2",
+   "event": "settled_error",
+   "charged": 0.0479475,
+   "error": "ServerError"
+  },
+  {
+   "run_id": "01a24456-b073-7338-b008-0dee300160fb",
+   "event": "reserved",
+   "model": "gemini-3.8-flash",
+   "bound": 0.0479475,
+   "in_token_bound": 22970,
+   "out_token_bound": 8192
+  }
+ ],
+ "cost_guard_spent": 0.6016867500000002
+}

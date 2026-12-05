@@ -18,6 +18,7 @@ export const getStorage = () => ({});
 export const ref = () => ({});
 export const uploadBytes = async () => ({ ref: {} });
 export const getDownloadURL = async () => '';
+export const deleteObject = async () => {};
 
 // --- auth --------------------------------------------------------------------
 let authCallback = null;

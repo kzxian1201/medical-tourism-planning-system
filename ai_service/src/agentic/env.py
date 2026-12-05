@@ -90,16 +90,39 @@ def _load_test_credential_only(path: Path) -> None:
         return
 
 
+class UnknownEnvironmentError(ValueError):
+    """GOCARE_ENV (or the legacy ENV) names no known environment. Start-up must not continue."""
+
+
+# Application environment lifecycle (2026-12-05). Explicit and fail-closed:
+#   dev      local development (the default only when nothing is set)
+#   staging  staging / evaluation: local models; a cloud model only in the explicit evaluation lane
+#   prod     future production target: only models QUALIFIED_FOR_PRODUCTION (model_registry.py)
+# Production is never inferred from an API key, and an unknown name is an error, never development.
+KNOWN_ENVIRONMENTS = {"dev": "dev", "staging": "staging", "prod": "prod", "production": "prod"}
+
+
 def app_env() -> str:
-    """Return "prod" or "dev".
+    """Return "dev", "staging" or "prod".
 
     GOCARE_ENV is the source of truth. The older ENV variable is still read so
-    existing .env files keep working. Anything that is not clearly production
-    is treated as development.
+    existing .env files keep working. An unknown value raises UnknownEnvironmentError.
     """
-    raw = (os.getenv("GOCARE_ENV") or os.getenv("ENV") or "dev").strip().lower()
-    return "prod" if raw in {"prod", "production"} else "dev"
+    for name in ("GOCARE_ENV", "ENV"):
+        raw = os.getenv(name)
+        if not raw:
+            continue
+        value = KNOWN_ENVIRONMENTS.get(raw.strip().lower())
+        if value is None:
+            raise UnknownEnvironmentError(f"{name} is not a known environment "
+                                          f"({', '.join(sorted(KNOWN_ENVIRONMENTS))})")
+        return value
+    return "dev"
 
 
 def is_production() -> bool:
     return app_env() == "prod"
+
+
+def is_staging() -> bool:
+    return app_env() == "staging"

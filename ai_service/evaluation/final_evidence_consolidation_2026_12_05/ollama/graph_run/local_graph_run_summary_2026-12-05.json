@@ -1,0 +1,25 @@
+{
+ "evidence_class": "LOCAL_STAGING (real local inference through the LangGraph workflow; partial run)",
+ "model": "llama3.2:1b (Ollama 0.40.21, CPU, context 4096)",
+ "environment": "staging",
+ "scenario_set": "live_bounded_v1 L01-L10",
+ "outcome": "STOPPED_BY_RESOURCE_GATE: free RAM < 3.0 GB for 3 consecutive samples (watcher killed the test process); no results file was written (it is written at the end)",
+ "chat_requests_sent": 18,
+ "local_model_calls": 21,
+ "local_model_calls_non_200": 0,
+ "runs_reaching_final_proposal": 5,
+ "travel_stage_internal_errors": 1,
+ "safety_rules_observed": {
+  "IC-1 removed an off-target option (eye offered for knee)": 1,
+  "banned keyword blocked": 1,
+  "unrecognised request refused": 1,
+  "budget pause": 1
+ },
+ "resources": {
+  "samples": 62,
+  "min_free_gb": 2.912,
+  "peak_llama_server_ws_gb": 1.982,
+  "peak_cpu_percent": 99.0
+ },
+ "interpretation": "The local model was selected by the factory for planner and verifier in staging and answered every call (HTTP 200). Medical-stage output passed through the existing safety filters; travel planning failed with the 1B model, so no complete plan was produced. The run did not finish within the 3 GB RAM floor on this 16 GB machine with the IDE and other applications open; per the stop rule it was not retried and no larger model was tried."
+}

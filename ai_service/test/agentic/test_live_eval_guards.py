@@ -74,4 +74,9 @@ def test_G5_pinning_builds_only_the_primary_model(monkeypatch):
     monkeypatch.delenv(models_factory.PIN_MODELS_ENV)
     with pytest.raises(models_factory.ModelFactoryError):
         models_factory.get_model("planner", app_config)
-    assert len(built) == 1 + len(app_config.models.planner_fallbacks)   # unpinned: fallbacks as before
+    # Unpinned: the fallbacks as before, minus any the environment does not admit (2026-12-05: a model
+    # REJECTED for the planner role, gemini-3.5-flash-lite, is never a construction-time planner fallback).
+    from ai_service.src.agentic.model_registry import admission
+    admitted = [m for m in app_config.models.planner_fallbacks if admission("dev", "google", m, "planner")[0]]
+    assert built == [app_config.models.planner_primary, *admitted]
+    assert "gemini-3.5-flash-lite" in app_config.models.planner_fallbacks and "gemini-3.5-flash-lite" not in built

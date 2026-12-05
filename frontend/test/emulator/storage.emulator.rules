@@ -1,0 +1,15 @@
+rules_version = '2';
+// EMULATOR-ONLY test rules (2026-12-05). The deployed Firebase Storage rules are NOT in this repository and are NOT
+// verified by this test. These rules state the intended policy so the emulator can check the client code against it:
+// a signed-in user may read, write and delete only profile_photos/{their uid}; an object whose custom metadata has
+// locked == "true" cannot be deleted (used to simulate a refused delete, i.e. the partial-failure path).
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /profile_photos/{userId} {
+      allow read, create, update: if request.auth != null && request.auth.uid == userId;
+      allow delete: if request.auth != null && request.auth.uid == userId
+                    && (resource == null || resource.metadata == null || !('locked' in resource.metadata)
+                        || resource.metadata.locked != 'true');
+    }
+  }
+}

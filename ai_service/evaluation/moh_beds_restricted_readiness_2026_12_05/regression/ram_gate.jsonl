@@ -1,0 +1,4 @@
+{"at":"2026-12-05T11:45:39Z","gate_gb":3.0,"free_gb":3.34,"command":".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider -rs ai_service/test","decision":"STARTED"}
+{"at":"2026-12-05T11:49:06Z","free_gb":3.31,"decision":"FINISHED","exit_code":0}
+{"at":"2026-12-05T12:02:09Z","run":"closure","gate_gb":3.0,"free_gb":3.59,"command":".venv/Scripts/python.exe -m pytest -q -p no:cacheprovider -rs ai_service/test","decision":"STARTED"}
+{"at":"2026-12-05T12:05:48Z","run":"closure","free_gb":3.93,"decision":"FINISHED","exit_code":0}

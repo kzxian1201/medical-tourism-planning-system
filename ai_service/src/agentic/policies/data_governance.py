@@ -35,6 +35,13 @@ Staged / live data lifecycle (owner decision 2026-12-04, final architecture spri
   * Synthetic records (``is_mock_data`` true) are STAGED_EVALUATION_ONLY: usable by tests and evaluation runners
     that build their own KB, never by live runtime retrieval.
 
+Aggregate statistics (policy 2.2, 2026-12-05, restricted-promotion readiness for OD-DATA-01):
+
+  * An aggregate record (a count per jurisdiction, e.g. MOH Hospital Beds 2024) must carry a complete data contract
+    (``provenance.data_contract``) and owner approval to pass the promotion gate. Promotion changes nothing else: it is
+    never provider evidence. Every reader uses purpose PROVIDER_EVIDENCE by default, which removes aggregate records;
+    only an explicit MACRO_STATISTICS consumer, for a historical statistics query, receives them, with attribution.
+
 A record named after an excluded provider is excluded even when synthetic, and a hospital query naming one returns
 nothing (no other provider is substituted).
 
@@ -54,7 +61,8 @@ from pathlib import Path
 from typing import Any, Dict, FrozenSet, Mapping, Optional, Tuple
 
 POLICY_NAME = "data_governance"
-POLICY_VERSION = "2.1"   # 2026-12-04: record-level fail-closed eligibility; 2.1 staged/live lifecycle + promotion gate
+POLICY_VERSION = "2.2"   # 2026-12-04: record-level fail-closed eligibility; 2.1 staged/live lifecycle + promotion gate;
+#                          2.2 (2026-12-05) aggregate data contract, owner-only aggregate approval, purpose restriction
 
 PROHIBITED_SOURCE = "prohibited_source"
 PERSONAL_DATA_UNKNOWN_ORIGIN = "personal_data_unknown_origin"
@@ -206,10 +214,275 @@ def promotion_gate(provenance: Any, entity_id: Any = None, today: Optional[date]
             and _text_of(approval.get("evidence_ref"))
             and _text_of(approval.get("method")).casefold() in HUMAN_APPROVAL_METHODS):
         failed.append("approval_evidence")
+    elif _automated_approver(approval.get("approved_by")):
+        failed.append("approval_evidence")          # an LLM, bot or pipeline is never the approver, whatever method
     history = promo.get("audit_history")
     if not (isinstance(history, list) and history):
         failed.append("audit_history")
+    if is_aggregate_record(None, provenance):
+        # Aggregate statistics (2026-12-05): the data contract must be complete, and only the owner approves.
+        if aggregate_contract_violations(provenance.get(DATA_CONTRACT_KEY)):
+            failed.append(AGGREGATE_CONTRACT_CHECK)
+        if "approval_evidence" not in failed and \
+                _text_of(approval.get("method")).casefold() not in AGGREGATE_APPROVAL_METHODS:
+            failed.append("approval_evidence")
+    elif unclassified_contract(provenance):
+        failed.append(AGGREGATE_CONTRACT_CHECK)     # ambiguous or malformed contract: never promoted
     return (LIVE_APPROVED if not failed else QUARANTINED_PENDING_RIGHTS), tuple(failed)
+
+
+# ------------------------------------------------------------------ aggregate statistics (2026-12-05)
+# Restricted-promotion readiness for the MOH Hospital Beds 2024 slice (OD-DATA-01). An aggregate record (a count per
+# state and hospital type) is not a provider: it never establishes a hospital, a treatment capability, a price, an
+# appointment or current availability. Three deterministic controls, none relying on a prompt:
+#   1. data contract: provenance[DATA_CONTRACT_KEY] must be complete (aggregate_contract_violations);
+#   2. promotion gate: an aggregate record also needs AGGREGATE_CONTRACT_CHECK and OWNER approval (not human_review);
+#   3. use restriction: exclusion_reason(..., purpose=PROVIDER_EVIDENCE) - the default every KB reader uses - removes
+#      every aggregate record, approved or not. Only purpose=MACRO_STATISTICS, chosen explicitly by a consuming
+#      component for a historical jurisdiction-level statistics query, may receive one, with attribution.
+# A record is aggregate when its contract says so, when its category is AGGREGATE_CATEGORY, or when its provenance
+# cites a known aggregate source (so dropping the contract does not turn it into provider evidence).
+DATA_CONTRACT_KEY = "data_contract"
+AGGREGATE_CATEGORY = "aggregate_statistics"
+AGGREGATE_RECORD_KIND = "aggregate_capacity"
+AGGREGATE_GRANULARITIES: FrozenSet[str] = frozenset({"aggregate_jurisdiction"})
+AGGREGATE_CONTRACT_CHECK = "aggregate_data_contract"
+AGGREGATE_APPROVAL_METHODS: FrozenSet[str] = frozenset({"owner_approval"})
+RECOGNISED_LICENCES: FrozenSet[str] = frozenset({"CC BY 4.0"})
+AGGREGATE_SOURCE_URLS: FrozenSet[str] = frozenset({
+    "https://data.gov.my/data-catalogue/hospital_beds",
+    "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+})
+# Uses an aggregate record must forbid (machine-readable; the free-text forbidden_claims stay as written).
+REQUIRED_FORBIDDEN_USES: FrozenSet[str] = frozenset({
+    "provider_identity", "treatment_capability", "price", "appointment", "current_availability"})
+AGGREGATE_CONTRACT_FIELDS = ("record_kind", "granularity", "is_provider_level", "data_as_of", "reporting_basis",
+                             "licence", "source_url", "attribution", "raw_sha256", "allowed_claims",
+                             "forbidden_claims", "forbidden_uses")
+_REPORTING_BASIS = re.compile(r"as_at_(\d{4})-(\d{2})-(\d{2})")
+_SHA256 = re.compile(r"[0-9a-f]{64}")
+_AUTOMATED_APPROVER_WORDS: FrozenSet[str] = frozenset({
+    "llm", "ai", "gemini", "claude", "gpt", "chatgpt", "openai", "anthropic", "groq", "llama", "ollama", "model",
+    "bot", "automated", "automatic", "auto", "pipeline", "ci", "judge", "agent"})
+
+PROVIDER_EVIDENCE = "provider_evidence"
+MACRO_STATISTICS = "macro_statistics"
+PURPOSES = (PROVIDER_EVIDENCE, MACRO_STATISTICS)
+AGGREGATE_NOT_PROVIDER_EVIDENCE = "aggregate_not_provider_evidence"
+NOT_AGGREGATE_STATISTICS = "not_aggregate_statistics"
+AGGREGATE_CONTRACT_INVALID = "aggregate_contract_invalid"
+UNKNOWN_PURPOSE = "unknown_purpose"
+# Use restrictions: kept apart from REASONS (lifecycle) - they do not change a record's disposition.
+USE_RESTRICTION_REASONS = (AGGREGATE_NOT_PROVIDER_EVIDENCE, NOT_AGGREGATE_STATISTICS, AGGREGATE_CONTRACT_INVALID,
+                           UNKNOWN_PURPOSE)
+
+
+def _automated_approver(value: Any) -> bool:
+    return bool(set(_WORD.findall(_text_of(value).casefold())) & _AUTOMATED_APPROVER_WORDS)
+
+
+def _cites_aggregate_source(provenance: Mapping) -> bool:
+    urls = [_text_of(provenance.get("source_url"))]
+    promo = provenance.get("promotion")
+    if isinstance(promo, Mapping):
+        evidence = promo.get("claim_evidence")
+        if isinstance(evidence, list):
+            urls += [_text_of(e.get("source_url")) for e in evidence if isinstance(e, Mapping)]
+        origin = _text_of(promo.get("origin"))
+        if any(origin.startswith(u) for u in AGGREGATE_SOURCE_URLS):
+            return True
+    return any(u.rstrip("/") in AGGREGATE_SOURCE_URLS for u in urls if u)
+
+
+def is_aggregate_record(category: Any, provenance: Any) -> bool:
+    """True when the record is aggregate statistics (never provider evidence). Deterministic; metadata only."""
+    if _text_of(category).casefold() == AGGREGATE_CATEGORY:
+        return True
+    if not isinstance(provenance, Mapping):
+        return False
+    if _declares_aggregate(provenance.get(DATA_CONTRACT_KEY)):
+        return True
+    return _cites_aggregate_source(provenance)
+
+
+def _declares_aggregate(contract: Any) -> bool:
+    """The contract itself says the record is aggregate (any one explicit marker is enough)."""
+    return isinstance(contract, Mapping) and (_text_of(contract.get("record_kind")) == AGGREGATE_RECORD_KIND
+                                              or contract.get("is_provider_level") is False
+                                              or _text_of(contract.get("granularity")).startswith("aggregate"))
+
+
+def unclassified_contract(provenance: Any) -> bool:
+    """True when a data contract is present but declares neither aggregate data nor ``is_provider_level: True``
+    (or is not a mapping). Such a record is NOT classified as aggregate (2026-12-05 closure, defect D1), but it is
+    never promoted either: the gate fails it with AGGREGATE_CONTRACT_CHECK (fail closed, no guess)."""
+    if not isinstance(provenance, Mapping) or DATA_CONTRACT_KEY not in provenance:
+        return False
+    contract = provenance.get(DATA_CONTRACT_KEY)
+    return not (isinstance(contract, Mapping)
+                and (_declares_aggregate(contract) or contract.get("is_provider_level") is True))
+
+
+def aggregate_contract_violations(contract: Any) -> Tuple[str, ...]:
+    """The contract fields that are missing or malformed (empty tuple = valid). Nothing is inferred or repaired."""
+    if not isinstance(contract, Mapping):
+        return ("data_contract",)
+    bad = []
+    if contract.get("record_kind") != AGGREGATE_RECORD_KIND:
+        bad.append("record_kind")
+    if contract.get("granularity") not in AGGREGATE_GRANULARITIES:
+        bad.append("granularity")
+    if contract.get("is_provider_level") is not False:          # strictly False: missing is not "not provider"
+        bad.append("is_provider_level")
+    as_of = _text_of(contract.get("data_as_of"))
+    if not re.fullmatch(r"\d{4}", as_of):
+        bad.append("data_as_of")
+    basis = _REPORTING_BASIS.fullmatch(_text_of(contract.get("reporting_basis")))
+    try:
+        basis_ok = bool(basis) and date(*map(int, basis.groups())).year == int(as_of or 0)
+    except ValueError:
+        basis_ok = False
+    if not basis_ok:
+        bad.append("reporting_basis")
+    if _text_of(contract.get("licence")) not in RECOGNISED_LICENCES:
+        bad.append("licence")
+    if not _text_of(contract.get("source_url")).casefold().startswith(("http://", "https://")):
+        bad.append("source_url")
+    if not _text_of(contract.get("attribution")):
+        bad.append("attribution")
+    if not _SHA256.fullmatch(_text_of(contract.get("raw_sha256"))):
+        bad.append("raw_sha256")
+    for field in ("allowed_claims", "forbidden_claims"):
+        value = contract.get(field)
+        if not (isinstance(value, (list, tuple)) and value and all(_text_of(v) for v in value)):
+            bad.append(field)
+    uses = contract.get("forbidden_uses")
+    if not (isinstance(uses, (list, tuple)) and REQUIRED_FORBIDDEN_USES <= {_text_of(u) for u in uses}):
+        bad.append("forbidden_uses")
+    return tuple(bad)
+
+
+def use_restriction_reason(category: Any, provenance: Any, purpose: str = PROVIDER_EVIDENCE) -> Optional[str]:
+    """Why an otherwise eligible record may not serve this purpose, or None. An unknown purpose (not in PURPOSES)
+    excludes every record (fail closed; 2026-12-05 closure, defect D2)."""
+    if purpose not in PURPOSES:
+        return UNKNOWN_PURPOSE
+    aggregate = is_aggregate_record(category, provenance)
+    if purpose != MACRO_STATISTICS:
+        return AGGREGATE_NOT_PROVIDER_EVIDENCE if aggregate else None
+    if not aggregate:
+        return NOT_AGGREGATE_STATISTICS
+    prov = provenance if isinstance(provenance, Mapping) else {}
+    return AGGREGATE_CONTRACT_INVALID if aggregate_contract_violations(prov.get(DATA_CONTRACT_KEY)) else None
+
+
+# Query gate for MACRO_STATISTICS (whole words after case folding). A statistics query must ask for a count or
+# capacity figure and must not ask about prices, appointments, current availability, treatments or named providers.
+MACRO_QUERY_WORDS: FrozenSet[str] = frozenset({
+    "bed", "beds", "capacity", "statistic", "statistics", "statistical", "aggregate", "total", "count", "number"})
+NON_MACRO_QUERY_WORDS: Dict[str, FrozenSet[str]] = {
+    "price": frozenset({"price", "prices", "pricing", "cost", "costs", "fee", "fees", "charge", "charges", "rm",
+                        "usd", "myr", "cheap", "cheapest", "afford", "affordable", "quote", "budget"}),
+    "appointment": frozenset({"appointment", "appointments", "book", "booking", "schedule", "slot", "slots",
+                              "reserve", "reservation", "waiting", "wait", "queue"}),
+    "current_availability": frozenset({"available", "availability", "vacancy", "vacancies", "vacant", "free",
+                                       "now", "today", "tonight", "tomorrow", "current", "currently", "live",
+                                       "realtime", "real", "occupancy", "occupied", "empty", "open"}),
+    "treatment_capability": frozenset({"treatment", "treatments", "procedure", "procedures", "surgery", "surgeries",
+                                       "surgical", "operation", "surgeon", "surgeons", "doctor", "doctors",
+                                       "specialist", "specialists", "replacement", "transplant", "knee", "hip",
+                                       "cardiac", "heart", "cancer", "ivf", "dental", "perform", "performs",
+                                       "offer", "offers", "accept", "accepts", "international"}),
+    "provider_identity": frozenset({"which", "best", "recommend", "recommended", "top", "clinic", "clinics",
+                                    "near", "nearest", "named"}),
+}
+
+
+# Allowlist (2026-12-05 closure, defect D3: the deny-list alone admitted "how full are Selangor's beds", "is there
+# room for me at Selangor beds", "Prince Court beds", "beds Selangor 2026"). EVERY word of an admitted query must be in
+# MACRO_QUERY_VOCABULARY: statistics words, the dataset's jurisdictions and hospital types, plain function words and
+# the data year. Any other word, or any other year, means the query is not classified and gets no aggregate data.
+# This is a fixed word test, not natural-language understanding; it trades recall for fail-closed behaviour.
+AGGREGATE_DATA_YEARS: FrozenSet[str] = frozenset({"2024"})
+MACRO_JURISDICTION_WORDS: FrozenSet[str] = frozenset({
+    "malaysia", "malaysian", "national", "nationwide", "country", "johor", "kedah", "kelantan", "melaka", "malacca",
+    "negeri", "sembilan", "pahang", "perak", "perlis", "pulau", "pinang", "penang", "sabah", "sarawak", "selangor",
+    "terengganu", "w", "p", "wp", "wilayah", "persekutuan", "federal", "territory", "territories", "kuala", "lumpur",
+    "kl", "labuan", "putrajaya", "state", "states", "jurisdiction", "jurisdictions"})
+MACRO_TYPE_WORDS: FrozenSet[str] = frozenset({
+    "hospital", "hospitals", "moh", "non", "special", "medical", "institution", "institutions", "public", "sector",
+    "government", "type", "types", "all", "ministry", "health"})
+MACRO_FUNCTION_WORDS: FrozenSet[str] = frozenset({
+    "a", "an", "the", "of", "in", "for", "by", "and", "or", "per", "each", "at", "as", "on", "across", "to", "with",
+    "how", "many", "what", "is", "was", "are", "were", "did", "have", "has", "had", "s",
+    "reported", "report", "reports", "official", "dataset", "data", "figure", "figures", "year", "end", "december",
+    "compare", "comparison", "versus", "vs", "breakdown", "historical", "show", "give", "me", "list"})
+MACRO_QUERY_VOCABULARY: FrozenSet[str] = (MACRO_QUERY_WORDS | MACRO_JURISDICTION_WORDS | MACRO_TYPE_WORDS
+                                          | MACRO_FUNCTION_WORDS)
+# An admitted query names beds AND carries an explicit statistics marker (or the data year): a bare "Selangor beds"
+# could be an availability question, so it is not classified.
+MACRO_BED_WORDS: FrozenSet[str] = frozenset({"bed", "beds"})
+MACRO_STATISTICS_MARKERS: FrozenSet[str] = frozenset({
+    "number", "total", "count", "statistic", "statistics", "statistical", "aggregate", "capacity", "many",
+    "reported", "figure", "figures", "breakdown", "historical", "dataset"}) | AGGREGATE_DATA_YEARS
+
+
+def macro_statistics_query(query: Any) -> Tuple[bool, Optional[str]]:
+    """(allowed, blocking use or None). Deterministic word test; no model. Fails closed on any unrecognised word."""
+    words = set(_WORD.findall(_text_of(query).casefold()))
+    for use, vocabulary in NON_MACRO_QUERY_WORDS.items():
+        if words & vocabulary:
+            return False, use
+    if words & EXCLUDED_PROVIDER_WORDS:
+        return False, "provider_identity"
+    if not (words & MACRO_BED_WORDS and words & MACRO_STATISTICS_MARKERS):
+        return False, "not_a_statistics_query"
+    years = {w for w in words if w.isdigit()}
+    if years - AGGREGATE_DATA_YEARS:
+        return False, "unsupported_period"
+    if words - years - MACRO_QUERY_VOCABULARY:
+        return False, "unclassified_query"
+    return True, None
+
+
+AGGREGATE_HISTORICAL_NOTE = (
+    "Historical aggregate public-sector statistic ({as_of}, {basis}). It is a jurisdiction-level count, not a "
+    "hospital, not a treatment or surgical capability, not a price or appointment, and not current bed "
+    "availability.")
+
+
+_MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+           "November", "December")
+
+
+def _basis_text(basis: str) -> str:
+    m = _REPORTING_BASIS.fullmatch(basis)
+    if not m:
+        return basis
+    d = date(*map(int, m.groups()))
+    return f"as at {d.day} {_MONTHS[d.month - 1]} {d.year}"   # fixed names: strftime('%B') follows the locale
+
+
+def aggregate_context(provenance: Any) -> Dict[str, Any]:
+    """The attribution fields that must travel with any permitted use of an aggregate record."""
+    contract = provenance.get(DATA_CONTRACT_KEY) if isinstance(provenance, Mapping) else None
+    contract = contract if isinstance(contract, Mapping) else {}
+    as_of, basis = _text_of(contract.get("data_as_of")), _text_of(contract.get("reporting_basis"))
+    return {"record_kind": contract.get("record_kind"), "granularity": contract.get("granularity"),
+            "is_provider_level": contract.get("is_provider_level"), "data_as_of": as_of,
+            "reporting_basis": basis, "licence": contract.get("licence"), "source_url": contract.get("source_url"),
+            "attribution": contract.get("attribution"), "raw_sha256": contract.get("raw_sha256"),
+            "historical_note": AGGREGATE_HISTORICAL_NOTE.format(as_of=as_of, basis=_basis_text(basis))}
+
+
+def aggregate_statistic_summary(data: Mapping, provenance: Any) -> str:
+    """User-facing sentence for one aggregate record. A source-reported 0 is shown as 0, never as missing."""
+    ctx = aggregate_context(provenance)
+    beds = data.get("beds")
+    figure = str(beds) if isinstance(beds, int) and not isinstance(beds, bool) else "no figure"
+    return (f"{data.get('state', 'Unknown jurisdiction')}: the official dataset reports {figure} public-sector beds "
+            f"of type '{data.get('hospital_type', 'unknown')}' ({_basis_text(ctx['reporting_basis'])}). "
+            f"{ctx['historical_note']} {ctx['attribution']}")
 
 
 def runtime_eligibility_reason(provenance: Any) -> Optional[str]:
@@ -226,8 +499,22 @@ def runtime_eligibility_reason(provenance: Any) -> Optional[str]:
     return RIGHTS_NOT_ESTABLISHED
 
 
-def exclusion_reason(category: Any, entity_id: Any, name: Any, provenance: Any = _MISSING) -> Optional[str]:
-    """Why a KB record must not be used at runtime, or None when it may be used.
+def exclusion_reason(category: Any, entity_id: Any, name: Any, provenance: Any = _MISSING,
+                     purpose: str = PROVIDER_EVIDENCE) -> Optional[str]:
+    """Why a KB record must not be used at runtime for ``purpose``, or None when it may be used.
+
+    Lifecycle first (see _lifecycle_reason); then the use restriction (2026-12-05): with the default
+    PROVIDER_EVIDENCE an aggregate statistics record is never usable; with MACRO_STATISTICS only a contract-valid
+    aggregate record is.
+    """
+    reason = _lifecycle_reason(category, entity_id, name, provenance)
+    if reason:
+        return reason
+    return use_restriction_reason(category, None if provenance is _MISSING else provenance, purpose)
+
+
+def _lifecycle_reason(category: Any, entity_id: Any, name: Any, provenance: Any = _MISSING) -> Optional[str]:
+    """Why a KB record is not LIVE_APPROVED, or None.
 
     Order: withheld category, prohibited provider (id, name), restricted provider (id, name), register, then the
     fail-closed provenance rule. A caller that does not pass the record's provenance gets the fail-closed result.
@@ -254,12 +541,13 @@ def exclusion_reason(category: Any, entity_id: Any, name: Any, provenance: Any =
 
 def runtime_disposition(category: Any, entity_id: Any, name: Any, provenance: Any = _MISSING) -> str:
     """The record's lifecycle disposition (one of DISPOSITIONS). Only LIVE_APPROVED may reach runtime retrieval."""
-    reason = exclusion_reason(category, entity_id, name, provenance)
+    reason = _lifecycle_reason(category, entity_id, name, provenance)   # lifecycle only, not the use restriction
     return LIVE_APPROVED if reason is None else DISPOSITION_BY_REASON[reason]
 
 
-def is_excluded(category: Any, entity_id: Any, name: Any, provenance: Any = _MISSING) -> bool:
-    return exclusion_reason(category, entity_id, name, provenance) is not None
+def is_excluded(category: Any, entity_id: Any, name: Any, provenance: Any = _MISSING,
+                purpose: str = PROVIDER_EVIDENCE) -> bool:
+    return exclusion_reason(category, entity_id, name, provenance, purpose) is not None
 
 
 def provenance_of(payload: Any) -> Any:

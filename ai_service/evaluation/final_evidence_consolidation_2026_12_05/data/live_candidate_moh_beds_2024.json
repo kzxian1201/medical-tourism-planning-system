@@ -1,0 +1,3574 @@
+{
+ "package": "OD-DATA-01 live-approval candidate: MOH hospital beds 2024 (national + state)",
+ "built_on": "2026-12-05",
+ "governance_policy_version": "2.1",
+ "source": {
+  "publisher": "data.gov.my",
+  "data_owner": "Ministry of Health Malaysia",
+  "catalogue_url": "https://data.gov.my/data-catalogue/hospital_beds",
+  "download_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+  "licence": "CC BY 4.0",
+  "page_last_updated": "2026-10-11 12:00",
+  "page_next_update": "2026-12-31 16:00",
+  "data_as_of": "2024",
+  "raw_sha256_frozen": "97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862",
+  "raw_sha256_recheck": "97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862",
+  "personal_data": "none (aggregate counts by state and hospital type)"
+ },
+ "allowed_claims": [
+  "the official dataset reports N public-sector beds of the stated hospital type in the stated state as at 31 December 2024"
+ ],
+ "forbidden_claims": [
+  "any named hospital, clinic or doctor",
+  "treatment or procedure capability",
+  "international-patient acceptance",
+  "bed, appointment or surgeon availability",
+  "price or cost",
+  "accessibility of any facility",
+  "private-sector capacity",
+  "quality or accreditation"
+ ],
+ "record_count": 68,
+ "gate_summary": {
+  "LIVE_APPROVED": 0,
+  "failing_only_approval_evidence": 68
+ },
+ "records": [
+  {
+   "record_id": "moh-beds-2024-malaysia-all",
+   "date": "2024-01-01",
+   "state": "Malaysia",
+   "level": "national",
+   "hospital_type": "all",
+   "beds": 52048,
+   "claim": "Malaysia: 52048 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-malaysia-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Malaysia type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 52048,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-malaysia-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Malaysia",
+   "level": "national",
+   "hospital_type": "hospital_moh",
+   "beds": 41209,
+   "claim": "Malaysia: 41209 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-malaysia-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Malaysia type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 41209,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-malaysia-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Malaysia",
+   "level": "national",
+   "hospital_type": "hospital_non_moh",
+   "beds": 5193,
+   "claim": "Malaysia: 5193 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-malaysia-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Malaysia type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 5193,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-malaysia-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Malaysia",
+   "level": "national",
+   "hospital_type": "special_medical_institution",
+   "beds": 5646,
+   "claim": "Malaysia: 5646 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-malaysia-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Malaysia type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 5646,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-johor-all",
+   "date": "2024-01-01",
+   "state": "Johor",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 5448,
+   "claim": "Johor: 5448 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-johor-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Johor type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 5448,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-johor-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Johor",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 4316,
+   "claim": "Johor: 4316 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-johor-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Johor type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 4316,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-johor-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Johor",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "Johor: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-johor-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Johor type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-johor-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Johor",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 1132,
+   "claim": "Johor: 1132 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-johor-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Johor type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 1132,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-kedah-all",
+   "date": "2024-01-01",
+   "state": "Kedah",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 2919,
+   "claim": "Kedah: 2919 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-kedah-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Kedah type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 2919,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-kedah-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Kedah",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 2919,
+   "claim": "Kedah: 2919 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-kedah-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Kedah type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 2919,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-kedah-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Kedah",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "Kedah: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-kedah-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Kedah type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-kedah-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Kedah",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Kedah: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-kedah-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Kedah type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-kelantan-all",
+   "date": "2024-01-01",
+   "state": "Kelantan",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 2987,
+   "claim": "Kelantan: 2987 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-kelantan-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Kelantan type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 2987,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-kelantan-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Kelantan",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 2158,
+   "claim": "Kelantan: 2158 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-kelantan-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Kelantan type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 2158,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-kelantan-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Kelantan",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 829,
+   "claim": "Kelantan: 829 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-kelantan-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Kelantan type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 829,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-kelantan-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Kelantan",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Kelantan: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-kelantan-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Kelantan type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-melaka-all",
+   "date": "2024-01-01",
+   "state": "Melaka",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 1349,
+   "claim": "Melaka: 1349 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-melaka-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Melaka type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 1349,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-melaka-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Melaka",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 1349,
+   "claim": "Melaka: 1349 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-melaka-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Melaka type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 1349,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-melaka-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Melaka",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "Melaka: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-melaka-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Melaka type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-melaka-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Melaka",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Melaka: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-melaka-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Melaka type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-negeri-sembilan-all",
+   "date": "2024-01-01",
+   "state": "Negeri Sembilan",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 1977,
+   "claim": "Negeri Sembilan: 1977 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-negeri-sembilan-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Negeri Sembilan type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 1977,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-negeri-sembilan-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Negeri Sembilan",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 1941,
+   "claim": "Negeri Sembilan: 1941 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-negeri-sembilan-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Negeri Sembilan type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 1941,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-negeri-sembilan-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Negeri Sembilan",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 36,
+   "claim": "Negeri Sembilan: 36 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-negeri-sembilan-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Negeri Sembilan type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 36,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-negeri-sembilan-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Negeri Sembilan",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Negeri Sembilan: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-negeri-sembilan-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Negeri Sembilan type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-pahang-all",
+   "date": "2024-01-01",
+   "state": "Pahang",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 2646,
+   "claim": "Pahang: 2646 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-pahang-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Pahang type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 2646,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-pahang-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Pahang",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 2356,
+   "claim": "Pahang: 2356 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-pahang-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Pahang type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 2356,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-pahang-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Pahang",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 290,
+   "claim": "Pahang: 290 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-pahang-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Pahang type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 290,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-pahang-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Pahang",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Pahang: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-pahang-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Pahang type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-perak-all",
+   "date": "2024-01-01",
+   "state": "Perak",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 6021,
+   "claim": "Perak: 6021 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-perak-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Perak type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 6021,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-perak-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Perak",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 4071,
+   "claim": "Perak: 4071 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-perak-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Perak type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 4071,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-perak-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Perak",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 150,
+   "claim": "Perak: 150 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-perak-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Perak type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 150,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-perak-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Perak",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 1800,
+   "claim": "Perak: 1800 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-perak-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Perak type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 1800,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-perlis-all",
+   "date": "2024-01-01",
+   "state": "Perlis",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 517,
+   "claim": "Perlis: 517 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-perlis-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Perlis type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 517,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-perlis-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Perlis",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 517,
+   "claim": "Perlis: 517 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-perlis-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Perlis type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 517,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-perlis-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Perlis",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "Perlis: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-perlis-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Perlis type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-perlis-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Perlis",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Perlis: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-perlis-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Perlis type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-pulau-pinang-all",
+   "date": "2024-01-01",
+   "state": "Pulau Pinang",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 2129,
+   "claim": "Pulau Pinang: 2129 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-pulau-pinang-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Pulau Pinang type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 2129,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-pulau-pinang-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Pulau Pinang",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 2129,
+   "claim": "Pulau Pinang: 2129 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-pulau-pinang-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Pulau Pinang type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 2129,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-pulau-pinang-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Pulau Pinang",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "Pulau Pinang: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-pulau-pinang-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Pulau Pinang type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-pulau-pinang-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Pulau Pinang",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Pulau Pinang: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-pulau-pinang-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Pulau Pinang type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-sabah-all",
+   "date": "2024-01-01",
+   "state": "Sabah",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 5097,
+   "claim": "Sabah: 5097 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-sabah-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Sabah type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 5097,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-sabah-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Sabah",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 4077,
+   "claim": "Sabah: 4077 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-sabah-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Sabah type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 4077,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-sabah-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Sabah",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 40,
+   "claim": "Sabah: 40 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-sabah-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Sabah type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 40,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-sabah-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Sabah",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 980,
+   "claim": "Sabah: 980 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-sabah-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Sabah type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 980,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-sarawak-all",
+   "date": "2024-01-01",
+   "state": "Sarawak",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 4189,
+   "claim": "Sarawak: 4189 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-sarawak-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Sarawak type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 4189,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-sarawak-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Sarawak",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 3709,
+   "claim": "Sarawak: 3709 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-sarawak-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Sarawak type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 3709,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-sarawak-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Sarawak",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "Sarawak: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-sarawak-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Sarawak type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-sarawak-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Sarawak",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 480,
+   "claim": "Sarawak: 480 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-sarawak-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Sarawak type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 480,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-selangor-all",
+   "date": "2024-01-01",
+   "state": "Selangor",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 8334,
+   "claim": "Selangor: 8334 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-selangor-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Selangor type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 8334,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-selangor-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Selangor",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 7376,
+   "claim": "Selangor: 7376 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-selangor-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Selangor type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 7376,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-selangor-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Selangor",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 866,
+   "claim": "Selangor: 866 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-selangor-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Selangor type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 866,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-selangor-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Selangor",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 92,
+   "claim": "Selangor: 92 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-selangor-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Selangor type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 92,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-terengganu-all",
+   "date": "2024-01-01",
+   "state": "Terengganu",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 1971,
+   "claim": "Terengganu: 1971 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-terengganu-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Terengganu type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 1971,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-terengganu-hospital_moh",
+   "date": "2024-01-01",
+   "state": "Terengganu",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 1871,
+   "claim": "Terengganu: 1871 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-terengganu-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Terengganu type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 1871,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-terengganu-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "Terengganu",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 100,
+   "claim": "Terengganu: 100 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-terengganu-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Terengganu type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 100,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-terengganu-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "Terengganu",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "Terengganu: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-terengganu-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=Terengganu type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-wp-kuala-lumpur-all",
+   "date": "2024-01-01",
+   "state": "W.P. Kuala Lumpur",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 5498,
+   "claim": "W.P. Kuala Lumpur: 5498 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-wp-kuala-lumpur-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=W.P. Kuala Lumpur type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 5498,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-wp-kuala-lumpur-hospital_moh",
+   "date": "2024-01-01",
+   "state": "W.P. Kuala Lumpur",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 1706,
+   "claim": "W.P. Kuala Lumpur: 1706 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-wp-kuala-lumpur-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=W.P. Kuala Lumpur type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 1706,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-wp-kuala-lumpur-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "W.P. Kuala Lumpur",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 2882,
+   "claim": "W.P. Kuala Lumpur: 2882 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-wp-kuala-lumpur-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=W.P. Kuala Lumpur type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 2882,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-wp-kuala-lumpur-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "W.P. Kuala Lumpur",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 910,
+   "claim": "W.P. Kuala Lumpur: 910 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-wp-kuala-lumpur-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=W.P. Kuala Lumpur type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 910,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-wp-labuan-all",
+   "date": "2024-01-01",
+   "state": "W.P. Labuan",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 122,
+   "claim": "W.P. Labuan: 122 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-wp-labuan-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=W.P. Labuan type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 122,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-wp-labuan-hospital_moh",
+   "date": "2024-01-01",
+   "state": "W.P. Labuan",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 122,
+   "claim": "W.P. Labuan: 122 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-wp-labuan-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=W.P. Labuan type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 122,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-wp-labuan-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "W.P. Labuan",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "W.P. Labuan: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-wp-labuan-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=W.P. Labuan type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-wp-labuan-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "W.P. Labuan",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 0,
+   "claim": "W.P. Labuan: 0 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-wp-labuan-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=W.P. Labuan type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-wp-putrajaya-all",
+   "date": "2024-01-01",
+   "state": "W.P. Putrajaya",
+   "level": "state",
+   "hospital_type": "all",
+   "beds": 844,
+   "claim": "W.P. Putrajaya: 844 public-sector beds of type 'all' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-wp-putrajaya-all",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=W.P. Putrajaya type=all",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 844,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-wp-putrajaya-hospital_moh",
+   "date": "2024-01-01",
+   "state": "W.P. Putrajaya",
+   "level": "state",
+   "hospital_type": "hospital_moh",
+   "beds": 592,
+   "claim": "W.P. Putrajaya: 592 public-sector beds of type 'hospital_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-wp-putrajaya-hospital_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=W.P. Putrajaya type=hospital_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 592,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-wp-putrajaya-hospital_non_moh",
+   "date": "2024-01-01",
+   "state": "W.P. Putrajaya",
+   "level": "state",
+   "hospital_type": "hospital_non_moh",
+   "beds": 0,
+   "claim": "W.P. Putrajaya: 0 public-sector beds of type 'hospital_non_moh' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-wp-putrajaya-hospital_non_moh",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=W.P. Putrajaya type=hospital_non_moh",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 0,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  },
+  {
+   "record_id": "moh-beds-2024-wp-putrajaya-special_medical_institution",
+   "date": "2024-01-01",
+   "state": "W.P. Putrajaya",
+   "level": "state",
+   "hospital_type": "special_medical_institution",
+   "beds": 252,
+   "claim": "W.P. Putrajaya: 252 public-sector beds of type 'special_medical_institution' as at 31 December 2024 (MOH, data.gov.my)",
+   "synthetic": false,
+   "namespace": "real_reference_candidate",
+   "provenance": {
+    "is_mock_data": false,
+    "source": "Ministry of Health Malaysia via data.gov.my",
+    "source_url": "https://data.gov.my/data-catalogue/hospital_beds",
+    "rights_status": "open_licence",
+    "verification_status": "verified",
+    "promotion": {
+     "entity_id": "moh-beds-2024-wp-putrajaya-special_medical_institution",
+     "origin": "https://storage.data.gov.my/healthcare/hospital_beds.csv (sha256 97cb4cd999b525728c134324732cfc39bfd401b13fa991cde8b6b57d3b784862), row date=2024-01-01 state=W.P. Putrajaya type=special_medical_institution",
+     "claim_evidence": [
+      {
+       "field": "beds",
+       "value": 252,
+       "source_url": "https://storage.data.gov.my/healthcare/hospital_beds.csv",
+       "column": "beds",
+       "reporting_period": "as at 31 December 2024"
+      }
+     ],
+     "rights_basis": "CC BY 4.0 (dataset-level statement on the catalogue page, re-read 2026-12-05)",
+     "redistribution_permitted": true,
+     "attribution": "Source: Ministry of Health Malaysia, 'Hospital Beds by State and Hospital Type', data.gov.my, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Retrieved 2026-11-23. Changes: filtered to 2024 national and state rows; no values altered.",
+     "last_verified_on": "2026-12-05",
+     "approval": {},
+     "audit_history": [
+      {
+       "on": "2026-11-23",
+       "event": "retrieved; hash recorded; licence sentence read verbatim"
+      },
+      {
+       "on": "2026-12-05",
+       "event": "re-downloaded; hash identical; licence re-read; candidate package built (no approval)"
+      }
+     ]
+    }
+   },
+   "gate": {
+    "disposition": "QUARANTINED_PENDING_RIGHTS",
+    "failed_checks": [
+     "approval_evidence"
+    ]
+   }
+  }
+ ]
+}

@@ -192,7 +192,22 @@ class APIKeysConfig(BaseSettings):
     serper_api_key: str = Field(default="",alias="SERPER_API_KEY",repr=False)
     rapid_api_key: str = Field(default="",alias="RAPID_API_KEY",repr=False)
     skyscanner_cookie: str = Field(default="",alias="SKYSCANNER_COOKIE",repr=False)
+    # Local staging runtime (2026-12-05): an Ollama OpenAI-compatible endpoint. Not a credential; loopback only.
+    ollama_base_url: str = Field(default="http://127.0.0.1:11434/v1",alias="OLLAMA_BASE_URL")
     model_config = SettingsConfigDict(env_file=".env",extra="ignore",populate_by_name=True)
+
+MODEL_PROVIDERS = ("google", "groq", "ollama")
+
+
+def _provider_from_env(name: str, default: str) -> str:
+    """A known provider key, or ValueError (fail closed: a typo never selects another provider)."""
+    raw = (os.getenv(name) or "").strip().lower()
+    if not raw:
+        return default
+    if raw not in MODEL_PROVIDERS:
+        raise ValueError(f"{name} must be one of {', '.join(MODEL_PROVIDERS)}")
+    return raw
+
 
 # Model Configuration
 @dataclass
@@ -231,6 +246,12 @@ class ModelConfig:
     # with no project compatibility evidence, so no auditor fallback is configured (fail safe: the auditor is
     # optional and offline).
     auditor_fallbacks: List[str] = field(default_factory=list)
+
+    # Provider per role (2026-12-05): "google" (default), "groq" or "ollama" (local staging runtime).
+    # A non-default provider has no fallback list: the configured model is used or the build fails.
+    planner_provider: str = "google"
+    curator_provider: str = "google"
+    verifier_provider: str = "google"
 
 
     # Generation limits
@@ -271,6 +292,9 @@ class ModelConfig:
         config.curator_primary = os.getenv("CURATOR_MODEL",config.curator_primary)
         config.verifier_primary = os.getenv("VERIFIER_MODEL",config.verifier_primary)
         config.auditor_primary = os.getenv("AUDITOR_MODEL",config.auditor_primary)
+        config.planner_provider = _provider_from_env("PLANNER_PROVIDER", config.planner_provider)
+        config.curator_provider = _provider_from_env("CURATOR_PROVIDER", config.curator_provider)
+        config.verifier_provider = _provider_from_env("VERIFIER_PROVIDER", config.verifier_provider)
         config.planner_max_output_tokens = int(os.getenv("PLANNER_MAX_OUTPUT_TOKENS",config.planner_max_output_tokens))
         config.curator_max_output_tokens = int(os.getenv("CURATOR_MAX_OUTPUT_TOKENS",config.curator_max_output_tokens))
         config.verifier_max_output_tokens = int(os.getenv("VERIFIER_MAX_OUTPUT_TOKENS",config.verifier_max_output_tokens))
@@ -376,8 +400,10 @@ class AppConfig:
         missing: List[str] = []
 
         # E-5B B1: demo mode builds no model (all four calls are scripted), so it
-        # needs no Google key. Live mode keeps requiring it.
-        if not self.demo_mode and not self.api.google_api_key:
+        # needs no Google key. Live mode keeps requiring it while any graph role uses Google
+        # (2026-12-05: a staging run with every role on a local Ollama model needs no cloud key).
+        google_roles = {self.models.planner_provider, self.models.curator_provider, self.models.verifier_provider}
+        if not self.demo_mode and "google" in google_roles and not self.api.google_api_key:
             missing.append("GOOGLE_API_KEY")
 
         if require_postgres and not self.storage.postgres_uri:

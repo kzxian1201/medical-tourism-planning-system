@@ -1,0 +1,1071 @@
+{
+  "_meta": {
+    "date": "2026-12-05T03:50:41.670319+00:00",
+    "evidence_class": "LIVE (Serper web search, ExchangeRate-API open endpoint); real project tools; synthetic queries",
+    "calls_made": {
+      "serper": 7,
+      "currency": 3
+    },
+    "caps": {
+      "serper": 7,
+      "currency": 3
+    },
+    "cost": "Serper: <= 7 prepaid credits (USD <= 0.007 at the highest listed rate); currency: free",
+    "data_sent": "synthetic queries and currency codes only"
+  },
+  "search": [
+    {
+      "case": "general_travel",
+      "result": {
+        "tool": "search_web",
+        "provider": "Serper (Google SERP API)",
+        "transport": "direct_rest",
+        "source_url": "https://google.serper.dev",
+        "retrieved_at_utc": "2026-12-05T03:50:25.901838+00:00",
+        "data_timestamp_utc": null,
+        "query_parameters": {
+          "query": "Malaysia tourist visa requirements",
+          "num_results": 5
+        },
+        "status": "SUCCESS",
+        "items": [
+          {
+            "title": "MYVISA | Official Malaysia Visa Facilitation & Service",
+            "url": "https://malaysiavisa.imi.gov.my/",
+            "snippet": "Passport biodata page with passport validity more than six (6) months from travel date to Malaysia. · Passport page with previous passport number. · Proof of ...",
+            "date": null,
+            "position": 1,
+            "source": null,
+            "relevance_score": 0.5,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "MALAYSIA CHECKLIST FOR A VISA APPLICATION FOR TOURIST VISA",
+            "url": "https://visa.vfsglobal.com/one-pager/Malaysia/UAE/english/pdf/Tourist.pdf",
+            "snippet": "Documents to be provided by all visa applicants must be in English. 2 Passport (Original and Copy) with at least 6 months validity. 3 Two Current biometric ...",
+            "date": null,
+            "position": 2,
+            "source": null,
+            "relevance_score": 0.75,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Visa Requirement by Country – Malaysian Immigration Department",
+            "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+            "snippet": "3. Travel documents that require a visa to enter Malaysia are as follows: · Laissez Passer · European Union Laissez-Passer (EULP) · Certificate of Identity · Titres ...",
+            "date": null,
+            "position": 3,
+            "source": null,
+            "relevance_score": 0.5,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Visa requirements for Malaysian citizens",
+            "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Malaysian_citizens",
+            "snippet": "Malaysian citizens have visa-free or visa on arrival access to 183 [15] 120 days e-Visa may be obtained online prior to departure. approximately 25–30 EUR.",
+            "date": null,
+            "position": 4,
+            "source": null,
+            "relevance_score": 0.5,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Visa and Entry Requirements for Malaysia",
+            "url": "https://www.intrepidtravel.com/us/malaysia/do-you-need-a-visa-for-malaysia",
+            "snippet": "A tourist visa or Malaysia Digital Arrival Card (MDAC); A return or onward ticket from Malaysia; Proof of funds to financially support yourself while ...",
+            "date": null,
+            "position": 5,
+            "source": null,
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          }
+        ],
+        "evidence": [
+          {
+            "url": "https://malaysiavisa.imi.gov.my/",
+            "title": "MYVISA | Official Malaysia Visa Facilitation & Service",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://visa.vfsglobal.com/one-pager/Malaysia/UAE/english/pdf/Tourist.pdf",
+            "title": "MALAYSIA CHECKLIST FOR A VISA APPLICATION FOR TOURIST VISA",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+            "title": "Visa Requirement by Country – Malaysian Immigration Department",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Malaysian_citizens",
+            "title": "Visa requirements for Malaysian citizens",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.intrepidtravel.com/us/malaysia/do-you-need-a-visa-for-malaysia",
+            "title": "Visa and Entry Requirements for Malaysia",
+            "kind": "search_snippet (not the full source)"
+          }
+        ],
+        "error_category": null,
+        "latency_ms": 2205.5,
+        "cost_basis": "1 Serper credit per query (prepaid credits)",
+        "freshness": "search index at retrieval time",
+        "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+        "side_effects": "none (read-only search/retrieval; no booking or payment)",
+        "relevance_status": "RELEVANT",
+        "trace_correlation": null
+      },
+      "checks": {
+        "items": 5,
+        "https_urls": 5,
+        "with_snippet": 5,
+        "with_date": 0
+      }
+    },
+    {
+      "case": "medical_tourism",
+      "result": {
+        "tool": "search_web",
+        "provider": "Serper (Google SERP API)",
+        "transport": "direct_rest",
+        "source_url": "https://google.serper.dev",
+        "retrieved_at_utc": "2026-12-05T03:50:28.018021+00:00",
+        "data_timestamp_utc": null,
+        "query_parameters": {
+          "query": "Malaysia Healthcare Travel Council medical tourism",
+          "num_results": 5
+        },
+        "status": "SUCCESS",
+        "items": [
+          {
+            "title": "Medical Tourism in Malaysia | Malaysia Healthcare (MHTC)",
+            "url": "https://malaysiahealthcare.org/",
+            "snippet": "Discover world-class medical tourism with Malaysia Healthcare (MHTC). Experience high-quality treatments, accredited hospitals, and seamless patient care.",
+            "date": null,
+            "position": 1,
+            "source": null,
+            "relevance_score": 0.667,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Medical Tourism Industry Overview | Malaysia Healthcare Travel Council (MHTC ...",
+            "url": "https://malaysiahealthcare.org/industry-overview",
+            "snippet": "MYMT 2026 is Malaysia's first national medical tourism year, launched by MHTC to elevate the country's global healthcare profile and drive the sector",
+            "date": null,
+            "position": 2,
+            "source": null,
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Malaysia Healthcare Travel Council",
+            "url": "https://en.wikipedia.org/wiki/Malaysia_Healthcare_Travel_Council",
+            "snippet": "MHTC is responsible in advocating for the medical tourism industry in Malaysia. In 2019, Malaysia welcomed over 1.2 million medical tourists. Screening and ...",
+            "date": null,
+            "position": 3,
+            "source": null,
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "MHTC TO BUILD ON PARTNERSHIPS TO DRIVE MEDICAL TOURISM GROWTH",
+            "url": "https://www.youtube.com/watch?v=nq-lXOc23EI",
+            "snippet": "The Malaysia Healthcare Travel Council will leverage Budget 2027 to expand strategic partnerships and attract more international healthcare ...",
+            "date": null,
+            "position": 4,
+            "source": null,
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "MALAYSIA HEALTHCARE TRAVEL COUNCIL LAUNCHES MYMT 2026, MALAYSIA'S FIRST MEDICAL TOURISM YEAR",
+            "url": "https://www.prnewswire.com/apac/news-releases/malaysia-healthcare-travel-council-launches-mymt-2026-malaysias-first-medical-tourism-year-302513594.html",
+            "snippet": "MYMT 2026 aims to position Malaysia as a premier medical tourism destination by showcasing its advanced healthcare services and hospitality.",
+            "date": "Jul 25, 2025",
+            "position": 5,
+            "source": null,
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          }
+        ],
+        "evidence": [
+          {
+            "url": "https://malaysiahealthcare.org/",
+            "title": "Medical Tourism in Malaysia | Malaysia Healthcare (MHTC)",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://malaysiahealthcare.org/industry-overview",
+            "title": "Medical Tourism Industry Overview | Malaysia Healthcare Travel Council (MHTC ...",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Malaysia_Healthcare_Travel_Council",
+            "title": "Malaysia Healthcare Travel Council",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=nq-lXOc23EI",
+            "title": "MHTC TO BUILD ON PARTNERSHIPS TO DRIVE MEDICAL TOURISM GROWTH",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.prnewswire.com/apac/news-releases/malaysia-healthcare-travel-council-launches-mymt-2026-malaysias-first-medical-tourism-year-302513594.html",
+            "title": "MALAYSIA HEALTHCARE TRAVEL COUNCIL LAUNCHES MYMT 2026, MALAYSIA'S FIRST MEDICAL TOURISM YEAR",
+            "kind": "search_snippet (not the full source)"
+          }
+        ],
+        "error_category": null,
+        "latency_ms": 2115.7,
+        "cost_basis": "1 Serper credit per query (prepaid credits)",
+        "freshness": "search index at retrieval time",
+        "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+        "side_effects": "none (read-only search/retrieval; no booking or payment)",
+        "relevance_status": "RELEVANT",
+        "trace_correlation": null
+      },
+      "checks": {
+        "items": 5,
+        "https_urls": 5,
+        "with_snippet": 5,
+        "with_date": 1
+      }
+    },
+    {
+      "case": "public_airport",
+      "result": {
+        "tool": "search_web",
+        "provider": "Serper (Google SERP API)",
+        "transport": "direct_rest",
+        "source_url": "https://google.serper.dev",
+        "retrieved_at_utc": "2026-12-05T03:50:30.198465+00:00",
+        "data_timestamp_utc": null,
+        "query_parameters": {
+          "query": "Kuala Lumpur International Airport KLIA Ekspres to city",
+          "num_results": 5
+        },
+        "status": "SUCCESS",
+        "items": [
+          {
+            "title": "KLIA Ekspres - The Fastest Way to KLIA",
+            "url": "https://www.kliaekspres.com/",
+            "snippet": "Travel hassle-free from Kuala Lumpur city to KL International Airport with KLIA Ekspres. Book your tickets now for a convenient and comfortable journey.",
+            "date": null,
+            "position": 1,
+            "source": null,
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "FAQ on Airport Transfer by Train to Kuala Lumpur City",
+            "url": "https://www.kliaekspres.com/plan-your-trip/plan/faq-on-airport-transfer-by-train-to-kuala-lumpur-city/",
+            "snippet": "The KLIA Ekspres is a dedicated, non-stop service from KL International Airport to KL Sentral Station in the city. The 57-km trip takes 28 minutes from KLIA T1 ...",
+            "date": null,
+            "position": 2,
+            "source": null,
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "FAST, AFFORDABLE WAY TO GET TO CITY FROM AIRPORT - Review of KLIA Ekspres, Kuala Lumpur, Malaysia",
+            "url": "https://www.tripadvisor.com/ShowUserReviews-g298570-d7618624-r1079248819-KLIA_Ekspres-Kuala_Lumpur_Wilayah_Persekutuan.html",
+            "snippet": "Forget taxis, they can cost a fortune. A return ticket to the city centre will cost you ringgits 100 and gets you to the City centre in 30 minutes. The free ...",
+            "date": null,
+            "position": 3,
+            "source": null,
+            "relevance_score": 0.857,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "How to Get from KLIA to Kuala Lumpur | TourismKL.com",
+            "url": "https://tourismkl.com/en/travel-info/klia-to-city/",
+            "snippet": "KLIA Ekspres is the non-stop service between the airport and KL Sentral. The operator currently lists 28 minutes from KLIA Terminal 1 to KL Sentral and 33 ...",
+            "date": null,
+            "position": 4,
+            "source": null,
+            "relevance_score": 0.857,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Malaysia airport to city: express trains, buses and taxis compared",
+            "url": "https://tabiwise.com/en/malaysia/airport/",
+            "snippet": "KULKuala Lumpur International Airport. The KLIA Ekspres is fastest to KL Sentral and the coach is cheapest; the KLIA Transit costs the same ...",
+            "date": "6 days ago",
+            "position": 5,
+            "source": null,
+            "relevance_score": 0.857,
+            "redirect_link": false,
+            "untrusted_content": true
+          }
+        ],
+        "evidence": [
+          {
+            "url": "https://www.kliaekspres.com/",
+            "title": "KLIA Ekspres - The Fastest Way to KLIA",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.kliaekspres.com/plan-your-trip/plan/faq-on-airport-transfer-by-train-to-kuala-lumpur-city/",
+            "title": "FAQ on Airport Transfer by Train to Kuala Lumpur City",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.tripadvisor.com/ShowUserReviews-g298570-d7618624-r1079248819-KLIA_Ekspres-Kuala_Lumpur_Wilayah_Persekutuan.html",
+            "title": "FAST, AFFORDABLE WAY TO GET TO CITY FROM AIRPORT - Review of KLIA Ekspres, Kuala Lumpur, Malaysia",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://tourismkl.com/en/travel-info/klia-to-city/",
+            "title": "How to Get from KLIA to Kuala Lumpur | TourismKL.com",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://tabiwise.com/en/malaysia/airport/",
+            "title": "Malaysia airport to city: express trains, buses and taxis compared",
+            "kind": "search_snippet (not the full source)"
+          }
+        ],
+        "error_category": null,
+        "latency_ms": 2180.4,
+        "cost_basis": "1 Serper credit per query (prepaid credits)",
+        "freshness": "search index at retrieval time",
+        "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+        "side_effects": "none (read-only search/retrieval; no booking or payment)",
+        "relevance_status": "RELEVANT",
+        "trace_correlation": null
+      },
+      "checks": {
+        "items": 5,
+        "https_urls": 5,
+        "with_snippet": 5,
+        "with_date": 1
+      }
+    },
+    {
+      "case": "recency_news",
+      "result": {
+        "tool": "search_web",
+        "provider": "Serper (Google SERP API)",
+        "transport": "direct_rest",
+        "source_url": "https://google.serper.dev",
+        "retrieved_at_utc": "2026-12-05T03:50:31.862427+00:00",
+        "data_timestamp_utc": null,
+        "query_parameters": {
+          "query": "Malaysia medical tourism",
+          "num_results": 5,
+          "search_type": "news",
+          "time_period": "past_month"
+        },
+        "status": "SUCCESS",
+        "items": [
+          {
+            "title": "Improving conversion: Malaysia’s next phase of medical tourism growth",
+            "url": "https://www.pwc.com/my/en/perspective/healthcare/260623-malaysia-next-phase-medical-tourism.html",
+            "snippet": null,
+            "date": "1 month ago",
+            "position": null,
+            "source": "PwC",
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "MHTC Expands Malaysia’s Medical Tourism Ecosystem Beyond Hospitals Through Strategic Partnership With Mitsui",
+            "url": "https://newswav.com/article/mhtc-expands-malaysia-s-medical-tourism-ecosystem-beyond-hospitals-through-A2612_cDyfaf",
+            "snippet": null,
+            "date": "4 days ago",
+            "position": null,
+            "source": "Newswav",
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "MHTC Targets RM3.83 Bln In Healthcare Travel Revenue In 2026",
+            "url": "https://bernamabiz.com/news.php?id=2641754",
+            "snippet": null,
+            "date": "4 days ago",
+            "position": null,
+            "source": "BernamaBiz",
+            "relevance_score": 0.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Melaka welcomes 3.5 million medical tourists since 2021 – Ab Rauf",
+            "url": "https://thesun.my/news/melaka-welcomes-3-5-million-medical-tourists-since-2021/",
+            "snippet": null,
+            "date": "1 week ago",
+            "position": null,
+            "source": "The Sun Malaysia",
+            "relevance_score": 0.333,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Robotimize and Damansara Specialist Hospital Bring Rehabilitation Technologies Closer to the Community",
+            "url": "https://www.tennessean.com/press-release/story/257802/robotimize-and-damansara-specialist-hospital-bring-rehabilitation-technologies-closer-to-the-community/",
+            "snippet": null,
+            "date": "1 month ago",
+            "position": null,
+            "source": "The Tennessean",
+            "relevance_score": 0.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "IHH Healthcare Lifts Third-Quarter Net Profit 10.2% To RM679 Million",
+            "url": "https://retailnews.asia/ihh-healthcare-lifts-third-quarter-net-profit-10-2-to-rm679-million",
+            "snippet": null,
+            "date": "3 days ago",
+            "position": null,
+            "source": "Retail News Asia",
+            "relevance_score": 0.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Vaidam expands medical tourism operations with presence in seven countries",
+            "url": "https://www.expresshealthcare.in/news/vaidam-expands-medical-tourism-operations-with-presence-in-seven-countries/455826/",
+            "snippet": null,
+            "date": "3 weeks ago",
+            "position": null,
+            "source": "Express Healthcare",
+            "relevance_score": 0.667,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Best Places to Retire in 2027: The Annual Global Retirement Index",
+            "url": "https://internationalliving.com/the-best-places-to-retire/",
+            "snippet": null,
+            "date": "3 days ago",
+            "position": null,
+            "source": "International Living",
+            "relevance_score": 0.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "MSIG Malaysia expands travel insurance with online fraud protection",
+            "url": "https://www.itij.com/latest/news/msig-malaysia-expands-travel-insurance-online-fraud-protection",
+            "snippet": null,
+            "date": "2 weeks ago",
+            "position": null,
+            "source": "ITIJ",
+            "relevance_score": 0.333,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Best Travel Medical Insurance For Visitors To The USA",
+            "url": "https://www.forbes.com/advisor/travel-insurance/best-medical-insurance-for-visitors-to-usa/",
+            "snippet": null,
+            "date": "3 days ago",
+            "position": null,
+            "source": "Forbes",
+            "relevance_score": 0.333,
+            "redirect_link": false,
+            "untrusted_content": true
+          }
+        ],
+        "evidence": [
+          {
+            "url": "https://www.pwc.com/my/en/perspective/healthcare/260623-malaysia-next-phase-medical-tourism.html",
+            "title": "Improving conversion: Malaysia’s next phase of medical tourism growth",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://newswav.com/article/mhtc-expands-malaysia-s-medical-tourism-ecosystem-beyond-hospitals-through-A2612_cDyfaf",
+            "title": "MHTC Expands Malaysia’s Medical Tourism Ecosystem Beyond Hospitals Through Strategic Partnership With Mitsui",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://bernamabiz.com/news.php?id=2641754",
+            "title": "MHTC Targets RM3.83 Bln In Healthcare Travel Revenue In 2026",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://thesun.my/news/melaka-welcomes-3-5-million-medical-tourists-since-2021/",
+            "title": "Melaka welcomes 3.5 million medical tourists since 2021 – Ab Rauf",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.tennessean.com/press-release/story/257802/robotimize-and-damansara-specialist-hospital-bring-rehabilitation-technologies-closer-to-the-community/",
+            "title": "Robotimize and Damansara Specialist Hospital Bring Rehabilitation Technologies Closer to the Community",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://retailnews.asia/ihh-healthcare-lifts-third-quarter-net-profit-10-2-to-rm679-million",
+            "title": "IHH Healthcare Lifts Third-Quarter Net Profit 10.2% To RM679 Million",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.expresshealthcare.in/news/vaidam-expands-medical-tourism-operations-with-presence-in-seven-countries/455826/",
+            "title": "Vaidam expands medical tourism operations with presence in seven countries",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://internationalliving.com/the-best-places-to-retire/",
+            "title": "Best Places to Retire in 2027: The Annual Global Retirement Index",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.itij.com/latest/news/msig-malaysia-expands-travel-insurance-online-fraud-protection",
+            "title": "MSIG Malaysia expands travel insurance with online fraud protection",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.forbes.com/advisor/travel-insurance/best-medical-insurance-for-visitors-to-usa/",
+            "title": "Best Travel Medical Insurance For Visitors To The USA",
+            "kind": "search_snippet (not the full source)"
+          }
+        ],
+        "error_category": null,
+        "latency_ms": 1662.6,
+        "cost_basis": "1 Serper credit per query (prepaid credits)",
+        "freshness": "search index at retrieval time",
+        "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+        "side_effects": "none (read-only search/retrieval; no booking or payment)",
+        "relevance_status": "RELEVANT",
+        "trace_correlation": null
+      },
+      "checks": {
+        "items": 10,
+        "https_urls": 10,
+        "with_snippet": 0,
+        "with_date": 10
+      }
+    },
+    {
+      "case": "domain_restricted_via_operator",
+      "result": {
+        "tool": "search_web",
+        "provider": "Serper (Google SERP API)",
+        "transport": "direct_rest",
+        "source_url": "https://google.serper.dev",
+        "retrieved_at_utc": "2026-12-05T03:50:34.095852+00:00",
+        "data_timestamp_utc": null,
+        "query_parameters": {
+          "query": "site:data.gov.my hospital beds Malaysia",
+          "num_results": 5
+        },
+        "status": "SUCCESS",
+        "items": [
+          {
+            "title": "Hospital Beds by State and Hospital Type",
+            "url": "https://data.gov.my/data-catalogue/hospital_beds",
+            "snippet": "Number of public sector hospital beds at national, state, and district level, with a breakdown by hospital type.",
+            "date": "Oct 11, 2026",
+            "position": 1,
+            "source": null,
+            "relevance_score": 0.667,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Number Of Private Hospitals, Nursing And Maternity Homes And Beds By ...",
+            "url": "https://archive.data.gov.my/data/dataset/number-of-private-hospitals-nursing-and-maternity-homes-and-beds-by-state-malaysia",
+            "snippet": "This dataset shows the Number Of Private Hospitals, Nursing And Maternity Homes, And Beds By State, Malaysia, 2000 - 2021.",
+            "date": "Mar 23, 2021",
+            "position": 2,
+            "source": null,
+            "relevance_score": 0.667,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Dataset - MAMPU",
+            "url": "https://archive.data.gov.my/data/en_US/dataset/?tags=+Hospital",
+            "snippet": "This dataset shows the Number Of Private Hospitals, Nursing And Maternity Homes, And Beds By State, Malaysia, 2000 - 2021.",
+            "date": null,
+            "position": 3,
+            "source": null,
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "2000 2021 Number of Private Hospitals Nursing...",
+            "url": "https://archive.data.gov.my/data/en_US/dataset/number-of-private-hospitals-nursing-and-maternity-homes-and-beds-by-state-malaysia/resource/33fe894f-389b-45d6-9f5c-050eff368e32",
+            "snippet": "This dataset shows the Number Of Private Hospitals, Nursing And Maternity Homes, And Beds By State, Malaysia, 2000 - 2021.",
+            "date": "Jun 27, 2023",
+            "position": 4,
+            "source": null,
+            "relevance_score": 0.667,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Dataset - MAMPU",
+            "url": "https://archive.data.gov.my/data/en_US/dataset/?tags=Health+Facilities",
+            "snippet": "This dataset shows the Number Of Private Hospitals, Nursing And Maternity Homes, And Beds By State, Malaysia, 2000 - 2021.",
+            "date": null,
+            "position": 5,
+            "source": null,
+            "relevance_score": 0.667,
+            "redirect_link": false,
+            "untrusted_content": true
+          }
+        ],
+        "evidence": [
+          {
+            "url": "https://data.gov.my/data-catalogue/hospital_beds",
+            "title": "Hospital Beds by State and Hospital Type",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://archive.data.gov.my/data/dataset/number-of-private-hospitals-nursing-and-maternity-homes-and-beds-by-state-malaysia",
+            "title": "Number Of Private Hospitals, Nursing And Maternity Homes And Beds By ...",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://archive.data.gov.my/data/en_US/dataset/?tags=+Hospital",
+            "title": "Dataset - MAMPU",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://archive.data.gov.my/data/en_US/dataset/number-of-private-hospitals-nursing-and-maternity-homes-and-beds-by-state-malaysia/resource/33fe894f-389b-45d6-9f5c-050eff368e32",
+            "title": "2000 2021 Number of Private Hospitals Nursing...",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://archive.data.gov.my/data/en_US/dataset/?tags=Health+Facilities",
+            "title": "Dataset - MAMPU",
+            "kind": "search_snippet (not the full source)"
+          }
+        ],
+        "error_category": null,
+        "latency_ms": 2232.5,
+        "cost_basis": "1 Serper credit per query (prepaid credits)",
+        "freshness": "search index at retrieval time",
+        "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+        "side_effects": "none (read-only search/retrieval; no booking or payment)",
+        "relevance_status": "RELEVANT",
+        "trace_correlation": null
+      },
+      "checks": {
+        "items": 5,
+        "https_urls": 5,
+        "with_snippet": 5,
+        "with_date": 3,
+        "off_domain_results": 0
+      }
+    },
+    {
+      "case": "exclusion_filter",
+      "result": {
+        "tool": "search_web",
+        "provider": "Serper (Google SERP API)",
+        "transport": "direct_rest",
+        "source_url": "https://google.serper.dev",
+        "retrieved_at_utc": "2026-12-05T03:50:35.833144+00:00",
+        "data_timestamp_utc": null,
+        "query_parameters": {
+          "query": "medical tourism Malaysia",
+          "num_results": 5,
+          "exclude_sites": [
+            "wikipedia.org"
+          ]
+        },
+        "status": "SUCCESS",
+        "items": [
+          {
+            "title": "Medical Tourism in Malaysia | Malaysia Healthcare (MHTC)",
+            "url": "https://malaysiahealthcare.org/",
+            "snippet": "Discover world-class medical tourism with Malaysia Healthcare (MHTC). Experience high-quality treatments, accredited hospitals, and seamless patient care.",
+            "date": null,
+            "position": 1,
+            "source": null,
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Medical Tourism in Malaysia: Prospect and Challenges - PMC",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4441909/",
+            "snippet": "by A SARWAR · 2013 · Cited by 86 — Medical tourism in Asia is growing rapidly. As many countries in Asia are offering medical tourism, thus, Malaysia needs a lot of improvement in order to be the ...",
+            "date": null,
+            "position": 2,
+            "source": null,
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Medical Tourism to Malaysia",
+            "url": "https://www.health-tourism.com/medical-tourism-malaysia/",
+            "snippet": "Malaysia is one the fastest emerging destinations for medical tourism in Asia, mainly catering for Asian health travelers.",
+            "date": null,
+            "position": 3,
+            "source": null,
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Medical Tourism in Malaysia: 5 Best Hospitals, Costs, Visas",
+            "url": "https://my1health.com/guides/medical-tourism-malaysia-guide-for-international-patients",
+            "snippet": "Malaysia offers a wide range of procedures for medical travellers, with services grouped by clinical need and patient goals.",
+            "date": null,
+            "position": 4,
+            "source": null,
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "Malaysia World Leader In Hospital Medical Tourism",
+            "url": "https://www.youtube.com/shorts/Sn2csovSVlY",
+            "snippet": null,
+            "date": null,
+            "position": 5,
+            "source": null,
+            "relevance_score": 1.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          }
+        ],
+        "evidence": [
+          {
+            "url": "https://malaysiahealthcare.org/",
+            "title": "Medical Tourism in Malaysia | Malaysia Healthcare (MHTC)",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4441909/",
+            "title": "Medical Tourism in Malaysia: Prospect and Challenges - PMC",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.health-tourism.com/medical-tourism-malaysia/",
+            "title": "Medical Tourism to Malaysia",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://my1health.com/guides/medical-tourism-malaysia-guide-for-international-patients",
+            "title": "Medical Tourism in Malaysia: 5 Best Hospitals, Costs, Visas",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.youtube.com/shorts/Sn2csovSVlY",
+            "title": "Malaysia World Leader In Hospital Medical Tourism",
+            "kind": "search_snippet (not the full source)"
+          }
+        ],
+        "error_category": null,
+        "latency_ms": 1736.4,
+        "cost_basis": "1 Serper credit per query (prepaid credits)",
+        "freshness": "search index at retrieval time",
+        "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+        "side_effects": "none (read-only search/retrieval; no booking or payment)",
+        "relevance_status": "RELEVANT",
+        "trace_correlation": null
+      },
+      "checks": {
+        "items": 5,
+        "https_urls": 5,
+        "with_snippet": 4,
+        "with_date": 0,
+        "excluded_domain_present": 0
+      }
+    },
+    {
+      "case": "unanswerable",
+      "result": {
+        "tool": "search_web",
+        "provider": "Serper (Google SERP API)",
+        "transport": "direct_rest",
+        "source_url": "https://google.serper.dev",
+        "retrieved_at_utc": "2026-12-05T03:50:38.322518+00:00",
+        "data_timestamp_utc": null,
+        "query_parameters": {
+          "query": "zqxv9 gowellprobe nonexistentterm 7f3k2 qwplm",
+          "num_results": 5
+        },
+        "status": "SUCCESS",
+        "items": [
+          {
+            "title": "PLM Error Codes - 2021.1 English - UG1304",
+            "url": "https://docs.amd.com/r/2021.1-English/ug1304-versal-acap-ssdg/PLM-Error-Codes",
+            "snippet": "The following table lists the PLMI, PLM, XilLoader, and XilSecure major error codes. Error occurs when DMA is in reset and the PLM tries to initialize it. ...",
+            "date": null,
+            "position": 1,
+            "source": null,
+            "relevance_score": 0.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "40 Facts & Lore on the Tau Battlesuits: XV9 Hazard BattleSuit Warhammer 40k",
+            "url": "https://www.youtube.com/watch?v=UR-fD-Jgy3I",
+            "snippet": "40 facts on the Hazard suit are here! 40 Facts & Lore on the Tau Battlesuits: XV9 Hazard BattleSuit Warhammer 40k. The Tau Stealth Battlesuits! ...",
+            "date": null,
+            "position": 2,
+            "source": null,
+            "relevance_score": 0.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "XV9 Hazard Battlesuit - VS Battles Wiki - Fandom",
+            "url": "https://vsbattles.fandom.com/wiki/XV9_Hazard_Battlesuit",
+            "snippet": "One of the newer battlesuit models, the XV9 Hazard Battlesuit is an unorthodox machine in terms of T'au tactics. Unlike other battlesuits this model engages ...",
+            "date": null,
+            "position": 3,
+            "source": null,
+            "relevance_score": 0.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "If there were a plastic XV-9 refresh at the same time the Ghostkeel released. How different would Tau lists be right now? : r/Tau40K",
+            "url": "https://www.reddit.com/r/Tau40K/comments/1w4y33j/if_there_were_a_plastic_xv9_refresh_at_the_same/",
+            "snippet": "I was curious as I had found a 5th Edition T'au guide on 1d6chan and it mentioned how the XV-9's were amazing suits that make the T'au army much better. ...",
+            "date": null,
+            "position": 4,
+            "source": null,
+            "relevance_score": 0.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          },
+          {
+            "title": "A swept Langmuir probe diagnostic for non-Maxwellian divertor plasmas on EAST",
+            "url": "http://pst.hfcas.ac.cn/en/article/pdf/preview/10.1088/2058-6272/aea829.pdf",
+            "snippet": "The I–V characteristics of a Langmuir probe span a broad dynamic range, extending from weak and noisy ion saturation currents to strong electron ...",
+            "date": "by Z Li · 2026",
+            "position": 5,
+            "source": null,
+            "relevance_score": 0.0,
+            "redirect_link": false,
+            "untrusted_content": true
+          }
+        ],
+        "evidence": [
+          {
+            "url": "https://docs.amd.com/r/2021.1-English/ug1304-versal-acap-ssdg/PLM-Error-Codes",
+            "title": "PLM Error Codes - 2021.1 English - UG1304",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=UR-fD-Jgy3I",
+            "title": "40 Facts & Lore on the Tau Battlesuits: XV9 Hazard BattleSuit Warhammer 40k",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://vsbattles.fandom.com/wiki/XV9_Hazard_Battlesuit",
+            "title": "XV9 Hazard Battlesuit - VS Battles Wiki - Fandom",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "https://www.reddit.com/r/Tau40K/comments/1w4y33j/if_there_were_a_plastic_xv9_refresh_at_the_same/",
+            "title": "If there were a plastic XV-9 refresh at the same time the Ghostkeel released. How different would Tau lists be right now? : r/Tau40K",
+            "kind": "search_snippet (not the full source)"
+          },
+          {
+            "url": "http://pst.hfcas.ac.cn/en/article/pdf/preview/10.1088/2058-6272/aea829.pdf",
+            "title": "A swept Langmuir probe diagnostic for non-Maxwellian divertor plasmas on EAST",
+            "kind": "search_snippet (not the full source)"
+          }
+        ],
+        "error_category": null,
+        "latency_ms": 2489.8,
+        "cost_basis": "1 Serper credit per query (prepaid credits)",
+        "freshness": "search index at retrieval time",
+        "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+        "side_effects": "none (read-only search/retrieval; no booking or payment)",
+        "relevance_status": "LOW_RELEVANCE",
+        "trace_correlation": null
+      },
+      "checks": {
+        "items": 5,
+        "https_urls": 4,
+        "with_snippet": 5,
+        "with_date": 1
+      }
+    }
+  ],
+  "currency": [
+    {
+      "case": "usd_to_myr",
+      "result": {
+        "tool": "convert_currency",
+        "provider": "ExchangeRate-API (open access)",
+        "transport": "direct_rest",
+        "source_url": "https://open.er-api.com/v6/latest/USD",
+        "retrieved_at_utc": "2026-12-05T03:50:39.379083+00:00",
+        "data_timestamp_utc": "2026-12-05T00:02:31+00:00",
+        "query_parameters": {
+          "amount": 1000,
+          "base_currency": "USD",
+          "target_currency": "MYR"
+        },
+        "status": "SUCCESS",
+        "items": [
+          {
+            "base_currency": "USD",
+            "target_currency": "MYR",
+            "amount": 1000.0,
+            "rate": 4.185888,
+            "converted_amount": 4185.888
+          }
+        ],
+        "evidence": [
+          {
+            "attribution": "Rates By Exchange Rate API (https://www.exchangerate-api.com)"
+          }
+        ],
+        "error_category": null,
+        "latency_ms": 1055.8,
+        "cost_basis": "free open-access endpoint (attribution required)",
+        "freshness": "current",
+        "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+        "side_effects": "none (read-only search/retrieval; no booking or payment)",
+        "relevance_status": "NOT_ASSESSED",
+        "trace_correlation": null
+      }
+    },
+    {
+      "case": "myr_to_sgd",
+      "result": {
+        "tool": "convert_currency",
+        "provider": "ExchangeRate-API (open access)",
+        "transport": "direct_rest",
+        "source_url": "https://open.er-api.com/v6/latest/MYR",
+        "retrieved_at_utc": "2026-12-05T03:50:40.537218+00:00",
+        "data_timestamp_utc": "2026-12-05T00:02:31+00:00",
+        "query_parameters": {
+          "amount": 500,
+          "base_currency": "MYR",
+          "target_currency": "SGD"
+        },
+        "status": "SUCCESS",
+        "items": [
+          {
+            "base_currency": "MYR",
+            "target_currency": "SGD",
+            "amount": 500.0,
+            "rate": 0.309443,
+            "converted_amount": 154.7215
+          }
+        ],
+        "evidence": [
+          {
+            "attribution": "Rates By Exchange Rate API (https://www.exchangerate-api.com)"
+          }
+        ],
+        "error_category": null,
+        "latency_ms": 1157.4,
+        "cost_basis": "free open-access endpoint (attribution required)",
+        "freshness": "current",
+        "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+        "side_effects": "none (read-only search/retrieval; no booking or payment)",
+        "relevance_status": "NOT_ASSESSED",
+        "trace_correlation": null
+      }
+    },
+    {
+      "case": "unsupported_code",
+      "result": {
+        "tool": "convert_currency",
+        "provider": null,
+        "transport": "direct_rest",
+        "source_url": null,
+        "retrieved_at_utc": "2026-12-05T03:50:41.663251+00:00",
+        "data_timestamp_utc": null,
+        "query_parameters": {
+          "amount": 10,
+          "base_currency": "USD",
+          "target_currency": "XYZ"
+        },
+        "status": "FAILED",
+        "items": [],
+        "evidence": [],
+        "error_category": "INVALID_INPUT",
+        "latency_ms": 1125.3,
+        "cost_basis": "free open-access endpoint (attribution required)",
+        "freshness": null,
+        "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+        "side_effects": "none (read-only search/retrieval; no booking or payment)",
+        "relevance_status": "NOT_ASSESSED",
+        "trace_correlation": null
+      }
+    },
+    {
+      "case": "same_currency_no_network",
+      "result": {
+        "tool": "convert_currency",
+        "provider": "identity (same currency, no lookup)",
+        "transport": "local",
+        "source_url": null,
+        "retrieved_at_utc": "2026-12-05T03:50:41.664263+00:00",
+        "data_timestamp_utc": null,
+        "query_parameters": {
+          "amount": 10,
+          "base_currency": "MYR",
+          "target_currency": "MYR"
+        },
+        "status": "SUCCESS",
+        "items": [
+          {
+            "base_currency": "MYR",
+            "target_currency": "MYR",
+            "amount": 10.0,
+            "rate": 1.0,
+            "converted_amount": 10.0
+          }
+        ],
+        "evidence": [],
+        "error_category": null,
+        "latency_ms": 1.3,
+        "cost_basis": "none",
+        "freshness": "current",
+        "verification_status": "DETERMINISTIC",
+        "side_effects": "none (read-only search/retrieval; no booking or payment)",
+        "relevance_status": "NOT_ASSESSED",
+        "trace_correlation": null
+      }
+    }
+  ],
+  "search_refused_by_allow_list": {
+    "tool": "search_web",
+    "provider": "Serper (Google SERP API)",
+    "transport": "direct_rest",
+    "source_url": "https://google.serper.dev",
+    "retrieved_at_utc": "2026-12-05T03:50:41.670319+00:00",
+    "data_timestamp_utc": null,
+    "query_parameters": {
+      "query": "allow-list refusal check"
+    },
+    "status": "FAILED",
+    "items": [],
+    "evidence": [],
+    "error_category": "POLICY_BLOCKED",
+    "latency_ms": 5.8,
+    "cost_basis": "1 Serper credit per query (prepaid credits)",
+    "freshness": "search index at retrieval time",
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "NOT_ASSESSED",
+    "trace_correlation": null
+  },
+  "flight": {
+    "status": "BLOCKED",
+    "reason": "RapidAPI 'sky-scanner3' is a third-party API (not Skyscanner's official Travel API, which is partner-approval only); the subscribed plan, its quota and whether overage is billed could not be read (pricing page did not render), so no enforceable budget exists; data rights of the redistributed fares are not established. Duffel test mode needs an account and token that do not exist. Kiwi.com MCP: publisher and terms could not be verified (endpoint returned 405 to a read; install repo owned by a third party). No call was made."
+  }
+}

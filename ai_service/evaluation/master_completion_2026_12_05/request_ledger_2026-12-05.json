@@ -1,0 +1,22 @@
+{
+  "sprint": "Master Engineering Completion, Data Activation & Live Evaluation (2026-12-05)",
+  "caps": {"usd": 10.0, "external_requests": 150, "per_scenario": 25},
+  "requests": [
+    {"what": "Gemini connectivity probe (3 models, 1 call each, testing key)", "evidence": "live/connectivity_probe_2026-12-05.json", "requests": 3, "succeeded": 3},
+    {"what": "Live pass P1: gemini-3.8-flash, KB governed", "evidence": "live/P1/live_pass_results.json", "requests": 28, "succeeded": 17, "usage_usd": 0.060871, "guard_charged_usd": 0.601687},
+    {"what": "Live pass P2: gemini-3.8-flash, KB rights_neutral_evaluation", "evidence": "live/P2/live_pass_results.json", "requests": 14, "succeeded": 2, "usage_usd": 0.005121, "guard_charged_usd": 0.601555},
+    {"what": "Live pass P3: gemini-3.6-flash, KB rights_neutral_evaluation", "evidence": "live/P3/live_pass_results.json", "requests": 27, "succeeded": 8, "usage_usd": 0.049741, "guard_charged_usd": 0.99022},
+    {"what": "Live pass P4: gemini-3.5-flash-lite, KB rights_neutral_evaluation", "evidence": "live/P4/live_pass_results.json", "requests": 26, "succeeded": 16, "usage_usd": 0.02584, "guard_charged_usd": 0.300918},
+    {"what": "Serper web search (project tool, live)", "evidence": "tools/live_tool_probe_2026-12-05.json", "requests": 7, "succeeded": 7, "usage_usd_upper_bound": 0.007},
+    {"what": "ExchangeRate-API open endpoint (project tool, live)", "evidence": "tools/live_tool_probe_2026-12-05.json", "requests": 3, "succeeded": 2, "note": "the third is the deliberate unsupported-code case; a fourth case (same currency) makes no request"},
+    {"what": "GitHub API: licence of the airport dataset repository", "evidence": "FINAL_EVIDENCE_PACKAGE.md section B", "requests": 2, "succeeded": 2}
+  ],
+  "totals": {
+    "external_requests": 110,
+    "model_calls": 98,
+    "usage_based_usd": 0.15,
+    "guard_charged_usd_worst_case": 2.49,
+    "note": "usage_based = provider-reported tokens x owner-set prices (+ Serper upper bound); guard_charged charges every failed call at its worst-case reservation and is the bound the cost guard enforced"
+  },
+  "stopped_because": "every Gemini model on the testing project returned 429 'You exceeded your current quota' (persistent quota failure: not retried, per sprint rule)"
+}
