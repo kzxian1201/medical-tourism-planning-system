@@ -287,6 +287,30 @@
     animation: gw-sweep 1.6s var(--ease-standard) infinite;
   }
 
+  /* ------------------------------------------------------------------ */
+  /* Ripple: interaction feedback (lib/ripple.ts)                         */
+  /* ------------------------------------------------------------------ */
+  /* The host becomes its own stacking context, so the wave (z-index -1) paints above the
+     control's background but under its label and icon: text is never tinted or covered.
+     The wave uses currentColor, so it reads correctly on light and dark controls. It is
+     aria-hidden and ignores the pointer. Layout utilities (absolute, etc.) still win,
+     because they are emitted after this components layer. */
+  .gw-ripple {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .gw-ripple-wave {
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    background-color: currentColor;
+    pointer-events: none;
+    transform: scale(0);
+    opacity: 0.2;
+    animation: gw-ripple 520ms var(--ease-enter) forwards;
+  }
+
   /* Visually hidden but available to assistive technology. */
   .gw-sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -344,6 +368,11 @@
   from { background-position: 120% 0; }
   to { background-position: -120% 0; }
 }
+@keyframes gw-ripple {
+  from { transform: scale(0); opacity: 0.2; }
+  60% { opacity: 0.12; }
+  to { transform: scale(1); opacity: 0; }
+}
 @keyframes gw-settle {
   0% { box-shadow: 0 0 0 0 rgb(86 112 90 / 0.35); }
   100% { box-shadow: 0 0 0 10px rgb(86 112 90 / 0); }
@@ -372,7 +401,7 @@
     border: 1px solid CanvasText;
     box-shadow: none;
   }
-  .gw-veil::before, .gw-veil::after, .gw-atmosphere { display: none; }
+  .gw-veil::before, .gw-veil::after, .gw-atmosphere, .gw-ripple-wave { display: none; }
 }
 
 /* Reduced motion: remove non-essential movement everywhere (doc 04 §2.2). Sheets still
@@ -394,7 +423,7 @@
   @page { margin: 16mm; }
   body { background: #FFFFFF !important; color: #000000; }
   /* The service-mode banner is a disclosure and stays in print. */
-  [data-print-hide], .gw-atmosphere, .gw-scrim { display: none !important; }
+  [data-print-hide], .gw-atmosphere, .gw-scrim, .gw-ripple-wave { display: none !important; }
   [data-service-mode] { position: static !important; }
   [data-print-root] { box-shadow: none !important; background: #FFFFFF !important; }
   [data-print-root] * { color: #000000 !important; animation: none !important; }

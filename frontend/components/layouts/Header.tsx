@@ -9,6 +9,10 @@
 // wide screens, clearer navigation type with a drawn underline for the current page, and
 // a mobile menu that opens and closes on the shared motion tokens. The closed menu is
 // `inert`, so it is out of the tab order and the accessibility tree while it animates.
+//
+// Final polish (2026-12-06): 16px navigation type, an 80px band on wide screens, the
+// Aqua Splash accent for the current-page underline (5.9:1 against the ink band, used only
+// as a non-text indicator) and ripple feedback on the action button.
 import React, { useContext, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -18,15 +22,15 @@ import { SessionContext } from '../../contexts/SessionContext';
 const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:ring-offset-2 focus-visible:ring-offset-gw-ink';
 
 const NAV_LINK =
-  `relative inline-flex min-h-[44px] items-center px-0.5 text-[15px] font-medium tracking-[0.01em] text-white/75 rounded-sm ${FOCUS} ` +
+  `relative inline-flex min-h-[44px] items-center px-0.5 text-[16px] font-medium tracking-[0.01em] text-white/80 rounded-sm ${FOCUS} ` +
   'transition-colors duration-quick ease-standard hover:text-white ' +
   // The underline draws in from the centre on hover and stays for the current page.
-  'after:absolute after:inset-x-0 after:bottom-2 after:h-[2px] after:origin-center after:scale-x-0 after:rounded-full after:bg-gw-misty ' +
+  'after:absolute after:inset-x-0 after:bottom-2 after:h-[2px] after:origin-center after:scale-x-0 after:rounded-full after:bg-gw-aqua ' +
   'after:transition-transform after:duration-base after:ease-enter hover:after:scale-x-100 ' +
   'aria-[current=page]:text-white aria-[current=page]:after:scale-x-100';
 
 const ACTION_BASE =
-  `inline-flex min-h-[42px] items-center rounded-control px-4 text-[15px] font-semibold ${FOCUS} ` +
+  `gw-ripple inline-flex min-h-[44px] items-center rounded-control px-5 text-[16px] font-semibold ${FOCUS} ` +
   'transition-[background-color,border-color,transform] duration-quick ease-standard active:scale-[0.98]';
 
 const MOBILE_LINK =
@@ -67,7 +71,7 @@ const Header: React.FC = () => {
 
   return (
     <header className="w-full bg-gw-ink text-white shadow-[inset_0_-1px_0_rgb(255_255_255/0.06)]" data-print-hide>
-      <div className="mx-auto flex min-h-[68px] max-w-[1360px] items-center justify-between gap-6 px-4 sm:px-6 lg:min-h-[76px] lg:px-8">
+      <div className="mx-auto flex min-h-[68px] max-w-[1360px] items-center justify-between gap-6 px-4 sm:px-6 lg:min-h-[80px] lg:px-8">
         <Link href="/" className={`group flex items-center gap-3 rounded-md ${FOCUS}`}>
           <BrandMark />
           <span className="flex items-baseline gap-1.5 text-[24px] font-semibold leading-none tracking-[-0.01em] lg:text-[26px]">
@@ -75,7 +79,7 @@ const Header: React.FC = () => {
             <span className="text-white">MY</span>
           </span>
           <span aria-hidden="true" className="ml-1 hidden h-6 w-px bg-white/15 lg:block" />
-          <span className="hidden text-caption font-medium text-white/60 lg:block">Medical travel planning</span>
+          <span className="hidden text-body-s font-medium text-white/70 lg:block">Medical travel planning</span>
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-8 md:flex">

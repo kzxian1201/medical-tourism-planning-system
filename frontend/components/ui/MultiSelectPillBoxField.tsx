@@ -23,10 +23,10 @@ interface MultiSelectProps {
 }
 
 export const pillClasses = (selected: boolean) => `
-  inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 py-2 text-body-s font-medium text-left
+  gw-ripple inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-4 py-2 text-body-s font-medium text-left
   transition-[background-color,border-color,color] duration-quick ease-standard
   ${selected
-    ? 'bg-white/15 aria-pressed:bg-gw-sagemist border-2 border-gw-decision text-gw-ink'
+    ? 'bg-white/15 aria-pressed:bg-gw-sagemist border-2 border-gw-decision text-gw-ink shadow-[0_0_0_3px_rgb(117_207_201/0.28)]'
     : 'bg-gw-rice border-gw-control text-gw-ink hover:border-gw-ink-soft hover:bg-white'}
 `;
 

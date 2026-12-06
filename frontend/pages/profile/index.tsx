@@ -10,6 +10,7 @@ import SingleSelectPillBoxField from '../../components/ui/SingleSelectPillBoxFie
 import MultiSelectPillBoxField from '../../components/ui/MultiSelectPillBoxField';
 import Dialog from '../../components/ui/Dialog';
 import { deleteField } from 'firebase/firestore';
+import { AlertTriangle } from 'lucide-react';
 
 // Pick-list vocabulary is project-authored (2026-12-04): the quarantined seed files are no longer imported.
 import { MEDICAL_PURPOSE_OPTIONS, ACCESSIBILITY_OPTIONS } from '../../lib/profileVocabulary';
@@ -371,19 +372,34 @@ const ProfilePage: React.FC = () => {
         </div>
       </form>
 
-      <details className="gw-disclosure mt-10 rounded-surface border border-gw-stone/80 bg-gw-rice/70 px-5 py-4 sm:px-8">
-        <summary className="cursor-pointer text-h3 font-semibold text-gw-ink">Manage account</summary>
-        <div className="mt-5 space-y-5">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-[55ch] text-body-s text-gw-ink-soft">Remove your saved travel details. New plans will start without them.</p>
-            <Button variant="destructive" onClick={handleClearProfile}>Delete saved profile</Button>
+      {/* Manage account (final polish, 2026-12-06): always visible, not collapsed (owner review:
+          no fold for this part). A heading says what is here, and the two deletions sit in one
+          clearly marked group with a short title each. Same two actions, same labels, same
+          confirmation dialogs below. */}
+      <section aria-labelledby="manage-account-h" className="mt-10 rounded-surface border border-gw-stone/80 bg-gw-rice px-5 py-6 shadow-elev-1 sm:px-8 sm:py-8">
+        <h2 id="manage-account-h" className="font-display text-[28px] font-semibold leading-tight text-gw-ink">Manage account</h2>
+        <p className="mt-1 text-body-s text-gw-ink-soft">Delete your saved profile or close your account.</p>
+        <div className="mt-5 rounded-control border border-gw-block-fg/25 bg-white/50">
+          <p className="flex items-center gap-2 border-b border-gw-block-fg/20 px-4 py-3 text-body-s font-semibold text-gw-block-fg sm:px-5">
+            <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden />
+            These actions can&apos;t be undone. Each one asks you to confirm first.
+          </p>
+          <div className="grid gap-3 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-5">
+            <div className="min-w-0">
+              <h3 className="text-body font-semibold text-gw-ink">Saved profile</h3>
+              <p className="max-w-[55ch] text-body-s text-gw-ink-soft">Remove your saved travel details. New plans will start without them.</p>
+            </div>
+            <Button variant="destructive" onClick={handleClearProfile} className="sm:min-w-[11.5rem]">Delete saved profile</Button>
           </div>
-          <div className="flex flex-col gap-3 border-t border-gw-stone pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-[55ch] text-body-s text-gw-ink-soft">Close your account. This also deletes your saved profile and your plan records.</p>
-            <Button variant="destructive" onClick={handleDeleteAccount}>Delete account</Button>
+          <div className="grid gap-3 border-t border-gw-stone/70 px-4 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:px-5">
+            <div className="min-w-0">
+              <h3 className="text-body font-semibold text-gw-ink">Account</h3>
+              <p className="max-w-[55ch] text-body-s text-gw-ink-soft">Close your account. This also deletes your saved profile and your plan records.</p>
+            </div>
+            <Button variant="destructive" onClick={handleDeleteAccount} className="sm:min-w-[11.5rem]">Delete account</Button>
           </div>
         </div>
-      </details>
+      </section>
 
       <Dialog
         isOpen={modalOpen && modalAction === 'updateProfile'}

@@ -1,0 +1,18 @@
+{
+ "manage_visible_without_interaction_laptop": true,
+ "manage_has_no_details_laptop": true,
+ "delete_account_confirm_laptop": true,
+ "focus_on_cancel_laptop": "Cancel",
+ "closed_on_escape_laptop": true,
+ "delete_profile_confirm_laptop": true,
+ "h_overflow_laptop": 0,
+ "page_errors_laptop": [],
+ "manage_visible_without_interaction_mobile": true,
+ "manage_has_no_details_mobile": true,
+ "delete_account_confirm_mobile": true,
+ "focus_on_cancel_mobile": "Cancel",
+ "closed_on_escape_mobile": true,
+ "delete_profile_confirm_mobile": true,
+ "h_overflow_mobile": 0,
+ "page_errors_mobile": []
+}

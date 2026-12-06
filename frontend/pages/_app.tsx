@@ -7,6 +7,8 @@ import MainLayout from '../components/layouts/MainLayout';
 import { useRouter } from 'next/router';
 import { MotionProvider } from '../motion/react/Provider';
 import ServiceModeBanner from '../components/layouts/ServiceModeBanner';
+import { useEffect } from 'react';
+import { installRipple } from '../lib/ripple';
 
 // Self-hosted OFL fonts (styles/fonts/README.md), served from this app's own origin,
 // so the browser never contacts a font CDN (B3 network allow-list).
@@ -35,6 +37,8 @@ const backendUrl = process.env.NEXT_PUBLIC_BACKEND_BASE_URL || 'http://127.0.0.1
 export default function App({ Component, pageProps }: AppProps) {
   const router = useRouter();
   const isAuthPage = ['/login', '/register', '/forgot-password'].includes(router.pathname);
+  // Ripple feedback on `.gw-ripple` controls: one delegated, purely visual listener (lib/ripple.ts).
+  useEffect(() => installRipple(), []);
 
   return (
     <div className={`${displayFont.variable} ${sansFont.variable} font-sans`}>

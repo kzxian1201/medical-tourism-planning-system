@@ -1,0 +1,27 @@
+{
+ "pill_click_toggles": [
+  "false",
+  "true"
+ ],
+ "pill_wave_after_click": 1,
+ "wave_aria_hidden": "true",
+ "wave_pointer_events": "none",
+ "pill_wave_removed_after_1s": true,
+ "rapid_presses_max_waves": 2,
+ "keyboard_space_toggles": [
+  "true",
+  "false"
+ ],
+ "sync_disabled_when_clean": true,
+ "disabled_wave_count": 0,
+ "manage_open_by_keyboard": true,
+ "chevron_rotated": "matrix(1, 0, 0, 1, 0, 0)",
+ "delete_account_opens_confirm_dialog": false,
+ "dialog_closes_on_escape": true,
+ "second_tab_focus": "A:GoWellMYMedical travel plannin outline=solid ring=true",
+ "reduced_motion_wave_count": 0,
+ "reduced_motion_pending_reveals": 0,
+ "veil_backdrop": "blur(24px) saturate(1.5)",
+ "forced_colors_veil_bg": "rgb(255, 255, 255)",
+ "fallback_rule_present": true
+}

@@ -6,7 +6,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'destructive' | 
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 font-semibold rounded-control select-none ' +
+  'gw-ripple inline-flex items-center justify-center gap-2 font-semibold rounded-control select-none ' +
   'transition-[background-color,border-color,color,box-shadow,transform] duration-quick ease-standard ' +
   'active:scale-[0.98] active:duration-instant motion-reduce:active:scale-100 ' +
   'disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 ' +

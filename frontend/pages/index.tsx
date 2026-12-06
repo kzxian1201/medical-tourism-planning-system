@@ -32,6 +32,9 @@ const STEPS: ReadonlyArray<readonly [string, string, string | null]> = [
   ['Your travel plan', "One document showing what's known, what's estimated and what still needs confirming.", null],
 ];
 
+// The hero illustration shows three of the real steps, numbered as in STEPS.
+const HERO_STEPS = [2, 3, 4].map((i) => [String(i + 1).padStart(2, '0'), STEPS[i][0], STEPS[i][2]] as const);
+
 const DOES = [
   { Icon: ClipboardList, text: 'Keeps your requirements in one place before planning starts.' },
   { Icon: Scale, text: 'Suggests treatment, travel and local options for you to compare.' },
@@ -47,6 +50,12 @@ const DOES_NOT = [
   'Show live flight or hotel availability.',
   'Save a finished plan to your account. It stays in this browser tab.',
 ];
+
+// Step markers use one colour family (owner review, 2026-12-06: the mix of teal and sage markers
+// read as incoherent). A step where the planner waits is a solid deep-sage disc with white
+// numerals (5.5:1); other steps are an outlined sage ring. Every pausing step also says so in text.
+const NODE_PAUSE = 'border-gw-decision bg-gw-decision text-white';
+const NODE_PLAIN = 'border-gw-decision/45 bg-gw-rice text-gw-decision';
 
 const SECTION_H = 'gw-reveal font-display text-display-section font-semibold text-gw-ink text-balance';
 const SECTION_LEAD = 'gw-reveal mt-4 max-w-[58ch] text-lead text-gw-ink-soft text-pretty';
@@ -85,67 +94,101 @@ const Home: React.FC = () => {
           </p>
         </div>
 
-        {/* Arch-masked scene: decorative, drawn locally (no unlicensed imagery) */}
+        {/* Hero visual (final polish, 2026-12-06). The earlier arch held only a blank shape, so it
+            said nothing about the product. It now shows, as a labelled illustration, the real
+            steps where the planner waits for the traveller (taken from STEPS, the same workflow
+            wording used below). No photograph, facility, person, price or provider is shown.
+            Decorative duplicate of content on the page, so it is hidden from assistive tech. */}
         <div className="lg:col-span-5 motion-safe:animate-gw-fade" aria-hidden="true">
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-[420px] overflow-hidden rounded-t-[999px] bg-gradient-to-b from-gw-misty/70 via-gw-mist to-gw-sagemist shadow-[inset_0_1px_0_rgb(255_255_255/0.6)]">
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-gw-sagemist to-transparent" />
-            <div className="absolute bottom-[18%] left-[12%] h-[38%] w-[76%] rounded-t-[999px] border border-white/60 bg-gw-paper/70" />
-            <BambooMotif className="absolute -right-8 top-0 h-full w-[90%] opacity-90" />
-            <Veil variant="popover" className="absolute bottom-6 left-6 right-6 px-4 py-3.5">
-              <p className="text-body-s font-semibold text-gw-ink">You choose at every step</p>
-              <p className="text-caption text-gw-ink-soft">Nothing is chosen for you.</p>
+          <div className="relative isolate mx-auto flex w-full max-w-[420px] flex-col justify-end gap-4 overflow-hidden rounded-t-[999px] bg-gradient-to-b from-gw-misty/60 via-gw-mist to-gw-sagemist px-[8%] pb-5 pt-[30%] shadow-[inset_0_1px_0_rgb(255_255_255/0.6)] sm:min-h-[500px] sm:pb-6">
+            <BambooMotif className="absolute -right-10 top-0 -z-10 h-full w-[80%] opacity-70" />
+            <div>
+              <div className="gw-paper flex flex-col gap-3 px-4 py-4 sm:gap-4 sm:px-5 sm:py-5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-gw-muted">Illustration · planning steps</p>
+                {HERO_STEPS.map(([n, title, pause]) => (
+                  <div key={n} className="flex items-center gap-3">
+                    <span className={`tabular flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-display text-[16px] font-semibold
+                      ${pause ? NODE_PAUSE : NODE_PLAIN}`}>
+                      {n}
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block truncate text-body-s font-semibold text-gw-ink">{title}</span>
+                      {pause && <span className="block text-caption text-gw-decision">{pause}</span>}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <Veil variant="popover" className="flex items-center gap-3 px-4 py-3">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-gw-aqua shadow-[0_0_0_4px_rgb(117_207_201/0.25)]" />
+              <span>
+                <span className="block text-body-s font-semibold text-gw-ink">You choose at every step</span>
+                <span className="block text-caption text-gw-ink-soft">Nothing is chosen for you.</span>
+              </span>
             </Veil>
           </div>
         </div>
       </section>
 
-      {/* Journey: an alternating timeline on a spine (one column with the spine on the left below lg) */}
+      {/* Journey (final polish, 2026-12-06): two columns on wide screens. The heading, a short
+          explanation and a key for the markers stay in view on the left while the seven steps run
+          down one spine on the right, read top to bottom. The earlier alternating timeline made
+          the eye zig-zag between title and description. Below lg it is one column, in the same
+          order. Step wording is unchanged. */}
       <section aria-labelledby="journey-h" className="border-y border-gw-stone/70 bg-gw-rice">
-        <div className="mx-auto max-w-[1120px] px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <header data-reveal className="lg:mx-auto lg:max-w-[46rem] lg:text-center">
-            <h2 id="journey-h" style={at(0)} className={SECTION_H}>How planning works</h2>
-            <p style={at(1)} className={`${SECTION_LEAD} lg:mx-auto`}>
-              Seven steps. Whenever there&apos;s a decision to make, the planner waits for you.
-            </p>
+        <div className="mx-auto grid max-w-[1120px] grid-cols-1 gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8 lg:py-28">
+          <header data-reveal className="lg:col-span-5">
+            <div className="lg:sticky lg:top-[calc(var(--gw-top-stack)+32px)]">
+              <h2 id="journey-h" style={at(0)} className={SECTION_H}>How planning works</h2>
+              <p style={at(1)} className={SECTION_LEAD}>
+                Seven steps. Whenever there&apos;s a decision to make, the planner waits for you.
+              </p>
+              {/* Visual key only: every pausing step also says so in text, so it is hidden from assistive tech. */}
+              <ul aria-hidden="true" style={at(2)} className="gw-reveal mt-8 space-y-3 border-t border-gw-stone/80 pt-6 text-body-s">
+                <li className="flex items-center gap-3">
+                  <span aria-hidden="true" className={`h-4 w-4 shrink-0 rounded-full border ${NODE_PAUSE}`} />
+                  <span className="text-gw-ink">A step where the planner waits, or may pause, for your decision.</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span aria-hidden="true" className={`h-4 w-4 shrink-0 rounded-full border ${NODE_PLAIN}`} />
+                  <span className="text-gw-ink-soft">A step that prepares information for you to read.</span>
+                </li>
+              </ul>
+            </div>
           </header>
 
-          <ol className="mt-14 lg:mt-20">
+          <ol className="lg:col-span-7">
             {STEPS.map(([title, body, pause], i) => {
-              const titleLeft = i % 2 === 0;
               const last = i === STEPS.length - 1;
               return (
                 <li key={title} data-reveal
-                    className="relative grid grid-cols-[48px_minmax(0,1fr)] gap-x-5 pb-12 last:pb-0 lg:grid-cols-[minmax(0,1fr)_96px_minmax(0,1fr)] lg:gap-x-0 lg:pb-16">
+                    className="relative grid grid-cols-[48px_minmax(0,1fr)] gap-x-5 pb-10 last:pb-0 lg:gap-x-7 lg:pb-12">
                   {/* Spine segment down to the next step's marker */}
                   {!last && (
                     <span aria-hidden="true"
-                          className="gw-spine-seg absolute bottom-[-24px] left-[23.5px] top-[48px] w-px bg-gradient-to-b from-gw-rain/45 to-gw-stone lg:left-1/2 lg:-translate-x-1/2" />
+                          className="gw-spine-seg absolute bottom-0 left-[23.5px] top-[48px] w-px bg-gradient-to-b from-gw-decision/45 to-gw-stone" />
                   )}
-                  <div className="col-start-1 row-start-1 flex justify-center lg:col-start-2">
+                  <div className="col-start-1 row-span-2 row-start-1 flex justify-center">
                     <span aria-hidden="true"
                           className={`gw-node tabular relative z-10 flex h-12 w-12 items-center justify-center rounded-full border font-display text-[22px] font-semibold
-                            ${pause ? 'border-gw-decision/60 bg-gw-sagemist/40 text-gw-decision' : 'border-gw-rain/40 bg-gw-rice text-gw-rain'}`}>
+                            ${pause ? NODE_PAUSE : NODE_PLAIN}`}>
                       {String(i + 1).padStart(2, '0')}
                     </span>
                   </div>
 
-                  <div style={at(0)}
-                       className={`gw-reveal col-start-2 row-start-1 min-w-0 pt-1.5 lg:row-start-1 lg:pt-1
-                         ${titleLeft ? 'lg:col-start-1 lg:pr-12 lg:text-right' : 'lg:col-start-3 lg:pl-12'}`}>
+                  <div style={at(0)} className="gw-reveal col-start-2 row-start-1 min-w-0 pt-1.5">
                     <h3 className="font-display text-display-step font-semibold text-gw-ink text-balance">
                       <span className="sr-only">Step {i + 1}: </span>{title}
                     </h3>
                     {pause && (
-                      <p className={`mt-1.5 flex items-center gap-2 text-caption font-semibold text-gw-decision ${titleLeft ? 'lg:justify-end' : ''}`}>
+                      <p className="mt-1.5 flex items-center gap-2 text-caption font-semibold text-gw-decision">
                         <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-gw-decision" />
                         {pause}
                       </p>
                     )}
                   </div>
 
-                  <p style={at(1)}
-                     className={`gw-reveal col-start-2 row-start-2 mt-2 min-w-0 max-w-[46ch] text-body text-gw-ink-soft text-pretty lg:row-start-1 lg:mt-0 lg:pt-2.5
-                       ${titleLeft ? 'lg:col-start-3 lg:pl-12' : 'lg:col-start-1 lg:justify-self-end lg:pr-12 lg:text-right'}`}>
+                  <p style={at(1)} className="gw-reveal col-start-2 row-start-2 mt-2 min-w-0 max-w-[52ch] text-body text-gw-ink-soft text-pretty">
                     {body}
                   </p>
                 </li>

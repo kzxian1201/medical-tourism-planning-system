@@ -4,7 +4,7 @@
 
 1. "This runs in **demo mode**: the models are scripted, and every hospital, price, flight and hotel is synthetic."
 2. "GoWell MY is a planning workspace. It doesn't diagnose, give medical clearance, book or take payment."
-3. "The evidence is **offline**: 2,903 backend tests pass (16 skipped need a database or a live model), and 340 frontend tests pass. No live model has been evaluated yet. The signed-in browser journey has not been verified end to end."
+3. "The evidence is **offline**: 3,947 backend tests pass, with 2 skipped (a hosted-model test that isn't authorised and a local-model test that isn't configured), in a run on 6 December 2026 against a disposable PostgreSQL database and the real MCP fetch server. Separately, 354 frontend tests pass. No model, hosted or local, is approved for live use. The signed-in browser journey has not been verified end to end."
 4. "RAG: the runtime uses a keyword knowledge-base lookup. A method comparison exists only on a synthetic corpus, and it picks **no winner**."
 5. "Plans aren't saved to the account yet, and sessions are lost when the server restarts."
 

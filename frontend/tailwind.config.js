@@ -44,6 +44,11 @@ module.exports = {
           inkblue: '#4A5C73',     // info text
           forest: '#2A4226',      // footer band
           control: '#7D8A86',     // input/pill borders (3:1 non-text)
+          // Aqua Splash accent (final polish, 2026-12-06). Non-text and decorative only: the
+          // current-page underline on the ink header, the selected-pill halo and the hero status
+          // dot. It is 1.6:1 on the light canvas, so it never carries text or a focus ring there.
+          aqua: '#75CFC9',
+          'aqua-soft': '#CDEDEA',
           'pass-fg': '#3F6B4E', 'pass-bg': '#E2ECE3',
           'incomplete-fg': '#7A5A14', 'incomplete-bg': '#F3E9D2',
           'block-fg': '#9B3B32', 'block-bg': '#F4E1DC',
