@@ -112,4 +112,4 @@ The other captures (tablet and wide views, and full-page profile views) stay loc
 - The no-`backdrop-filter` fallback was verified by the presence of its rule, not in a browser that lacks support.
 - No screen-reader session was run (NVDA or VoiceOver). Semantics were checked through roles, names and focus behaviour.
 - The legacy `LiquidGlass*` components are unused dead code and were not removed.
-- In the demo script, §0 disclosure 3 now carries the current test figures. Disclosure 4 still describes retrieval as "keyword lookup" (the runtime default is BM25); updating it is left to the owner.
+- Demo script §0 disclosure 3 was updated in the UI release commit. Disclosures 4 and 5 (retrieval default, session persistence) were corrected afterwards in the portfolio closure pass (`docs/execution/2026-12-07/portfolio-closure/`).

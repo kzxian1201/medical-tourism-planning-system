@@ -47,7 +47,7 @@ The assessment folder (`assessment/00` to `10`) is the validation of record of 2
 |---|---|
 | `baseline/` | Pre-overhaul baseline (2026-11-01), including `reproduce-2026-11-01.txt`. Its README runs `reproduce_findings.py` from the repository root, where that script remains. |
 | `progress/` | Milestone and acceptance records: `acceptance-register.md` and the per-milestone records |
-| `execution/<date>/` | Execution programmes, 2026-11-20 to 2026-11-23 |
+| `execution/<date>/` | Execution programmes, 2026-11-20 to 2026-11-23; the 6 December UI/UX polish record (`2026-12-06/uiux-final-polish/`); the 7 December portfolio closure reports (`2026-12-07/portfolio-closure/`) |
 | `archive/root-notes/` | Notes moved out of the repository root: `github_self_hosted_runner_setup_notes.sh`, formerly `scripts.sh`. It is not an executable script, because its first line is a Python docstring. |
 
 Owner decisions and evidence packages from 2026-11-23 to 2026-11-30 are kept outside the repository, in `v1.0-evidence-20261123/`. December 2026 evidence packages are in the repository, under `ai_service/evaluation/`.

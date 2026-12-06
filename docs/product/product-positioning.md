@@ -79,9 +79,9 @@ None of these cases calls a model.
 ### 4.2 Stage 1: Healthcare planning
 
 **What happens:**
-- **Facility options.** A planning model proposes facility options for the service the user chose. It uses a keyword lookup over the small seed knowledge base.
+- **Facility options.** A planning model proposes facility options for the service the user chose. It looks records up in the small seed knowledge base, ranked with BM25 by default (keyword lookup is an option; updated 2026-12-07).
 - **Labels.** Code labels where each detail came from. The possible labels are:
-  - "Name listed in the GoCare knowledge base · seed data, not a live record";
+  - "Name listed in the GoWell MY knowledge base · seed data, not a live record; other details are not from this record";
   - "Name reported by the planning assistant · not verified";
   - "Indicative estimate … not a quote";
   - Unknown;

@@ -4,11 +4,12 @@ Scenario: **`gocare-demo-jakarta-kl-knee-v1`**. Demo mode uses scripted models a
 
 This checklist complements the existing `artifacts/demo/GoWell_MY_Demo_Script.md` and `GoWell_MY_Demo_Shot_List.md`. It does not replace them.
 
-> **Demo script §0:** disclosure 3 was updated on 6 December with the current test figures.
-> - backend: 3,947 passed / 2 skipped, with disposable PostgreSQL and the real MCP fetch server;
-> - frontend: 354 passed (a separate run).
+> **Demo script §0:** disclosures 3–5 were brought up to date on 6–7 December:
+> - test figures: 3,947 backend passed / 2 skipped; 354 frontend, from a separate run;
+> - retrieval: BM25 by default, with keyword lookup as an option;
+> - sessions: in memory in the demo; PostgreSQL tested only on a throwaway database.
 >
-> Disclosure 4 still says "keyword lookup". When recording, say instead that the runtime uses BM25 by default, with keyword lookup as an option, and that 0 records are `LIVE_APPROVED` (README §3, "Retrieval").
+> Say them as written.
 
 ## 1. Preparation
 

@@ -311,7 +311,7 @@ The application limits what a model's output can change, but it doesn't make the
 | Check | Environment | Result |
 |---|---|---|
 | Backend suite (`ai_service/test`), release run | Local throwaway PostgreSQL 18, deleted afterwards; the official MCP fetch server in a separate local environment (real requests to example.com); no hosted model | 3,947 passed, 0 failed, 2 skipped (the hosted-model test isn't authorised; the local-model test needs its own flags and was run separately) |
-| Frontend tests; `tsc --strict`; lint; contract check | Offline | 350 passed; 0 errors; clean; contract current |
+| Frontend tests; `tsc --strict`; lint; contract check | Offline | 350 passed; 0 errors; clean; contract current. After the UI release commit `e43fd45` (4 ripple-feedback tests added), a separate run gave 354 passed with the same tsc, lint and contract results |
 | Signed-out browser tests (Playwright) against the demo backend | Local; no Firebase account | 12 passed, 3 skipped (need an account), 1 deselected (the wrong-password test would hit a live sign-in service); `/sessions` and `/chat/stream` answer 401 without a valid token |
 | MCP fetch through the real logistics agent | Official `mcp-server-fetch`; scripted model | A page fetch and a real 404 were both handled as designed. With the local 1B model, 0 of 2 prompts produced a tool call, so model-driven tool selection isn't demonstrated |
 | Local model: Ollama `llama3.2:1b`, 12 scenario runs in each of 2 data modes | Local CPU; no cloud fallback | 5 pass, 1 fail, 6 uncertain in each mode. The failure: the model gave a cost without a currency, and the plan stopped safely. Evaluated, not approved. Loading it briefly took free memory below 3 GB, so larger local models aren't feasible on this machine |

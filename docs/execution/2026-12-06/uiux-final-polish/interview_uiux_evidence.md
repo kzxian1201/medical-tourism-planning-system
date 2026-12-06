@@ -43,5 +43,5 @@ Every claim below is backed by code in this repository and the test runs in `uiu
 - No screen-reader session was recorded. Roles, names and focus were checked programmatically.
 - The signed-in workspace was not visually re-inspected in this pass (it needs owner test credentials). Its only change is the shared button ripple.
 - The profile was inspected through a temporary mocked-session harness, which was deleted afterwards. No real account was used.
-- Unused legacy `LiquidGlass*` components remain in the tree.
+- The unused legacy `LiquidGlass*` components were removed on 7 December (see `docs/execution/2026-12-07/portfolio-closure/FINAL_REPOSITORY_STRUCTURE_REPORT.md`).
 - The polish is not production-deployed, and GoWell MY remains a concept demo, not a clinical service.

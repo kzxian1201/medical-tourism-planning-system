@@ -2,6 +2,11 @@
 
 GoWell MY plans medical travel in Malaysia, for domestic travellers and for international patients. It plans treatment options, then flights and a hotel, then local logistics. The result is a budget summary, and the user approves each step explicitly. Some identifiers still use the internal name GoCare.
 
+> **Current behaviour (checked against the code on 7 December 2026):** two points below describe an earlier state.
+> - **Retrieval:** the knowledge-base lookup now ranks with BM25 by default (`GOWELL_KB_RETRIEVAL`; `keyword` is an option and the rollback). There are still no embeddings in the runtime.
+> - **Sessions:** with `POSTGRES_URI` set, sessions and checkpoints are stored together in PostgreSQL through a durable session registry. This is tested only on a local throwaway database. With it empty, both stay in memory and are lost on restart.
+> See the README, sections 3 and 5.
+
 **Written:** 2026-11-17 and updated 2026-11-18 (Phase 0). **Updated for Portfolio v1.0** on 2026-11-28 (`main` = `02c6f3e`): backend authentication, the deterministic intent check, the session registry and the run lock.
 
 **Design decision:** `docs/adr/ADR-001-agentic-workflow.md`. The workflow's order is fixed in code, with LLM steps inside it; it is not an autonomous multi-agent system.

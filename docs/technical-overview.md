@@ -1,5 +1,10 @@
 # GoWell MY — technical overview
 
+> **Current behaviour (checked against the code on 7 December 2026):** two points below describe an earlier state.
+> - **Retrieval:** the knowledge-base lookup now ranks with BM25 by default (`GOWELL_KB_RETRIEVAL`; `keyword` is an option and the rollback). There are still no embeddings in the runtime.
+> - **Sessions:** with `POSTGRES_URI` set, sessions and checkpoints are stored together in PostgreSQL through a durable session registry. This is tested only on a local throwaway database. With it empty, both stay in memory and are lost on restart.
+> See the README, sections 3 and 5.
+
 **Status:** Portfolio v1.0, 28 November 2026 (`main` = `02c6f3e`). The project is not production-ready. The readiness decisions are in `docs/assessment/09_GAP_REGISTER_AND_READINESS.md`.
 
 **Names:** the internal name GoCare remains in environment variables, the demo scenario id and some log text.
