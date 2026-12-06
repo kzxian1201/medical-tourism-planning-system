@@ -91,6 +91,7 @@
   "rag/rag_ablation_2026-12-06.json": "be9129c003177f52fd8ca0b2184d544ecbc12253bc5508511551c26f5eb0b908",
   "regression/TEST_SUMMARY.txt": "7866df43f016806394a33d5f4e74c7bc8005ee7f0305a208ae673e0bbb6dba86",
   "regression_test_summary.md": "0270f600dd50897e4ef39bfa81f1d5e845bcb2a8f01ac057d8868442195da4ee",
+  "release_closure/CI_RESULT.md": "fcc46726416a661601bbfe5d99eae8951c4719ce2137a4a718f7297aedaf11f4",
   "release_closure/RELEASE_CLOSURE.md": "9bdd5f6619efe7a117eac4917aa504283517b55897a45931452623b5668e970b",
   "release_closure/TEST_SUMMARY.txt": "0bcf203af1311687c2a1a2fda21a02beaec228041e92b4fd0fd4c98ae003c7d6",
   "security_and_operational_review.md": "687b8580fc0141f280aef597f06b83c3fee35bfb18296a8dd86d47de5fbb26b6",
@@ -270,6 +271,17 @@
    "example.com_via_mcp_fetch": 2
   },
   "estimated_spend_cumulative_usd": 0.01,
-  "actual_billing": "not verified"
+  "actual_billing": "not verified",
+  "final_sha": "ff6ab18a3facd5b9ae54484085ce5129638f80a2",
+  "ci": {
+   "run_id": 47619830650,
+   "conclusion": "success",
+   "jobs": {
+    "backend": "success",
+    "backend-postgres": "success",
+    "frontend": "success"
+   }
+  },
+  "status": "RELEASED_TO_MAIN \u2014 CI PASSED"
  }
 }
