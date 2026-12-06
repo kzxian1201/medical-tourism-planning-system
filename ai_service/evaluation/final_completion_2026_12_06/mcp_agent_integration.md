@@ -49,4 +49,4 @@ LangGraph travel / logistics node
 | Local LLM deciding to call the tool (`pass3/mcp/ollama_mcp_agent_probe_2026-12-06.json`) | NEWLY_EXECUTED | 0 of 2 prompts produced a tool call (both completed, ≈ 33 s each); NOT_MEASURED as success |
 | Final full backend suite with `GOWELL_MCP_FETCH_PYTHON` set (REAL_MCP tests included, not skipped) | NEWLY_EXECUTED, REAL_EXTERNAL | passed (part of 3947/0/2) |
 
-**How to enable:** set `EXTERNAL_TOOLS=live`, `EXTERNAL_TOOLS_ALLOW=<exact hosts>` and `GOWELL_MCP_FETCH_PYTHON=<python of a venv with mcp-server-fetch>`. Any one missing: the tool is not registered, and if called directly it refuses.
+**How to enable:** set `EXTERNAL_TOOLS=live`, `EXTERNAL_TOOLS_ALLOW=<exact hosts>` and `GOWELL_MCP_FETCH_PYTHON=<python of a venv with mcp-server-fetch>`. Without live mode or `GOWELL_MCP_FETCH_PYTHON`, the tool is not registered, and if called directly it refuses. With both set but an empty allowlist, the tool is registered but refuses every host. (Corrected at release, 2026-12-06: an earlier version said the allowlist also controlled registration.)

@@ -28,7 +28,7 @@
 
 | ID | Area (pass 3) | Gap | Priority | Status | What closes it | Evidence |
 |---|---|---|---|---|---|---|
-| G-20 | MCP-to-agent integration | — | — | **IMPLEMENTED_VERIFIED**, opt-in (off unless three env settings are present) | — | `mcp_agent_integration.md` |
+| G-20 | MCP-to-agent integration | — | — | **IMPLEMENTED_VERIFIED**, opt-in (off unless `EXTERNAL_TOOLS=live` and `GOWELL_MCP_FETCH_PYTHON` are set; hosts limited by `EXTERNAL_TOOLS_ALLOW`) | — | `mcp_agent_integration.md` |
 | G-21 | Free text at ended-run pauses | — | — | **IMPLEMENTED_VERIFIED** (found by the local LLM pass) | — | `agent_safety_closure.md` §2a |
 | G-22 | Provider error typing (S-05/S-08) | — | — | **IMPLEMENTED_VERIFIED** with real calls | — | same §3 |
 | G-23 | Pushed hostname / username / gsessionid | current tree redacted (ER-REDACT-2026-12-06); originals remain in pushed history | P3 | PARTIAL: history rewrite is BLOCKED_OWNER | owner decides on a history rewrite (not recommended) | `security_redaction/` |

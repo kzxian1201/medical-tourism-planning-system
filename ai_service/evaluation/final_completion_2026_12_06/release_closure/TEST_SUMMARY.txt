@@ -1,0 +1,24 @@
+Release test summary (2026-12-06). Extracted from git-ignored logs; no local paths.
+
+== backend full suite, disposable PostgreSQL 18 + official MCP fetch server
+SKIPPED [1] ai_service\test\agentic\test_live_bounded_v1_harness.py:328: REAL GEMINI API CALLS NOT AUTHORISED 
+SKIPPED [1] ai_service\test\agentic\test_live_bounded_v1_harness.py:402: LOCAL STAGING PASS NOT CONFIGURED 
+3947 passed, 2 skipped, 636 warnings in 246.35s (0:04:06)
+exit=0 start=2026-12-06T06:39:47Z end=2026-12-06T06:43:56Z
+
+== frontend unit tests
+# tests 350
+# pass 350
+# fail 0
+# skipped 0
+== tsc --noEmit --strict: exit 0, no output
+== eslint: ✔ No ESLint warnings or errors
+== gen_frontend_types --check: exit 0
+
+== signed-out browser E2E
+================= 4 passed, 3 skipped, 1 deselected in 3.99s ==================
+e2e\test_b3_demo_journey.py:319: set GOWELL_E2E_EMAIL and GOWELL_E2E_PASSWORD (synthetic demo account)
+e2e\test_b3_demo_journey.py:330: set GOWELL_E2E_EMAIL and GOWELL_E2E_PASSWORD (synthetic demo account)
+e2e\test_b3_demo_journey.py:382: set GOWELL_E2E_EMAIL and GOWELL_E2E_PASSWORD (synthetic demo account)
+============================= 8 passed in 13.65s ==============================
+HTTP: /sessions and /chat/stream -> 401 with no token and with a malformed token

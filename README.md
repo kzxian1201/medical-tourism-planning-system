@@ -2,7 +2,7 @@
 
 GoWell MY is a Malaysia-focused agentic AI system for planning medical-tourism trips: healthcare-related travel within Malaysia, or to Malaysia from abroad. The user has already chosen the service or procedure they are travelling for. GoWell MY helps them organise the trip around that choice: facility options, flights and accommodation, local logistics, and an estimate of what the trip may cost. The user confirms each stage before the next one begins.
 
-**Agentic AI engineering project: Engineering Demo Ready (status of 5 December 2026).** The label describes the state of the engineering and its evidence, not approval to deploy. The workflow, its rules and its fail-closed controls are tested end to end with scripted models, and sessions survive a restart on a local PostgreSQL database. It is not ready for a pilot or for production: no provider record is approved for live use, no hosted model is qualified, no live planning run has completed, and there is no deployment environment. It has not been used with real patients.
+**Production-oriented agentic AI engineering project and reproducible concept demo: Engineering Demo Ready (status of 6 December 2026).** The label describes the state of the engineering and its evidence, not approval to deploy. The workflow, its rules and its fail-closed controls are tested end to end with scripted models, and sessions survive a restart on a local PostgreSQL database. It is not ready for a pilot or for production: no provider record is approved for live use, no model (hosted or local) is approved, no live planning run has completed, and there is no deployment environment. It has not been used with real patients.
 
 ## Contents
 
@@ -89,10 +89,10 @@ Before any model is called, a rule-based intent check reads the request. Banned 
 A planning model proposes facility options for the chosen service. It looks them up in a small local knowledge base.
 
 Application code then does two things to each option:
-- **It labels each detail's source.** The label says whether the name is listed in the knowledge base (seed data, not a live record), only reported by the planning model, an indicative estimate, unknown, or synthetic. Nothing is ever labelled as verified.
+- **It labels each detail's source.** The label says whether the name is listed in the knowledge base (seed data, not a live record), only reported by the planning model, an indicative estimate, unknown, or synthetic. Nothing is ever labelled as verified. The planning model's own claims about its sources are kept only for audit and never shown as a source.
 - **It checks the option against the user's budget, with a 20% tolerance.** An unknown cost is not counted as zero. A budget in a different currency from the cost is refused, never converted. A zero, negative or unreadable budget stops the plan and asks for a fix.
 
-The workflow then pauses. The user either selects one of the offered options or asks for the step to be redone. An option above the budget is not accepted silently: the user has to review it explicitly.
+The workflow then pauses. The user either selects one of the offered options or asks for the step to be redone. An option above the budget is not accepted silently: the user has to review it explicitly. If no proposed facility is in the city the user asked for, planning stops at this step: travel isn't offered, and the user starts a new plan.
 
 ### Stage 2: Travel and accommodation
 
@@ -146,9 +146,9 @@ flowchart LR
 
 ### The workflow and who decides what
 
-The workflow is a LangGraph `StateGraph` with a fixed order: input guard, medical, travel, logistics, finalize. LangGraph `interrupt_before` pauses the run before travel, logistics and finalize, and the state is checkpointed at each pause. When the user replies, the backend checks the reply against the step that is actually paused. Only a structured choice is accepted: an option id offered at that step, or a request to redo the step. Free text, unknown ids, ids from another step and option names in place of ids are all rejected, and nothing changes.
+The workflow is a LangGraph `StateGraph` with a fixed order: input guard, medical, travel, logistics, finalize. LangGraph `interrupt_before` pauses the run before travel, logistics and finalize, and the state is checkpointed at each pause. When the user replies, the backend checks the reply against the step that is actually paused. Only a structured choice is accepted: an option id offered at that step, or a request to redo the step. Free text, unknown ids, ids from another step and option names in place of ids are all rejected, and nothing changes. The same holds at a pause shown after a run has stopped early (an over-budget review, a budget or city stop): free text there starts nothing.
 
-Each stage contains one LLM planner, built with LangChain and given structured output and an allow-listed set of read-only tools. The design keeps a clear split between the models and the application:
+Each stage contains one LLM planner, built with LangChain and given structured output and an allow-listed set of read-only tools. The travel and logistics planners can also be given a web-page fetch tool served by an MCP server; it is off by default (see the lifecycle table below). The design keeps a clear split between the models and the application:
 
 | Application code decides | The LLMs do |
 |---|---|
@@ -180,6 +180,7 @@ Older rule classes (accessibility, freshness, provenance, visa) have unit tests 
 | A model call | A call cap and a pre-dispatch cost guard limit them. |
 | No model available | The run fails, and no plan is produced. |
 | Too many requests | Per-user and per-IP limits answer 429 with `Retry-After` (`ai_service/src/rate_limit.py`). The counters are per process, so they hold only for a single worker. |
+| A provider HTTP error | A typed result with a plain message, for example an authentication failure for an invalid search key or no forecast for an out-of-range date. Expected HTTP errors are logged in one line, without a traceback or the request URL. |
 | An external tool unavailable | The tool returns a typed "unavailable" result. No adapter turns a failure into invented data; the insurance figure is an internal estimate labelled `ESTIMATE_ONLY`. |
 
 ### Retrieval
@@ -211,7 +212,7 @@ Three lifecycles decide what a run may use. Each has one source of truth in the 
 |---|---|---|
 | Data | `LIVE_APPROVED` (served at runtime); `STAGED_EVALUATION_ONLY` (evaluation runners only); quarantined, prohibited or withheld (never served) | `policies/data_governance.py` and `runtime_record_register.json` |
 | Model | scripted (demo mode); local staging (Ollama); hosted, evaluation only; `QUALIFIED_FOR_PRODUCTION` (set only by the owner, none today) | `model_registry.py`, checked per environment when models are built |
-| External tools | mock (default: every outbound request refused); live (`EXTERNAL_TOOLS=live` plus an exact host allow-list) | `tools/async_http.py` |
+| External tools | mock (default: every outbound request refused); live (`EXTERNAL_TOOLS=live` plus an exact host allow-list). The MCP fetch tool also needs `GOWELL_MCP_FETCH_PYTHON`; it refuses IP addresses and hosts outside the allow-list, runs the server with a minimal environment, and returns page text fenced and labelled as untrusted | `tools/async_http.py`, `tools/mcp_fetch_tool.py` |
 
 `GOCARE_ENV` selects `dev`, `staging` or `production`. `GOWELL_RUNTIME_PROFILE` optionally names what a run is for ([`ai_service/src/agentic/runtime_profile.py`](ai_service/src/agentic/runtime_profile.py)). A profile grants nothing: it only refuses configurations that don't match, and start-up stops if the configuration violates it. Unset, behaviour is unchanged. No profile runs in production.
 
@@ -234,6 +235,7 @@ Three lifecycles decide what a run may use. Each has one source of truth in the 
 | Workflow | LangGraph (`StateGraph`, interrupts, checkpoints); LangChain agents with structured output |
 | Models | Google Gemini via `langchain-google-genai`; Groq optional; Ollama optional for local staging |
 | Knowledge base | SQLite; BM25 ranking (FTS5) by default, keyword lookup as an option |
+| External tools | Serper, ExchangeRate-API, Open-Meteo through one guarded HTTP client (mocked unless enabled); MCP over stdio JSON-RPC (official `mcp-server-fetch`, opt-in) |
 | Contract | Pydantic → JSON Schema → generated TypeScript types |
 | Testing and CI | pytest, Node's test runner, `tsc --strict`, ESLint, Playwright (browser harness), GitHub Actions |
 
@@ -250,7 +252,7 @@ The knowledge base is seed data from 2024. Its hospitals and hotels carry the na
 Having a source is not the same as having permission to use it:
 - **Prohibited.** One provider's website is classed as prohibited for automated collection after a rights incident. That provider's seed record is still stored in the knowledge base, but code withholds it from every runtime lookup. The doctor entries are withheld the same way, because their personal names are of unknown origin.
 - **Evaluation only.** A 43-document corpus of openly licensed public data was collected for evaluation: data.gov.my and World Bank under CC BY 4.0, and Wikipedia under CC BY-SA 4.0. It includes the Ministry of Health hospital-beds dataset. None of it is in the runtime.
-- **Restricted candidate.** The Ministry of Health Hospital Beds 2024 data (68 aggregate records) is prepared as a restricted candidate: it passes every technical promotion check except owner approval, and it is not in the knowledge base or the runtime register. If ever approved, it may only answer explicit bed-statistics questions, through an allowlist query check; it can never stand as evidence for a provider, treatment, price or availability. The CC BY 4.0 statement is on the dataset page, but the portal's terms are unconfirmed and there has been no legal review. Evidence: [`ai_service/evaluation/moh_beds_restricted_readiness_2026_12_05/`](ai_service/evaluation/moh_beds_restricted_readiness_2026_12_05/).
+- **Restricted candidate, review only.** The Ministry of Health Hospital Beds 2024 data (68 aggregate records, built from 6,828 source rows) is prepared as a restricted candidate. It passes the technical promotion checks, but the current decision is `PARTIALLY_VERIFIED — REVIEW_ONLY — EXCLUDED_FROM_LIVE_KB`, and it is not in the knowledge base or the runtime register. It covers public-sector hospitals only, the meaning of its zero values is unclear, and it can't establish whether a private hospital is available or suitable. If ever approved, it may only answer explicit bed-statistics questions, through an allowlist query check; it can never stand as evidence for a provider, treatment, price or availability. The CC BY 4.0 statement is on the dataset page, but the portal's terms page returned 404 and there has been no legal review. Evidence: [`ai_service/evaluation/moh_beds_restricted_readiness_2026_12_05/`](ai_service/evaluation/moh_beds_restricted_readiness_2026_12_05/) and the 6 December review ([`moh_beds_governance_review.md`](ai_service/evaluation/final_completion_2026_12_06/moh_beds_governance_review.md)).
 - **No permissioned provider data.** About thirty provider and government pages were checked against the seed claims, but none is cleared for runtime use. No right to redistribute the seed data has been established either, and the licence of the public airport list in the knowledge base isn't recorded.
 - **Limits of the filter.** Provider names are matched after normalising case, spacing, punctuation and accents, so "K.P.J." or "Glen Eagles" are caught. Misspellings, other brand names and descriptions that never name the provider are not.
 
@@ -268,12 +270,12 @@ Every runtime record has one disposition in a register ([`ai_service/src/agentic
 
 Only `LIVE_APPROVED` records reach users. Promotion needs every technical check and an explicit owner approval; the gate rejects approvals recorded by automation. Passing technical validation, or being stored in this repository, does not make a dataset live-approved. Being publicly visible on a website is not the same as being permitted for redistribution or operational medical use, so no record has been promoted.
 
-The recovery-evidence registry is empty, so outside demo mode every recovery check reports "incomplete". Travel tools are stubbed unless `EXTERNAL_TOOLS=live` is set. In live probes on 4 December 2026, web search (Serper) and currency conversion worked, and search results are now scored for relevance so that a provider "success" with irrelevant results isn't treated as useful. Flight search is blocked: there is no authorised provider or test credential.
+The recovery-evidence registry is empty, so outside demo mode every recovery check reports "incomplete". Travel tools are stubbed unless `EXTERNAL_TOOLS=live` is set. In live probes on 4 December 2026, web search (Serper) and currency conversion worked, and search results are now scored for relevance so that a provider "success" with irrelevant results isn't treated as useful. On 6 December, real calls to web search, currency conversion, weather (Open-Meteo) and an MCP fetch server worked through the project's tools, and their error paths were checked with an invalid key and an out-of-range date. Estimated external spend across these probes is at most USD 0.01; actual billing hasn't been checked. Flight search is blocked: the only supported provider (RapidAPI) needs a plan whose permission and price couldn't be established, and no other flight credential exists.
 
 ### How the application presents uncertainty
 
 Because nothing is verified, the code is built to avoid ever implying that something is:
-- **Labels are code-owned.** Source labels are set by the application, never by the model's claims, and a stored verification status is shown as stored and never upgraded.
+- **Labels are code-owned.** Source labels are set by the application, never by the model's claims, and a stored verification status is shown as stored and never upgraded. A planner's own provenance and evidence ids are moved to audit-only fields; only ids of knowledge-base records the option actually matched are kept.
 - **Amounts are classified.** Every amount has a class: model-reported (unverified), knowledge-base seed range, system estimate, unknown or invalid. There is no "verified" class.
 - **Unknowns are shown as unknown.** They are not counted as zero, and a missing recovery record produces "incomplete" rather than an estimate.
 - **Seed dates are shown as seed dates,** not as verification dates.
@@ -298,13 +300,26 @@ The separation is by mode and by labelling. There is no separate data store.
 
 ### Where models can still be wrong
 
-The application limits what a model's output can change, but it doesn't make the output correct. The planners can still describe options inaccurately. The verifier's pass is a model judgement, even though the code binds it to the exact pair and fails closed. Code checks the selected hotel's accessibility evidence. Because no hotel's accessibility is verified, the check can stop or flag a plan but never confirm access. The prompts also contain no specific guidance on untrusted content. The code-level gates hold whatever the model outputs, but how susceptible the models are to instructions injected into a request hasn't been tested.
+The application limits what a model's output can change, but it doesn't make the output correct. The planners can still describe options inaccurately. The verifier's pass is a model judgement, even though the code binds it to the exact pair and fails closed. Code checks the selected hotel's accessibility evidence. Because no hotel's accessibility is verified, the check can stop or flag a plan but never confirm access. Web pages fetched through the MCP tool are fenced, labelled as untrusted and flagged when they contain instruction-like text, and nothing from them can enter a verified field; that boundary is tested with scripted models. Otherwise the prompts contain no specific guidance on untrusted content. The code-level gates hold whatever the model outputs, but how susceptible a live model is to injected instructions hasn't been tested.
 
 ## 5. Testing and Evaluation
 
 ### What was run, and where the figures come from
 
-**Latest runs (5 December 2026, developer machine, Windows, offline; evidence in [`ai_service/evaluation/unified_evaluation_2026_12_05/`](ai_service/evaluation/unified_evaluation_2026_12_05/), report [`UNIFIED_EVALUATION_REPORT.md`](ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md)).** Each row is a separate run; don't add them together.
+**Latest runs (6 December 2026, developer machine, Windows; evidence in [`ai_service/evaluation/final_completion_2026_12_06/`](ai_service/evaluation/final_completion_2026_12_06/), report [`FINAL_COMPLETION_REPORT.md`](ai_service/evaluation/final_completion_2026_12_06/FINAL_COMPLETION_REPORT.md), release record [`release_closure/`](ai_service/evaluation/final_completion_2026_12_06/release_closure/)).** Each row is a separate run; don't add them together.
+
+| Check | Environment | Result |
+|---|---|---|
+| Backend suite (`ai_service/test`), release run | Local throwaway PostgreSQL 18, deleted afterwards; the official MCP fetch server in a separate local environment (real requests to example.com); no hosted model | 3,947 passed, 0 failed, 2 skipped (the hosted-model test isn't authorised; the local-model test needs its own flags and was run separately) |
+| Frontend tests; `tsc --strict`; lint; contract check | Offline | 350 passed; 0 errors; clean; contract current |
+| Signed-out browser tests (Playwright) against the demo backend | Local; no Firebase account | 12 passed, 3 skipped (need an account), 1 deselected (the wrong-password test would hit a live sign-in service); `/sessions` and `/chat/stream` answer 401 without a valid token |
+| MCP fetch through the real logistics agent | Official `mcp-server-fetch`; scripted model | A page fetch and a real 404 were both handled as designed. With the local 1B model, 0 of 2 prompts produced a tool call, so model-driven tool selection isn't demonstrated |
+| Local model: Ollama `llama3.2:1b`, 12 scenario runs in each of 2 data modes | Local CPU; no cloud fallback | 5 pass, 1 fail, 6 uncertain in each mode. The failure: the model gave a cost without a currency, and the plan stopped safely. Evaluated, not approved. Loading it briefly took free memory below 3 GB, so larger local models aren't feasible on this machine |
+| Real external tools | Serper, ExchangeRate-API, Open-Meteo; synthetic inputs | Working; an invalid key and an out-of-range date returned typed, plain errors. Estimated spend at most USD 0.01; actual billing not checked |
+
+The backend, frontend and browser rows are fresh runs on the released code. An earlier backend run the same day, without PostgreSQL or the MCP server, gave 3,921 passed and 28 skipped. Evaluation with the local model and real errors found three defects, each fixed with regression tests: typed text was accepted after a city stop, free text at an over-budget review started a new run, and local-model timeouts were never retried. Previously pushed evidence files had the developer's machine name, user name and one search-session id redacted (erratum `ER-REDACT-2026-12-06`, [`security_redaction/`](ai_service/evaluation/final_completion_2026_12_06/security_redaction/)); Git history was not rewritten, so the originals remain in earlier commits.
+
+**Previous offline runs (5 December 2026, developer machine, Windows, offline; evidence in [`ai_service/evaluation/unified_evaluation_2026_12_05/`](ai_service/evaluation/unified_evaluation_2026_12_05/), report [`UNIFIED_EVALUATION_REPORT.md`](ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md)).** Each row is a separate run; don't add them together.
 
 | Check | Kind | Result |
 |---|---|---|
@@ -350,8 +365,9 @@ No hosted model, live external API, MCP server or real Firebase sign-in was used
 | The workflow, rules, pauses, runtime profiles and contracts around the models behave as designed when the model calls are scripted | Live planning quality. The one bounded live run measured latency and tokens for grounded answers, but no live planning journey completed, and paid-tier cost hasn't been measured. |
 | BM25 retrieves the intended knowledge-base record far more often than keyword lookup on planner-style queries. The question sets were written by the developer or an AI evaluator and haven't been independently reviewed. | The factual accuracy of generated plans. The live answer checks covered only the open evaluation corpus. Retrieval metrics say nothing about whether a provider record is true. |
 | The journey works on synthetic data | Whether real provider data is reliable |
-| The offline API and graph tests pass, and 12 signed-out browser tests passed on 1 December | That a signed-in user can complete the journey in a real browser: the four signed-in Playwright tests in `e2e/` need a Firebase test account and haven't been run |
+| The offline API and graph tests pass, and 12 signed-out browser tests passed on 1 and 6 December | That a signed-in user can complete the journey in a real browser: the four signed-in Playwright tests in `e2e/` need a Firebase test account and haven't been run |
 | Sessions and paused plans survive a process restart on a local PostgreSQL database, with per-user isolation | Persistence in a deployed environment, backups, or multi-worker operation |
+| A real MCP server is called through the real agent, and its output stays outside verified fields | That a model chooses the tool on its own: the local model made no tool calls |
 
 The evidence layers, the synthetic scenario categories and a proposed (not yet run) comparison against general-purpose AI assistants are in [`docs/evaluation/evaluation-plan-v1.md`](docs/evaluation/evaluation-plan-v1.md). Of the six scenario categories, five pass offline. Accessibility handling is covered by code-level tests (section 3), not by an evaluated scenario. [`docs/assessment/TEST_RESULT_INDEX.md`](docs/assessment/TEST_RESULT_INDEX.md) indexes every result by mode.
 
@@ -364,7 +380,7 @@ The open gaps, grouped by area:
 | Data | No verified or permissioned provider data; real-named seed records of unknown origin (the prohibited provider's record and the doctor entries are withheld at runtime, not removed); an empty recovery-evidence registry (section 4) |
 | Product | USD budgets only, which matters most for domestic travellers; one-way flight search, so the budget is never complete; accessibility checked only against unverified evidence; refused or unclear requests shown in the itinerary layout instead of a dedicated notice |
 | Persistence | PostgreSQL persistence works but is tested only on a local throwaway database; the migration is a draft awaiting review; saved checkpoints are never purged (no retention policy yet); single worker only (section 3) |
-| Verification | No hosted-model evaluation on the current code and no qualified model; no completed live planning run; no live external tool or MCP run in a journey; flight search blocked (no provider); no signed-in browser test with a real Firebase account; Firestore security rules not re-verified on the current code |
+| Verification | No hosted-model evaluation on the current code and no qualified model (the local `llama3.2:1b` was evaluated and not approved); no completed live planning run; real tools and the MCP server have been called only outside a full journey, and model-driven tool selection isn't shown; flight search blocked (no provider); no signed-in browser test with a real Firebase account; Firestore security rules not re-verified on the current code |
 | Privacy | The privacy and terms pages are drafts without legal review; consent isn't recorded; account deletion now also tries to delete the profile photo (not verified against a live Firebase project) but leaves backend planning data behind; logs aren't redacted |
 | Operations | No deployment pipeline, production monitoring, rollback or incident process; rate limits are per process and suit a single worker only; scheduled daily and weekly workflows run deterministic checks only and haven't run on GitHub yet; no medical or legal review |
 
@@ -374,7 +390,7 @@ The open gaps, grouped by area:
 | Controlled pilot | Not ready. It would need permissioned data, a live-model evaluation, a signed-in end-to-end test, persistence in a deployed environment, consent and legal review, the deletion fixes, and monitoring. |
 | Production | Not ready. It would need everything a pilot needs, plus a deployment environment, multi-instance support, rate limiting, operations, and medical and legal governance. |
 
-The owner authorisations that remain (hosted-model evaluation, live tools, the hospital-beds decision, a Firebase test account) are listed in section H of the [unified evaluation report](ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md). The 4 December verdict and gap register are in [`docs/engineering/production-readiness/`](docs/engineering/production-readiness/).
+The owner authorisations that remain (hosted-model evaluation, live tools, the hospital-beds decision, a Firebase test account) are listed in section H of the [unified evaluation report](ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md). The 4 December verdict and gap register are in [`docs/engineering/production-readiness/`](docs/engineering/production-readiness/); the 6 December register is [`production_gap_register.md`](ai_service/evaluation/final_completion_2026_12_06/production_gap_register.md).
 
 The full register, with severities, is [`docs/assessment/09_GAP_REGISTER_AND_READINESS.md`](docs/assessment/09_GAP_REGISTER_AND_READINESS.md).
 
@@ -421,6 +437,8 @@ Configuration comes from environment variables or a local `.env` file, which mus
 | `GOOGLE_API_KEY` | Gemini key for live mode. A placeholder is enough in demo mode. |
 | `GROQ_API_KEY`, `SERPER_API_KEY`, `RAPID_API_KEY` | Optional live-mode model and tool keys |
 | `EXTERNAL_TOOLS` | `live` enables external tool calls. Anything else keeps them stubbed. |
+| `EXTERNAL_TOOLS_ALLOW` | Comma-separated exact host names that live calls may reach; any other host is refused |
+| `GOWELL_MCP_FETCH_PYTHON` | Python interpreter of an environment with `mcp-server-fetch`. With `EXTERNAL_TOOLS=live`, this registers the MCP fetch tool on the travel and logistics planners, which can then reach only hosts in `EXTERNAL_TOOLS_ALLOW`; unset, the tool doesn't exist |
 | `CORS_ORIGINS` | Allowed frontend origins (default: `http://localhost:3000` and `http://127.0.0.1:3000`) |
 | `GOWELL_RATE_LIMIT`, `GOWELL_RATE_SESSIONS`, `GOWELL_RATE_CHAT`, `GOWELL_RATE_AUTH_FAILURES`, `GOWELL_RATE_IP`, `GOWELL_MAX_ACTIVE_RUNS_PER_USER`, `GOWELL_MAX_BODY_BYTES`, `GOWELL_TRUSTED_PROXIES`, `GOWELL_RUN_LIMIT_SECONDS` | Request limits (`ai_service/src/rate_limit.py`). Defaults: 3 new sessions and 10 planner runs a minute per signed-in user, 1 active run per user, 10 refused sign-ins a minute per IP, 120 requests a minute per IP, 1 MiB request bodies, a 900-second run limit. Over a limit the API answers 429 with `Retry-After`. Counters are per process and reset on restart, so they suit the single-worker demo only. |
 | `POSTGRES_URI` | Empty keeps sessions in memory. Set, it stores sessions and checkpoints in PostgreSQL; apply the session migration first (section 3). |
@@ -503,7 +521,8 @@ None of these later capabilities is claimed for the original project. Against th
 | [`docs/assessment/EXECUTIVE_SUMMARY.md`](docs/assessment/EXECUTIVE_SUMMARY.md) | Validation summary of 2026-11-28 |
 | [`docs/assessment/TEST_RESULT_INDEX.md`](docs/assessment/TEST_RESULT_INDEX.md) | Every test and evaluation result, by mode |
 | [`docs/assessment/09_GAP_REGISTER_AND_READINESS.md`](docs/assessment/09_GAP_REGISTER_AND_READINESS.md) | Gap register and readiness |
-| [`ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md`](ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md) | Latest evaluation (5 December 2026): runtime profiles, results by category, authorisations still needed |
+| [`ai_service/evaluation/final_completion_2026_12_06/FINAL_COMPLETION_REPORT.md`](ai_service/evaluation/final_completion_2026_12_06/FINAL_COMPLETION_REPORT.md) | Latest evaluation (6 December 2026): MCP integration, local model, real tools, safety fixes, redaction erratum, release record |
+| [`ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md`](ai_service/evaluation/unified_evaluation_2026_12_05/UNIFIED_EVALUATION_REPORT.md) | Evaluation of 5 December 2026: runtime profiles, results by category, authorisations still needed |
 | [`ai_service/evaluation/moh_beds_restricted_readiness_2026_12_05/EVIDENCE_PACKAGE.md`](ai_service/evaluation/moh_beds_restricted_readiness_2026_12_05/EVIDENCE_PACKAGE.md) | Hospital-beds restricted candidate and the owner decision it awaits |
 | [`ai_service/evaluation/README.md`](ai_service/evaluation/README.md) | Evaluation packages, newest first |
 | [`docs/README.md`](docs/README.md) | Full documentation index |

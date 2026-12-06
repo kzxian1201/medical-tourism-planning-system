@@ -442,7 +442,7 @@ P2/P3 findings (S-04 to S-08) are documented, not changed: see `security_and_ope
 
 | Question | Answer | Evidence |
 |---|---|---|
-| Is MCP connected to the agents? | **Yes, opt-in.** The official `mcp-server-fetch` is registered as `fetch_webpage` on the travel-arrangement and logistics agents only when `EXTERNAL_TOOLS=live`, an exact host allowlist and `GOWELL_MCP_FETCH_PYTHON` are all set. Real end-to-end through the real agent: 2/2 | `mcp_agent_integration.md` |
+| Is MCP connected to the agents? | **Yes, opt-in.** The official `mcp-server-fetch` is registered as `fetch_webpage` on the travel-arrangement and logistics agents only when `EXTERNAL_TOOLS=live` and `GOWELL_MCP_FETCH_PYTHON` are both set; it then fetches only hosts in the exact allowlist (`EXTERNAL_TOOLS_ALLOW`), and with an empty allowlist it refuses every host. (Wording corrected at release, 2026-12-06: the allowlist limits the tool but does not decide whether it is registered.) Real end-to-end through the real agent: 2/2 | `mcp_agent_integration.md` |
 | Are MCP outputs untrusted? | **Yes.** Fenced as external page text, labelled `untrusted_content`, instruction-like text flagged, never written into verified fields; host allowlist, IP literals refused, minimal child environment | same; M01–M15 |
 | Can unsupported model claims enter trusted results? | **No.** Model provenance and evidence ids are quarantined to audit fields; only catalogue-matched ids remain | `agent_safety_closure.md` §1 |
 | Does free text during HOLD resume planning? | **No.** Held at pending steps, at the budget and city stops, and (new this pass) at every pause shown from an ended run | §2, §2a |

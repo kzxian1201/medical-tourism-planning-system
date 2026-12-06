@@ -56,7 +56,7 @@
   "fix": "all hashes in sha256_lf_normalised are of LF-normalised bytes, equal to the committed git blob"
  },
  "sha256_lf_normalised": {
-  "FINAL_COMPLETION_REPORT.md": "78f0935baa90c7b81dd14552106db8f12bf95ca8b34b017844fd3f889e860a14",
+  "FINAL_COMPLETION_REPORT.md": "63c6ee9e360983a619a5ae6c39a401b411c7a3a4434dba899c59b262aa8b3e67",
   "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "agent_safety_closure.md": "a30f10b7428ae2bc12726ff8ae547848c817aede507d493defc5625def4eff2e",
   "agent_system/agent_system_2026-12-06T013101Z.json": "8185cff4d658930a667eaf5af99db96231cd4764c8ed564f04fb43b40763d61a",
@@ -69,7 +69,7 @@
   "external/real_tool_probe_20261206.py": "b36840f5daaf0c3d34ef56a11cc4ff733a533f90f9a1993aa4d111be19ae5414",
   "external_api_budget_ledger.md": "d7abff8e440afba3b0de49cc5fd3efcffafe0135315df6ccbd11ed272fe10b6d",
   "governance/governance_tally_2026-12-06.json": "1e9092188ab1822ece44850b3b8a4985a5639838e643ae5d53c30accd4e576ca",
-  "mcp_agent_integration.md": "585d6272d49d9b291d97ff67fbf75cf845a96da548259fc9c413651804560f7b",
+  "mcp_agent_integration.md": "0435b48a296f87fd2c16d80712123b95aabaf59af2f7af56020d5b55d6b0aa03",
   "moh_beds_governance_review.md": "e9efe0ea21ebff91ed931adfec2806445e3c24377d4298f1e5c152ead2111ad0",
   "ollama/local_staging_governed_2026-12-06.json": "04753f6aef2a1a52c26967f2491de96c0b564ef19c65b9c0a17c441c377d5d18",
   "ollama/local_staging_rights_neutral_2026-12-06.json": "dc97c20352fe441a99b40299fd7f27289cedec26d2dfee292122bcb3fb2e1055",
@@ -86,11 +86,13 @@
   "pass3/ollama/local_staging_governed.json": "633d07e1d05e355fccc900f3e7b733bf35d70f9f1095868c1451f847595e9c6f",
   "pass3/ollama/local_staging_rights_neutral.json": "1956d8d24c867522e33f3f49b88d0285130969b96271c7ead0b8ef1b94037f87",
   "persistence_e2e_report.md": "e32e2e656544d898f98af6db3c9b4a1388cd892e3c55451042a91232bdd2118d",
-  "production_gap_register.md": "bc5e4909712174f5793b04bce4ea00b77d16c4f17f0dbd7215eaf766ecedfc6e",
+  "production_gap_register.md": "24a711536d671d99dd1dddde86c6034870bf56da6be696677b9ea7e34f45758f",
   "provider_evaluation_matrix.md": "601db7533fe2d9dccfefc451f24fce37ecb621af614cd5fcb35f70cfe1b90257",
   "rag/rag_ablation_2026-12-06.json": "be9129c003177f52fd8ca0b2184d544ecbc12253bc5508511551c26f5eb0b908",
   "regression/TEST_SUMMARY.txt": "7866df43f016806394a33d5f4e74c7bc8005ee7f0305a208ae673e0bbb6dba86",
   "regression_test_summary.md": "0270f600dd50897e4ef39bfa81f1d5e845bcb2a8f01ac057d8868442195da4ee",
+  "release_closure/RELEASE_CLOSURE.md": "9bdd5f6619efe7a117eac4917aa504283517b55897a45931452623b5668e970b",
+  "release_closure/TEST_SUMMARY.txt": "0bcf203af1311687c2a1a2fda21a02beaec228041e92b4fd0fd4c98ae003c7d6",
   "security_and_operational_review.md": "687b8580fc0141f280aef597f06b83c3fee35bfb18296a8dd86d47de5fbb26b6",
   "security_redaction/README.md": "967de68f353801bb8b6bc78419f7e1d78cce708b0b961a4b86ee592d05f4908d",
   "security_redaction/evidence_redaction_errata_2026-12-06.json": "134d8c3907223e672756155a70287d1fd73a867634a3ca8b6681e6e07ef2d22d"
@@ -236,5 +238,38 @@
    "SKYSCANNER_API_KEY": "local .env only; never read by code; never committed; origin unknown",
    "SKYSCANNER_COOKIE": "local .env only; read by search_flights_tool and sent as a query parameter; never committed; no flight call made"
   }
+ },
+ "release": {
+  "record": "release_closure/RELEASE_CLOSURE.md",
+  "source": "overhaul/2026-11",
+  "target": "main",
+  "base": "e5bc791",
+  "method": "fast-forward (no rewrite, no force push)",
+  "final_sha_and_ci": "release_closure/CI_RESULT.md (written after the push)",
+  "fresh_tests": {
+   "backend_pg_mcp": {
+    "passed": 3947,
+    "failed": 0,
+    "skipped": 2
+   },
+   "frontend": {
+    "passed": 350,
+    "failed": 0
+   },
+   "signed_out_e2e": {
+    "passed": 12,
+    "skipped": 3,
+    "deselected": 1
+   },
+   "focused": {
+    "passed": 45
+   }
+  },
+  "env_cleanup": "SKYSCANNER_API_KEY and SKYSCANNER_COOKIE removed from local .env (values never displayed; .env never committed)",
+  "external_calls_this_task": {
+   "example.com_via_mcp_fetch": 2
+  },
+  "estimated_spend_cumulative_usd": 0.01,
+  "actual_billing": "not verified"
  }
 }

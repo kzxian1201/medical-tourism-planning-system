@@ -31,7 +31,7 @@ Each package is a dated record of one sprint, with its own report, results and (
 
 | Package | Main document | Content |
 |---|---|---|
-| `final_completion_2026_12_06/` | `FINAL_COMPLETION_REPORT.md` | **Latest.** Re-verification at pushed commit b3f8989 (backend 3860/0/26, PG 76/0, FE 347, RAG 0 diffs, 30 scenarios / 137 checks, Firebase emulator 6/6); governance figures regenerated; scheduled-workflow gap; deployment gap matrix; interview evidence matrix; live work blocked by owner approval |
+| `final_completion_2026_12_06/` | `FINAL_COMPLETION_REPORT.md` | **Latest.** Pass 1: re-verification at b3f8989. Pass 2: P1 fixes, real tools, local Ollama lanes. Pass 3: MCP-to-agent integration (opt-in), source-claim quarantine, stop/HOLD fixes, typed provider errors (backend 3947/0/2 with PostgreSQL and real MCP, FE 350). Redaction erratum `security_redaction/`; release record `release_closure/` |
 | `unified_evaluation_2026_12_05/` | `UNIFIED_EVALUATION_REPORT.md` | Runtime profiles; offline RAG ablation, 30 scripted agent/system scenarios, full regression; authorisation register |
 | `moh_beds_restricted_readiness_2026_12_05/` | `EVIDENCE_PACKAGE.md` | MOH Hospital Beds 2024 restricted candidate (OD-DATA-01): data contract, promotion gate, query isolation; awaiting owner decision |
 | `final_evidence_consolidation_2026_12_05/` | `FINAL_EVIDENCE_PACKAGE.md` | Rate limits, local Ollama staging attempt, Firebase emulator deletion run, migration cycle |
