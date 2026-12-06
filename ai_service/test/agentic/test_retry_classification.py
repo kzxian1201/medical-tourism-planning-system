@@ -12,6 +12,7 @@ import json
 import aiohttp
 import groq
 import httpx
+import openai
 import pytest
 from aiohttp.client_reqrep import ConnectionKey
 from google.genai import errors as genai_errors
@@ -127,6 +128,12 @@ CASES = [
     ("groq 503", groq_status(groq.InternalServerError, 503), T, R.HTTP_5XX),
     ("groq 429 no details", groq_status(groq.RateLimitError, 429), T, R.AMBIGUOUS_429),
     ("groq 401", groq_status(groq.AuthenticationError, 401), X, R.HTTP_TERMINAL),
+    # OpenAI SDK (the local Ollama lane through langchain_openai, 2026-12-06)
+    ("ollama/openai timeout", openai.APITimeoutError(request=REQUEST), T, R.READ_TIMEOUT),
+    ("ollama/openai connection", openai.APIConnectionError(request=REQUEST), T, R.CONNECT),
+    ("ollama/openai 503", groq_status(openai.InternalServerError, 503), T, R.HTTP_5XX),
+    ("ollama/openai 429 no details", groq_status(openai.RateLimitError, 429), T, R.AMBIGUOUS_429),
+    ("ollama/openai 404 model not installed", groq_status(openai.NotFoundError, 404), X, R.HTTP_TERMINAL),
     # local errors
     ("invalid request ValueError", ValueError("bad request built"), X, R.INVALID_REQUEST),
     ("invalid input TypeError", TypeError("bad arg"), X, R.INVALID_REQUEST),

@@ -35,6 +35,7 @@ from ai_service.src.agentic.graph.workflow_state import (BUDGET_REVIEW_CODE, bud
                                                          without_budget_stops, workflow_of)
 from ai_service.src.agentic.policies.budget_gate import BudgetGateResult, GateState, budget_gate
 from ai_service.src.agentic.policies.clinical_boundary import ClinicalBoundaryDecision, check_clinical_boundary
+from ai_service.src.agentic.policies.intent_sovereignty import CITY_MISMATCH_CODE
 from ai_service.src.agentic.models import NextStepRequest, UserProfile
 from ai_service.src.agentic.models.api import (
     ErrorEvent,
@@ -532,6 +533,21 @@ REDO_AT_BUDGET_REVIEW = ("This plan is waiting for your budget decision. Choose 
                          "with it, or regenerate the hospital options.")
 REDO_UNCHECKED_PLAN = ("The selected hospital plan can't go on to travel planning. {reason} "
                        "Regenerate the hospital options.")
+# 2026-12-06: the IC-2 city stop ends the medical step with no option kept. Its pause is sent as an empty travel
+# step, so a typed reply arrives as a travel redo; without this refusal travel and logistics would be planned for a
+# trip with no treatment, and the medical step would never run again.
+REDO_AT_CITY_STOP = ("Medical planning stopped because no proposed clinic is in the city you chose, so travel "
+                     "can't be planned yet. Start a new plan, or change the city in your request.")
+
+
+def _city_stop_redo_refusal(state: Dict[str, Any], target: str) -> Optional[str]:
+    """REDO_AT_CITY_STOP for a travel or logistics redo after the city stop, else None."""
+    if target not in ("travel_dept", "logistics_dept") or state.get("final_selected_medical_plan") is not None:
+        return None
+    errors = workflow_of(state).errors
+    if errors and errors[-1].details.get("code") == CITY_MISMATCH_CODE:
+        return REDO_AT_CITY_STOP
+    return None
 
 
 def _budget_reading(state: Dict[str, Any]):
@@ -743,7 +759,7 @@ async def _redo(server: GraphServer, config: dict, target: Optional[str], extra:
         # Interrupted before the input guard finished. A redo is written as if
         # the guard had passed, so it would let an unchecked request through.
         raise InvalidDecision(INTERRUPTED_RESTART_NOTE)
-    refusal = _budget_redo_refusal(snapshot.values, target)
+    refusal = _city_stop_redo_refusal(snapshot.values, target) or _budget_redo_refusal(snapshot.values, target)
     if refusal is not None:
         # P7-RM-24: a redo past the medical step never skips the budget gate.
         raise InvalidDecision(refusal)

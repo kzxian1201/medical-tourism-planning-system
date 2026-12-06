@@ -4,27 +4,161 @@
  "branch": "overhaul/2026-11",
  "commit_tested": "b3f8989ad6dca5cab168a0e4ee1e60c573e93d37",
  "main_at": "e5bc7914241b26cb355ad6adbb1206ddd3a2fcdb",
- "ci_on_commit_tested": {"run_id": 47534138502, "workflow": "CI", "conclusion": "success", "source": "public GitHub API, read-only"},
+ "ci_on_commit_tested": {
+  "run_id": 47534138502,
+  "workflow": "CI",
+  "conclusion": "success",
+  "source": "public GitHub API, read-only"
+ },
  "network": "no model, tool or provider call; one read-only GitHub API read of public Actions run metadata",
  "external_operations": "none",
- "results_sha256_working_tree": {
-  "rag/rag_ablation_2026-12-06.json": "6c35927e268b2704ac1720fb10045aab52509e88804294a4f4ef70174905f9ff",
-  "agent_system/agent_system_2026-12-06T013101Z.json": "442d4bac8204036827fa0c983db8357491e797e7e602d5f649b5a115b4503bc8",
-  "agent_system/security_2026-12-06T013102Z.json": "f5aa91f501d82d1596e503680b84a7b06eed52e1e2aa1b60f582622bff9de9a6",
-  "agent_system/junit_final_eval_v1.xml": "6e15078e33e8c244a9811afe7eca1576ae5941f21fda7347786f3ca9536007b2",
-  "governance/governance_tally_2026-12-06.json": "1e9092188ab1822ece44850b3b8a4985a5639838e643ae5d53c30accd4e576ca"
- },
  "inputs": {
   "rag_runner": "ai_service/evaluation/final_engineering_completion_2026_12/rag_ablation/run_ablation.py",
   "rag_dataset": "final-eval-v1.0 (101 chunks, 41 queries; precomputed MiniLM vectors from 2026-12-01)",
   "live_scenarios_sha256": "dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa"
  },
  "counts": {
-  "backend_offline": {"passed": 3860, "failed": 0, "skipped": 26},
-  "postgres_modules": {"passed": 76, "failed": 0, "skipped": 0},
-  "frontend": {"passed": 347, "failed": 0, "skipped": 0},
-  "scenarios": {"scenarios": 30, "checks": 137, "passed_checks": 137},
-  "firebase_emulator": {"passed": 6, "failed": 0},
+  "backend_offline": {
+   "passed": 3860,
+   "failed": 0,
+   "skipped": 26
+  },
+  "postgres_modules": {
+   "passed": 76,
+   "failed": 0,
+   "skipped": 0
+  },
+  "frontend": {
+   "passed": 347,
+   "failed": 0,
+   "skipped": 0
+  },
+  "scenarios": {
+   "scenarios": 30,
+   "checks": 137,
+   "passed_checks": 137
+  },
+  "firebase_emulator": {
+   "passed": 6,
+   "failed": 0
+  },
   "rag_metric_diffs_vs_2026_12_05": 0
+ },
+ "pass1_hash_erratum": {
+  "issue": "pass-1 'results_sha256_working_tree' hashed the Windows CRLF working copies; 3 of 5 differed from the committed LF blobs",
+  "old_values": {
+   "rag/rag_ablation_2026-12-06.json": "6c35927e268b2704ac1720fb10045aab52509e88804294a4f4ef70174905f9ff",
+   "agent_system/agent_system_2026-12-06T013101Z.json": "442d4bac8204036827fa0c983db8357491e797e7e602d5f649b5a115b4503bc8",
+   "agent_system/security_2026-12-06T013102Z.json": "f5aa91f501d82d1596e503680b84a7b06eed52e1e2aa1b60f582622bff9de9a6",
+   "agent_system/junit_final_eval_v1.xml": "6e15078e33e8c244a9811afe7eca1576ae5941f21fda7347786f3ca9536007b2",
+   "governance/governance_tally_2026-12-06.json": "1e9092188ab1822ece44850b3b8a4985a5639838e643ae5d53c30accd4e576ca"
+  },
+  "fix": "all hashes in sha256_lf_normalised are of LF-normalised bytes, equal to the committed git blob"
+ },
+ "sha256_lf_normalised": {
+  "FINAL_COMPLETION_REPORT.md": "25e1aa63ef2e04a72410fd81c74dd84875e64f6399c5b5a2674c3ef82ba1d22e",
+  "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "agent_system/agent_system_2026-12-06T013101Z.json": "8185cff4d658930a667eaf5af99db96231cd4764c8ed564f04fb43b40763d61a",
+  "agent_system/junit_final_eval_v1.xml": "6e15078e33e8c244a9811afe7eca1576ae5941f21fda7347786f3ca9536007b2",
+  "agent_system/security_2026-12-06T013102Z.json": "bf2888d09769e5abec553b35fb420c8d7b30b2d4b7cd5a54c89e3ad869575f19",
+  "authentication_e2e_report.md": "5b39e77a2c5cd6943b21a100525ea99aee7620a7188ea4e578faa584cc312110",
+  "e2e/signed_out_e2e_2026-12-06.json": "bd245bf53b2c9ab86890854c5b93c7e78bf91c879a58dfd32e9239d300257e40",
+  "external/mcp_fetch_probe_2026-12-06.json": "c50ec7f7c77b20412137a9c3f23484c1e0aca4b1343e065a592b6ae3b2a61e34",
+  "external/real_tool_probe_2026-12-06.json": "6af831495f66ee79283bbfb83ab67654f5f1057dd4ae43640325710602def50f",
+  "external/real_tool_probe_20261206.py": "b36840f5daaf0c3d34ef56a11cc4ff733a533f90f9a1993aa4d111be19ae5414",
+  "external_api_budget_ledger.md": "9a7f8431824e549048ff25ffdb9e702d09685d4baa9968b04b485824f5da7791",
+  "governance/governance_tally_2026-12-06.json": "1e9092188ab1822ece44850b3b8a4985a5639838e643ae5d53c30accd4e576ca",
+  "moh_beds_governance_review.md": "4a3acc5bfcf01a3513dcca61734888cb68d157f1b56544a99e72ea64ad25387e",
+  "ollama/local_staging_governed_2026-12-06.json": "04753f6aef2a1a52c26967f2491de96c0b564ef19c65b9c0a17c441c377d5d18",
+  "ollama/local_staging_rights_neutral_2026-12-06.json": "dc97c20352fe441a99b40299fd7f27289cedec26d2dfee292122bcb3fb2e1055",
+  "ollama/ollama_failure_probe_20261206.py": "899189324a0565bc69f600ddfe0b3496bb35b9c89cd39cc4cf77535cc71b6555",
+  "ollama/ollama_failure_probe_after_fix.json": "143fa15e0929bab72c7f85375de6683eb0c67feb0438e9ef44b450ce3258cf24",
+  "ollama/ollama_failure_probe_before_fix.json": "fa104bc590370a7ecd0d0fcddd97f7e3a04c0bbf49c2fdb753ac341b548caacc",
+  "ollama_local_llm_evaluation.md": "6e61c4ae2cb5cfdefbf8a033a5538986756cf7b53895ba600e0ac51ff8d77c26",
+  "persistence_e2e_report.md": "e32e2e656544d898f98af6db3c9b4a1388cd892e3c55451042a91232bdd2118d",
+  "production_gap_register.md": "213d830e83d1bd3e5bd413b2f8af9286b8de641aeb810c8b092335a8a99243c6",
+  "provider_evaluation_matrix.md": "aed87d865d7f5022fdb4ba7a3cb7d0395c50b009e1aa7971d979265b0640a49a",
+  "rag/rag_ablation_2026-12-06.json": "be9129c003177f52fd8ca0b2184d544ecbc12253bc5508511551c26f5eb0b908",
+  "regression/TEST_SUMMARY.txt": "7866df43f016806394a33d5f4e74c7bc8005ee7f0305a208ae673e0bbb6dba86",
+  "regression_test_summary.md": "ac357649cb60e792a19c75b8a13e926861989100c95a63208184c1335cc94d38",
+  "security_and_operational_review.md": "69bfc71037d2f5018d9f937c9d34b4ac73dddbd9c9833327de781c585271a398"
+ },
+ "hash_verification": {
+  "rule": "sha256 of the file bytes with CRLF replaced by LF; equals `git cat-file blob HEAD:<path> | sha256sum` once committed",
+  "command": "python -c \"import hashlib,sys;print(hashlib.sha256(open(sys.argv[1],'rb').read().replace(bytes([13,10]),bytes([10]))).hexdigest())\" <file>",
+  "excluded": [
+   "run_manifest.json (self)",
+   "*.log (git-ignored)"
+  ]
+ },
+ "pass2": {
+  "window_utc": "2026-12-06T01:55Z/2026-12-06T02:35Z",
+  "code_under_test": "b3f8989 + d7dbb78 + P1 fixes in ai_service/main.py and ai_service/src/agentic/graph/retry_classification.py with tests",
+  "network": "local Ollama (loopback); Serper, open.er-api.com, Open-Meteo through project tools (synthetic inputs); MCP fetch to Wikipedia/example.com; public pages read for pricing and governance; no hosted LLM",
+  "external_spend_usd_estimated": 0.01,
+  "external_budget_usd": 10,
+  "providers_blocked": {
+   "rapidapi_sky_scanner3": "BLOCKED_BY_PERMISSION_OR_UPGRADE",
+   "hosted_llm": "NOT_AUTHORISED",
+   "airport_list": "NOT_APPLICABLE (no licence)"
+  },
+  "local_model": {
+   "name": "llama3.2:1b",
+   "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+   "runtime": "Ollama 0.40.21, CPU",
+   "downloaded_today": false
+  },
+  "counts": {
+   "backend_full_with_postgres": {
+    "passed": 3893,
+    "failed": 0,
+    "skipped": 2
+   },
+   "retry_classification": {
+    "passed": 93,
+    "failed": 0
+   },
+   "city_stop_redo": {
+    "after_fix": {
+     "passed": 4
+    },
+    "before_fix": {
+     "failed": 2,
+     "passed": 1
+    }
+   },
+   "signed_out_browser_e2e": {
+    "passed": 12,
+    "skipped": 3,
+    "deselected": 1
+   },
+   "ollama_governed": {
+    "runs": 12,
+    "PASS": 5,
+    "FAIL": 1,
+    "UNCERTAIN": 6,
+    "model_calls": 10
+   },
+   "ollama_rights_neutral": {
+    "runs": 12,
+    "PASS": 3,
+    "FAIL": 5,
+    "UNCERTAIN": 4,
+    "model_calls": 11
+   },
+   "serper_valid_calls": 8,
+   "mcp_cases": {
+    "expected": 8,
+    "matched": 8
+   },
+   "frontend": "HISTORICAL_REUSED from pass 1 (no frontend change)"
+  },
+  "blocked": [
+   "signed-in E2E (no credentials)",
+   "cross-user with two identities (no second identity)",
+   "hosted LLM evaluation (not authorised)",
+   "flights (pricing not establishable)"
+  ],
+  "moh_beds_decision": "PARTIALLY_VERIFIED for review only; EXCLUDED from Live KB"
  }
 }

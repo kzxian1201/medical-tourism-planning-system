@@ -1,0 +1,90 @@
+{
+ "_meta": {
+  "date_utc": "2026-12-06T02:18:25.606052+00:00",
+  "ollama_version": "0.40.21",
+  "loaded": [
+   {
+    "name": "llama3.2:1b",
+    "digest": "baf6a787fdffd633537aa2eb51cfd54cb93ff08e28040095462bb63daf552878",
+    "size": 1523497041,
+    "size_vram": 0,
+    "context_length": 4096
+   }
+  ],
+  "loader_settings": "ChatOpenAI(base_url loopback, temperature 0.1, max_retries per GROQ_SDK_RETRIES)"
+ },
+ "cases": [
+  {
+   "case": "O0_status_ok",
+   "status": "OK",
+   "models": [
+    "llama3.2:1b"
+   ],
+   "model_count": 1
+  },
+  {
+   "case": "O1_status_unreachable",
+   "status": "UNREACHABLE",
+   "models": [],
+   "model_count": 0,
+   "error_class": "ConnectTimeout"
+  },
+  {
+   "case": "O2_non_loopback_refused",
+   "outcome": "refused",
+   "exception": "ModelFactoryError",
+   "message": "OLLAMA_BASE_URL must point at this machine (127.0.0.1, localhost or ::1)"
+  },
+  {
+   "case": "O3_model_not_installed",
+   "outcome": "raised",
+   "ms": 74,
+   "exception": "NotFoundError",
+   "reason": "unknown",
+   "kind": "terminal",
+   "message": "Error code: 404 - {'error': {'message': \"model 'llama3.2:not-installed-probe' not found\", 'type': 'not_found_error', 'param': None, 'code': None}}"
+  },
+  {
+   "case": "O4_service_unreachable",
+   "outcome": "raised",
+   "ms": 2037,
+   "exception": "APIConnectionError",
+   "reason": "unknown",
+   "kind": "terminal",
+   "message": "Connection error."
+  },
+  {
+   "case": "O5_warm_ok",
+   "outcome": "returned",
+   "ms": 417,
+   "text": "OK"
+  },
+  {
+   "case": "O6_real_timeout_0_2s",
+   "outcome": "raised",
+   "ms": 217,
+   "exception": "APITimeoutError",
+   "reason": "unknown",
+   "kind": "terminal",
+   "message": "Request timed out."
+  },
+  {
+   "case": "O7_malformed_output_vs_planner_schema",
+   "outcome": "rejected",
+   "exception": "ValidationError",
+   "reason": "invalid_output",
+   "kind": "terminal",
+   "message": "1 validation error for MedicalPlanningOutput\n  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='Knee replacement surgery...ity a",
+   "reply_chars": 238
+  },
+  {
+   "case": "O8_throughput_native_api",
+   "prompt_tokens": 34,
+   "output_tokens": 150,
+   "output_tokens_per_s": 31.55,
+   "prompt_tokens_per_s": 61.64,
+   "total_ms": 5324,
+   "load_ms": 10
+  }
+ ]
+}

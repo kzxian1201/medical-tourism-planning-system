@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-06",
+ "evidence_class": "STAGED (real Chromium against local next dev + local uvicorn in demo mode; signed out; no Firebase sign-in)",
+ "environment": {
+  "browser": "Chromium 140.0.7339.16 (Playwright 1.55.0, Python sync API)",
+  "frontend": "next dev on 127.0.0.1:3000",
+  "backend": "uvicorn ai_service.main:app on 127.0.0.1:8000, GOCARE_DEMO_MODE=1, GOCARE_ENV=dev, GOCARE_FIREBASE_PROJECT_ID=demo-gowell-e2e (placeholder; no token is ever verified in signed-out tests)",
+  "health": {
+   "status": "ok",
+   "demo_mode": true,
+   "scenario_id": "gocare-demo-jakarta-kl-knee-v1",
+   "runtime": {
+    "profile": "UNSPECIFIED",
+    "execution": "scripted_replay",
+    "tools": "mock"
+   }
+  }
+ },
+ "run_1_combined": {
+  "command": "python -m pytest e2e/test_b3_demo_journey.py e2e/test_final_closure_signed_out.py -v --deselect ...::test_wrong_password_is_rejected_and_stays_on_login",
+  "result": "4 passed, 3 skipped, 1 deselected, 8 errors",
+  "errors_cause": "harness: second module re-created the session 'browser' fixture inside the running Playwright sync loop ('Sync API inside the asyncio loop'); not an application failure",
+  "b3_tests": [
+   {
+    "test": "e2e/test_b3_demo_journey.py::test_backend_reports_demo_mode_with_the_synthetic_scenario",
+    "result": "PASSED"
+   },
+   {
+    "test": "e2e/test_b3_demo_journey.py::test_home_page_loads_with_the_demo_banner",
+    "result": "PASSED"
+   },
+   {
+    "test": "e2e/test_b3_demo_journey.py::test_login_page_renders_its_form",
+    "result": "PASSED"
+   },
+   {
+    "test": "e2e/test_b3_demo_journey.py::test_profile_page_sends_a_signed_out_visitor_to_login",
+    "result": "PASSED"
+   },
+   {
+    "test": "e2e/test_b3_demo_journey.py::test_signed_in_user_reaches_the_profile_and_plan_pages",
+    "result": "SKIPPED"
+   },
+   {
+    "test": "e2e/test_b3_demo_journey.py::test_synthetic_hotel_selection_resumes_the_session_on_the_real_backend",
+    "result": "SKIPPED"
+   },
+   {
+    "test": "e2e/test_b3_demo_journey.py::test_an_unreachable_backend_shows_a_connection_error",
+    "result": "SKIPPED"
+   }
+  ],
+  "meta": [
+   "exit=1 start=2026-12-06T02:25:05Z end=2026-12-06T02:25:10Z"
+  ]
+ },
+ "run_2_fc_separate_process": {
+  "command": "python -m pytest e2e/test_final_closure_signed_out.py -v",
+  "result": "8 passed",
+  "tests": [
+   {
+    "test": "e2e/test_final_closure_signed_out.py::test_FC01_plan_page_shows_a_sign_in_gate_and_no_chat_to_a_signed_out_visitor",
+    "result": "PASSED"
+   },
+   {
+    "test": "e2e/test_final_closure_signed_out.py::test_FC02_plan_history_shows_a_sign_in_gate_to_a_signed_out_visitor",
+    "result": "PASSED"
+   },
+   {
+    "test": "e2e/test_final_closure_signed_out.py::test_FC03_unauthenticated_chat_request_from_the_browser_is_refused",
+    "result": "PASSED"
+   },
+   {
+    "test": "e2e/test_final_closure_signed_out.py::test_FC04_unauthenticated_session_creation_from_the_browser_is_refused",
+    "result": "PASSED"
+   },
+   {
+    "test": "e2e/test_final_closure_signed_out.py::test_FC05_register_and_forgot_password_pages_render",
+    "result": "PASSED"
+   },
+   {
+    "test": "e2e/test_final_closure_signed_out.py::test_FC06_policy_pages_render",
+    "result": "PASSED"
+   },
+   {
+    "test": "e2e/test_final_closure_signed_out.py::test_FC07_home_page_has_no_uncaught_page_errors",
+    "result": "PASSED"
+   },
+   {
+    "test": "e2e/test_final_closure_signed_out.py::test_FC08_unknown_route_returns_not_found",
+    "result": "PASSED"
+   }
+  ],
+  "meta": [
+   "exit=0 start=2026-12-06T02:25:22Z end=2026-12-06T02:25:38Z"
+  ],
+  "console_errors_per_test": {
+   "test_FC01_plan_page_shows_a_sign_in_gate_and_no_chat_to_a_signed_out_visitor": 0,
+   "test_FC02_plan_history_shows_a_sign_in_gate_to_a_signed_out_visitor": 0,
+   "test_FC03_unauthenticated_chat_request_from_the_browser_is_refused": 1,
+   "test_FC04_unauthenticated_session_creation_from_the_browser_is_refused": 1,
+   "test_FC05_register_and_forgot_password_pages_render": 0,
+   "test_FC06_policy_pages_render": 0,
+   "test_FC07_home_page_has_no_uncaught_page_errors": 0,
+   "test_FC08_unknown_route_returns_not_found": 1
+  }
+ },
+ "deselected": {
+  "test": "test_wrong_password_is_rejected_and_stays_on_login",
+  "reason": "would send a sign-in attempt to the Firebase project configured in frontend/.env.local; whether that project is production could not be established, and the brief forbids production Firebase"
+ },
+ "skipped_signed_in": "3 tests: GOWELL_E2E_EMAIL / GOWELL_E2E_PASSWORD not set (no test-account credentials were available in this session)",
+ "http_checks_live_backend": [
+  {
+   "request": "POST /sessions, no token",
+   "status": 401,
+   "body": "Sign in again to continue."
+  },
+  {
+   "request": "POST /sessions, Authorization: Bearer malformed",
+   "status": 401,
+   "body": "Sign in again to continue."
+  },
+  {
+   "request": "POST /chat/stream, no token",
+   "status": 401,
+   "body": "Sign in again to continue."
+  },
+  {
+   "request": "POST /chat/stream, Authorization: Bearer not-a-jwt",
+   "status": 401,
+   "body": "Sign in again to continue."
+  },
+  {
+   "request": "GET /health",
+   "status": 200,
+   "note": "public; fixed vocabulary only"
+  },
+  {
+   "check": "token strings in backend log",
+   "hits": 0
+  }
+ ],
+ "screenshots": "kept locally only (not committed)"
+}

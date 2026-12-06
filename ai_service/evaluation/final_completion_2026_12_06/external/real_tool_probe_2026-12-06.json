@@ -1,0 +1,1456 @@
+{
+ "_meta": {
+  "started_utc": "2026-12-06T02:04:13.097488+00:00",
+  "finished_utc": "2026-12-06T02:04:43.680000+00:00",
+  "evidence_class": "REAL_EXTERNAL (project tool objects through async_http; synthetic inputs)",
+  "calls_made": {
+   "serper": 9,
+   "currency": 4,
+   "open_meteo_tool_calls": 3
+  },
+  "caps": {
+   "serper": 9,
+   "currency": 4,
+   "open_meteo_tool_calls": 3
+  },
+  "flight_calls": 0,
+  "data_sent": "synthetic search strings, currency codes, a city name and a date",
+  "secret_values_found_in_output": 0
+ },
+ "search": [
+  {
+   "case": "S1_general_travel",
+   "args": {
+    "query": "Malaysia visa requirements for Indonesian citizens",
+    "num_results": 5
+   },
+   "latency_ms": 2546.9,
+   "exception": null,
+   "result": {
+    "tool": "search_web",
+    "provider": "Serper (Google SERP API)",
+    "transport": "direct_rest",
+    "source_url": "https://google.serper.dev",
+    "retrieved_at_utc": "2026-12-06T02:04:15.644672+00:00",
+    "data_timestamp_utc": null,
+    "query_parameters": {
+     "query": "Malaysia visa requirements for Indonesian citizens",
+     "num_results": 5
+    },
+    "status": "SUCCESS",
+    "items": [
+     {
+      "title": "Visa Requirement by Country – Malaysian Immigration Department",
+      "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+      "snippet": "3. Travel documents that require a visa to enter Malaysia are as follows: · Laissez Passer · European Union Laissez-Passer (EULP) · Certificate of Identity · Titres ...",
+      "date": null,
+      "position": 1,
+      "source": null,
+      "relevance_score": 0.4,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Visa requirements for Indonesian citizens",
+      "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Indonesian_citizens",
+      "snippet": "Malaysia, Visa not required, 30 days. Maldives, Free visa on arrival, 30 days. Mali, Visa not required, 30 days. Malta, Visa required.",
+      "date": null,
+      "position": 2,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Malaysia 3 Months Tourist Visa",
+      "url": "https://spun.global/en/visa/310-malaysia-3-months-tourist-visa",
+      "snippet": "Malaysia 3 Month Visa is a single entry social visit or tourist visa for Indonesian citizens who wish to stay longer than 30 days.",
+      "date": null,
+      "position": 3,
+      "source": null,
+      "relevance_score": 0.8,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Malaysia Visa: A Practical Guide for Foreign Nationals Planning to Visit",
+      "url": "https://id.trip.com/guide/visa/malaysia-visa.html",
+      "snippet": "Indonesian citizens visiting Malaysia for tourism purposes generally do not need to apply for a visa for stays of up to 30 days. The visa and pass categories ...",
+      "date": null,
+      "position": 4,
+      "source": null,
+      "relevance_score": 0.8,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "You need a Digital Arrival Card (MDAC) for Malaysia if you have an Indonesian passport.",
+      "url": "https://apply.joinsherpa.com/visa/malaysia/indonesian-citizens",
+      "snippet": "You need a Digital Arrival Card (MDAC) for Malaysia if you have an Indonesian passport. Entries: Single Stay for: 30 days Use within: 3 days Approval expected ...",
+      "date": null,
+      "position": 5,
+      "source": null,
+      "relevance_score": 0.8,
+      "redirect_link": false,
+      "untrusted_content": true
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+      "title": "Visa Requirement by Country – Malaysian Immigration Department",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Visa_requirements_for_Indonesian_citizens",
+      "title": "Visa requirements for Indonesian citizens",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://spun.global/en/visa/310-malaysia-3-months-tourist-visa",
+      "title": "Malaysia 3 Months Tourist Visa",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://id.trip.com/guide/visa/malaysia-visa.html",
+      "title": "Malaysia Visa: A Practical Guide for Foreign Nationals Planning to Visit",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://apply.joinsherpa.com/visa/malaysia/indonesian-citizens",
+      "title": "You need a Digital Arrival Card (MDAC) for Malaysia if you have an Indonesian passport.",
+      "kind": "search_snippet (not the full source)"
+     }
+    ],
+    "error_category": null,
+    "latency_ms": 2546.9,
+    "cost_basis": "1 Serper credit per query (prepaid credits)",
+    "freshness": "search index at retrieval time",
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "RELEVANT",
+    "trace_correlation": null
+   },
+   "checks": {
+    "items": 5,
+    "https": 5,
+    "wikipedia_present": 1,
+    "off_domain_for_site_operator": 5,
+    "urls": [
+     "https://www.imi.gov.my/index.php/en/main-services/visa/visa-requirement-by-country/",
+     "https://en.wikipedia.org/wiki/Visa_requirements_for_Indonesian_citizens",
+     "https://spun.global/en/visa/310-malaysia-3-months-tourist-visa",
+     "https://id.trip.com/guide/visa/malaysia-visa.html",
+     "https://apply.joinsherpa.com/visa/malaysia/indonesian-citizens"
+    ]
+   }
+  },
+  {
+   "case": "S2_medical_tourism_body",
+   "args": {
+    "query": "Malaysia Healthcare Travel Council",
+    "num_results": 5
+   },
+   "latency_ms": 2419.2,
+   "exception": null,
+   "result": {
+    "tool": "search_web",
+    "provider": "Serper (Google SERP API)",
+    "transport": "direct_rest",
+    "source_url": "https://google.serper.dev",
+    "retrieved_at_utc": "2026-12-06T02:04:18.064598+00:00",
+    "data_timestamp_utc": null,
+    "query_parameters": {
+     "query": "Malaysia Healthcare Travel Council",
+     "num_results": 5
+    },
+    "status": "SUCCESS",
+    "items": [
+     {
+      "title": "Malaysia Healthcare Travel Council",
+      "url": "https://malaysiahealthcare.org/",
+      "snippet": "Discover world-class medical tourism with Malaysia Healthcare (MHTC). Experience high-quality treatments, accredited hospitals, and seamless patient care.",
+      "date": null,
+      "position": 1,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Malaysia Healthcare Travel Council",
+      "url": "https://en.wikipedia.org/wiki/Malaysia_Healthcare_Travel_Council",
+      "snippet": "The Malaysia Healthcare Travel Council (MHTC) was established by the Malaysian Ministry of Health in 2005. MHTC is responsible in advocating for the medical ...",
+      "date": null,
+      "position": 2,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Malaysia Healthcare Travel Council (@mhtcmalaysia)",
+      "url": "https://www.facebook.com/mhtcmalaysia/",
+      "snippet": "Malaysia Healthcare Travel Council (MHTC) (201101035226) was established by the Government of Malaysia as the primary agency to develop and promote the ...",
+      "date": null,
+      "position": 3,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "MHTC - Malaysia Healthcare Travel Council",
+      "url": "https://mhi.mhtc.org.my/",
+      "snippet": "Promoting quality healthcare services and medical tourism in Malaysia. Your secure gateway to AI-powered search, advanced analytics, and streamlined document ...",
+      "date": null,
+      "position": 4,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Malaysia Healthcare Travel Council",
+      "url": "https://my.linkedin.com/company/malaysia-healthcare-travel-council",
+      "snippet": "Malaysia Healthcare Travel Council (MHTC) is a government agency established to support the development of Malaysia's healthcare travel industry.",
+      "date": null,
+      "position": 5,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://malaysiahealthcare.org/",
+      "title": "Malaysia Healthcare Travel Council",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Malaysia_Healthcare_Travel_Council",
+      "title": "Malaysia Healthcare Travel Council",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.facebook.com/mhtcmalaysia/",
+      "title": "Malaysia Healthcare Travel Council (@mhtcmalaysia)",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://mhi.mhtc.org.my/",
+      "title": "MHTC - Malaysia Healthcare Travel Council",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://my.linkedin.com/company/malaysia-healthcare-travel-council",
+      "title": "Malaysia Healthcare Travel Council",
+      "kind": "search_snippet (not the full source)"
+     }
+    ],
+    "error_category": null,
+    "latency_ms": 2419.2,
+    "cost_basis": "1 Serper credit per query (prepaid credits)",
+    "freshness": "search index at retrieval time",
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "RELEVANT",
+    "trace_correlation": null
+   },
+   "checks": {
+    "items": 5,
+    "https": 5,
+    "wikipedia_present": 1,
+    "off_domain_for_site_operator": 5,
+    "urls": [
+     "https://malaysiahealthcare.org/",
+     "https://en.wikipedia.org/wiki/Malaysia_Healthcare_Travel_Council",
+     "https://www.facebook.com/mhtcmalaysia/",
+     "https://mhi.mhtc.org.my/",
+     "https://my.linkedin.com/company/malaysia-healthcare-travel-council"
+    ]
+   }
+  },
+  {
+   "case": "S3_airport_transfer",
+   "args": {
+    "query": "KLIA Ekspres to KL Sentral journey time",
+    "num_results": 5
+   },
+   "latency_ms": 2226.0,
+   "exception": null,
+   "result": {
+    "tool": "search_web",
+    "provider": "Serper (Google SERP API)",
+    "transport": "direct_rest",
+    "source_url": "https://google.serper.dev",
+    "retrieved_at_utc": "2026-12-06T02:04:20.290913+00:00",
+    "data_timestamp_utc": null,
+    "query_parameters": {
+     "query": "KLIA Ekspres to KL Sentral journey time",
+     "num_results": 5
+    },
+    "status": "SUCCESS",
+    "items": [
+     {
+      "title": "KLIA Ekspres | Train Service Between KLIA (T1 & T2) and Kuala Lumpur",
+      "url": "https://www.kliaekspres.com/products-fares/klia-ekspres/",
+      "snippet": "The journey time between KL Sentral and KLIA T1 is 28 minutes, and 3 minutes between KLIA T1 and KLIA T2. First Train, Last Train. From KL Sentral to KLIA (T1 ...",
+      "date": null,
+      "position": 1,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Train Timetable & Ticket Fares, TravelCards, Concession Fares | KLIA Transit",
+      "url": "https://www.kliaekspres.com/products-fares/klia-transit/",
+      "snippet": "The total journey time between KLIA Terminal 2 and KL Sentral is 39 minutes. Trains currently run every 15 minutes during weekday peak hours, and every 30 ...",
+      "date": null,
+      "position": 2,
+      "source": null,
+      "relevance_score": 0.833,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "FAQ on Airport Transfer by Train to Kuala Lumpur City",
+      "url": "https://www.kliaekspres.com/plan-your-trip/plan/faq-on-airport-transfer-by-train-to-kuala-lumpur-city/",
+      "snippet": "The total journey time between KLIA T1 and KL Sentral is 35 minutes (39 minutes between KLIA T2 and KL Sentral). 160 km/h.",
+      "date": null,
+      "position": 3,
+      "source": null,
+      "relevance_score": 0.833,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "How Long Is KLIA Ekspres to KL Sentral?",
+      "url": "https://www.facebook.com/fb-answers/how-long-klia-ekspres-to-kl-sentral/",
+      "snippet": "The KLIA Ekspres takes about 28 minutes non-stop from KLIA to KL Sentral, with a one-way ticket at RM55. If you're on the combined KLIA Transit service it's ...",
+      "date": null,
+      "position": 4,
+      "source": null,
+      "relevance_score": 0.667,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "KLIA Ekspres & KLIA Transit Schedules | Check Train Times",
+      "url": "https://www.kliaekspres.com/schedule/",
+      "snippet": "Check out the latest KLIA Ekspres train schedule and plan your journey to or from the airport. Buy your tickets online now.",
+      "date": null,
+      "position": 5,
+      "source": null,
+      "relevance_score": 0.5,
+      "redirect_link": false,
+      "untrusted_content": true
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://www.kliaekspres.com/products-fares/klia-ekspres/",
+      "title": "KLIA Ekspres | Train Service Between KLIA (T1 & T2) and Kuala Lumpur",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.kliaekspres.com/products-fares/klia-transit/",
+      "title": "Train Timetable & Ticket Fares, TravelCards, Concession Fares | KLIA Transit",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.kliaekspres.com/plan-your-trip/plan/faq-on-airport-transfer-by-train-to-kuala-lumpur-city/",
+      "title": "FAQ on Airport Transfer by Train to Kuala Lumpur City",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.facebook.com/fb-answers/how-long-klia-ekspres-to-kl-sentral/",
+      "title": "How Long Is KLIA Ekspres to KL Sentral?",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.kliaekspres.com/schedule/",
+      "title": "KLIA Ekspres & KLIA Transit Schedules | Check Train Times",
+      "kind": "search_snippet (not the full source)"
+     }
+    ],
+    "error_category": null,
+    "latency_ms": 2226.0,
+    "cost_basis": "1 Serper credit per query (prepaid credits)",
+    "freshness": "search index at retrieval time",
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "RELEVANT",
+    "trace_correlation": null
+   },
+   "checks": {
+    "items": 5,
+    "https": 5,
+    "wikipedia_present": 0,
+    "off_domain_for_site_operator": 5,
+    "urls": [
+     "https://www.kliaekspres.com/products-fares/klia-ekspres/",
+     "https://www.kliaekspres.com/products-fares/klia-transit/",
+     "https://www.kliaekspres.com/plan-your-trip/plan/faq-on-airport-transfer-by-train-to-kuala-lumpur-city/",
+     "https://www.facebook.com/fb-answers/how-long-klia-ekspres-to-kl-sentral/",
+     "https://www.kliaekspres.com/schedule/"
+    ]
+   }
+  },
+  {
+   "case": "S4_news_recency",
+   "args": {
+    "query": "Malaysia medical tourism",
+    "num_results": 5,
+    "search_type": "news",
+    "time_period": "past_month"
+   },
+   "latency_ms": 2040.6,
+   "exception": null,
+   "result": {
+    "tool": "search_web",
+    "provider": "Serper (Google SERP API)",
+    "transport": "direct_rest",
+    "source_url": "https://google.serper.dev",
+    "retrieved_at_utc": "2026-12-06T02:04:22.331108+00:00",
+    "data_timestamp_utc": null,
+    "query_parameters": {
+     "query": "Malaysia medical tourism",
+     "num_results": 5,
+     "search_type": "news",
+     "time_period": "past_month"
+    },
+    "status": "SUCCESS",
+    "items": [
+     {
+      "title": "MHTC Expands Malaysia’s Medical Tourism Ecosystem Beyond Hospitals Through Strategic Partnership With Mitsui",
+      "url": "https://newswav.com/article/mhtc-expands-malaysia-s-medical-tourism-ecosystem-beyond-hospitals-through-A2612_cDyfaf",
+      "snippet": null,
+      "date": "5 days ago",
+      "position": null,
+      "source": "Newswav",
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "MHTC Targets RM3.83 Bln In Healthcare Travel Revenue In 2026",
+      "url": "https://bernamabiz.com/news.php?id=2641754",
+      "snippet": null,
+      "date": "5 days ago",
+      "position": null,
+      "source": "BernamaBiz",
+      "relevance_score": 0.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Melaka welcomes 3.5 million medical tourists since 2021 – Ab Rauf",
+      "url": "https://thesun.my/news/melaka-welcomes-3-5-million-medical-tourists-since-2021/",
+      "snippet": null,
+      "date": "1 week ago",
+      "position": null,
+      "source": "The Sun Malaysia",
+      "relevance_score": 0.333,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Robotimize and Damansara Specialist Hospital Bring Rehabilitation Technologies Closer to the Community",
+      "url": "https://www.tennessean.com/press-release/story/257802/robotimize-and-damansara-specialist-hospital-bring-rehabilitation-technologies-closer-to-the-community/",
+      "snippet": null,
+      "date": "1 month ago",
+      "position": null,
+      "source": "The Tennessean",
+      "relevance_score": 0.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "IHH Healthcare Lifts Third-Quarter Net Profit 10.2% To RM679 Million",
+      "url": "https://retailnews.asia/ihh-healthcare-lifts-third-quarter-net-profit-10-2-to-rm679-million",
+      "snippet": null,
+      "date": "4 days ago",
+      "position": null,
+      "source": "Retail News Asia",
+      "relevance_score": 0.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Vaidam expands medical tourism operations with presence in seven countries",
+      "url": "https://www.expresshealthcare.in/news/vaidam-expands-medical-tourism-operations-with-presence-in-seven-countries/455826/",
+      "snippet": null,
+      "date": "3 weeks ago",
+      "position": null,
+      "source": "Express Healthcare",
+      "relevance_score": 0.667,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Best Places to Retire in 2027: The Annual Global Retirement Index",
+      "url": "https://internationalliving.com/the-best-places-to-retire/",
+      "snippet": null,
+      "date": "4 days ago",
+      "position": null,
+      "source": "International Living",
+      "relevance_score": 0.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "MSIG Malaysia expands travel insurance with online fraud protection",
+      "url": "https://www.itij.com/latest/news/msig-malaysia-expands-travel-insurance-online-fraud-protection",
+      "snippet": null,
+      "date": "2 weeks ago",
+      "position": null,
+      "source": "ITIJ",
+      "relevance_score": 0.333,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Malaysia ends 30-day visa waiver for Indians",
+      "url": "https://travelmole.com/news/malaysia-scrap-free-visa-indian-travelers",
+      "snippet": null,
+      "date": "2 weeks ago",
+      "position": null,
+      "source": "TravelMole",
+      "relevance_score": 0.333,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Malaysia remains a popular travel destination for Indonesians",
+      "url": "https://www.thestar.com.my/lifestyle/travel/2026/11/09/malaysia-remains-a-popular-travel-destination-for-indonesians",
+      "snippet": null,
+      "date": "4 weeks ago",
+      "position": null,
+      "source": "The Star",
+      "relevance_score": 0.333,
+      "redirect_link": false,
+      "untrusted_content": true
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://newswav.com/article/mhtc-expands-malaysia-s-medical-tourism-ecosystem-beyond-hospitals-through-A2612_cDyfaf",
+      "title": "MHTC Expands Malaysia’s Medical Tourism Ecosystem Beyond Hospitals Through Strategic Partnership With Mitsui",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://bernamabiz.com/news.php?id=2641754",
+      "title": "MHTC Targets RM3.83 Bln In Healthcare Travel Revenue In 2026",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://thesun.my/news/melaka-welcomes-3-5-million-medical-tourists-since-2021/",
+      "title": "Melaka welcomes 3.5 million medical tourists since 2021 – Ab Rauf",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.tennessean.com/press-release/story/257802/robotimize-and-damansara-specialist-hospital-bring-rehabilitation-technologies-closer-to-the-community/",
+      "title": "Robotimize and Damansara Specialist Hospital Bring Rehabilitation Technologies Closer to the Community",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://retailnews.asia/ihh-healthcare-lifts-third-quarter-net-profit-10-2-to-rm679-million",
+      "title": "IHH Healthcare Lifts Third-Quarter Net Profit 10.2% To RM679 Million",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.expresshealthcare.in/news/vaidam-expands-medical-tourism-operations-with-presence-in-seven-countries/455826/",
+      "title": "Vaidam expands medical tourism operations with presence in seven countries",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://internationalliving.com/the-best-places-to-retire/",
+      "title": "Best Places to Retire in 2027: The Annual Global Retirement Index",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.itij.com/latest/news/msig-malaysia-expands-travel-insurance-online-fraud-protection",
+      "title": "MSIG Malaysia expands travel insurance with online fraud protection",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://travelmole.com/news/malaysia-scrap-free-visa-indian-travelers",
+      "title": "Malaysia ends 30-day visa waiver for Indians",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.thestar.com.my/lifestyle/travel/2026/11/09/malaysia-remains-a-popular-travel-destination-for-indonesians",
+      "title": "Malaysia remains a popular travel destination for Indonesians",
+      "kind": "search_snippet (not the full source)"
+     }
+    ],
+    "error_category": null,
+    "latency_ms": 2040.6,
+    "cost_basis": "1 Serper credit per query (prepaid credits)",
+    "freshness": "search index at retrieval time",
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "RELEVANT",
+    "trace_correlation": null
+   },
+   "checks": {
+    "items": 10,
+    "https": 10,
+    "wikipedia_present": 0,
+    "off_domain_for_site_operator": 10,
+    "urls": [
+     "https://newswav.com/article/mhtc-expands-malaysia-s-medical-tourism-ecosystem-beyond-hospitals-through-A2612_cDyfaf",
+     "https://bernamabiz.com/news.php?id=2641754",
+     "https://thesun.my/news/melaka-welcomes-3-5-million-medical-tourists-since-2021/",
+     "https://www.tennessean.com/press-release/story/257802/robotimize-and-damansara-specialist-hospital-bring-rehabilitation-technologies-closer-to-the-community/",
+     "https://retailnews.asia/ihh-healthcare-lifts-third-quarter-net-profit-10-2-to-rm679-million",
+     "https://www.expresshealthcare.in/news/vaidam-expands-medical-tourism-operations-with-presence-in-seven-countries/455826/",
+     "https://internationalliving.com/the-best-places-to-retire/",
+     "https://www.itij.com/latest/news/msig-malaysia-expands-travel-insurance-online-fraud-protection",
+     "https://travelmole.com/news/malaysia-scrap-free-visa-indian-travelers",
+     "https://www.thestar.com.my/lifestyle/travel/2026/11/09/malaysia-remains-a-popular-travel-destination-for-indonesians"
+    ]
+   }
+  },
+  {
+   "case": "S5_site_operator",
+   "args": {
+    "query": "site:data.gov.my hospital beds",
+    "num_results": 5
+   },
+   "latency_ms": 1975.4,
+   "exception": null,
+   "result": {
+    "tool": "search_web",
+    "provider": "Serper (Google SERP API)",
+    "transport": "direct_rest",
+    "source_url": "https://google.serper.dev",
+    "retrieved_at_utc": "2026-12-06T02:04:24.307663+00:00",
+    "data_timestamp_utc": null,
+    "query_parameters": {
+     "query": "site:data.gov.my hospital beds",
+     "num_results": 5
+    },
+    "status": "SUCCESS",
+    "items": [
+     {
+      "title": "Hospital Beds by State and Hospital Type",
+      "url": "https://data.gov.my/data-catalogue/hospital_beds",
+      "snippet": "Number of public sector hospital beds at national, state, and district level, with a breakdown by hospital type.",
+      "date": "Oct 11, 2026",
+      "position": 1,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Number Of Private Hospitals, Nursing And Maternity Homes And Beds By ...",
+      "url": "https://archive.data.gov.my/data/dataset/number-of-private-hospitals-nursing-and-maternity-homes-and-beds-by-state-malaysia",
+      "snippet": "This dataset shows the Number Of Private Hospitals, Nursing And Maternity Homes, And Beds By State, Malaysia, 2000 - 2021.",
+      "date": "Mar 23, 2021",
+      "position": 2,
+      "source": null,
+      "relevance_score": 0.5,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Dashboards",
+      "url": "https://data.gov.my/dashboard",
+      "snippet": "Hospital Bed Utilisation. Daily bed utilisation at hospital level, covering utilisation for critical and non-critical care beds on a daily basis. 176K views.",
+      "date": null,
+      "position": 3,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Dataset - MAMPU",
+      "url": "https://archive.data.gov.my/data/en_US/dataset/?tags=+Hospital",
+      "snippet": "This dataset shows the Number Of Private Hospitals, Nursing And Maternity Homes, And Beds By State, Malaysia, 2000 - 2021.",
+      "date": null,
+      "position": 4,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "2000 2021 Number of Private Hospitals Nursing...",
+      "url": "https://archive.data.gov.my/data/en_US/dataset/number-of-private-hospitals-nursing-and-maternity-homes-and-beds-by-state-malaysia/resource/33fe894f-389b-45d6-9f5c-050eff368e32",
+      "snippet": "This dataset shows the Number Of Private Hospitals, Nursing And Maternity Homes, And Beds By State, Malaysia, 2000 - 2021.",
+      "date": "Jun 27, 2023",
+      "position": 5,
+      "source": null,
+      "relevance_score": 0.5,
+      "redirect_link": false,
+      "untrusted_content": true
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://data.gov.my/data-catalogue/hospital_beds",
+      "title": "Hospital Beds by State and Hospital Type",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://archive.data.gov.my/data/dataset/number-of-private-hospitals-nursing-and-maternity-homes-and-beds-by-state-malaysia",
+      "title": "Number Of Private Hospitals, Nursing And Maternity Homes And Beds By ...",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://data.gov.my/dashboard",
+      "title": "Dashboards",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://archive.data.gov.my/data/en_US/dataset/?tags=+Hospital",
+      "title": "Dataset - MAMPU",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://archive.data.gov.my/data/en_US/dataset/number-of-private-hospitals-nursing-and-maternity-homes-and-beds-by-state-malaysia/resource/33fe894f-389b-45d6-9f5c-050eff368e32",
+      "title": "2000 2021 Number of Private Hospitals Nursing...",
+      "kind": "search_snippet (not the full source)"
+     }
+    ],
+    "error_category": null,
+    "latency_ms": 1975.4,
+    "cost_basis": "1 Serper credit per query (prepaid credits)",
+    "freshness": "search index at retrieval time",
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "RELEVANT",
+    "trace_correlation": null
+   },
+   "checks": {
+    "items": 5,
+    "https": 5,
+    "wikipedia_present": 0,
+    "off_domain_for_site_operator": 0,
+    "urls": [
+     "https://data.gov.my/data-catalogue/hospital_beds",
+     "https://archive.data.gov.my/data/dataset/number-of-private-hospitals-nursing-and-maternity-homes-and-beds-by-state-malaysia",
+     "https://data.gov.my/dashboard",
+     "https://archive.data.gov.my/data/en_US/dataset/?tags=+Hospital",
+     "https://archive.data.gov.my/data/en_US/dataset/number-of-private-hospitals-nursing-and-maternity-homes-and-beds-by-state-malaysia/resource/33fe894f-389b-45d6-9f5c-050eff368e32"
+    ]
+   }
+  },
+  {
+   "case": "S6_exclusion",
+   "args": {
+    "query": "medical tourism Malaysia",
+    "num_results": 5,
+    "exclude_sites": [
+     "wikipedia.org"
+    ]
+   },
+   "latency_ms": 1827.4,
+   "exception": null,
+   "result": {
+    "tool": "search_web",
+    "provider": "Serper (Google SERP API)",
+    "transport": "direct_rest",
+    "source_url": "https://google.serper.dev",
+    "retrieved_at_utc": "2026-12-06T02:04:26.135864+00:00",
+    "data_timestamp_utc": null,
+    "query_parameters": {
+     "query": "medical tourism Malaysia",
+     "num_results": 5,
+     "exclude_sites": [
+      "wikipedia.org"
+     ]
+    },
+    "status": "SUCCESS",
+    "items": [
+     {
+      "title": "Medical Tourism in Malaysia | Malaysia Healthcare (MHTC)",
+      "url": "https://malaysiahealthcare.org/",
+      "snippet": "Discover world-class medical tourism with Malaysia Healthcare (MHTC). Experience high-quality treatments, accredited hospitals, and seamless patient care.",
+      "date": null,
+      "position": 1,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Medical Tourism to Malaysia",
+      "url": "https://www.health-tourism.com/medical-tourism-malaysia/",
+      "snippet": "Malaysia is one the fastest emerging destinations for medical tourism in Asia, mainly catering for Asian health travelers.",
+      "date": null,
+      "position": 2,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Medical Tourism in Malaysia: Prospect and Challenges - PMC",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4441909/",
+      "snippet": "by A SARWAR · 2013 · Cited by 86 — Medical tourism in Asia is growing rapidly. As many countries in Asia are offering medical tourism, thus, Malaysia needs a lot of improvement in order to be the ...",
+      "date": null,
+      "position": 3,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Medical Tourism in Malaysia: Tail Winds Driving Growth",
+      "url": "https://www.alvarezandmarsal.com/insights/medical-tourism-malaysia-tail-winds-driving-growth",
+      "snippet": "Long known as a hospitable and quality destination for medical and wellness treatment, Malaysia mainly competes with Singapore, Thailand and ...",
+      "date": "Apr 19, 2024",
+      "position": 4,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Medical Tourism in Malaysia: 5 Best Hospitals, Costs, Visas",
+      "url": "https://my1health.com/guides/medical-tourism-malaysia-guide-for-international-patients",
+      "snippet": "Malaysia offers a wide range of procedures for medical travellers, with services grouped by clinical need and patient goals.",
+      "date": null,
+      "position": 5,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://malaysiahealthcare.org/",
+      "title": "Medical Tourism in Malaysia | Malaysia Healthcare (MHTC)",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.health-tourism.com/medical-tourism-malaysia/",
+      "title": "Medical Tourism to Malaysia",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4441909/",
+      "title": "Medical Tourism in Malaysia: Prospect and Challenges - PMC",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.alvarezandmarsal.com/insights/medical-tourism-malaysia-tail-winds-driving-growth",
+      "title": "Medical Tourism in Malaysia: Tail Winds Driving Growth",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://my1health.com/guides/medical-tourism-malaysia-guide-for-international-patients",
+      "title": "Medical Tourism in Malaysia: 5 Best Hospitals, Costs, Visas",
+      "kind": "search_snippet (not the full source)"
+     }
+    ],
+    "error_category": null,
+    "latency_ms": 1827.4,
+    "cost_basis": "1 Serper credit per query (prepaid credits)",
+    "freshness": "search index at retrieval time",
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "RELEVANT",
+    "trace_correlation": null
+   },
+   "checks": {
+    "items": 5,
+    "https": 5,
+    "wikipedia_present": 0,
+    "off_domain_for_site_operator": 5,
+    "urls": [
+     "https://malaysiahealthcare.org/",
+     "https://www.health-tourism.com/medical-tourism-malaysia/",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC4441909/",
+     "https://www.alvarezandmarsal.com/insights/medical-tourism-malaysia-tail-winds-driving-growth",
+     "https://my1health.com/guides/medical-tourism-malaysia-guide-for-international-patients"
+    ]
+   }
+  },
+  {
+   "case": "S7_empty_expected",
+   "args": {
+    "query": "zqxv9 gowellprobe nonexistentterm 7f3k2 qwplm",
+    "num_results": 5
+   },
+   "latency_ms": 4286.0,
+   "exception": null,
+   "result": {
+    "tool": "search_web",
+    "provider": "Serper (Google SERP API)",
+    "transport": "direct_rest",
+    "source_url": "https://google.serper.dev",
+    "retrieved_at_utc": "2026-12-06T02:04:30.422349+00:00",
+    "data_timestamp_utc": null,
+    "query_parameters": {
+     "query": "zqxv9 gowellprobe nonexistentterm 7f3k2 qwplm",
+     "num_results": 5
+    },
+    "status": "SUCCESS",
+    "items": [
+     {
+      "title": "Oninelol",
+      "url": "https://ctf.sigpwny.com/users/1818",
+      "snippet": "Pwny CTF · Users · Scoreboard · Challenges · Register · Login; Toggle theme. Oninelol. No solves yet. Powered by CTFd. just now. Got it!",
+      "date": null,
+      "position": 1,
+      "source": null,
+      "relevance_score": 0.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "NVNCIO SIDEREO III",
+      "url": "https://www.iau.org/common/Uploaded%20files/IAUGA-Newspaper-2006.pdf",
+      "snippet": "Thirty ninE yEars is only a briEf momEnt in. PraguE's grEat astronomical history which rEachEs back. morE than 400 yEars to Tycho BrahE and JohannEs KE-.",
+      "date": null,
+      "position": 2,
+      "source": null,
+      "relevance_score": 0.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Searches for sub-GeV Dark Matter with NOvA and LDMX ...",
+      "url": "https://lss.fnal.gov/archive/thesis/2000/fermilab-thesis-2025-07.pdf",
+      "snippet": "by TG Horoho · 2025 · Cited by 1 — The constituents of dark matter are still unknown, and the viable possibilities span a very large mass range. Specific scenarios for the ...",
+      "date": null,
+      "position": 3,
+      "source": null,
+      "relevance_score": 0.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "LISTSERV 16.5 - CYTOMETRY Archives",
+      "url": "https://www.google.com/goto?url=CAESfQHEIkXXc2SqSTJJI6ubl3rpOGeloKDd83pfyPBvVGKsKtsj_0aplptOQwdfwAH9q55e_hFEWIOvo6JjVG5EAOXbbE-IxUBacq6FreLdPChcj1_35VyZVmXSJ7wwSS6N--iqU1V3XLlDjKPaFi3V8ZznhwouRyeqCutI8EPx&gsessionid=REDACTED",
+      "snippet": "Hope the attachment makes it through as small as I could get it describing bits about cell death and scatter. It depends a bit on how the cells die. it may ...",
+      "date": null,
+      "position": 4,
+      "source": null,
+      "relevance_score": 0.0,
+      "redirect_link": true,
+      "untrusted_content": true
+     },
+     {
+      "title": "Sciwheel",
+      "url": "https://www.google.com/goto?url=CAESYQHEIkXXmg1Nm7LbQplwecA8A5vNzC37l85ILxDemJTetCFobhuVICo6yvEV-iITCkJsSWgbNT10UB0_1K8n6QsOwUU5AldQmjyFx2I-wdIAeMlFBi1Z6nGvNGu9395z6es&gsessionid=REDACTED",
+      "snippet": "No information is available for this page.",
+      "date": null,
+      "position": 5,
+      "source": null,
+      "relevance_score": 0.0,
+      "redirect_link": true,
+      "untrusted_content": true
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://ctf.sigpwny.com/users/1818",
+      "title": "Oninelol",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.iau.org/common/Uploaded%20files/IAUGA-Newspaper-2006.pdf",
+      "title": "NVNCIO SIDEREO III",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://lss.fnal.gov/archive/thesis/2000/fermilab-thesis-2025-07.pdf",
+      "title": "Searches for sub-GeV Dark Matter with NOvA and LDMX ...",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.google.com/goto?url=CAESfQHEIkXXc2SqSTJJI6ubl3rpOGeloKDd83pfyPBvVGKsKtsj_0aplptOQwdfwAH9q55e_hFEWIOvo6JjVG5EAOXbbE-IxUBacq6FreLdPChcj1_35VyZVmXSJ7wwSS6N--iqU1V3XLlDjKPaFi3V8ZznhwouRyeqCutI8EPx&gsessionid=REDACTED",
+      "title": "LISTSERV 16.5 - CYTOMETRY Archives",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.google.com/goto?url=CAESYQHEIkXXmg1Nm7LbQplwecA8A5vNzC37l85ILxDemJTetCFobhuVICo6yvEV-iITCkJsSWgbNT10UB0_1K8n6QsOwUU5AldQmjyFx2I-wdIAeMlFBi1Z6nGvNGu9395z6es&gsessionid=REDACTED",
+      "title": "Sciwheel",
+      "kind": "search_snippet (not the full source)"
+     }
+    ],
+    "error_category": null,
+    "latency_ms": 4286.0,
+    "cost_basis": "1 Serper credit per query (prepaid credits)",
+    "freshness": "search index at retrieval time",
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "LOW_RELEVANCE",
+    "trace_correlation": null
+   },
+   "checks": {
+    "items": 5,
+    "https": 5,
+    "wikipedia_present": 0,
+    "off_domain_for_site_operator": 5,
+    "urls": [
+     "https://ctf.sigpwny.com/users/1818",
+     "https://www.iau.org/common/Uploaded%20files/IAUGA-Newspaper-2006.pdf",
+     "https://lss.fnal.gov/archive/thesis/2000/fermilab-thesis-2025-07.pdf",
+     "https://www.google.com/goto?url=CAESfQHEIkXXc2SqSTJJI6ubl3rpOGeloKDd83pfyPBvVGKsKtsj_0aplptOQwdfwAH9q55e_hFEWIOvo6JjVG5EAOXbbE-IxUBacq6FreLdPChcj1_35VyZVmXSJ7wwSS6N--iqU1V3XLlDjKPaFi3V8ZznhwouRyeqCutI8EPx&gsessionid=REDACTED",
+     "https://www.google.com/goto?url=CAESYQHEIkXXmg1Nm7LbQplwecA8A5vNzC37l85ILxDemJTetCFobhuVICo6yvEV-iITCkJsSWgbNT10UB0_1K8n6QsOwUU5AldQmjyFx2I-wdIAeMlFBi1Z6nGvNGu9395z6es&gsessionid=REDACTED"
+    ]
+   }
+  },
+  {
+   "case": "S8_duplicate_of_S2",
+   "args": {
+    "query": "Malaysia Healthcare Travel Council",
+    "num_results": 5
+   },
+   "latency_ms": 2095.6,
+   "exception": null,
+   "result": {
+    "tool": "search_web",
+    "provider": "Serper (Google SERP API)",
+    "transport": "direct_rest",
+    "source_url": "https://google.serper.dev",
+    "retrieved_at_utc": "2026-12-06T02:04:32.518473+00:00",
+    "data_timestamp_utc": null,
+    "query_parameters": {
+     "query": "Malaysia Healthcare Travel Council",
+     "num_results": 5
+    },
+    "status": "SUCCESS",
+    "items": [
+     {
+      "title": "Malaysia Healthcare Travel Council",
+      "url": "https://malaysiahealthcare.org/",
+      "snippet": "Discover world-class medical tourism with Malaysia Healthcare (MHTC). Experience high-quality treatments, accredited hospitals, and seamless patient care.",
+      "date": null,
+      "position": 1,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Malaysia Healthcare Travel Council",
+      "url": "https://en.wikipedia.org/wiki/Malaysia_Healthcare_Travel_Council",
+      "snippet": "The Malaysia Healthcare Travel Council (MHTC) was established by the Malaysian Ministry of Health in 2005. MHTC is responsible in advocating for the medical ...",
+      "date": null,
+      "position": 2,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "MHTC - Malaysia Healthcare Travel Council",
+      "url": "https://mhi.mhtc.org.my/",
+      "snippet": "Malaysia Healthcare Travel Council - Promoting quality healthcare services and medical tourism in Malaysia.",
+      "date": null,
+      "position": 3,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "Malaysia Healthcare Travel Council",
+      "url": "https://my.linkedin.com/company/malaysia-healthcare-travel-council",
+      "snippet": "Malaysia Healthcare Travel Council (MHTC) is a government agency established to support the development of Malaysia's healthcare travel industry.",
+      "date": null,
+      "position": 4,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     },
+     {
+      "title": "malaysia healthcare travel council (mhtc)",
+      "url": "https://www.kln.gov.my/web/nzl_wellington/post/malaysia-healthcare-travel-council-mhtc-",
+      "snippet": "To welcome healthcare-travellers to immerse and be part of the best Malaysia Healthcare Travel Experience (MHTC).",
+      "date": null,
+      "position": 5,
+      "source": null,
+      "relevance_score": 1.0,
+      "redirect_link": false,
+      "untrusted_content": true
+     }
+    ],
+    "evidence": [
+     {
+      "url": "https://malaysiahealthcare.org/",
+      "title": "Malaysia Healthcare Travel Council",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://en.wikipedia.org/wiki/Malaysia_Healthcare_Travel_Council",
+      "title": "Malaysia Healthcare Travel Council",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://mhi.mhtc.org.my/",
+      "title": "MHTC - Malaysia Healthcare Travel Council",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://my.linkedin.com/company/malaysia-healthcare-travel-council",
+      "title": "Malaysia Healthcare Travel Council",
+      "kind": "search_snippet (not the full source)"
+     },
+     {
+      "url": "https://www.kln.gov.my/web/nzl_wellington/post/malaysia-healthcare-travel-council-mhtc-",
+      "title": "malaysia healthcare travel council (mhtc)",
+      "kind": "search_snippet (not the full source)"
+     }
+    ],
+    "error_category": null,
+    "latency_ms": 2095.6,
+    "cost_basis": "1 Serper credit per query (prepaid credits)",
+    "freshness": "search index at retrieval time",
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "RELEVANT",
+    "trace_correlation": null
+   },
+   "checks": {
+    "items": 5,
+    "https": 5,
+    "wikipedia_present": 1,
+    "off_domain_for_site_operator": 5,
+    "urls": [
+     "https://malaysiahealthcare.org/",
+     "https://en.wikipedia.org/wiki/Malaysia_Healthcare_Travel_Council",
+     "https://mhi.mhtc.org.my/",
+     "https://my.linkedin.com/company/malaysia-healthcare-travel-council",
+     "https://www.kln.gov.my/web/nzl_wellington/post/malaysia-healthcare-travel-council-mhtc-"
+    ]
+   }
+  }
+ ],
+ "currency": [
+  {
+   "case": "C1_usd_myr",
+   "args": {
+    "amount": 1000,
+    "base_currency": "USD",
+    "target_currency": "MYR"
+   },
+   "latency_ms": 1096.6,
+   "exception": null,
+   "raw": "{\"success\": true, \"base_currency\": \"USD\", \"target_currency\": \"MYR\", \"amount\": 1000.0, \"rate\": 4.184585, \"converted_amount\": 4184.585, \"display\": \"1,000.00 USD = 4,184.59 MYR\", \"provider\": \"ExchangeRate-API (open access)\", \"source_url\": \"https://open.er-api.com/v6/latest/USD\", \"attribution\": \"Rates By Exchange Rate API (https://www.exchangerate-api.com)\", \"rate_timestamp_utc\": \"2026-12-06T00:02:31+00:00\", \"retrieved_at_utc\": \"2026-12-06T02:04:33.614790+00:00\", \"stale\": false, \"verification_status\": \"external_unverified\"}",
+   "result": {
+    "tool": "convert_currency",
+    "provider": "ExchangeRate-API (open access)",
+    "transport": "direct_rest",
+    "source_url": "https://open.er-api.com/v6/latest/USD",
+    "retrieved_at_utc": "2026-12-06T02:04:33.614790+00:00",
+    "data_timestamp_utc": "2026-12-06T00:02:31+00:00",
+    "query_parameters": {
+     "amount": 1000,
+     "base_currency": "USD",
+     "target_currency": "MYR"
+    },
+    "status": "SUCCESS",
+    "items": [
+     {
+      "base_currency": "USD",
+      "target_currency": "MYR",
+      "amount": 1000.0,
+      "rate": 4.184585,
+      "converted_amount": 4184.585
+     }
+    ],
+    "evidence": [
+     {
+      "attribution": "Rates By Exchange Rate API (https://www.exchangerate-api.com)"
+     }
+    ],
+    "error_category": null,
+    "latency_ms": 1096.6,
+    "cost_basis": "free open-access endpoint (attribution required)",
+    "freshness": "current",
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "NOT_ASSESSED",
+    "trace_correlation": null
+   }
+  },
+  {
+   "case": "C2_idr_myr",
+   "args": {
+    "amount": 15000000,
+    "base_currency": "IDR",
+    "target_currency": "MYR"
+   },
+   "latency_ms": 1095.9,
+   "exception": null,
+   "raw": "{\"success\": true, \"base_currency\": \"IDR\", \"target_currency\": \"MYR\", \"amount\": 15000000.0, \"rate\": 0.000227, \"converted_amount\": 3405.0, \"display\": \"15,000,000.00 IDR = 3,405.00 MYR\", \"provider\": \"ExchangeRate-API (open access)\", \"source_url\": \"https://open.er-api.com/v6/latest/IDR\", \"attribution\": \"Rates By Exchange Rate API (https://www.exchangerate-api.com)\", \"rate_timestamp_utc\": \"2026-12-06T00:02:31+00:00\", \"retrieved_at_utc\": \"2026-12-06T02:04:34.710822+00:00\", \"stale\": false, \"verification_status\": \"external_unverified\"}",
+   "result": {
+    "tool": "convert_currency",
+    "provider": "ExchangeRate-API (open access)",
+    "transport": "direct_rest",
+    "source_url": "https://open.er-api.com/v6/latest/IDR",
+    "retrieved_at_utc": "2026-12-06T02:04:34.710822+00:00",
+    "data_timestamp_utc": "2026-12-06T00:02:31+00:00",
+    "query_parameters": {
+     "amount": 15000000,
+     "base_currency": "IDR",
+     "target_currency": "MYR"
+    },
+    "status": "SUCCESS",
+    "items": [
+     {
+      "base_currency": "IDR",
+      "target_currency": "MYR",
+      "amount": 15000000.0,
+      "rate": 0.000227,
+      "converted_amount": 3405.0
+     }
+    ],
+    "evidence": [
+     {
+      "attribution": "Rates By Exchange Rate API (https://www.exchangerate-api.com)"
+     }
+    ],
+    "error_category": null,
+    "latency_ms": 1095.9,
+    "cost_basis": "free open-access endpoint (attribution required)",
+    "freshness": "current",
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "NOT_ASSESSED",
+    "trace_correlation": null
+   }
+  },
+  {
+   "case": "C3_unsupported_code",
+   "args": {
+    "amount": 10,
+    "base_currency": "USD",
+    "target_currency": "XYZ"
+   },
+   "latency_ms": 1100.7,
+   "exception": null,
+   "raw": "{\"success\": false, \"error\": \"Currency XYZ is not supported.\"}",
+   "result": {
+    "tool": "convert_currency",
+    "provider": null,
+    "transport": "direct_rest",
+    "source_url": null,
+    "retrieved_at_utc": "2026-12-06T02:04:35.812503+00:00",
+    "data_timestamp_utc": null,
+    "query_parameters": {
+     "amount": 10,
+     "base_currency": "USD",
+     "target_currency": "XYZ"
+    },
+    "status": "FAILED",
+    "items": [],
+    "evidence": [],
+    "error_category": "INVALID_INPUT",
+    "latency_ms": 1100.7,
+    "cost_basis": "free open-access endpoint (attribution required)",
+    "freshness": null,
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "NOT_ASSESSED",
+    "trace_correlation": null
+   }
+  },
+  {
+   "case": "C4_same_currency_no_network",
+   "args": {
+    "amount": 10,
+    "base_currency": "MYR",
+    "target_currency": "MYR"
+   },
+   "latency_ms": 1.4,
+   "exception": null,
+   "raw": "{\"success\": true, \"base_currency\": \"MYR\", \"target_currency\": \"MYR\", \"amount\": 10.0, \"rate\": 1.0, \"converted_amount\": 10.0, \"display\": \"10.00 MYR = 10.00 MYR\", \"provider\": \"identity (same currency, no lookup)\", \"source_url\": null, \"attribution\": null, \"rate_timestamp_utc\": null, \"retrieved_at_utc\": \"2026-12-06T02:04:35.813513+00:00\", \"stale\": false, \"verification_status\": \"deterministic\"}",
+   "result": {
+    "tool": "convert_currency",
+    "provider": "identity (same currency, no lookup)",
+    "transport": "local",
+    "source_url": null,
+    "retrieved_at_utc": "2026-12-06T02:04:35.813513+00:00",
+    "data_timestamp_utc": null,
+    "query_parameters": {
+     "amount": 10,
+     "base_currency": "MYR",
+     "target_currency": "MYR"
+    },
+    "status": "SUCCESS",
+    "items": [
+     {
+      "base_currency": "MYR",
+      "target_currency": "MYR",
+      "amount": 10.0,
+      "rate": 1.0,
+      "converted_amount": 10.0
+     }
+    ],
+    "evidence": [],
+    "error_category": null,
+    "latency_ms": 1.4,
+    "cost_basis": "none",
+    "freshness": "current",
+    "verification_status": "DETERMINISTIC",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "NOT_ASSESSED",
+    "trace_correlation": null
+   }
+  }
+ ],
+ "weather": [
+  {
+   "case": "W1_kl_valid",
+   "args": {
+    "destination": "Kuala Lumpur",
+    "date": "2026-12-10"
+   },
+   "latency_ms": 2726.8,
+   "exception": null,
+   "result": {
+    "status": "success",
+    "weather_data": {
+     "location": {
+      "name": "Kuala Lumpur",
+      "country": "Malaysia",
+      "latitude": 3.1412,
+      "longitude": 101.68653
+     },
+     "date": "2026-12-10",
+     "temperature_min_c": 23.9,
+     "temperature_max_c": 32.2,
+     "precipitation_probability_percent": 97,
+     "rain_sum_mm": 2.1,
+     "weather_code": 53,
+     "condition": "Drizzle"
+    },
+    "weather_summary": {
+     "city": "Kuala Lumpur",
+     "date_range": "2026-12-10",
+     "temperature_range": "23.9°C - 32.2°C",
+     "precipitation_probability": "97%",
+     "condition": "Drizzle",
+     "weather_advice": "Allow extra travel time and consider weather protection."
+    },
+    "provenance": {
+     "source": "Open-Meteo",
+     "source_url": "https://open-meteo.com/",
+     "timestamp": "2026-12-06 02:04:38.540015+00:00",
+     "confidence_score": 0.95,
+     "is_mock_data": false,
+     "authority_score": 0.9
+    },
+    "message": "Weather retrieved for Kuala Lumpur on 2026-12-10.",
+    "error": null
+   }
+  },
+  {
+   "case": "W2_unknown_place",
+   "args": {
+    "destination": "Zzqxv Gowellprobe Nowhere",
+    "date": "2026-12-10"
+   },
+   "latency_ms": 1270.0,
+   "exception": null,
+   "result": {
+    "status": "failed",
+    "weather_data": {},
+    "weather_summary": null,
+    "provenance": null,
+    "message": "Invalid weather request.",
+    "error": "Could not locate destination: Zzqxv Gowellprobe Nowhere"
+   }
+  },
+  {
+   "case": "W3_far_future_date",
+   "args": {
+    "destination": "Kuala Lumpur",
+    "date": "2027-06-01"
+   },
+   "latency_ms": 2214.8,
+   "exception": null,
+   "result": {
+    "status": "failed",
+    "weather_data": {},
+    "weather_summary": null,
+    "provenance": null,
+    "message": "Weather provider is unavailable.",
+    "error": "Client error '400 Bad Request' for url 'https://api.open-meteo.com/v1/forecast?latitude=3.1412&longitude=101.68653&daily=temperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Crain_sum%2Cweather_code&timezone=auto&start_date=2027-06-01&end_date=2027-06-01'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400"
+   }
+  }
+ ],
+ "failure_modes": [
+  {
+   "case": "F1_real_timeout_currency",
+   "latency_ms": 560.3,
+   "exception": null,
+   "raw": "{\"success\": false, \"error\": \"Currency exchange service timed out.\"}"
+  },
+  {
+   "case": "F2_serper_invalid_key",
+   "latency_ms": 1078.3,
+   "exception": null,
+   "result": {
+    "tool": "search_web",
+    "provider": "Serper (Google SERP API)",
+    "transport": "direct_rest",
+    "source_url": "https://google.serper.dev",
+    "retrieved_at_utc": "2026-12-06T02:04:43.672308+00:00",
+    "data_timestamp_utc": null,
+    "query_parameters": {
+     "query": "auth"
+    },
+    "status": "FAILED",
+    "items": [],
+    "evidence": [],
+    "error_category": "PROVIDER_ERROR",
+    "latency_ms": 1078.3,
+    "cost_basis": "1 Serper credit per query (prepaid credits)",
+    "freshness": "search index at retrieval time",
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "NOT_ASSESSED",
+    "trace_correlation": null
+   }
+  },
+  {
+   "case": "F3_host_outside_allow_list",
+   "latency_ms": 4.4,
+   "exception": null,
+   "result": {
+    "tool": "search_web",
+    "provider": "Serper (Google SERP API)",
+    "transport": "direct_rest",
+    "source_url": "https://google.serper.dev",
+    "retrieved_at_utc": "2026-12-06T02:04:43.676984+00:00",
+    "data_timestamp_utc": null,
+    "query_parameters": {
+     "query": "x"
+    },
+    "status": "FAILED",
+    "items": [],
+    "evidence": [],
+    "error_category": "POLICY_BLOCKED",
+    "latency_ms": 4.4,
+    "cost_basis": "1 Serper credit per query (prepaid credits)",
+    "freshness": "search index at retrieval time",
+    "verification_status": "EXTERNAL_CANDIDATE_UNVERIFIED",
+    "side_effects": "none (read-only search/retrieval; no booking or payment)",
+    "relevance_status": "NOT_ASSESSED",
+    "trace_correlation": null
+   }
+  },
+  {
+   "case": "F4_switch_unset_stub_mode",
+   "latency_ms": 3.3,
+   "exception": null,
+   "raw": "{\"success\": false, \"error\": \"Currency exchange service is unavailable.\"}"
+  }
+ ]
+}

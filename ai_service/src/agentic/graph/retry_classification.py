@@ -187,6 +187,19 @@ def _classify_one(exc: BaseException) -> Optional[Classification]:
     except ImportError:  # pragma: no cover
         pass
 
+    # 2026-12-06: the local Ollama lane talks through langchain_openai, so its failures are OpenAI SDK errors (the
+    # same shape as Groq's). Without this branch a local timeout or dropped connection was UNKNOWN and terminal.
+    try:
+        import openai
+        if isinstance(exc, openai.APITimeoutError):
+            return _t(FailureReason.READ_TIMEOUT)
+        if isinstance(exc, openai.APIConnectionError):
+            return _t(FailureReason.CONNECT)
+        if isinstance(exc, openai.APIStatusError):
+            return _classify_http(exc, _status_code(exc))
+    except ImportError:  # pragma: no cover
+        pass
+
     try:
         import aiohttp
         # Order matters. The TLS classes are subclasses of ClientConnectorError,

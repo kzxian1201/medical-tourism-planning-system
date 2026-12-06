@@ -2,6 +2,12 @@
 
 **Status: `ENGINEERING_COMPLETE — LIVE EVALUATION BLOCKED_BY_OWNER_APPROVAL`**
 
+> **Pass 2 (same day, §12) supersedes parts of this pass.**
+> - It found and fixed **two P1 defects** with the local model and real errors, so "no reproducible P0 or P1" holds for pass 1 only.
+> - It ran real external tools (Serper, ExchangeRate-API, Open-Meteo, MCP fetch) within a USD 10 ledger (≈ USD 0.01 used).
+> - It ran a real-browser signed-out E2E and a full backend suite on disposable PostgreSQL (3893/0/2).
+> - Pass 2 status: **`STAGED_AND_REAL_TOOL_EVALUATION_COMPLETE — HOSTED LLM AND SIGNED-IN E2E BLOCKED`**.
+
 This pass re-verified the committed, pushed state of `overhaul/2026-11` (b3f8989) rather than an uncommitted working tree. It ran every evaluation that is safe and locally executable and found no reproducible P0 or P1 code defect. It corrects one stale governance figure and records one operational gap: the scheduled workflows have never run.
 
 - No hosted model, external tool, real Firebase project or deployment was touched.
@@ -359,3 +365,70 @@ This supersedes `final_eval_v1/final/interview_evidence_summary.md` (2026-12-01)
   - Dependabot triage
 - **External live evaluation pending:** yes. Live LLM, live tools and real Firebase E2E have not been executed.
 - **Freeze:** yes. After this evidence commit, freeze the repository for engineering work. Reopen only when a listed owner approval arrives, and then run only that approved item.
+
+---
+
+## 12. Pass 2: real integration and evaluation closure (2026-12-06, 01:55–02:35 UTC)
+
+**Code under test:** `b3f8989` + `d7dbb78` (pass-1 evidence), plus two uncommitted P1 fixes.
+
+**Not done (constraints held):**
+- no hosted LLM call, hosted key or hosted quota
+- no model download
+- no production Firebase
+- no account created or changed
+- no push, merge or deploy
+
+### 12.1 Results by workstream
+
+| WS | Item | Class | Result | Detail |
+|---|---|---|---|---|
+| A | Evidence-package integrity | NEWLY_EXECUTED | 3 of 5 pass-1 hashes were CRLF working-tree hashes, not committed bytes. **Fixed:** all hashes are now LF-normalised (= `git cat-file blob`). No secrets, hostnames or user paths in tracked files. | `run_manifest.json` |
+| B | Ollama `llama3.2:1b`, application level, 2 KB modes × 12 runs | NEWLY_EXECUTED | governed 5 PASS / 1 FAIL / 6 UNCERTAIN; rights-neutral 3 / 5 / 4; median call 21–23 s; 31.6 output tok/s; RAM ≥ 3.09 GB | `ollama_local_llm_evaluation.md` |
+| B | Ollama failure modes (O0–O8) | NEWLY_EXECUTED | unreachable, missing model, timeout, non-loopback and non-JSON outputs all handled; timeout, connection and 404 misclassified before the fix | same, §3 |
+| C | Serper, ExchangeRate-API, Open-Meteo through project tools | NEWLY_EXECUTED (REAL_EXTERNAL) | 8/8 Serper queries, currency and weather successes; typed failures for invalid key, timeout, unsupported code, unknown place, out-of-window date; allow-list refusal before any socket | `provider_evaluation_matrix.md` |
+| C | MCP fetch server | NEWLY_EXECUTED (REAL_EXTERNAL, protocol level) | 8/8 expected outcomes; not wired into the agent | same |
+| C | RapidAPI flights | BLOCKED_BY_PERMISSION_OR_UPGRADE | pricing not establishable; 0 calls | same |
+| C | Budget | NEWLY_EXECUTED | ≤ USD 0.01 of USD 10 | `external_api_budget_ledger.md` |
+| D | Signed-out browser E2E, real Chromium | NEWLY_EXECUTED (STAGED) | 12 passed, 3 skipped, 1 deselected | `authentication_e2e_report.md` |
+| D | Signed-in E2E; cross-user with 2 identities | BLOCKED (no credentials; no second identity) | — | same |
+| D | Persistence on disposable PG 18 | NEWLY_EXECUTED (inside R3) | 24 PG-only tests pass; restart, registry, redo and migration on a throwaway DB | `persistence_e2e_report.md` |
+| E | MOH Beds | NEWLY_EXECUTED (review only) | **PARTIALLY_VERIFIED for review; EXCLUDED from the Live KB**; data quality profiled (6,828 rows, 0 missing, totals consistent; 54 % zeros of unknown meaning; public sector only) | `moh_beds_governance_review.md` |
+| F | Environment separation | NEWLY_EXECUTED (staging runs with cloud keys empty) + suite | dev/staging/prod fail-closed; staging Ollama has no cloud fallback; prod 0 qualified models | `security_and_operational_review.md` §3 |
+| G | Security and monitoring | NEWLY_EXECUTED | 0 credential leaks in logs and evidence; 401s uniform; scheduled workflows still never run (not on `main`) | same |
+| H | Regression | NEWLY_EXECUTED | **3893 passed / 0 failed / 2 skipped** (full backend plus PG); 93 classifier; 4 city-stop | `regression_test_summary.md` |
+
+### 12.2 Defects fixed (P1 only; narrowest fix + regression test + before/after evidence)
+
+| ID | Defect | Fix | Before → after |
+|---|---|---|---|
+| P1-A | After the IC-2 city stop, typed text was accepted as a travel redo, so travel and logistics were planned with no medical plan | `ai_service/main.py`: `_city_stop_redo_refusal` + `REDO_AT_CITY_STOP` (+17/−1) | 2 tests `DID NOT RAISE` → 4/4 pass |
+| P1-B | Local Ollama (OpenAI SDK) timeout, connection and 404 errors were classified UNKNOWN, so transient errors were never retried | `retry_classification.py`: OpenAI-SDK branch mirroring Groq (+13) | real probe: unknown/terminal ×3 → read_timeout/transient, connect/transient, http_terminal/terminal; 5 new test rows |
+
+P2/P3 findings (S-04 to S-08) are documented, not changed: see `security_and_operational_review.md` §1.
+
+### 12.3 Interview evidence inventory
+
+| Claim you can make | Evidence | Class |
+|---|---|---|
+| "The workflow runs end to end on a local LLM with no cloud dependency" | `ollama/local_staging_*.json` (21 real model calls) | STAGED |
+| "Deterministic guards hold even when the model is poor" | IC-1 removed an eye option for a knee request; IC-2 removed out-of-city clinics; currency gate; blocked/unrecognised intents with 0 model calls | STAGED |
+| "Evaluation found real bugs, which I fixed with tests" | P1-A, P1-B with before/after | NEWLY_EXECUTED |
+| "Real web, currency and weather APIs are integrated behind a fail-closed switch" | `external/real_tool_probe_2026-12-06.json` | REAL_EXTERNAL |
+| "I evaluated MCP and decided against it with data" | `external/mcp_fetch_probe_2026-12-06.json` | REAL_EXTERNAL |
+| "External spending is capped and recorded" | ledger, ≈ USD 0.01 | NEWLY_EXECUTED |
+| "Unauthenticated access is refused in a real browser" | `e2e/signed_out_e2e_2026-12-06.json` | STAGED |
+| "Sessions survive a process restart on PostgreSQL" | R3 with disposable PG | STAGED |
+| "I reviewed a government dataset and kept it out of the KB" | `moh_beds_governance_review.md` | NEWLY_EXECUTED (review) |
+| RAG metrics and the 30 scenarios | pass 1 artefacts | HISTORICAL_REUSED (same day) |
+| **Do not claim:** production-ready, live hosted LLM quality, clinically validated, independently reviewed, signed-in E2E, flight search | — | — |
+
+### 12.4 Owner decisions now needed
+1. **E2E test account:** provide it via `GOWELL_E2E_EMAIL` / `GOWELL_E2E_PASSWORD` in the shell only, and confirm the Firebase project in `frontend/.env.local` is non-production. A second identity is needed for cross-user tests.
+2. **Push / merge:** today's fixes and evidence (local only).
+3. **Product decision on the city-stop pause** (S-06): close the composer, or route a typed reply to a medical redo.
+4. **API contract** for model-authored provenance on unmatched options (S-04).
+5. **Flights:** confirm a RapidAPI plan with its price, or choose another provider.
+6. **OD-DATA-01** (MOH Beds): unchanged; remains excluded.
+7. **Hosted LLM evaluation (H1):** still not authorised.
+8. Whether to register `llama3.2:1b` as a STAGING-only model.
