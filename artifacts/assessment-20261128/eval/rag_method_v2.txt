@@ -1,779 +1,779 @@
 [ 2026-11-28 17:33:03,845 ] root - INFO - Logging configured. Log file: E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\log\11_28_2026_17_33_03.log
-[ 2026-11-28 17:33:04,453 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,453 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,459 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,460 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,470 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,470 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,476 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,476 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,480 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,480 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,487 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,487 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,490 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,490 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,495 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,495 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,501 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,501 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,507 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:04,510 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,510 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,520 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,520 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,526 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,526 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,538 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,538 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,541 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,541 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,550 ] root - INFO - [Medical KB] 2 match(es), returning top 2
-[ 2026-11-28 17:33:04,553 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,553 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,561 ] root - INFO - [Medical KB] 3 match(es), returning top 3
-[ 2026-11-28 17:33:04,565 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,565 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,570 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,570 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,573 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,573 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,580 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:04,583 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,583 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,589 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,589 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,593 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,593 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,600 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,600 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,603 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,603 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,609 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,609 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,612 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,612 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,618 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,618 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,621 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,621 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,627 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,628 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,631 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,631 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,637 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:04,643 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,643 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,656 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,658 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,663 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,663 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,671 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,671 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,675 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,675 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,682 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:04,686 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,686 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,696 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,697 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,702 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,702 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,711 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:04,717 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,717 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,723 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,723 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,726 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,726 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,733 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,735 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,738 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,738 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,745 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,745 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,753 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,753 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,760 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:04,767 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,767 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,777 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,777 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,784 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,784 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,804 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,804 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,807 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,807 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,815 ] root - INFO - [Medical KB] 2 match(es), returning top 2
-[ 2026-11-28 17:33:04,819 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,819 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,825 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,826 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,828 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,828 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,834 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,834 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,838 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,838 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,845 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,846 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,851 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,851 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,860 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:04,864 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,864 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,870 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,870 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,875 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,875 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,891 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,891 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,894 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,894 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,900 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,900 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,904 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,904 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,908 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:04,911 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,911 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,915 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:04,919 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,919 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,924 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,925 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,928 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,928 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,932 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,932 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,935 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,935 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,940 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,940 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,944 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,944 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,948 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:04,952 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,952 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,956 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,956 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,959 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,959 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,963 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,963 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,967 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,967 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,971 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:04,974 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,974 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,978 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,978 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,981 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,981 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,985 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:04,988 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,988 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:04,993 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:04,993 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:04,996 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:04,996 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,000 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,001 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,005 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,005 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,011 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,011 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,014 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,014 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,019 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,022 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,022 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,026 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,026 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,030 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,030 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,034 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,037 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,037 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,042 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,045 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,045 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,050 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,050 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,055 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,055 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,059 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,063 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,063 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,067 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,067 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,070 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,070 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,076 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,077 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,081 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,081 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,085 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,089 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,089 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,092 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,092 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,096 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,096 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,101 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,104 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,104 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,107 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,108 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,111 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,111 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,115 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,115 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,117 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,117 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,121 ] root - INFO - [Medical KB] 2 match(es), returning top 2
-[ 2026-11-28 17:33:05,125 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,125 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,129 ] root - INFO - [Medical KB] 4 match(es), returning top 3
-[ 2026-11-28 17:33:05,131 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,131 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,136 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,137 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,139 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,139 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,143 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,143 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,147 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,147 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,151 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,155 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,155 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,159 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,160 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,165 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,165 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,170 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,175 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,175 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,182 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,189 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,189 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,195 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,195 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,201 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,201 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,206 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,207 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,210 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,210 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,216 ] root - INFO - [Medical KB] 3 match(es), returning top 3
-[ 2026-11-28 17:33:05,222 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,222 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,227 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,227 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,231 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,231 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,236 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,240 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,240 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,244 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,244 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,248 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,248 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,253 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,253 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,258 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,258 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,264 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,264 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,267 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,267 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,272 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,272 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,275 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,275 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,280 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,284 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,284 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,287 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,288 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,292 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,292 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,295 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,295 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,299 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,299 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,304 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,308 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,308 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,312 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,316 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,316 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,319 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,319 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,324 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,324 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,327 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,330 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,330 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,334 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,334 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,338 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,338 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,341 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,341 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,344 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,344 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,349 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,353 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,353 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,355 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,355 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,359 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,359 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,363 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,366 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,366 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,370 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,370 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,373 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,373 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,376 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,381 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,381 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,385 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,386 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,389 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,389 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,392 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,393 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,397 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,397 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,399 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,401 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,403 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
+[ 2026-11-28 17:33:05,403 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-m9f578m2\medical_knowledge.db
 [ 2026-11-28 17:33:05,407 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,407 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,535 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,535 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,542 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,542 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,545 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,545 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,553 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,553 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,557 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,557 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,562 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,562 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,566 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,566 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,571 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,572 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,575 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,575 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,580 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,583 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,583 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,590 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,590 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,593 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,593 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,599 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,599 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,603 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,603 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,608 ] root - INFO - [Medical KB] 2 match(es), returning top 2
-[ 2026-11-28 17:33:05,616 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,616 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,623 ] root - INFO - [Medical KB] 3 match(es), returning top 3
-[ 2026-11-28 17:33:05,626 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,626 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,634 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,634 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,638 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,638 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,646 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,651 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,651 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,658 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,658 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,662 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,662 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,670 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,670 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,673 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,673 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,679 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,679 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,683 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,683 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,688 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,689 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,691 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,691 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,697 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,698 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,699 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,699 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,708 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,712 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,712 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,718 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,718 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,722 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,722 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,728 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,728 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,731 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,731 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,738 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,742 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,742 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,751 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,751 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,755 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,755 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,760 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,766 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,766 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,779 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,780 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,785 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,785 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,794 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,794 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,801 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,801 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,824 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,825 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,828 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,828 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,834 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,837 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,837 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,842 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,842 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,847 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,847 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,853 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,853 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,856 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,856 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,866 ] root - INFO - [Medical KB] 2 match(es), returning top 2
-[ 2026-11-28 17:33:05,869 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,869 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,876 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,876 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,879 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,879 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,885 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,885 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,888 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,888 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,895 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,897 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,900 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,900 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,907 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,913 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,913 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,919 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,919 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,922 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,922 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,928 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,928 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,931 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,931 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,938 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,938 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,940 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,940 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,945 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,948 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,948 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,951 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,956 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,956 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,962 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,962 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,966 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,966 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,974 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,975 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,979 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,979 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,986 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:05,987 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:05,990 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,990 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:05,994 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:05,997 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:05,997 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,002 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,002 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,006 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,006 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,013 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,013 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,016 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,016 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,020 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,023 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,023 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,027 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,027 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,030 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,030 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,033 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,037 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,037 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,040 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,040 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,043 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,043 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,048 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,048 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,050 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,050 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,054 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,054 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,058 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,058 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,061 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,065 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,065 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,068 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,068 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,073 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,073 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,076 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,081 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,081 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,086 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,089 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,089 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,094 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,094 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,097 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,097 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,102 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,105 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,105 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,109 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,109 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,112 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,112 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,116 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,116 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,120 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,120 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,123 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,126 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,126 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,130 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,130 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,133 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,133 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,138 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,141 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,141 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,145 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,145 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,148 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,148 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,153 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,153 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,158 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,158 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,162 ] root - INFO - [Medical KB] 2 match(es), returning top 2
-[ 2026-11-28 17:33:06,169 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,169 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,174 ] root - INFO - [Medical KB] 4 match(es), returning top 3
-[ 2026-11-28 17:33:06,178 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,178 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,185 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,185 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,188 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,188 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,193 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,193 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,198 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,198 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,206 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,210 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,210 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,217 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,218 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,221 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,221 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,226 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,229 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,229 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,234 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,238 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,238 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,243 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,243 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,246 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,246 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,252 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,252 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,255 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,255 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,260 ] root - INFO - [Medical KB] 3 match(es), returning top 3
-[ 2026-11-28 17:33:06,266 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,266 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,270 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,270 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,273 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,273 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,278 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,281 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,281 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,284 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,284 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,287 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,287 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,292 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,292 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,297 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,297 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,301 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,301 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,304 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,304 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,309 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,309 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,312 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,312 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,318 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,322 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,322 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,325 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,326 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,329 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,329 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,334 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,334 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,337 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,337 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,341 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,344 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,344 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,347 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,351 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,351 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,356 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,356 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,359 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,359 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,362 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,366 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,366 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,370 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,370 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,371 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,371 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,375 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,376 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,379 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,379 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,383 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,386 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,386 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,389 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,389 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,394 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,394 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,397 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,401 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,401 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,404 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,404 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,408 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,408 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,411 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,414 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,414 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,417 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,418 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,425 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,425 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,428 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,429 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,434 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,434 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,439 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,439 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,442 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
+[ 2026-11-28 17:33:06,442 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-wyeuksdn\medical_knowledge.db
 [ 2026-11-28 17:33:06,445 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,445 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,539 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,539 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,547 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,547 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,551 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,551 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,556 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,556 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,560 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,560 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,565 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,565 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,568 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,568 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,574 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,574 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,577 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,577 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,584 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,588 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,588 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,595 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,595 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,598 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,598 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,605 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,605 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,607 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,607 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,614 ] root - INFO - [Medical KB] 2 match(es), returning top 2
-[ 2026-11-28 17:33:06,618 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,618 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,624 ] root - INFO - [Medical KB] 3 match(es), returning top 3
-[ 2026-11-28 17:33:06,628 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,628 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,634 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,634 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,637 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,637 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,643 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,646 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,646 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,654 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,654 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,658 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,658 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,664 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,664 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,667 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,667 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,674 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,674 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,675 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,675 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,682 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,682 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,685 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,685 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,690 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,690 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,694 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,694 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,699 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,702 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,702 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,708 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,708 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,712 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,712 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,718 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,718 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,722 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,722 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,727 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,732 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,732 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,739 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,739 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,743 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,743 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,749 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,753 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,753 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,758 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,758 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,762 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,762 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,769 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,770 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,774 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,774 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,783 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,783 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,786 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,786 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,792 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,795 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,795 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,800 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,800 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,804 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,804 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,811 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,812 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,816 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,816 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,823 ] root - INFO - [Medical KB] 2 match(es), returning top 2
-[ 2026-11-28 17:33:06,829 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,829 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,835 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,835 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,839 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,839 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,846 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,847 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,850 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,850 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,856 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,857 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,860 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,860 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,866 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,869 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,869 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,874 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,874 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,877 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,877 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,883 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,883 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,886 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,886 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,892 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,892 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,894 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,894 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,898 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,902 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,902 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,905 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,908 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,908 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,912 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,912 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,916 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,916 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,921 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,921 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,924 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,924 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,928 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,928 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,931 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,931 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,936 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,939 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,939 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,942 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,943 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,946 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,946 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,950 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,950 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,954 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,954 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,957 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,961 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,961 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,966 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,967 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,971 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,971 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,975 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:06,978 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,978 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,982 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,983 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,986 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,986 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:06,989 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:06,989 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:06,993 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:06,993 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,005 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,006 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,012 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,012 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,020 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,023 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,023 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,027 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,027 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,030 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,030 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,034 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,037 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,037 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,041 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,043 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,043 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,047 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,047 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,050 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,050 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,054 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,057 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,057 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,062 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,062 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,064 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,064 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,068 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,068 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,071 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,071 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,075 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,079 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,079 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,082 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,082 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,087 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,087 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,091 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,094 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,094 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,098 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,098 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,101 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,101 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,105 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,106 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,108 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,108 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,111 ] root - INFO - [Medical KB] 2 match(es), returning top 2
-[ 2026-11-28 17:33:07,115 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,115 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,119 ] root - INFO - [Medical KB] 4 match(es), returning top 3
-[ 2026-11-28 17:33:07,122 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,122 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,126 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,126 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,129 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,129 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,133 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,133 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,137 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,137 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,142 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,147 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,147 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,151 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,151 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,157 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,157 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,162 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,167 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,167 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,175 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,179 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,179 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,186 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,186 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,190 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,190 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,195 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,195 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,201 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,201 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,207 ] root - INFO - [Medical KB] 3 match(es), returning top 3
-[ 2026-11-28 17:33:07,211 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,211 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,217 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,217 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,219 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,219 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,224 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,228 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,228 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,233 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,233 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,237 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,237 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,240 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,241 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,244 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,244 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,250 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,250 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,253 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,253 ] root - INFO - 🔍 [Medical KB] category='accommodation' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,256 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,256 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,261 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,261 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,268 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,272 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,272 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,275 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,275 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,279 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,279 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,282 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,282 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,286 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,286 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,289 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,292 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,292 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,295 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,299 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,299 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,302 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,302 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,305 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,305 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,310 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,312 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,312 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,316 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,316 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,318 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,318 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,326 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,326 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,332 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,332 ] root - INFO - 🔍 [Medical KB] category='transport' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,336 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,341 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,341 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,344 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,344 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,349 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,349 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,353 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,357 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,357 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,359 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,360 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,363 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,363 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,366 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:07,370 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,370 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,373 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,373 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,377 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,377 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,379 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,380 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,384 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,384 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,387 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,387 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:07,389 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
+[ 2026-11-28 17:33:07,389 ] root - INFO - 🔍 [Medical KB] category='travel_note' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-method-v2-c_1q4crc\medical_knowledge.db
 [ 2026-11-28 17:33:07,393 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:07,393 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
 corpus 4fd16b342c51 queries 70707f653988 repeats identical: True

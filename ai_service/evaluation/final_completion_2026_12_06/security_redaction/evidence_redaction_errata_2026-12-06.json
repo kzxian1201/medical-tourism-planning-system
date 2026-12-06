@@ -1,0 +1,840 @@
+{
+ "erratum_id": "ER-REDACT-2026-12-06",
+ "date": "2026-12-06",
+ "base_commit": "e9ce879",
+ "reason": "Personal identifiers found in already-pushed evaluation evidence: the developer machine hostname (JUnit XML hostname attribute), the OS username (local temp/profile paths in test output) and one Google gsessionid URL parameter in Serper search-result redirect links.",
+ "method": "Exact token substitution only: hostname -> REDACTED-HOST, OS username -> REDACTED-USER, gsessionid value -> REDACTED. No other byte changed (verified per file). Test counts, timings, outcomes and messages are preserved.",
+ "history": "Git history was NOT rewritten. The original files remain in earlier commits (first introduced on origin before this erratum); every old_sha256 below still verifies against `git show <earlier-commit>:<path>`.",
+ "manifest_rule": "Each re-pin replaces the old hash with the hash of the redacted file in the SAME byte form the manifest originally hashed (lf or crlf). Manifests that pinned a re-pinned manifest were re-pinned in turn.",
+ "totals": {
+  "files_redacted": 57,
+  "manifests_repinned": 14,
+  "repin_entries": 59,
+  "redactions": {
+   "machine_hostname": 51,
+   "google_gsessionid": 4,
+   "os_username": 360
+  }
+ },
+ "files": [
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/agent/scenario_rerun/junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/browser_e2e/junit_b3.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/browser_e2e/junit_signed_out.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/agent/results/junit_transitions.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/regression/backend_junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/results/junit_ic1.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/results/junit_targeted.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/regression/backend_junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/demo/junit_capture.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/regression/backend_final_junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/regression/backend_junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/results/junit_auth.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/results/junit_ic1.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/results/junit_ic2.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/regression/backend_junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/regression/backend_junit_closure.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/engineering_completion_2026_12/regression/backend_junit_rag_cycle.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_architecture_closure_2026_12/external_tools/results/live_tool_probe_2026-12-04.json",
+   "redactions": {
+    "google_gsessionid": 4
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_closure_2026_12/ag11/junit_ag11.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_closure_2026_12/agent_system_rerun/junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_closure_2026_12/browser_e2e/junit_b3.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_closure_2026_12/browser_e2e/junit_signed_out.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_closure_2026_12/regression/backend_full_junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_data_governance_closure_2026_12/results/junit_agent_system.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_data_governance_closure_2026_12/results/junit_backend_full.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_data_governance_closure_2026_12/results/junit_backend_pass1.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_engineering_completion_2026_12/results/junit_backend_full.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_engineering_completion_2026_12/results/junit_targeted.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_eval_v1/agent_system/results/junit_final_eval_v1.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_governance_closure_2026_12/regression/backend_junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_governance_closure_2026_12/regression/junit_governance_final.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_governance_closure_2026_12/regression/run1_before_test_deltas/backend_junit.xml",
+   "redactions": {
+    "machine_hostname": 1,
+    "os_username": 8
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_governance_closure_2026_12/regression_ci40_fix/backend_junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_governance_closure_2026_12/regression_minor_closure/backend_junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_governance_closure_2026_12/regression_output_guard/backend_junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_regression_audit_2026_12/regression/backend_audit_junit.xml",
+   "redactions": {
+    "machine_hostname": 1,
+    "os_username": 2
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_regression_audit_2026_12/regression/backend_audit_run2_junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_regression_audit_2026_12/regression/junit_focused_bm25.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_regression_audit_2026_12/regression/junit_focused_ic1_ic2.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/final_regression_audit_2026_12/regression/junit_focused_rag_kb.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/master_eval_2026_12/results/junit_agent_system.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/master_eval_2026_12/results/junit_backend_full.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/master_eval_2026_12/results/junit_reliability.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/regression/backend_final_junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/regression/backend_junit.xml",
+   "redactions": {
+    "machine_hostname": 1,
+    "os_username": 2
+   }
+  },
+  {
+   "path": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/regression/backend_second_junit.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/results/junit_auth.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/results/junit_e5a.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/results/junit_ic1_ic2.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/results/junit_rag_kb.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/results/junit_selection.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "ai_service/evaluation/unified_evaluation_2026_12_05/agent_system/junit_final_eval_v1.xml",
+   "redactions": {
+    "machine_hostname": 1
+   }
+  },
+  {
+   "path": "artifacts/assessment-20261128/eval/agent_dry.txt",
+   "redactions": {
+    "os_username": 1
+   }
+  },
+  {
+   "path": "artifacts/assessment-20261128/eval/rag_method_v2.txt",
+   "redactions": {
+    "os_username": 294
+   }
+  },
+  {
+   "path": "artifacts/assessment-20261128/eval/rag_v1_2.txt",
+   "redactions": {
+    "os_username": 49
+   }
+  },
+  {
+   "path": "artifacts/assessment-20261128/logs/be_agentic.txt",
+   "redactions": {
+    "os_username": 1
+   }
+  },
+  {
+   "path": "docs/assessment/10_GIT_CLOSURE_PREPARATION.md",
+   "redactions": {
+    "os_username": 3
+   }
+  }
+ ],
+ "repins": [
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/SHA256_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/agent/scenario_rerun/junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "24720f20e2a354eab5e1035494f2ca9df10740df6409975fdbf6674163da8210",
+   "new_sha256": "8b3ecad00c7d84c48a55a9dcc6939da2cc8f5514a467ce9091bc28253859ba70",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/SHA256_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/browser_e2e/junit_b3.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "e3e8b5efc664785e8caa026780efb6f46eba1efd76bcfdd6fa7e63c9f1e6f017",
+   "new_sha256": "bdf5b47e451311681d13286a73aea6c2da2ae3ba3d8fdb0edd45a373a9248c3f",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/SHA256_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/browser_e2e/junit_signed_out.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "d14a616839d0329687b1a037b6c841adefd2e0d8060e2cae9c30d1f3a3f387ad",
+   "new_sha256": "5f4e174e4e54126ce03a0cd725a3a921c269c1b9104d1cba7ff27158f8f325be",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/CHANGE_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/agent/results/junit_transitions.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "a90d1a3e2f10655a90de612d1f89dc03f0f4b43745d6e20082545a64946863cd",
+   "new_sha256": "eef2bdc6903644a81f8680c698ad86298656dbfb4a02251e4d3bdb5322aa1a60",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/SHA256_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/agent/results/junit_transitions.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "a90d1a3e2f10655a90de612d1f89dc03f0f4b43745d6e20082545a64946863cd",
+   "new_sha256": "eef2bdc6903644a81f8680c698ad86298656dbfb4a02251e4d3bdb5322aa1a60",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/CHANGE_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/regression/backend_junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "86fb4aef51be458528a6666ad8121c3b95a5261b31787b34a2bc79aacdce21a7",
+   "new_sha256": "d881638640f55c77bf425831f6c828c68b28fbb6326017e7ca70581b03135799",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/SHA256_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/regression/backend_junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "86fb4aef51be458528a6666ad8121c3b95a5261b31787b34a2bc79aacdce21a7",
+   "new_sha256": "d881638640f55c77bf425831f6c828c68b28fbb6326017e7ca70581b03135799",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/CHANGE_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/results/junit_ic1.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "23aa20c772e2ded39f67d8e411323b524e5089000a6448eb68aa897bab6983bc",
+   "new_sha256": "92a3d1f6e57e385b8db645e56f5cf490a0616f0d33c32dcf775b2592cb9c7f98",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/SHA256_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/results/junit_ic1.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "23aa20c772e2ded39f67d8e411323b524e5089000a6448eb68aa897bab6983bc",
+   "new_sha256": "92a3d1f6e57e385b8db645e56f5cf490a0616f0d33c32dcf775b2592cb9c7f98",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/CHANGE_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/results/junit_targeted.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "e40321cf4fcb44055adfc8e1d1e9641a77eb1aeea99dd3690a0d9332ab3073bf",
+   "new_sha256": "3e51404797bde5b3286a535093a8cedf49e29e5ca5932cfa515772e95ca27fcf",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/SHA256_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/results/junit_targeted.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "e40321cf4fcb44055adfc8e1d1e9641a77eb1aeea99dd3690a0d9332ab3073bf",
+   "new_sha256": "3e51404797bde5b3286a535093a8cedf49e29e5ca5932cfa515772e95ca27fcf",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/CHANGE_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/regression/backend_junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "e18a38107f149710af5f5f113736f3af4883a2ba9646134d037dedf2d77685fc",
+   "new_sha256": "b1cdf89e0809425e63ee0fd88fe9c135bd832aaae7ae2e27f32ff45519b1d40d",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/SHA256_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/regression/backend_junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "e18a38107f149710af5f5f113736f3af4883a2ba9646134d037dedf2d77685fc",
+   "new_sha256": "b1cdf89e0809425e63ee0fd88fe9c135bd832aaae7ae2e27f32ff45519b1d40d",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/demo/junit_capture.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "bdc39770ff9bdb079db9abb4f923cef765f1b73e9053d893b4cdc4d02a387107",
+   "new_sha256": "dd0f281f702a50575f806b4a613b67a8fed1902d2d8ff5e5254e62ff0897e67d",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/regression/backend_final_junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "bdc0ed19736da8e55dcf67532c1394e0c96e8af40c48c82f150805c6f641f8a1",
+   "new_sha256": "44309571d2173cad16177900a5002c68432eff06a47a276c0751111202bfbad7",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/regression/backend_junit.xml",
+   "byte_form_hashed": "crlf",
+   "old_sha256": "1cc5774cb7becd906786fc3200aeab4950eb13044bff1392b67591a81a3e0c7a",
+   "new_sha256": "ca74d1569ea92a96b05f83082b95b4406bc540bdc94521cac1c2bab028994eb3",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/results/junit_auth.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "2ea8ca0c7fba7da1a88e37b49d2704d6f40e8048f4e095cbc42de1880fceb92b",
+   "new_sha256": "4f72474e55bbae5e035c76e182f6e6c79cf9c7b14fc4f4ac787f9a837c16166a",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/results/junit_ic1.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "b9efdba0ff409455c4d8cd10094aaa78fc48db2b811b3a6455182aebe657b52e",
+   "new_sha256": "725eaf0a792f994c7813e778d5b61d3fcf1d5a43b402f694cc0759e8bb5d4d41",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/final_engineering_closure/results/junit_ic2.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "83fee78ffc9c72b25411f1c09964f149e1ee377f95d5bc916665c8cd8c5f36dd",
+   "new_sha256": "38041d3cda799d5caa9e0d2987ea29395ceb5feb4897b8b8d9e494165ee6b173",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/SHA256_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/regression/backend_junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "8af78e99ee87dfd6f5e752de4c44c3b593d0734df3029bd578d9d64aaf431504",
+   "new_sha256": "69eb4132ff0ecc15f437c7be9ab802cb1b581170388782bdc91d34e76ef26f63",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/SHA256_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/regression/backend_junit_closure.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "24b560b5ea17a90502e57e3b4d8d1de7e33befa2b27de4b68cc582f85ce5dbd1",
+   "new_sha256": "beeb8af78e860ad54e7d598d094bfbe04b54b026b2af47ca087542c536d9536b",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/SHA256_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/regression/backend_junit_rag_cycle.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "dac7e03e0be0d53204243c9db7359198e14226ac6b102d74a49c568ba2795e42",
+   "new_sha256": "2e755be0bdc58cc6d0185541efa74c1c12ee905289b3132b8cb4915bdcfd5284",
+   "occurrences": 1
+  },
+  {
+   "manifest": "docs/engineering/research/2026-12-final-closure/MANIFEST.sha256",
+   "file": "ai_service/evaluation/final_architecture_closure_2026_12/external_tools/results/live_tool_probe_2026-12-04.json",
+   "byte_form_hashed": "crlf",
+   "old_sha256": "ceeb3c2838c720b17ab1fe3c8d2fbb4ef474963ef4848270c5ac6431e594b6bd",
+   "new_sha256": "dd56d179914130cd7a51100720c28a39d0a237dad3309cca7a1d52b54309e6d3",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_closure_2026_12/EVALUATION_MANIFEST.json",
+   "file": "ai_service/evaluation/final_closure_2026_12/ag11/junit_ag11.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "33ad111aa1a9caf47373315a9b45dbc053fb41eee446d9257bd92b33321c14ca",
+   "new_sha256": "1084c5843b9a65c527ee0987bfb3ad117d00052babbe2d0a4d4e76e4246f4bee",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_closure_2026_12/EVALUATION_MANIFEST.json",
+   "file": "ai_service/evaluation/final_closure_2026_12/agent_system_rerun/junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "fe63dfd28fc975ff3399bd47677d5a5614fa9e62480b8b63b38a107f2b84f0f9",
+   "new_sha256": "af889a7ca5836537f1fc0b9bd77009362bc1e4f97b250b6d9dd6aded0d729abc",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_closure_2026_12/EVALUATION_MANIFEST.json",
+   "file": "ai_service/evaluation/final_closure_2026_12/browser_e2e/junit_b3.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "9774a0e4644d0e6758502447eae3160d9f80ac7379fc3df14c19320bb5ed7712",
+   "new_sha256": "d81783e522af8285729d35a9c75bf8ac16b5a95e4d833fd8e28218f66bd422a8",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_closure_2026_12/EVALUATION_MANIFEST.json",
+   "file": "ai_service/evaluation/final_closure_2026_12/browser_e2e/junit_signed_out.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "4e0b79881a0d4f62cfd8d1dfc41977202f7b68c2defb0f69da4c9e8ab915bf2c",
+   "new_sha256": "deaa6d150f5436b9a9876bbcd084fc1e4f14c36388919eec9f97900672131b25",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_closure_2026_12/EVALUATION_MANIFEST.json",
+   "file": "ai_service/evaluation/final_closure_2026_12/regression/backend_full_junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "6ab261d247a5b103b83c3357f7f788fcc6568ca63b6f9edff7d31e2e84355fe6",
+   "new_sha256": "94fab837cce9cd0e6e9c12da6a95108200e7b40ad1548a82b813b2c4178b7481",
+   "occurrences": 1
+  },
+  {
+   "manifest": "docs/engineering/research/2026-12-final-closure/MANIFEST.sha256",
+   "file": "ai_service/evaluation/final_data_governance_closure_2026_12/results/junit_agent_system.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "8597f40984450f1dead7194c3afa5c4e2b0da7accd2f5a32eba533194b099260",
+   "new_sha256": "9f91e18a8ca0924d96bb1e66a9d2365f8dce625defbec869967a5a0396f1425a",
+   "occurrences": 1
+  },
+  {
+   "manifest": "docs/engineering/research/2026-12-final-closure/MANIFEST_sprint1_2026-12-04.sha256",
+   "file": "ai_service/evaluation/final_data_governance_closure_2026_12/results/junit_agent_system.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "8597f40984450f1dead7194c3afa5c4e2b0da7accd2f5a32eba533194b099260",
+   "new_sha256": "9f91e18a8ca0924d96bb1e66a9d2365f8dce625defbec869967a5a0396f1425a",
+   "occurrences": 1
+  },
+  {
+   "manifest": "docs/engineering/research/2026-12-final-closure/MANIFEST.sha256",
+   "file": "ai_service/evaluation/final_data_governance_closure_2026_12/results/junit_backend_full.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "4736c0cd53e53f5cad2cd182f7237c2ea20f4902ed6ae7257fbba52eeff253f5",
+   "new_sha256": "feac9a389549c630ca40654af36759f3b6d452f7a726f0f933356bba12570d7a",
+   "occurrences": 1
+  },
+  {
+   "manifest": "docs/engineering/research/2026-12-final-closure/MANIFEST_sprint1_2026-12-04.sha256",
+   "file": "ai_service/evaluation/final_data_governance_closure_2026_12/results/junit_backend_full.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "4736c0cd53e53f5cad2cd182f7237c2ea20f4902ed6ae7257fbba52eeff253f5",
+   "new_sha256": "feac9a389549c630ca40654af36759f3b6d452f7a726f0f933356bba12570d7a",
+   "occurrences": 1
+  },
+  {
+   "manifest": "docs/engineering/research/2026-12-final-closure/MANIFEST.sha256",
+   "file": "ai_service/evaluation/final_data_governance_closure_2026_12/results/junit_backend_pass1.xml",
+   "byte_form_hashed": "crlf",
+   "old_sha256": "e42eee53e83834d4b69048cd06948d9859fa5053551743d2d0e5d3eb5c2e37e5",
+   "new_sha256": "12835983336154675b173d748dedd506a2f0cf09fc86a45aa61b4663cabe78a1",
+   "occurrences": 1
+  },
+  {
+   "manifest": "docs/engineering/research/2026-12-final-closure/MANIFEST_sprint1_2026-12-04.sha256",
+   "file": "ai_service/evaluation/final_data_governance_closure_2026_12/results/junit_backend_pass1.xml",
+   "byte_form_hashed": "crlf",
+   "old_sha256": "e42eee53e83834d4b69048cd06948d9859fa5053551743d2d0e5d3eb5c2e37e5",
+   "new_sha256": "12835983336154675b173d748dedd506a2f0cf09fc86a45aa61b4663cabe78a1",
+   "occurrences": 1
+  },
+  {
+   "manifest": "docs/engineering/research/2026-12-final-engineering-completion/MANIFEST.sha256",
+   "file": "ai_service/evaluation/final_engineering_completion_2026_12/results/junit_backend_full.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "b9ba176b3cc6fa51e0fa73e359fce42537f37e086220bdae4615e7452c35a888",
+   "new_sha256": "faedd045f7f0a07f060045fd53b1d87fd0a7ec3687accc372ac0902277f95e38",
+   "occurrences": 1
+  },
+  {
+   "manifest": "docs/engineering/research/2026-12-final-engineering-completion/MANIFEST.sha256",
+   "file": "ai_service/evaluation/final_engineering_completion_2026_12/results/junit_targeted.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "419dacf3ae0b65350c7742cb4bb024bb3664b06f1f18bc90bc7d86d8bcce9ab6",
+   "new_sha256": "1b37ed443203a0e693d1b8ad382b0e544b49996d5609661a823ffe9f3a3cca49",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_governance_closure_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/final_governance_closure_2026_12/regression/backend_junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "c091589516a7f2c5ff0d6c9bc255f630309da970dee57d71854e7e4e543e02ef",
+   "new_sha256": "5f9d07e5b7060102c90e8d3d770d322ab62355093d66381515390630740aadee",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_governance_closure_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/final_governance_closure_2026_12/regression/junit_governance_final.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "d0b536fb0a8834f639d44f8970eb8cada1d2322d1824a793f784597216d4894a",
+   "new_sha256": "5a299af24357fa25cbbb9566aeb867beb57854a7eed3b9db98ef47334439d98f",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_governance_closure_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/final_governance_closure_2026_12/regression_minor_closure/backend_junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "fd1927f26e2442066aace13795e09475b5627e66077e62604f91bfbbb684c8b0",
+   "new_sha256": "eb19de806dcd7886a958433eca5b913de05b1a6a34ada4b8b5b6edf45d271982",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_governance_closure_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/final_governance_closure_2026_12/regression_output_guard/backend_junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "88b84847f7552da5b2df4405bd86187a22685742a41a929ee1523246d178af51",
+   "new_sha256": "2336af7c527b5122f54646957172ae9a3dc0a62490a248315275ae605160f810",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_regression_audit_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/final_regression_audit_2026_12/regression/backend_audit_junit.xml",
+   "byte_form_hashed": "crlf",
+   "old_sha256": "4fb4fd006d13ef36c88ca716da85029ac8bb6f80edb3dc0241c60f40e80644e8",
+   "new_sha256": "4ee7c2a32f5030de45c3a0d6c44c231c8b2ec80f7720d33926d80a2b984d3f4a",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_regression_audit_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/final_regression_audit_2026_12/regression/backend_audit_run2_junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "8dba35194cfdb3c8c2bbae893353a2eb85095791cc42c0df7e75e82099b8be7e",
+   "new_sha256": "37df45c191ace3b6b830eb6612bf0de287cbf563a1ec11adbdaaff8e5d8a18c4",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_regression_audit_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/final_regression_audit_2026_12/regression/junit_focused_bm25.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "5358d73e2de66b0162e04f6dbf6988b55e05f44269bb0fba9a7bbf1116ec2b4a",
+   "new_sha256": "d09217449c40dd6c79178c36d15a12068024dcca60e95104996225ebbe48bbec",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_regression_audit_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/final_regression_audit_2026_12/regression/junit_focused_ic1_ic2.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "63717c7efd1021efd051b4fb9bc9d827e865e687b014cb7ded3a89d29bef25b8",
+   "new_sha256": "92b9b97adbb411fe6ce977d06b7fee37b654fd5b9a4f1acf137ca44d38d13034",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/final_regression_audit_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/final_regression_audit_2026_12/regression/junit_focused_rag_kb.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "7de5995f5266800aa63033b4bd1fffd3d73a44346ea920f114d6f4d98c71939a",
+   "new_sha256": "f3f72d53d5021d084c25704f45bf9367c8a03dd0950940cd5bb8fed476d83abe",
+   "occurrences": 1
+  },
+  {
+   "manifest": "docs/engineering/research/2026-12-master-reliability-evaluation/manifests/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/master_eval_2026_12/results/junit_agent_system.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "06cfe8242103395832d83b7567ea1d645efff53607c4191fcf3b856c0b3c92a2",
+   "new_sha256": "e679222ab7d3d0aacb5639ede0fdf97a1a9d62806cbd0f7a098604a75fbdd680",
+   "occurrences": 1
+  },
+  {
+   "manifest": "docs/engineering/research/2026-12-master-reliability-evaluation/manifests/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/master_eval_2026_12/results/junit_backend_full.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "cad9e459d441a0053826491b82ed210055dc3643d2c932b3774f77d373e597a9",
+   "new_sha256": "661a00037c9231d76826f4f74755ab9b009202d74369a8effc762948f4545046",
+   "occurrences": 1
+  },
+  {
+   "manifest": "docs/engineering/research/2026-12-master-reliability-evaluation/manifests/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/master_eval_2026_12/results/junit_reliability.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "e9570f441e5dd0c63ef36ee31506f3dd6e9f5e5dcaff65f0ae196205d73c47ad",
+   "new_sha256": "6b062f1f588f52549b417875348bd8482776417dc67fd8d04c9b06ed76110ebe",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/controlled_execution_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/regression/backend_final_junit.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "be1aa41c3160e611b579fd8a667196940192cc36dd66e58260cd5d026f19d914",
+   "new_sha256": "1712eab5218dd6b562c62103e50923616c2bc0ed1ecdfa4833beac22920c8362",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/controlled_execution_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/regression/backend_junit.xml",
+   "byte_form_hashed": "crlf",
+   "old_sha256": "0ec7c6d29f86a1098ef727697d93ac6f7ec3a30c938f06ab1bb9c5f70a19b7b0",
+   "new_sha256": "6b3b6b361c1d25b0fc574d5b8fa933a58fc9d4eb10c374aa6cf02e1a6e237e75",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/controlled_execution_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/regression/backend_second_junit.xml",
+   "byte_form_hashed": "crlf",
+   "old_sha256": "6d3224f6d7f6c35792273eed401431c143059babf60fbbc0fa8f13295a4662f7",
+   "new_sha256": "7c0c9f310f9ea9a733f01d8b175582cfda9133a37ded33437cddac9961900a37",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/controlled_execution_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/results/junit_auth.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "df09a4897d7150265bbbefc5cb6119c234e840a63db66089967f042124441131",
+   "new_sha256": "e791dd7be1d05c50d6d01e52015c184f9bdb534ce3550d22c40cd4d5e94ec70a",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/controlled_execution_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/results/junit_e5a.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "816748aed38e88229bc2cffed79f8b6325616d1e014f72fd4298b1c2c902b97e",
+   "new_sha256": "e8893deb53efd07441eb900f775a31de236b41e4c174d29d8701baf1c5cae902",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/controlled_execution_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/results/junit_ic1_ic2.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "91f804d6ce4c6a1ad961df01a286fac83330cd2e05fc2afd62f33171d73da295",
+   "new_sha256": "31d2d5e752301f26f22ed48dada120f844a40375354bea1a28daeec8784d0c6c",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/controlled_execution_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/results/junit_rag_kb.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "c0963289a0519ebcfd30e6a63b9119257d63de7420b4f144542d2369b344dacc",
+   "new_sha256": "99a86315144c57be63e621049c994993f7e0b2eaf2a6d2f09e2e37b8f625ba33",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/controlled_execution_2026_12/SHA256SUMS.txt",
+   "file": "ai_service/evaluation/rag_bm25_runtime_switch_2026_12/results/junit_selection.xml",
+   "byte_form_hashed": "lf",
+   "old_sha256": "209ce86faf22b05165fac7b7c566fe1e268a581d9b5aa4bd8b7e58d7a1208b30",
+   "new_sha256": "f4011473728b7bc149c13e9184eae1319268d34623bb5e65a7a6b136f8dd65b4",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/SHA256_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/CHANGE_MANIFEST.json",
+   "byte_form_hashed": "crlf",
+   "old_sha256": "2195a728790e41df104d534b7e240f2e5ddb39f5d5776b60dbe9160cd3650f12",
+   "new_sha256": "30ccc1564a00bb89701c50f02558ef4f118f4d5f67d81c361271de28737b0a9f",
+   "occurrences": 1
+  },
+  {
+   "manifest": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/SHA256_MANIFEST.json",
+   "file": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/closure_20261202/CHANGE_MANIFEST.json",
+   "byte_form_hashed": "crlf",
+   "old_sha256": "54c6bd5f8005c873423b14234e8db48e9a02275e95a696dcdf18fb46a828c0e5",
+   "new_sha256": "4417a09fccc9b714f972e875b23e394d15a838a61b9f12d6de168d3dfd365603",
+   "occurrences": 1
+  },
+  {
+   "manifest": "docs/engineering/research/2026-12-final-closure/MANIFEST.sha256",
+   "file": "docs/engineering/research/2026-12-final-closure/MANIFEST_sprint1_2026-12-04.sha256",
+   "byte_form_hashed": "lf",
+   "old_sha256": "2f7cdd75b8a1574129f8b803973700695e928e776a6e078d80e90c718cf18243",
+   "new_sha256": "e2db67cf478ddd2194cf370d0d94329c1b26da5c051ab046ee11476738548596",
+   "occurrences": 1
+  }
+ ]
+}

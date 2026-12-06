@@ -22,7 +22,7 @@ Derived by script from the actual `git status --porcelain=v1 -uall` paths and th
 
 **The earlier "59" ambiguity, explained:** the "59 new untracked files" were the files *this task created* (row 1b). "Commit 1: 59 files" is a different set: the owner's pre-existing Phase 3–5 work (row 2). The two sets don't overlap. They only happen to have the same size.
 
-**Privacy correction applied:** the original FYP report's filename contains the author's name and student id. It appeared in `00`, `ORIGINAL_FYP_…` and this file, and has been replaced by `docs/reference/<original FYP report>.pdf`. A scan of all 117 manifest files for the student id, name or e-mail now finds **0 hits**. The Windows user name `xxx1201` appears in local paths inside several evidence logs. It is not student information, but the owner may redact it (D-G5).
+**Privacy correction applied:** the original FYP report's filename contains the author's name and student id. It appeared in `00`, `ORIGINAL_FYP_…` and this file, and has been replaced by `docs/reference/<original FYP report>.pdf`. A scan of all 117 manifest files for the student id, name or e-mail now finds **0 hits**. The Windows user name `REDACTED-USER` appears in local paths inside several evidence logs. It is not student information, but the owner may redact it (D-G5).
 
 ### 0.1 Excluded files (kept locally; none deleted)
 
@@ -85,7 +85,7 @@ The tar includes `.git/` (history, index, branch) and every tracked and untracke
 
 **Checks on the new files:**
 - no credentials, environment files, local databases, browser profiles or build outputs;
-- the logs contain local paths with the Windows user name `xxx1201` (low sensitivity; acceptable or redactable at the owner's choice);
+- the logs contain local paths with the Windows user name `REDACTED-USER` (low sensitivity; acceptable or redactable at the owner's choice);
 - `*.log` is git-ignored, so the evidence logs were saved as `.txt`;
 - the rejected take 1 video was moved out of the repository.
 
@@ -236,7 +236,7 @@ Actions: **STAGE (commit 1)** = owner Phase 3–5 work; **STAGE (commit 2)** = t
 | D-G2 | Commit the 32.6 MB walkthrough video? | **Keep it out of the main history.** Attach it to a GitHub release or use Git LFS, and commit `recording_log.json` plus the sha256 only. The commit 2 list below excludes the video. |
 | D-G3 | Commit the Phase 3–5 work as one commit or split it by phase? | One commit (commit 1): the phases were verified together as one tree (`02`) |
 | D-G4 | Commit-message trailer | **No AI co-author trailer** (owner preference recorded 26 Nov; it overrides the tool default) |
-| D-G5 | Redact the Windows user name `xxx1201` in the local paths inside the evidence logs (`artifacts/assessment-20261128/logs/*.txt`, `eval/*.txt`) before committing? | Optional. It isn't student information. If chosen, redact in place before staging; no count changes. |
+| D-G5 | Redact the Windows user name `REDACTED-USER` in the local paths inside the evidence logs (`artifacts/assessment-20261128/logs/*.txt`, `eval/*.txt`) before committing? | Optional. It isn't student information. If chosen, redact in place before staging; no count changes. |
 | D-G6 | Take the pre-closure backup (§0.2) before staging? | **Yes.** No backup covers the 27–28 Nov work. |
 
 ## 4. Commit preparation

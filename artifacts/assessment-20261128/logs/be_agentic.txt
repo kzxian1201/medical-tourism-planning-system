@@ -117,7 +117,7 @@ ai_service/test/agentic/test_gemini_transport_bound.py::test_T6_our_attempt_dead
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 ai_service/test/agentic/test_live_bounded_v1_harness.py::test_H3_cost_guard_refuses_real_model_calls_before_any_request
-  C:\Users\xxx1201\AppData\Local\Programs\Python\Python311\Lib\ast.py:50: RuntimeWarning: coroutine 'ahandle_event' was never awaited
+  C:\Users\REDACTED-USER\AppData\Local\Programs\Python\Python311\Lib\ast.py:50: RuntimeWarning: coroutine 'ahandle_event' was never awaited
     return compile(source, filename, mode, flags,
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.

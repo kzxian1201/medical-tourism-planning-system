@@ -86,12 +86,14 @@
   "pass3/ollama/local_staging_governed.json": "633d07e1d05e355fccc900f3e7b733bf35d70f9f1095868c1451f847595e9c6f",
   "pass3/ollama/local_staging_rights_neutral.json": "1956d8d24c867522e33f3f49b88d0285130969b96271c7ead0b8ef1b94037f87",
   "persistence_e2e_report.md": "e32e2e656544d898f98af6db3c9b4a1388cd892e3c55451042a91232bdd2118d",
-  "production_gap_register.md": "185a68ab300393008aac5eb2a7c5e5d2f64e0194fa12e5aa942fc8352a15daf0",
-  "provider_evaluation_matrix.md": "d01ca3db52f093d0b7416db9f53819ff2b4e7d8011297aa692f230e81bbe1e23",
+  "production_gap_register.md": "bc5e4909712174f5793b04bce4ea00b77d16c4f17f0dbd7215eaf766ecedfc6e",
+  "provider_evaluation_matrix.md": "601db7533fe2d9dccfefc451f24fce37ecb621af614cd5fcb35f70cfe1b90257",
   "rag/rag_ablation_2026-12-06.json": "be9129c003177f52fd8ca0b2184d544ecbc12253bc5508511551c26f5eb0b908",
   "regression/TEST_SUMMARY.txt": "7866df43f016806394a33d5f4e74c7bc8005ee7f0305a208ae673e0bbb6dba86",
   "regression_test_summary.md": "0270f600dd50897e4ef39bfa81f1d5e845bcb2a8f01ac057d8868442195da4ee",
-  "security_and_operational_review.md": "bab8dad5ceee015406fc572fa43af556a9138d5c18ecb59b80a3a7cc1861fa40"
+  "security_and_operational_review.md": "687b8580fc0141f280aef597f06b83c3fee35bfb18296a8dd86d47de5fbb26b6",
+  "security_redaction/README.md": "967de68f353801bb8b6bc78419f7e1d78cce708b0b961a4b86ee592d05f4908d",
+  "security_redaction/evidence_redaction_errata_2026-12-06.json": "134d8c3907223e672756155a70287d1fd73a867634a3ca8b6681e6e07ef2d22d"
  },
  "hash_verification": {
   "rule": "sha256 of the file bytes with CRLF replaced by LF; equals `git cat-file blob HEAD:<path> | sha256sum` once committed",
@@ -225,5 +227,14 @@
    "hosted_llm": "NOT_AUTHORISED"
   },
   "moh_beds": "PARTIALLY_VERIFIED \u2014 REVIEW_ONLY \u2014 EXCLUDED_FROM_LIVE_KB"
+ },
+ "evidence_redaction_errata": {
+  "id": "ER-REDACT-2026-12-06",
+  "record": "security_redaction/evidence_redaction_errata_2026-12-06.json",
+  "summary": "hostname, OS username and one gsessionid redacted by exact token substitution in 57 previously pushed evidence files; 14 manifests re-pinned (59 entries) in their original byte form; history not rewritten, originals verify against earlier commits",
+  "skyscanner": {
+   "SKYSCANNER_API_KEY": "local .env only; never read by code; never committed; origin unknown",
+   "SKYSCANNER_COOKIE": "local .env only; read by search_flights_tool and sent as a query parameter; never committed; no flight call made"
+  }
  }
 }

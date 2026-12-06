@@ -1,111 +1,111 @@
 [ 2026-11-28 17:33:11,725 ] root - INFO - Logging configured. Log file: E:\Utar\Degree\Y3\FYP\FYP 2\test\medical-tourism-planning-system\log\11_28_2026_17_33_11.log
-[ 2026-11-28 17:33:11,848 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,848 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,858 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,858 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,858 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,866 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,866 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,866 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,872 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,873 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,873 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,877 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,879 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,879 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,885 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,885 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,885 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,890 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,890 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,890 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,895 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,895 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,895 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,900 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,902 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,902 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,907 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,908 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,908 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,914 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,914 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,914 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,921 ] root - INFO - [Medical KB] 2 match(es), returning top 2
-[ 2026-11-28 17:33:11,922 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,922 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,926 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,930 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,930 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,936 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,940 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,940 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,945 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,950 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,950 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,954 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,956 ] root - INFO - 🔍 [Medical KB] category='visa' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,956 ] root - INFO - 🔍 [Medical KB] category='visa' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,961 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,961 ] root - INFO - 🔍 [Medical KB] category='visa' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,961 ] root - INFO - 🔍 [Medical KB] category='visa' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,966 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,968 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,968 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,974 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,975 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,975 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,981 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,981 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,981 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,987 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,988 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,988 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:11,995 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:11,999 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:11,999 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,007 ] root - INFO - [Medical KB] 2 match(es), returning top 2
-[ 2026-11-28 17:33:12,008 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,008 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,013 ] root - INFO - [Medical KB] 2 match(es), returning top 2
-[ 2026-11-28 17:33:12,013 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,013 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,019 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:12,019 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,019 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,027 ] root - INFO - [Medical KB] 3 match(es), returning top 3
-[ 2026-11-28 17:33:12,028 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,028 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,033 ] root - INFO - [Medical KB] 6 match(es), returning top 3
-[ 2026-11-28 17:33:12,034 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,034 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,039 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:12,039 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:12,039 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,039 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,044 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:12,044 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:12,048 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,048 ] root - INFO - 🔍 [Medical KB] category='doctor' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,053 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:12,053 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:12,054 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,054 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,059 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:12,059 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:12,059 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,059 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,065 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:12,066 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,066 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,072 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:12,073 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,073 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,078 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:12,079 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,079 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,084 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:12,084 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,084 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,090 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:12,091 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,091 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,097 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:12,098 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,098 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,103 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:12,104 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,104 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,109 ] root - INFO - [Medical KB] 3 match(es), returning top 3
-[ 2026-11-28 17:33:12,109 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,109 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,114 ] root - INFO - [Medical KB] 4 match(es), returning top 3
-[ 2026-11-28 17:33:12,116 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,116 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,122 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:12,122 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:12,122 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,122 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,129 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:12,129 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:12,130 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,130 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,135 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:12,135 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:12,135 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,135 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,140 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:12,140 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:12,140 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,140 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,145 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:12,145 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:12,146 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,146 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,151 ] root - INFO - [Medical KB] 0 match(es), returning top 0
 [ 2026-11-28 17:33:12,151 ] root - WARNING - ⚠️ [Medical KB] No exact entity match
-[ 2026-11-28 17:33:12,152 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,152 ] root - INFO - 🔍 [Medical KB] category='treatment' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,159 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:12,160 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,160 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,165 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:12,165 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,165 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,172 ] root - INFO - [Medical KB] 1 match(es), returning top 1
-[ 2026-11-28 17:33:12,173 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\xxx1201\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
+[ 2026-11-28 17:33:12,173 ] root - INFO - 🔍 [Medical KB] category='hospital' db=C:\Users\REDACTED-USER\AppData\Local\Temp\gowell-rag-eval-v12-zu49v9kd\medical_knowledge.db
 [ 2026-11-28 17:33:12,181 ] root - INFO - [Medical KB] 1 match(es), returning top 1
 {
  "label": "active-db-2026-11-28",

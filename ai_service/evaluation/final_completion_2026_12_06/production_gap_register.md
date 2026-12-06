@@ -31,6 +31,7 @@
 | G-20 | MCP-to-agent integration | — | — | **IMPLEMENTED_VERIFIED**, opt-in (off unless three env settings are present) | — | `mcp_agent_integration.md` |
 | G-21 | Free text at ended-run pauses | — | — | **IMPLEMENTED_VERIFIED** (found by the local LLM pass) | — | `agent_safety_closure.md` §2a |
 | G-22 | Provider error typing (S-05/S-08) | — | — | **IMPLEMENTED_VERIFIED** with real calls | — | same §3 |
-| G-23 | Pushed hostname / username / gsessionid | personal identifiers in already-pushed evidence | P2 | BLOCKED_OWNER | redaction commit with manifest errata | `security_and_operational_review.md` §5.2 |
+| G-23 | Pushed hostname / username / gsessionid | current tree redacted (ER-REDACT-2026-12-06); originals remain in pushed history | P3 | PARTIAL: history rewrite is BLOCKED_OWNER | owner decides on a history rewrite (not recommended) | `security_redaction/` |
 | G-24 | Local model tool use | the 1B model made 0 MCP tool calls in 2 prompts | P3 | ACCEPTED_LIMITATION | a qualified model | MCP probe |
-| G-25 | Unknown `SKYSCANNER_API_KEY` | key present, unused, provider unknown | P3 | BLOCKED_OWNER | owner confirms provenance | `provider_evaluation_matrix.md` |
+| G-25 | Unknown `SKYSCANNER_API_KEY` | in the local `.env` only; never read by any revision of the code (settings ignore unknown keys); origin unknown; never in Git | P3 | BLOCKED_OWNER | owner confirms provenance, or removes it | `provider_evaluation_matrix.md` |
+| G-26 | `SKYSCANNER_COOKIE` (about 4.9 KB) | read by `search_flights_tool` and sent as a **URL query parameter** to RapidAPI on every flight search; a browser cookie as a credential is fragile and may breach provider terms; no flight call has been made | P2 | BLOCKED_OWNER | owner decides whether to remove it before flights are enabled; never in Git | same |

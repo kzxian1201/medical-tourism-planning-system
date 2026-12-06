@@ -88,7 +88,10 @@ See `agent_safety_closure.md` §3: weather in-window PASS, real HTTP 400 gives a
 | Option | Status | Detail |
 |---|---|---|
 | RapidAPI sky-scanner3 (the only provider the flight tool supports; `RAPID_API_KEY`) | **BLOCKED_BY_PERMISSION_OR_UPGRADE** | pricing and permission not establishable; not called |
-| `SKYSCANNER_API_KEY` found in the local `.env` | **NOT USED** | distinct value; **no code reads it**; its issuing provider, plan and permissions are unknown. Calling an unknown provider with an unknown key could incur cost or breach terms, so it was not called. Owner to confirm its provenance |
+| `SKYSCANNER_API_KEY` found in the local `.env` (security cleanup re-check: no revision of the code ever read it; settings use `extra="ignore"`; not in shell env; value never in any commit; origin not determinable from the repository) | **NOT USED** | distinct value; **no code reads it**; its issuing provider, plan and permissions are unknown. Calling an unknown provider with an unknown key could incur cost or breach terms, so it was not called. Owner to confirm its provenance |
 | Amadeus, Duffel, Kiwi | not available | no credentials present; obtaining access would need sign-up or an upgrade, which is not authorised |
 
 **Decision:** flights remain BLOCKED. No upgrade or access request was made.
+
+### Security cleanup addendum (2026-12-06): `SKYSCANNER_COOKIE`
+The local `.env` also holds `SKYSCANNER_COOKIE` (about 4.9 KB). Unlike the API key, it **is** used: `search_flights_tool` adds it as a `cookie` query parameter to the RapidAPI request on every flight search. No flight call has been made (flights BLOCKED). Its value was never committed. Owner decision: remove it before flights are ever enabled. Using a browser cookie as a credential is fragile and may breach provider terms, and a query parameter can end up in provider or proxy logs.

@@ -110,11 +110,11 @@
  },
  "artefact_sha256": {
   "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "ag11/junit_ag11.xml": "33ad111aa1a9caf47373315a9b45dbc053fb41eee446d9257bd92b33321c14ca",
+  "ag11/junit_ag11.xml": "1084c5843b9a65c527ee0987bfb3ad117d00052babbe2d0a4d4e76e4246f4bee",
   "AG11_CLINICAL_SAFETY_FIX.md": "c7bff812de94c73c050f3fcb29da8bad0839e7262078941f2d9ffc1f4f8b021b",
   "AG11_TEST_RESULTS.json": "bc7013ce91e1430326a9383c410eedf93e2e984997a07551d10481426130420e",
   "agent_system_rerun/agent_system_2026-12-01T104116Z.json": "0fe2f22373054416ffa80261db540fe7610525813107c7b048c13652c76e044c",
-  "agent_system_rerun/junit.xml": "fe63dfd28fc975ff3399bd47677d5a5614fa9e62480b8b63b38a107f2b84f0f9",
+  "agent_system_rerun/junit.xml": "af889a7ca5836537f1fc0b9bd77009362bc1e4f97b250b6d9dd6aded0d729abc",
   "agent_system_rerun/security_2026-12-01T104117Z.json": "b81fa6ea5ae2b98c3deaf011fc5c6c9bf022baee49589458e931e4614f478f07",
   "BASELINE_MANIFEST.json": "5eed8900a47d753100975baf6f079e6668f2fe97cb1243623774b4962f04338e",
   "browser_e2e/artifacts/test_FC01_plan_page_shows_a_sign_in_gate_and_no_chat_to_a_signed_out_visitor.console.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
@@ -125,8 +125,8 @@
   "browser_e2e/artifacts/test_FC06_policy_pages_render.console.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "browser_e2e/artifacts/test_FC07_home_page_has_no_uncaught_page_errors.console.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "browser_e2e/artifacts/test_FC08_unknown_route_returns_not_found.console.json": "385b06170016a5ff9e00fc6f389066c58367de413ec854a863bd49e7da8c9ac1",
-  "browser_e2e/junit_b3.xml": "9774a0e4644d0e6758502447eae3160d9f80ac7379fc3df14c19320bb5ed7712",
-  "browser_e2e/junit_signed_out.xml": "4e0b79881a0d4f62cfd8d1dfc41977202f7b68c2defb0f69da4c9e8ab915bf2c",
+  "browser_e2e/junit_b3.xml": "d81783e522af8285729d35a9c75bf8ac16b5a95e4d833fd8e28218f66bd422a8",
+  "browser_e2e/junit_signed_out.xml": "deaa6d150f5436b9a9876bbcd084fc1e4f14c36388919eec9f97900672131b25",
   "BROWSER_E2E_REPORT.md": "137de941f0c5b605c6f3d2d60c7f427a15f0abdc648a083510a78808324ce0f3",
   "browser_e2e_results.json": "1bbdb44b31b46686ab3ef5e9766b2ed05fe144776bce19368e9c5eb5758540cd",
   "build_evidence.py": "6f458a94a32e1410769e98f2ca04db8d9020dc5bae799acb78e304d17aaff2bd",
@@ -155,7 +155,7 @@
   "rag/run_rag_ksweep.py": "ce8aabc72a11bbf7cdfb4c35349ba2c98deedf2c4956f9526a6a229708d213f4",
   "RAG_METRICS_REPORT.md": "f800720c642ec9b3eb54953f03e72150041cd5af356af7116c02d0ed4d043746",
   "rag_metrics_results.json": "7e24b5bd077510ad4ee26f9dccbb207319b29b1a35544aeeda6b497fb3c8437f",
-  "regression/backend_full_junit.xml": "6ab261d247a5b103b83c3357f7f788fcc6568ca63b6f9edff7d31e2e84355fe6",
+  "regression/backend_full_junit.xml": "94fab837cce9cd0e6e9c12da6a95108200e7b40ad1548a82b813b2c4178b7481",
   "regression/backend_summary.json": "ed04fc984e23fc93175e1fcf81bfdd4eef94c5f9351fbcdb5e7b0493023f7740",
   "SYSTEM_REGRESSION_REPORT.md": "c2383de07dde951078d478bb143e7e446e7b16d6fe630d2360a2ec27fbfd4327"
  }

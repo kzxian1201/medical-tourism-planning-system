@@ -28,7 +28,7 @@
   },
   {
    "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/agent/results/junit_transitions.xml",
-   "sha256": "a90d1a3e2f10655a90de612d1f89dc03f0f4b43745d6e20082545a64946863cd"
+   "sha256": "eef2bdc6903644a81f8680c698ad86298656dbfb4a02251e4d3bdb5322aa1a60"
   },
   {
    "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/agent/results/transitions.jsonl",
@@ -104,7 +104,7 @@
   },
   {
    "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/regression/backend_junit.xml",
-   "sha256": "e18a38107f149710af5f5f113736f3af4883a2ba9646134d037dedf2d77685fc"
+   "sha256": "b1cdf89e0809425e63ee0fd88fe9c135bd832aaae7ae2e27f32ff45519b1d40d"
   },
   {
    "path": "ai_service/evaluation/engineering_completion_2026_12/evaluation_cycle_20261202/regression/ram_gate.jsonl",

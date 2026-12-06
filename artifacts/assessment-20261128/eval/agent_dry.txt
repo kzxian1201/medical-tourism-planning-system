@@ -16,7 +16,7 @@ ai_service/test/agentic/test_live_bounded_v1_harness.py::test_H3_runs_after_glob
     workflow = StateGraph(AgentState, config_schema=GraphConfig)
 
 ai_service/test/agentic/test_live_bounded_v1_harness.py::test_H3_runs_after_global_cap_exhaustion_are_blocked_not_failed
-  C:\Users\xxx1201\AppData\Local\Programs\Python\Python311\Lib\ast.py:260: RuntimeWarning: coroutine 'ahandle_event' was never awaited
+  C:\Users\REDACTED-USER\AppData\Local\Programs\Python\Python311\Lib\ast.py:260: RuntimeWarning: coroutine 'ahandle_event' was never awaited
     for field in node._fields:
   Enable tracemalloc to get traceback where the object was allocated.
   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.

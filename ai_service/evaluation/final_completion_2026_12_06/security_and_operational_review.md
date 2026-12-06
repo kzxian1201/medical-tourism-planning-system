@@ -86,7 +86,13 @@ A scan of commits already on `origin` found no API keys, JWTs, private keys or e
 | OS username in local paths | 8 files: 3 junit XML, 4 under `artifacts/assessment-20261128/`, `docs/assessment/10_GIT_CLOSURE_PREPARATION.md` | Low: personal identifier |
 | One Google `gsessionid` URL parameter | `ai_service/evaluation/final_architecture_closure_2026_12/external_tools/results/live_tool_probe_2026-12-04.json` | Low–medium: a session identifier captured in a probe result; such identifiers are short-lived, but it should not be published |
 
-**Recommended minimum remediation (owner decision; not performed):** in a new commit, redact the three patterns in those files and record manifest errata for the hash-pinned ones (new hashes, reason, date). Do not rewrite or force-push history unless the owner judges the gsessionid sensitive enough. Pass-3 evidence is redacted before commit (`<HOME>`, `<HOST>`, `<USER>`).
+**Remediation performed (security cleanup, 2026-12-06): erratum `ER-REDACT-2026-12-06`** (`security_redaction/`).
+- 57 files redacted in the current tree: 51 hostname, 360 username and 4 session-identifier occurrences.
+- 14 manifests re-pinned (59 entries), in the byte form each originally used. Every changed manifest verifies the same number of entries as before.
+- **History not rewritten:** the original values remain readable in commits already on `origin`. Removing them from history needs a rewrite and force-push, which is an owner decision.
+- **Session identifier:** issued by Google inside Serper search-result redirect links (Serper's upstream session), not tied to any owner account. Its validity was not tested and it was not used, so it is treated as **potentially exposed**. No owner-side revocation is available.
+
+Pass-3 evidence was redacted before commit (`<HOME>`, `<HOST>`, `<USER>`).
 
 ### 5.3 Local commits
 The two unpushed local commits (`d7dbb78`, `35d6c60`) and this pass's files contain no credentials (scanned).
