@@ -780,6 +780,21 @@
     "InterruptPayload": {
       "description": "What the user is being asked to choose or fill in.\n\nAn empty `output` means we need more details from the user before this\nstep can run; `message` says what is missing or why we stopped.",
       "properties": {
+        "medical_stop": {
+          "anyOf": [
+            {
+              "enum": [
+                "budget",
+                "city_mismatch"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "message": {
           "anyOf": [
             {
@@ -836,6 +851,7 @@
         }
       },
       "required": [
+        "medical_stop",
         "message",
         "output",
         "planning_type",

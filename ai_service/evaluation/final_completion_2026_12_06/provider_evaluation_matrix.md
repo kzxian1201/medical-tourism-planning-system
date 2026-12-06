@@ -78,3 +78,17 @@ Server start-up: 6.1 s. **Conclusion unchanged:** keep direct REST for the 5 fix
 - Not induced against any real provider, deliberately: it would spend budget and stress third-party services.
 - The 429 classification paths are covered offline (`test_retry_classification.py`, Groq and now OpenAI-SDK rows).
 - data.gov.my publishes 4 requests/minute for its open API. It was not called by the app.
+
+## Pass 3 (2026-12-06)
+
+### Error paths after the S-05/S-08 fix (real calls)
+See `agent_safety_closure.md` §3: weather in-window PASS, real HTTP 400 gives a plain message with no traceback, Serper real HTTP 403 is typed `AUTH` and the key never appears.
+
+### Flight alternative assessment
+| Option | Status | Detail |
+|---|---|---|
+| RapidAPI sky-scanner3 (the only provider the flight tool supports; `RAPID_API_KEY`) | **BLOCKED_BY_PERMISSION_OR_UPGRADE** | pricing and permission not establishable; not called |
+| `SKYSCANNER_API_KEY` found in the local `.env` | **NOT USED** | distinct value; **no code reads it**; its issuing provider, plan and permissions are unknown. Calling an unknown provider with an unknown key could incur cost or breach terms, so it was not called. Owner to confirm its provenance |
+| Amadeus, Duffel, Kiwi | not available | no credentials present; obtaining access would need sign-up or an upgrade, which is not authorised |
+
+**Decision:** flights remain BLOCKED. No upgrade or access request was made.

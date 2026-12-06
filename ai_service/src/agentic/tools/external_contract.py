@@ -72,6 +72,8 @@ def error_category(message: Any = None, http_status: Optional[int] = None, excep
             return HTTP_5XX
         if http_status >= 400:
             return HTTP_4XX
+    if "authentication failed" in text or "unauthori" in text:       # 2026-12-06: a refused key, not a provider fault
+        return AUTH
     if "timeout" in text or "timed out" in text:
         return TIMEOUT
     if "connect" in text or "dns" in text or "resolve" in text or "unreachable" in text:

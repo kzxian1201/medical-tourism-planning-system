@@ -84,3 +84,16 @@ The existing runtime controls already enforce the main restriction:
 5. A documented meaning of zero values, or zeros are excluded from any user-facing figure.
 6. Owner approval recorded through `promotion_gate` with `method == "owner_approval"`. Automated approvers are rejected by design.
 7. Regression: the 116 restricted-readiness tests and the aggregate isolation tests pass after ingestion.
+
+## Pass 3 re-verification (2026-12-06)
+
+**Decision unchanged: `PARTIALLY_VERIFIED — REVIEW_ONLY — EXCLUDED_FROM_LIVE_KB`.**
+
+| Check | Result |
+|---|---|
+| `medical_knowledge.db`: rows mentioning hospital beds / MOH beds | **0** |
+| `aggregate_statistics` rows | **0** |
+| Vector store | none exists, so nothing is embedded |
+| Runtime references | only the governance restricted-URL list |
+| CSV re-hash | sha256 `97cb4cd9…` unchanged; 6,828 rows, 0 missing values, 3,690 zeros; 2024 national total 52,048 (MOH 41,209 / non-MOH 5,193 / special 5,646) |
+| Import, seed, index, embed, expose | none performed |

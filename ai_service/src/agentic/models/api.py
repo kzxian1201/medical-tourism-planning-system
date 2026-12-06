@@ -37,6 +37,11 @@ PlanningType = Literal["medical_plans", "travel_arrangements", "travel_logistics
 # another option, a retry or regenerated options cannot change it.
 RecoveryStop = Literal["incomplete", "block"]
 
+# Set when the medical step itself stopped with no option kept (2026-12-06): "budget" (the profile budget can't be
+# used, W2-3) or "city_mismatch" (no proposed clinic is in the city the user chose, IC-2). Typed text cannot change
+# either: the composer closes and the backend holds free text (HOLD). Start a new plan, or regenerate explicitly.
+MedicalStop = Literal["budget", "city_mismatch"]
+
 # Logistics suggestions are still free-form dicts from the LLM.
 InterruptOption = Union[MedicalPlanOption, FlightOptionSummary, AccommodationOption, Dict[str, Any]]
 
@@ -52,6 +57,8 @@ class InterruptPayload(BaseModel):
     message: Optional[str] = None
     # None for every ordinary step; see RecoveryStop.
     recovery_stop: Optional[RecoveryStop] = None
+    # None for every ordinary step; see MedicalStop.
+    medical_stop: Optional[MedicalStop] = None
 
 
 class StatusEvent(BaseModel):

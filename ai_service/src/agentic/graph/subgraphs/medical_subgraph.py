@@ -21,7 +21,7 @@ from ai_service.src.agentic.graph.workflow_state import (BUDGET_REVIEW_CODE, INT
                                                          TOOL_LIMIT_FAILURE, update_workflow, without_budget_stops)
 from ai_service.src.agentic.models.common import WorkflowStatus
 from ai_service.src.agentic.models.currency_evidence import MEDICAL, medical_currency_record
-from ai_service.src.agentic.models.medical import MedicalPlanOption, stamp_recovery_provenance
+from ai_service.src.agentic.models.medical import MedicalPlanOption, quarantine_source_claims, stamp_recovery_provenance
 from ai_service.src.agentic.models.profile import UserProfile
 from ai_service.src.agentic.models.retry import FailureKind
 from ai_service.src.agentic.models.workflow import WorkflowStage
@@ -519,6 +519,8 @@ def create_medical_subgraph(config: AppConfig):
         # E-4: which knowledge-base hospital and treatment each plan matches
         # (system-owned; the model's own provenance field is not used).
         stamp_catalogue_match(options, load_catalogue(app_config))
+        # 2026-12-06: the planner's own provenance and evidence ids are claims; kept for audit, never read as sources.
+        options = [quarantine_source_claims(option) for option in options]
         # Data governance (2026-12-02): an option at a prohibited provider is withheld before any other check; with
         # none left the step stops and says why. No other hospital is substituted.
         options, withheld = prohibited_provider_filter(options)

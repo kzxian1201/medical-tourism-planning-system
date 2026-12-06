@@ -15,6 +15,8 @@ from ai_service import main
 from ai_service.src.agentic.graph.workflow_state import workflow_of
 from ai_service.src.agentic.models.common import MoneyRange
 from ai_service.src.agentic.models.medical import MedicalPlanningOutput, MedicalPlanOption
+from ai_service.src.agentic.models.api import NextStepRequest
+from ai_service.src.agentic.models.proposal import FinalProposal
 from ai_service.src.agentic.policies import intent_sovereignty as isov
 from test_graph_flow import CONFIG, agents, app, run, start_dated  # noqa: F401  (fixtures)
 
@@ -62,8 +64,64 @@ def test_refusal_applies_only_to_the_city_stop_without_a_selected_plan(monkeypat
     with_plan = {**stopped, "final_selected_medical_plan": {"id": "p1"}}
     elsewhere = {"workflow": SimpleNamespace(errors=[other])}
     monkeypatch.setattr(main, "workflow_of", lambda state: state["workflow"])
+    monkeypatch.setattr(main, "budget_stop_message", lambda state: None)   # no budget stop in these states
     assert main._city_stop_redo_refusal(stopped, "travel_dept") == main.REDO_AT_CITY_STOP
     assert main._city_stop_redo_refusal(stopped, "logistics_dept") == main.REDO_AT_CITY_STOP
     assert main._city_stop_redo_refusal(stopped, "medical_dept") is None
     assert main._city_stop_redo_refusal(with_plan, "travel_dept") is None
     assert main._city_stop_redo_refusal(elsewhere, "travel_dept") is None
+
+
+# ---------------------------------------------------------------- 2026-12-06 closure: label and HOLD at the stop
+# The stop is a medical-step stop: it is labelled medical_plans with medical_stop "city_mismatch" (it was an empty
+# travel pause). The run has ended there, so the pending-choice HOLD did not apply and free text started a new run on
+# the stopped session (medical replanning from a message). Free text is now held (STOP_HOLD): nothing runs.
+
+def _text(user_input):
+    return NextStepRequest(user_input=user_input, session_id="s-1", user_id="user-a")
+
+
+@pytest.mark.asyncio
+async def test_the_city_stop_is_labelled_a_medical_stop_not_a_travel_pause(app, agents):
+    snap = await _city_stop(app, agents)
+    payload = main._early_stop_payload(snap.values, FinalProposal.model_validate(snap.values["final_proposal"]))
+    assert payload.planning_type == "medical_plans" and payload.output == []
+    assert payload.medical_stop == "city_mismatch" and payload.message
+
+
+@pytest.mark.asyncio
+async def test_reopening_the_stopped_session_shows_the_same_medical_stop(app, agents):
+    await _city_stop(app, agents)
+    closing = await main._closing_event(SimpleNamespace(graph=app), CONFIG)          # what a restore re-reads
+    assert isinstance(closing, main.InterruptEvent)
+    assert (closing.data.planning_type, closing.data.medical_stop) == ("medical_plans", "city_mismatch")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("text", ["Johor Bahru is fine, continue", "Plan travel anyway",
+                                  "Is a knee replacement safe for me?"])
+async def test_free_text_after_the_city_stop_is_held_and_runs_nothing(app, agents, text):
+    before = await _city_stop(app, agents)
+    medical_calls = agents.medical.calls
+    held = await main._prepare_stream_input(SimpleNamespace(graph=app), CONFIG, _text(text))
+    assert held is main.STOP_HOLD
+    after = await app.aget_state(CONFIG)
+    assert after.values == before.values and after.next == before.next
+    assert agents.medical.calls == medical_calls and agents.travel.calls == 0 and agents.logistics.calls == 0
+
+
+@pytest.mark.asyncio
+async def test_an_invalid_selection_at_the_city_stop_is_refused_and_writes_nothing(app, agents):
+    before = await _city_stop(app, agents)
+    with pytest.raises(main.InvalidDecision):
+        await main._select(SimpleNamespace(graph=app), CONFIG, "p1")              # the removed option
+    after = await app.aget_state(CONFIG)
+    assert after.values == before.values and agents.travel.calls == 0
+
+
+@pytest.mark.asyncio
+async def test_free_text_before_any_stop_still_starts_a_request(app, agents):
+    """Control: on a fresh session free text is an ordinary request (STOP_HOLD is only for a stopped run)."""
+    out = await main._prepare_stream_input(SimpleNamespace(graph=app), CONFIG, _text("I need a knee replacement"))
+    assert isinstance(out, dict) and out["user_input"] == "I need a knee replacement"
+

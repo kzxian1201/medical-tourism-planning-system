@@ -43,6 +43,15 @@
         "full_treatment_details": {},
         "image_url": null,
         "provenance": {
+          "source": "synthetic data (declared by the planner output; not a verified source)",
+          "source_url": null,
+          "timestamp": "2026-11-16T00:00:00Z",
+          "confidence_score": 0.0,
+          "is_mock_data": true,
+          "authority_score": 0.0
+        },
+        "supporting_evidence_ids": [],
+        "model_claimed_provenance": {
           "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
           "source_url": null,
           "timestamp": "2026-11-16T00:00:00Z",
@@ -50,7 +59,7 @@
           "is_mock_data": true,
           "authority_score": 0.0
         },
-        "supporting_evidence_ids": []
+        "model_claimed_evidence_ids": []
       },
       {
         "id": "demo-med-2",
@@ -88,6 +97,15 @@
         "full_treatment_details": {},
         "image_url": null,
         "provenance": {
+          "source": "synthetic data (declared by the planner output; not a verified source)",
+          "source_url": null,
+          "timestamp": "2026-11-16T00:00:00Z",
+          "confidence_score": 0.0,
+          "is_mock_data": true,
+          "authority_score": 0.0
+        },
+        "supporting_evidence_ids": [],
+        "model_claimed_provenance": {
           "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
           "source_url": null,
           "timestamp": "2026-11-16T00:00:00Z",
@@ -95,11 +113,12 @@
           "is_mock_data": true,
           "authority_score": 0.0
         },
-        "supporting_evidence_ids": []
+        "model_claimed_evidence_ids": []
       }
     ],
     "message": null,
-    "recovery_stop": null
+    "recovery_stop": null,
+    "medical_stop": null
   },
   "travel_cards": {
     "planning_type": "travel_arrangements",
@@ -230,7 +249,8 @@
       }
     ],
     "message": null,
-    "recovery_stop": null
+    "recovery_stop": null,
+    "medical_stop": null
   },
   "logistics_cards": {
     "planning_type": "travel_logistics",
@@ -249,7 +269,8 @@
       }
     ],
     "message": null,
-    "recovery_stop": null
+    "recovery_stop": null,
+    "medical_stop": null
   },
   "proposal": {
     "document_title": "GoWell MY Itinerary",
@@ -295,6 +316,15 @@
         "full_treatment_details": {},
         "image_url": null,
         "provenance": {
+          "source": "synthetic data (declared by the planner output; not a verified source)",
+          "source_url": null,
+          "timestamp": "2026-11-16T00:00:00Z",
+          "confidence_score": 0.0,
+          "is_mock_data": true,
+          "authority_score": 0.0
+        },
+        "supporting_evidence_ids": [],
+        "model_claimed_provenance": {
           "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
           "source_url": null,
           "timestamp": "2026-11-16T00:00:00Z",
@@ -302,7 +332,7 @@
           "is_mock_data": true,
           "authority_score": 0.0
         },
-        "supporting_evidence_ids": []
+        "model_claimed_evidence_ids": []
       },
       "alternatives": [
         {
@@ -345,6 +375,15 @@
           "full_treatment_details": {},
           "image_url": null,
           "provenance": {
+            "source": "synthetic data (declared by the planner output; not a verified source)",
+            "source_url": null,
+            "timestamp": "2026-11-16T00:00:00Z",
+            "confidence_score": 0.0,
+            "is_mock_data": true,
+            "authority_score": 0.0
+          },
+          "supporting_evidence_ids": [],
+          "model_claimed_provenance": {
             "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
             "source_url": null,
             "timestamp": "2026-11-16T00:00:00Z",
@@ -352,7 +391,7 @@
             "is_mock_data": true,
             "authority_score": 0.0
           },
-          "supporting_evidence_ids": []
+          "model_claimed_evidence_ids": []
         },
         {
           "id": "demo-med-2",
@@ -390,6 +429,15 @@
           "full_treatment_details": {},
           "image_url": null,
           "provenance": {
+            "source": "synthetic data (declared by the planner output; not a verified source)",
+            "source_url": null,
+            "timestamp": "2026-11-16T00:00:00Z",
+            "confidence_score": 0.0,
+            "is_mock_data": true,
+            "authority_score": 0.0
+          },
+          "supporting_evidence_ids": [],
+          "model_claimed_provenance": {
             "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
             "source_url": null,
             "timestamp": "2026-11-16T00:00:00Z",
@@ -397,7 +445,7 @@
             "is_mock_data": true,
             "authority_score": 0.0
           },
-          "supporting_evidence_ids": []
+          "model_claimed_evidence_ids": []
         }
       ]
     },
@@ -833,6 +881,15 @@
         "full_treatment_details": {},
         "image_url": null,
         "provenance": {
+          "source": "synthetic data (declared by the planner output; not a verified source)",
+          "source_url": null,
+          "timestamp": "2026-11-16T00:00:00Z",
+          "confidence_score": 0.0,
+          "is_mock_data": true,
+          "authority_score": 0.0
+        },
+        "supporting_evidence_ids": [],
+        "model_claimed_provenance": {
           "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
           "source_url": null,
           "timestamp": "2026-11-16T00:00:00Z",
@@ -840,7 +897,7 @@
           "is_mock_data": true,
           "authority_score": 0.0
         },
-        "supporting_evidence_ids": []
+        "model_claimed_evidence_ids": []
       },
       "alternatives": [
         {
@@ -883,6 +940,15 @@
           "full_treatment_details": {},
           "image_url": null,
           "provenance": {
+            "source": "synthetic data (declared by the planner output; not a verified source)",
+            "source_url": null,
+            "timestamp": "2026-11-16T00:00:00Z",
+            "confidence_score": 0.0,
+            "is_mock_data": true,
+            "authority_score": 0.0
+          },
+          "supporting_evidence_ids": [],
+          "model_claimed_provenance": {
             "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
             "source_url": null,
             "timestamp": "2026-11-16T00:00:00Z",
@@ -890,7 +956,7 @@
             "is_mock_data": true,
             "authority_score": 0.0
           },
-          "supporting_evidence_ids": []
+          "model_claimed_evidence_ids": []
         },
         {
           "id": "demo-med-2",
@@ -928,6 +994,15 @@
           "full_treatment_details": {},
           "image_url": null,
           "provenance": {
+            "source": "synthetic data (declared by the planner output; not a verified source)",
+            "source_url": null,
+            "timestamp": "2026-11-16T00:00:00Z",
+            "confidence_score": 0.0,
+            "is_mock_data": true,
+            "authority_score": 0.0
+          },
+          "supporting_evidence_ids": [],
+          "model_claimed_provenance": {
             "source": "GoWell MY synthetic demo scenario (fictional; not a real hospital, supplier or price)",
             "source_url": null,
             "timestamp": "2026-11-16T00:00:00Z",
@@ -935,7 +1010,7 @@
             "is_mock_data": true,
             "authority_score": 0.0
           },
-          "supporting_evidence_ids": []
+          "model_claimed_evidence_ids": []
         }
       ]
     },

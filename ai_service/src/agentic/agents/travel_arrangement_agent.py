@@ -14,6 +14,7 @@ from ..tools.get_weather_data_tool import (create_get_weather_data_tool,)
 from ..tools.medical_knowledge_base_tool import create_medical_knowledge_base_tool
 from ..tools.search_flights_tool import create_search_flights_tool
 from ..tools.update_visa_knowledge_tool import (create_update_visa_knowledge_tool,)
+from ..tools.mcp_fetch_tool import create_mcp_fetch_tool, mcp_fetch_enabled
 from ..tools.web_research_tool import create_web_research_tool
 from ..utils.models_factory import get_model
 
@@ -54,6 +55,10 @@ def create_travel_agent(config: AppConfig):
         create_update_visa_knowledge_tool(config),
         create_currency_converter_tool(config),
     ]
+
+    # 2026-12-06: the MCP fetch tool joins only when external tools are live and an MCP server is configured.
+    if mcp_fetch_enabled():
+        tools.append(create_mcp_fetch_tool(config))
 
     prompt = load_prompt_content(config,"travel_arrangement")
 

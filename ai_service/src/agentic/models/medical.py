@@ -88,6 +88,11 @@ class MedicalPlanOption(AgenticBaseModel):
     image_url: Optional[str] = None
     provenance: Optional[DataProvenance] = None
     supporting_evidence_ids: List[str] = Field(default_factory=list,)
+    # System-owned (2026-12-06, trust boundary): what the planner itself wrote as provenance and evidence ids, kept
+    # for audit only and never read as evidence. Set by quarantine_source_claims() in node_medical_planner, which
+    # overwrites anything the model sent here. Hidden from the LLM and frontend schemas, kept in model_dump().
+    model_claimed_provenance: SkipJsonSchema[Optional[Dict[str, Any]]] = None
+    model_claimed_evidence_ids: SkipJsonSchema[List[str]] = Field(default_factory=list)
 
     @field_validator("required_recovery_days", mode="before")
     @classmethod
@@ -118,6 +123,32 @@ def stamp_recovery_provenance(option: MedicalPlanOption) -> MedicalPlanOption:
         and is_recovery_days(option.required_recovery_days)
     )
     return option
+
+# A planner may mark its own data as synthetic (this only lowers trust). Kept, with scores at zero, so the
+# synthetic label still shows; any other provenance the planner writes is a claim, not a source.
+SYNTHETIC_CLAIM_SOURCE = "synthetic data (declared by the planner output; not a verified source)"
+
+
+def quarantine_source_claims(option: MedicalPlanOption) -> MedicalPlanOption:
+    """Keep the planner's source claims for audit, out of the fields read as evidence (2026-12-06).
+
+    Call right after stamp_catalogue_match(). A model-written provenance never becomes a source: it is moved to
+    model_claimed_provenance and `provenance` is cleared. The only exception is a claim that the data is synthetic,
+    which is kept with zero confidence and authority. Evidence ids stay only when they name a knowledge-base record
+    this option's clinic or treatment matched (catalogue_match, system-owned); the rest move to
+    model_claimed_evidence_ids. Nothing is ever raised to a verified status here.
+    """
+    claimed = option.provenance
+    option.model_claimed_provenance = claimed.model_dump(mode="json") if claimed is not None else None
+    option.model_claimed_evidence_ids = list(option.supporting_evidence_ids)
+    match = option.catalogue_match
+    matched = {ref.entity_id for ref in ((match.hospital, match.treatment) if match else ()) if ref is not None}
+    option.supporting_evidence_ids = [i for i in option.supporting_evidence_ids if i in matched]
+    option.provenance = (DataProvenance(source=SYNTHETIC_CLAIM_SOURCE, timestamp=claimed.timestamp,
+                                        confidence_score=0.0, authority_score=0.0, is_mock_data=True)
+                         if claimed is not None and claimed.is_mock_data else None)
+    return option
+
 
 class MedicalPlanningOutput(AgenticBaseModel):
     status: OperationStatus = OperationStatus.SUCCESS

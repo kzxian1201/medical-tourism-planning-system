@@ -1,0 +1,39 @@
+{
+ "_meta": {
+  "date": "2026-12-06T04:40:45.213653+00:00",
+  "evidence_class": "REAL_EXTERNAL",
+  "billable_calls": 0,
+  "note": "no valid Serper query sent; invalid key rejected by provider"
+ },
+ "cases": [
+  {
+   "case": "R1_weather_in_window",
+   "date": "2026-12-09",
+   "status": "success",
+   "message": "Weather retrieved for Kuala Lumpur on 2026-12-09.",
+   "error": null,
+   "latency_ms": 1627,
+   "log_tracebacks": 0,
+   "log_lines": 3
+  },
+  {
+   "case": "R2_weather_beyond_window",
+   "date": "2027-06-24",
+   "status": "failed",
+   "message": "No forecast is available for that date or place.",
+   "error": "Weather provider returned HTTP 400.",
+   "latency_ms": 1526,
+   "log_tracebacks": 0,
+   "log_lines": 4
+  },
+  {
+   "case": "R3_serper_invalid_key",
+   "status": "failed",
+   "error": "Search provider refused the request (HTTP 403): authentication failed. Check that SERPER_API_KEY is valid.",
+   "category": "AUTH",
+   "latency_ms": 647,
+   "log_tracebacks": 0,
+   "key_in_output_or_logs": false
+  }
+ ]
+}

@@ -81,6 +81,7 @@ export interface FrontendContract {
  * via the `definition` "InterruptPayload".
  */
 export interface InterruptPayload {
+  medical_stop: ("budget" | "city_mismatch") | null;
   message: string | null;
   output: (
     | MedicalPlanOption

@@ -66,3 +66,27 @@
 - **Alerting:** none (GAP-OPS-1).
 - **Data deletion:** account deletion is emulator-verified. There is no backend session-delete endpoint; the registry TTL is optional.
 - **Resource use:** the local model needs about 1.5–1.9 GB free RAM while loaded. Free memory fell from 5.03 to 3.09 GB during the first staging pass.
+
+## 5. Pass 3 (2026-12-06)
+
+### 5.1 Fixed this pass
+| ID | Finding | Status |
+|---|---|---|
+| S-04 | model-written provenance and evidence ids stored as trusted fields | **FIXED**: quarantined to audit fields (`agent_safety_closure.md` §1) |
+| S-05 / S-08 | raw provider errors, tracebacks with coordinate URLs, untyped auth failures | **FIXED** and re-checked with real calls (§3) |
+| S-06 | city stop shown as a travel pause; free text after a stop or review re-planned | **FIXED** (§2, §2a) |
+| MCP | untrusted page text reaching an agent | contained: fenced, labelled `untrusted_content`, instruction-like text flagged, host allowlist, IP literals refused, minimal child environment, no retries of non-idempotent actions (`mcp_agent_integration.md`) |
+
+### 5.2 Already-pushed material (history not rewritten)
+A scan of commits already on `origin` found no API keys, JWTs, private keys or e-mail addresses. It found:
+
+| Finding | Where | Risk |
+|---|---|---|
+| Machine hostname (`<HOST>`) | about 60 committed junit XML files, many hash-pinned by run manifests | Low: identifies the developer machine |
+| OS username in local paths | 8 files: 3 junit XML, 4 under `artifacts/assessment-20261128/`, `docs/assessment/10_GIT_CLOSURE_PREPARATION.md` | Low: personal identifier |
+| One Google `gsessionid` URL parameter | `ai_service/evaluation/final_architecture_closure_2026_12/external_tools/results/live_tool_probe_2026-12-04.json` | Low–medium: a session identifier captured in a probe result; such identifiers are short-lived, but it should not be published |
+
+**Recommended minimum remediation (owner decision; not performed):** in a new commit, redact the three patterns in those files and record manifest errata for the hash-pinned ones (new hashes, reason, date). Do not rewrite or force-push history unless the owner judges the gsessionid sensitive enough. Pass-3 evidence is redacted before commit (`<HOME>`, `<HOST>`, `<USER>`).
+
+### 5.3 Local commits
+The two unpushed local commits (`d7dbb78`, `35d6c60`) and this pass's files contain no credentials (scanned).

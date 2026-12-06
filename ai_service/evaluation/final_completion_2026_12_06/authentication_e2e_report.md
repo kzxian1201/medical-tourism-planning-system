@@ -70,3 +70,16 @@ Token strings in the backend log: **0 hits**. The 401 response is uniform and le
 - **Logout:** UI-level only after sign-in; BLOCKED.
 
 **To unblock:** the owner sets `GOWELL_E2E_EMAIL` / `GOWELL_E2E_PASSWORD` in the shell (never in a file or the chat), confirms that the Firebase project in `frontend/.env.local` is a non-production test project, and starts the backend with that project id. Then run `python -m pytest e2e/test_b3_demo_journey.py -v`.
+
+## Pass 3 (2026-12-06)
+
+**Firebase project identity:** `frontend/.env.local` names the project `gowell-my-demo`. The owner confirmed it is a test project. The name is consistent with that; no independent proof was sought, and no Firebase setting was read or changed.
+
+| Item | Status | Evidence |
+|---|---|---|
+| Signed-out browser E2E (frontend changed in pass 3) | **PASS**: `test_b3_demo_journey.py` 4 passed, 3 skipped (need an account), 1 deselected (wrong-password test against a live auth service, not run by rule); `test_final_closure_signed_out.py` 8 passed | `pass3/e2e/*.log` (04:41:35–04:41:59Z) |
+| Real HTTP against the running backend | **PASS**: `/sessions` and `/chat/stream`, no token → 401, malformed token → 401 | this pass |
+| Signed-in E2E | **BLOCKED**: `GOWELL_E2E_EMAIL` / `GOWELL_E2E_PASSWORD` absent from the environment | — |
+| Cross-user isolation with real identities | **BLOCKED**: no second identity; none was created | unit and emulator coverage only (full suite) |
+
+The browser run used the code before the backend-only ended-run HOLD change (§2a of `agent_safety_closure.md`); that change touches no frontend file or contract.

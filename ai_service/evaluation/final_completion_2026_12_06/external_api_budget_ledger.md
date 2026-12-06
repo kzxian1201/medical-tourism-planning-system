@@ -21,3 +21,22 @@
 **Safety margin:**
 - No single planned operation could have exceeded the remaining budget.
 - Serper had a hard cap of 9 requests in the probe; the worst case at the listed rate is USD 0.009.
+
+## Pass 3 (2026-12-06): estimated vs actual
+
+`ESTIMATED_COST` comes from public pricing. `ACTUAL_BILLED_COST` needs provider-side billing evidence; **no provider dashboard or invoice was accessed, so no actual spend is claimed.**
+
+| # | Provider | Calls (pass 3) | Purpose | ESTIMATED_COST | ACTUAL_BILLED_COST | Result |
+|---|---|---|---|---|---|---|
+| P3-1 | MCP `mcp-server-fetch` 2026.12.5 → example.com (plus the server's robots.txt read) | 2 tool calls per REAL_MCP run; ≥ 3 full-suite runs plus targeted runs | real MCP through the real logistics agent; real 404 | USD 0 (public page, no account) | not applicable (no billed service) | PASS |
+| P3-2 | Open-Meteo geocoding + forecast | 4 (R1, R2) | error-path re-check after the fix | USD 0 (non-commercial use) | not applicable | PASS |
+| P3-3 | Serper with a deliberately invalid key | 1 (real HTTP 403) | AUTH category re-check | USD 0 expected (rejected) | not available | PASS |
+| P3-4 | Local Ollama `llama3.2:1b` | 10 + 10 harness model calls, 2 MCP-probe prompts | staging lanes, tool-decision probe | USD 0 (local) | USD 0 (local) | ran |
+| P3-5 | Hosted LLMs (Gemini, Groq, OpenAI, others) | **0** | — | — | — | not called |
+| P3-6 | RapidAPI flights / unknown `SKYSCANNER_API_KEY` provider | **0** | — | — | — | not called (BLOCKED) |
+
+| Total | Value |
+|---|---|
+| Pass 3 estimated | **USD 0.00** |
+| Cumulative estimated (passes 1–3) | **≤ USD 0.01** of the USD 10.00 ceiling |
+| Actual billed | **Not available** (no provider-side billing evidence) |

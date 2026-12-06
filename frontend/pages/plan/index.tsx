@@ -81,6 +81,7 @@ const PlanPage: React.FC = () => {
 
   const route = composerRoute(interruptData);
   const isBudgetStop = route.kind === 'closed' && route.reason === 'budget';
+  const isCityStop = route.kind === 'closed' && route.reason === 'city';
 
   let dynamicPlaceholder = "Type your medical request...";
   if (route.kind === 'redo') {
@@ -119,6 +120,7 @@ const PlanPage: React.FC = () => {
       : needsNewPlan ? "This plan can't be continued. Start a new plan to carry on."
         : interruptedStep ? 'This step stopped partway. Run it again to continue.'
           : isBudgetStop ? 'Correct the budget on your Profile page, then start a new plan to use it.'
+            : isCityStop ? 'No clinic was proposed in the city you chose. Start a new plan to try again.'
             : route.kind === 'closed' ? 'Choose one of the options, or regenerate them.' : '';
 
   // The plan uses the profile copy it was started with; fall back to the saved profile.
@@ -265,6 +267,12 @@ const PlanPage: React.FC = () => {
                       <div className="mt-4 flex flex-wrap items-center gap-3">
                         <Button variant="secondary" onClick={handleNewPlan}>Start a new plan</Button>
                         <p className="text-body-s text-gw-ink-soft">Do this once you&apos;ve updated your budget. A new plan starts from your saved profile.</p>
+                      </div>
+                    )}
+                    {isCityStop && (
+                      <div className="mt-4 flex flex-wrap items-center gap-3">
+                        <Button variant="secondary" onClick={handleNewPlan}>Start a new plan</Button>
+                        <p className="text-body-s text-gw-ink-soft">Nothing from this plan is carried over. A new plan starts from your saved profile.</p>
                       </div>
                     )}
                   </>

@@ -8,6 +8,8 @@
 > - It ran a real-browser signed-out E2E and a full backend suite on disposable PostgreSQL (3893/0/2).
 > - Pass 2 status: **`STAGED_AND_REAL_TOOL_EVALUATION_COMPLETE — HOSTED LLM AND SIGNED-IN E2E BLOCKED`**.
 
+> **Pass 3 (§13)** integrated MCP into the agents (opt-in), fixed S-04, S-05/S-08 and S-06 plus an ended-run HOLD gap found by the local LLM, and re-ran everything (backend 3947/0/2, frontend 350/350). Status: **`ENGINEERING_CLOSED — MCP INTEGRATED (OPT-IN) — SIGNED-IN E2E AND HOSTED LLM BLOCKED`**.
+
 This pass re-verified the committed, pushed state of `overhaul/2026-11` (b3f8989) rather than an uncommitted working tree. It ran every evaluation that is safe and locally executable and found no reproducible P0 or P1 code defect. It corrects one stale governance figure and records one operational gap: the scheduled workflows have never run.
 
 - No hosted model, external tool, real Firebase project or deployment was touched.
@@ -432,3 +434,56 @@ P2/P3 findings (S-04 to S-08) are documented, not changed: see `security_and_ope
 6. **OD-DATA-01** (MOH Beds): unchanged; remains excluded.
 7. **Hosted LLM evaluation (H1):** still not authorised.
 8. Whether to register `llama3.2:1b` as a STAGING-only model.
+## 13. Pass 3 (2026-12-06): MCP agent integration, safety remediation, E2E and evidence audit
+
+**Pass 3 status: `ENGINEERING_CLOSED — MCP INTEGRATED (OPT-IN) — SIGNED-IN E2E AND HOSTED LLM BLOCKED`. Not production-ready.**
+
+### 13.1 Answers
+
+| Question | Answer | Evidence |
+|---|---|---|
+| Is MCP connected to the agents? | **Yes, opt-in.** The official `mcp-server-fetch` is registered as `fetch_webpage` on the travel-arrangement and logistics agents only when `EXTERNAL_TOOLS=live`, an exact host allowlist and `GOWELL_MCP_FETCH_PYTHON` are all set. Real end-to-end through the real agent: 2/2 | `mcp_agent_integration.md` |
+| Are MCP outputs untrusted? | **Yes.** Fenced as external page text, labelled `untrusted_content`, instruction-like text flagged, never written into verified fields; host allowlist, IP literals refused, minimal child environment | same; M01–M15 |
+| Can unsupported model claims enter trusted results? | **No.** Model provenance and evidence ids are quarantined to audit fields; only catalogue-matched ids remain | `agent_safety_closure.md` §1 |
+| Does free text during HOLD resume planning? | **No.** Held at pending steps, at the budget and city stops, and (new this pass) at every pause shown from an ended run | §2, §2a |
+| Signed-in authentication | **BLOCKED** (no `GOWELL_E2E_*` credentials). Signed-out browser and HTTP 401 checks PASS | `authentication_e2e_report.md` |
+| Cross-user isolation (real identities) | **BLOCKED** (no second identity); unit and emulator coverage PASS | same |
+| Ollama `llama3.2:1b` | **EVALUATED_NOT_APPROVED** | `ollama_local_llm_evaluation.md` §6 |
+| Hosted LLMs | **Not called** (0 calls; not authorised) | ledger |
+| External providers | Serper, ExchangeRate-API, Open-Meteo, MCP fetch: real calls PASS; error paths re-checked | `provider_evaluation_matrix.md` |
+| Flights | **BLOCKED_BY_PERMISSION_OR_UPGRADE**; `SKYSCANNER_API_KEY` present but unused, provider unknown | same |
+| MOH Beds | **`PARTIALLY_VERIFIED — REVIEW_ONLY — EXCLUDED_FROM_LIVE_KB`**, re-verified (0 KB rows) | `moh_beds_governance_review.md` |
+| Persistence | PostgreSQL session, restart and ledger tests pass on a disposable PG 18 (STAGED); no production database | P3-R1 |
+| Production deployment / migration | **None performed**; retry-ledger SQL remains DRAFT | G-08, G-11 |
+| Production-ready? | **No** | `production_gap_register.md` |
+
+### 13.2 Changes
+- **MCP:** new `tools/mcp_fetch_tool.py` (stdio JSON-RPC client, retries only transport timeouts/connection loss, typed `failure_source`), registered in two agents.
+- **Source claims (S-04):** `quarantine_source_claims` in `models/medical.py`, called by the medical planner node.
+- **Stops and HOLD (S-06):** `medical_stop` in the interrupt contract; `STOP_HOLD`; ended-run pauses held; frontend closes the composer at a city stop.
+- **Errors (S-05/S-08):** plain, typed provider messages; `AUTH` category; no tracebacks for expected HTTP errors.
+- **Tests:** 54 new backend tests, 3 new frontend tests; demo fixture regenerated (only the new fields).
+
+### 13.3 Results
+Backend **3947/0/2** (PG + real MCP); frontend **350/350**, tsc, lint, type sync clean; signed-out E2E 12 passed; Ollama lanes 5/1/6 each, L09 fixed. Details: `regression_test_summary.md` (pass 3).
+
+### 13.4 Cost
+Pass 3 estimated **USD 0.00**; cumulative estimated **≤ USD 0.01** of USD 10. Actual billed: **not available** (no provider-side billing evidence).
+
+### 13.5 Interview evidence inventory (additions)
+| Claim | Evidence | Class |
+|---|---|---|
+| "An MCP server is wired into my agents behind fail-closed controls, and its output is treated as untrusted" | REAL_MCP tests, M01–M15 | REAL_EXTERNAL / NEWLY_EXECUTED |
+| "Model-invented sources cannot become evidence" | B01–B10 before/after | NEWLY_EXECUTED |
+| "Evaluating a local LLM found a real HITL defect, which I fixed" | L09 before/after, 6 tests | STAGED |
+| **Do not claim:** production-ready, signed-in E2E, hosted LLM quality, local model tool use, flight search, clinical validation, rights approval | — | — |
+
+### 13.6 Owner decisions
+1. Provide E2E credentials via `GOWELL_E2E_EMAIL` / `GOWELL_E2E_PASSWORD` (shell only) and a second identity for cross-user tests.
+2. Push / merge the three local commits.
+3. Redact the already-pushed hostname, username and gsessionid in a new commit with manifest errata (no history rewrite recommended).
+4. Flights: approve a RapidAPI plan within budget or another provider; confirm the provenance of `SKYSCANNER_API_KEY`.
+5. OD-DATA-01 (MOH Beds): unchanged, excluded.
+6. Hosted LLM evaluation: still not authorised.
+7. Deployment and the DRAFT migration: review before any production step.
+8. Whether to enable MCP fetch in any environment (it is off by default).

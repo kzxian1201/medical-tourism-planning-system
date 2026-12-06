@@ -37,3 +37,26 @@
 - hosted LLM lanes (not authorised)
 - signed-in E2E (no credentials)
 - GitHub CI on the new changes (nothing pushed)
+
+## Pass 3 (2026-12-06)
+
+Code under test: `35d6c60` plus the uncommitted pass-3 changes. Logs: `pass3/regression/`, `pass3/e2e/`, `pass3/ollama/` (local paths redacted).
+
+| # | Suite | Result | Class | Window (UTC) |
+|---|---|---|---|---|
+| P3-R1 | **Full backend suite on disposable PostgreSQL 18, with the real MCP server env set** | **3947 passed, 0 failed, 2 skipped** in 271.6 s | NEWLY_EXECUTED | 04:58:13–05:02:47 |
+| P3-R2 | Frontend unit tests | **350/350** (347 + 3 new) | NEWLY_EXECUTED | ≈ 04:40 |
+| P3-R3 | `tsc --noEmit --strict`, ESLint, `gen_frontend_types --check` | exit 0, clean, exit 0 | NEWLY_EXECUTED | ≈ 04:40 |
+| P3-R4 | Signed-out browser E2E | 12 passed, 3 skipped (no account), 1 deselected | NEWLY_EXECUTED | 04:41:35–04:41:59 |
+| P3-R5 | Ollama staging lanes after all fixes | governed 5/1/6, rights-neutral 5/1/6 | NEWLY_EXECUTED (model quality, not a gate) | 05:02:59–05:13:26 |
+| P3-R6 | Real error-path re-check | 3/3 as expected | NEWLY_EXECUTED, REAL_EXTERNAL | pass 3 |
+
+**Reconciliation:** 3893 (pass 2) + 24 MCP (22 offline + 2 real) + 10 source-claim + 7 city-stop (11 − 4 existing) + 7 provider-error + 6 ended-run HOLD = **3947**. Skipped: the same 2 by design (Gemini lane not authorised; local lane needs its flags and was run separately as P3-R5).
+
+**Failures met and how they were resolved (no assertion weakened):**
+1. An earlier full run (04:29:57Z): 2 failed. (a) The pinned demo fixture lacked the new `medical_stop: null` key: regenerated from backend output, diff limited to that key ×3. (b) A governance test forbids the `kb_rights_gate_neutral` fixture outside designated modules; the new source-claim test used it: the test was changed to keep the gate on, the governance test untouched.
+2. A rerun at 04:35:29Z passed (3941/0/2). The ended-run HOLD fix and its 6 tests followed, then P3-R1.
+
+**Ordering:** P3-R2 to P3-R4 ran before the final backend-only change to `ai_service/main.py` (ended-run HOLD). That change touches no frontend file or contract; P3-R1 and P3-R5 ran after it.
+
+**Not run:** hosted LLM lanes (not authorised), signed-in and cross-user E2E (no credentials or second identity), GitHub CI (nothing pushed).

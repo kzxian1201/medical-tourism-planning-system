@@ -213,15 +213,21 @@ def create_web_research_tool(config: AppConfig):
             )
 
         except async_http.HTTPError as exc:
-            logging.error(
-                "❌ Web search request failed: %s",
-                exc,
-                exc_info=True,
-            )
+            # 2026-12-06: a provider HTTP error is expected and typed: one line, no traceback, never the key.
+            # 401/403 say the key was refused (classified AUTH by external_contract), not a generic failure.
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            if status in (401, 403):
+                error = (f"Search provider refused the request (HTTP {status}): authentication failed. "
+                         "Check that SERPER_API_KEY is valid.")
+            elif status:
+                error = f"Search provider returned HTTP {status}."
+            else:
+                error = str(exc)
+            logging.warning("Web search request failed: %s", error)
             return WebSearchRawResults(
                 status=OperationStatus.FAILED,
                 search_parameters=payload,
-                error=str(exc),
+                error=error,
             )
 
         except Exception as exc:

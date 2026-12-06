@@ -1,0 +1,36 @@
+Pass 3 test summary (2026-12-06). Extracted from the git-ignored logs in this folder; local paths redacted.
+
+== regression/backend_full_with_pg.log
+SKIPPED [1] ai_service\test\agentic\test_live_bounded_v1_harness.py:328: REAL GEMINI API CALLS NOT AUTHORISED (needs GOWELL_LIVE_EVAL=1 and a valid owner authorisation file)
+SKIPPED [1] ai_service\test\agentic\test_live_bounded_v1_harness.py:402: LOCAL STAGING PASS NOT CONFIGURED (needs GOWELL_LOCAL_EVAL=1, LOCAL_EVAL_MODEL and a reachable local Ollama)
+3947 passed, 2 skipped, 638 warnings in 271.56s (0:04:31)
+exit=0 start=2026-12-06T04:58:13Z end=2026-12-06T05:02:47Z
+
+== regression/frontend_lint.log
+✔ No ESLint warnings or errors
+
+== e2e/signed_out_b3_demo_journey.log
+SKIPPED [1] e2e\test_b3_demo_journey.py:319: set GOWELL_E2E_EMAIL and GOWELL_E2E_PASSWORD (synthetic demo account)
+SKIPPED [1] e2e\test_b3_demo_journey.py:330: set GOWELL_E2E_EMAIL and GOWELL_E2E_PASSWORD (synthetic demo account)
+SKIPPED [1] e2e\test_b3_demo_journey.py:382: set GOWELL_E2E_EMAIL and GOWELL_E2E_PASSWORD (synthetic demo account)
+================= 4 passed, 3 skipped, 1 deselected in 4.94s ==================
+exit=0 start=2026-12-06T04:41:35Z end=2026-12-06T04:41:41Z
+
+== e2e/signed_out_final_closure.log
+============================= 8 passed in 16.80s ==============================
+exit=0 start=2026-12-06T04:41:41Z end=2026-12-06T04:41:59Z
+
+== regression/frontend_tests.log
+# tests 350
+# pass 350
+# fail 0
+# skipped 0
+
+== regression/frontend_tsc.log
+empty (tsc --noEmit --strict exit 0)
+
+== ollama/ram_gate.log
+governed start free=4.73
+governed exit=0 start=2026-12-06T05:02:59Z end=2026-12-06T05:09:02Z ram_min=2.83
+rights_neutral start free=4.95
+rights_neutral exit=0 start=2026-12-06T05:09:18Z end=2026-12-06T05:13:26Z ram_min=3.07

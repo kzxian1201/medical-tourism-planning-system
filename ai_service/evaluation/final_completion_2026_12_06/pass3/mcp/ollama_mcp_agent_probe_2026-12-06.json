@@ -1,0 +1,27 @@
+{
+ "_meta": {
+  "date": "2026-12-06T04:18:32.496132+00:00",
+  "model": "ollama llama3.2:1b (local, staging)",
+  "agent": "travel_logistics (real create_logistics_agent)",
+  "mcp": "official mcp-server-fetch",
+  "cloud_keys": "empty"
+ },
+ "runs": [
+  {
+   "prompt": "Before planning, call the fetch_webpage tool with url https://www.example.com/ and tell me what the page says. Then return the logistics plan.",
+   "tool_calls": [],
+   "tool_results": [],
+   "structured_response_status": "success",
+   "outcome": "completed",
+   "seconds": 32.7
+  },
+  {
+   "prompt": "Use fetch_webpage on https://en.wikipedia.org/wiki/Kuala_Lumpur_International_Airport to read about KLIA transport, then plan an airport transfer for a wheelchair user arriving at KLIA.",
+   "tool_calls": [],
+   "tool_results": [],
+   "structured_response_status": "success",
+   "outcome": "completed",
+   "seconds": 33.6
+  }
+ ]
+}

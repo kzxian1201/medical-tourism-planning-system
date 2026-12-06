@@ -247,16 +247,16 @@ def create_get_weather_data_tool(config: AppConfig):
             )
 
         except async_http.HTTPError as exc:
-            logging.error(
-                "❌ Weather API request failed: %s",
-                exc,
-                exc_info=True,
-            )
+            # 2026-12-06: an HTTP error from the provider is expected (e.g. 400 for a date outside the forecast
+            # window): one line, no traceback, no request URL. Unexpected exceptions below keep their traceback.
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            logging.warning("Weather provider request failed: %s", f"HTTP {status}" if status else type(exc).__name__)
             return GetWeatherDataOutput(
                 status=OperationStatus.FAILED,
                 weather_data={},
-                message="Weather provider is unavailable.",
-                error=str(exc),
+                message=("No forecast is available for that date or place." if status == 400
+                         else "Weather provider is unavailable."),
+                error=f"Weather provider returned HTTP {status}." if status else str(exc),
             )
 
         except Exception as exc:

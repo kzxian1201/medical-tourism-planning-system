@@ -13,14 +13,18 @@
 //   started with, so the fix is the Profile page and then a new plan. The composer is
 //   closed. It used to send the text as a logistics redo, which the backend refuses
 //   (REDO_AT_BUDGET_STOP) and which could never apply to the medical step.
+// - City stop (medical step, no options; IC-2, 2026-12-06): no proposed clinic is in the
+//   city the traveller chose. Marked medical_stop 'city_mismatch'. It used to arrive as an
+//   empty travel pause, so typed text went out as a travel redo for a trip with no
+//   treatment. The composer is closed; the backend also holds free text there (STOP_HOLD).
 import type { InterruptData } from '../types/agent';
 
 export type ComposerRoute =
   | { kind: 'message' }
   | { kind: 'redo'; target_node: 'travel_dept' | 'logistics_dept' }
-  | { kind: 'closed'; reason: 'choose' | 'budget' };
+  | { kind: 'closed'; reason: 'choose' | 'budget' | 'city' };
 
-type Pause = Pick<InterruptData, 'planning_type' | 'output'> | null | undefined;
+type Pause = (Pick<InterruptData, 'planning_type' | 'output'> & Partial<Pick<InterruptData, 'medical_stop'>>) | null | undefined;
 
 export const isEmptyPause = (pause: Pause): boolean =>
   !!pause && (!pause.output || pause.output.length === 0);
@@ -28,7 +32,10 @@ export const isEmptyPause = (pause: Pause): boolean =>
 export function composerRoute(pause: Pause): ComposerRoute {
   if (!pause) return { kind: 'message' };
   if (!isEmptyPause(pause)) return { kind: 'closed', reason: 'choose' };
-  if (pause.planning_type === 'medical_plans') return { kind: 'closed', reason: 'budget' };
+  // A medical stop without the marker (a session saved before 2026-12-06) keeps the budget reading.
+  if (pause.planning_type === 'medical_plans') {
+    return { kind: 'closed', reason: pause.medical_stop === 'city_mismatch' ? 'city' : 'budget' };
+  }
   if (pause.planning_type === 'travel_arrangements') return { kind: 'redo', target_node: 'travel_dept' };
   return { kind: 'redo', target_node: 'logistics_dept' };
 }

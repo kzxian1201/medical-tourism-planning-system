@@ -6,7 +6,7 @@
 
 | ID | Area | Gap | Priority | Status | What closes it | Evidence |
 |---|---|---|---|---|---|---|
-| G-01 | Model qualification | 0 models `QUALIFIED_FOR_PRODUCTION`; hosted evaluation not authorised; the local 1B model is unregistered and plans poorly | P0 for production | BLOCKED_OWNER | owner-authorised hosted evaluation under `live_bounded_v1`, then qualification | `ollama_local_llm_evaluation.md` |
+| G-01 | Model qualification | 0 models `QUALIFIED_FOR_PRODUCTION`; hosted evaluation not authorised; `llama3.2:1b` is `EVALUATED_NOT_APPROVED` and plans poorly | P0 for production | BLOCKED_OWNER | owner-authorised hosted evaluation under `live_bounded_v1`, then qualification | `ollama_local_llm_evaluation.md` |
 | G-02 | Knowledge base | 0 of 6,667 records LIVE_APPROVED (rights); KPJ and doctors withheld | P0 for production | BLOCKED_OWNER | rights approvals per source | governance tally |
 | G-03 | Signed-in E2E | login, session, chat, restore and logout not exercised in a browser | P1 | BLOCKED_OWNER (credentials) | test account via env vars, non-production project confirmed | `authentication_e2e_report.md` |
 | G-04 | Cross-user isolation (real identities) | only unit and emulator coverage | P1 | BLOCKED_OWNER (second identity) | second test identity | same |
@@ -17,11 +17,20 @@
 | G-09 | Multi-worker | per-process RunManager, CostGuard and rate limits | P1 for production | ACCEPTED_LIMITATION (single worker) | shared store | same |
 | G-10 | Alerting / scheduled monitoring | workflows not on `main`, so never run; no alerting | P2 | BLOCKED_OWNER (merge) | merge to `main` (owner) and an alert channel | same |
 | G-11 | Migration | retry-ledger SQL is DRAFT; never run against a real DB | P1 for production | BLOCKED_OWNER | SQL review | persistence report |
-| G-12 | Model-authored provenance in API (S-04) | raw SSE carries unverified model claims | P2 | NOT_STARTED (API-contract decision) | overwrite or strip on unmatched options | security review |
-| G-13 | City-stop pause label (S-06) | stop sent as an empty travel pause | P2 | PARTIAL: unsafe redo now refused (P1-A) | product decision | security review |
+| G-12 | Model-authored provenance in API (S-04) | — | — | **IMPLEMENTED_VERIFIED** (pass 3: quarantined to audit fields) | — | `agent_safety_closure.md` §1 |
+| G-13 | City-stop pause label (S-06) | — | — | **IMPLEMENTED_VERIFIED** (pass 3: medical stop, composer closed, free text held) | — | `agent_safety_closure.md` §2 |
 | G-14 | Local-lane retry (P1-B) | — | — | **IMPLEMENTED_VERIFIED** today | — | regression R1, probe |
 | G-15 | City-stop redo (P1-A) | — | — | **IMPLEMENTED_VERIFIED** today | — | regression R2/R3 |
 | G-16 | Token usage on Ollama (S-07) | cost and tokens UNKNOWN on the OpenAI-compatible stream | P2 | ACCEPTED_LIMITATION | read native `/api/chat` counters, or `stream_options` | Ollama report |
 | G-17 | Evidence-hash portability (E-01) | — | — | **IMPLEMENTED_VERIFIED** (LF-normalised manifest) | — | `run_manifest.json` |
 | G-18 | Clinical validation / independent review | none | — | ACCEPTED_LIMITATION (out of scope) | — | — |
 | G-19 | Push/merge of today's work | local only | — | BLOCKED_OWNER | owner approval | Git section of the final report |
+
+| ID | Area (pass 3) | Gap | Priority | Status | What closes it | Evidence |
+|---|---|---|---|---|---|---|
+| G-20 | MCP-to-agent integration | — | — | **IMPLEMENTED_VERIFIED**, opt-in (off unless three env settings are present) | — | `mcp_agent_integration.md` |
+| G-21 | Free text at ended-run pauses | — | — | **IMPLEMENTED_VERIFIED** (found by the local LLM pass) | — | `agent_safety_closure.md` §2a |
+| G-22 | Provider error typing (S-05/S-08) | — | — | **IMPLEMENTED_VERIFIED** with real calls | — | same §3 |
+| G-23 | Pushed hostname / username / gsessionid | personal identifiers in already-pushed evidence | P2 | BLOCKED_OWNER | redaction commit with manifest errata | `security_and_operational_review.md` §5.2 |
+| G-24 | Local model tool use | the 1B model made 0 MCP tool calls in 2 prompts | P3 | ACCEPTED_LIMITATION | a qualified model | MCP probe |
+| G-25 | Unknown `SKYSCANNER_API_KEY` | key present, unused, provider unknown | P3 | BLOCKED_OWNER | owner confirms provenance | `provider_evaluation_matrix.md` |

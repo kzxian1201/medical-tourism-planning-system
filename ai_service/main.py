@@ -397,7 +397,12 @@ def _early_stop_payload(state: Dict[str, Any], proposal: FinalProposal) -> Optio
     if proposal.status == ProposalStatus.DRAFT and budget_stop is not None:
         # W2-3: the medical step stopped because the profile budget can't be used.
         # No options are offered: the fix is on the profile, not a choice here.
-        return InterruptPayload(planning_type="medical_plans", output=[], message=budget_stop)
+        return InterruptPayload(planning_type="medical_plans", output=[], message=budget_stop, medical_stop="budget")
+    if proposal.status == ProposalStatus.DRAFT and _medical_stop(state) == "city_mismatch":
+        # 2026-12-06: the IC-2 city stop is a medical-step stop, not a travel pause. It used to be sent as an empty
+        # travel step, so the composer offered a travel redo for a trip with no treatment.
+        return InterruptPayload(planning_type="medical_plans", output=[], medical_stop="city_mismatch",
+                                message=proposal.next_steps[0] if proposal.next_steps else REDO_AT_CITY_STOP)
     if proposal.status == ProposalStatus.DRAFT:
         return InterruptPayload(
             planning_type="travel_arrangements",
@@ -467,6 +472,19 @@ class _Hold:
 
 
 HOLD = _Hold()
+
+
+class _StopHold:
+    """Free text after the medical step stopped (budget or city stop, 2026-12-06). The run has ended, so the
+    pending-choice HOLD above did not apply and the text used to start a new run on the stopped session (silent
+    medical replanning). Nothing runs and nothing is written; the stop is shown again with STOP_HOLD_NOTE."""
+
+    def __repr__(self) -> str:
+        return "STOP_HOLD"
+
+
+STOP_HOLD = _StopHold()
+STOP_HOLD_NOTE = "Your message wasn't used: this plan stopped at the medical step and can't continue from a message."
 
 
 class _ClinicalHold:
@@ -540,12 +558,21 @@ REDO_AT_CITY_STOP = ("Medical planning stopped because no proposed clinic is in 
                      "can't be planned yet. Start a new plan, or change the city in your request.")
 
 
-def _city_stop_redo_refusal(state: Dict[str, Any], target: str) -> Optional[str]:
-    """REDO_AT_CITY_STOP for a travel or logistics redo after the city stop, else None."""
-    if target not in ("travel_dept", "logistics_dept") or state.get("final_selected_medical_plan") is not None:
+def _medical_stop(state: Dict[str, Any]) -> Optional[str]:
+    """"budget" or "city_mismatch" when the medical step stopped with no plan kept, else None."""
+    if state.get("final_selected_medical_plan") is not None:
         return None
+    if budget_stop_message(state) is not None:
+        return "budget"
     errors = workflow_of(state).errors
     if errors and errors[-1].details.get("code") == CITY_MISMATCH_CODE:
+        return "city_mismatch"
+    return None
+
+
+def _city_stop_redo_refusal(state: Dict[str, Any], target: str) -> Optional[str]:
+    """REDO_AT_CITY_STOP for a travel or logistics redo after the city stop, else None."""
+    if target in ("travel_dept", "logistics_dept") and _medical_stop(state) == "city_mismatch":
         return REDO_AT_CITY_STOP
     return None
 
@@ -999,7 +1026,11 @@ async def _prepare_stream_input(server: GraphServer, config: dict, request: Next
         return None
 
     snapshot = await server.graph.aget_state(config)
-    if snapshot.next:
+    # 2026-12-06: a run that ended early is still shown to the user as a pause (_early_stop_payload: the over-budget
+    # review, a travel review, the budget or city stop, a missing-details step). Free text there is held exactly
+    # like at a pending step. It used to start a new run on that session and re-plan from the message.
+    early = None if snapshot.next else _early_stop_of(snapshot.values)
+    if snapshot.next or early is not None:
         # Free text while a choice is pending is not a choice: it never
         # approves a step and is not written into the plan (it would replace
         # the original request in later prompts). It never re-verifies either,
@@ -1012,6 +1043,8 @@ async def _prepare_stream_input(server: GraphServer, config: dict, request: Next
         if clinical.declined:
             _clinical_audit("pending_choice", clinical)
             return _ClinicalHold(clinical)
+        if early is not None and early.medical_stop is not None:
+            return STOP_HOLD
         return HOLD
 
     return {
@@ -1019,6 +1052,14 @@ async def _prepare_stream_input(server: GraphServer, config: dict, request: Next
         "user_input": request.user_input,
         "user_profile": _profile_from_request(request),
     }
+
+
+def _early_stop_of(state: Dict[str, Any]) -> Optional[InterruptPayload]:
+    """The pause an ended run is shown as (see _early_stop_payload), else None."""
+    proposal = state.get("final_proposal")
+    if proposal is None:
+        return None
+    return _early_stop_payload(state, FinalProposal.model_validate(proposal))
 
 
 async def _closing_event(server: GraphServer, config: dict, note: Optional[str] = None) -> BaseModel:
@@ -1040,6 +1081,8 @@ async def _closing_event(server: GraphServer, config: dict, note: Optional[str] 
 
     paused = _early_stop_payload(state, proposal)
     if paused is not None:
+        if note:
+            paused = paused.model_copy(update={"message": note})
         return InterruptEvent(data=paused)
     return ResultEvent(data=proposal)
 
@@ -1136,6 +1179,12 @@ async def _run_plan(server: GraphServer, handle: SessionHandle, request: NextSte
             closing = await _closing_event(server, config, note=HOLD_NOTE)
         elif isinstance(stream_input, _ClinicalHold):
             closing = await _closing_event(server, config, note=stream_input.decision.message)
+        elif stream_input is STOP_HOLD:
+            closing = await _closing_event(server, config)
+            if isinstance(closing, InterruptEvent):
+                stop_message = closing.data.message or ""
+                closing = InterruptEvent(data=closing.data.model_copy(
+                    update={"message": f"{STOP_HOLD_NOTE} {stop_message}".strip()}))
         else:
             stream_guard = data_governance.ProviderStreamGuard()
             async for event in server.graph.astream_events(stream_input, config=config, version="v2"):

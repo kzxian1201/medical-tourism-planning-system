@@ -93,3 +93,22 @@ See `security_and_operational_review.md` §2 and `test_city_stop_redo_20261206.p
 - No hosted model (not authorised); no verifier or travel-planner calls reached.
 - Context 4096; tokens not reported by the OpenAI-compatible stream.
 - Registry: the log calls `ollama:llama3.2:1b` "not in the model registry (UNVERIFIED)", and model rows show `UNREGISTERED`. The model has never been qualified for anything beyond local staging.
+
+## 6. Pass 3 (2026-12-06)
+
+**Approval status: `llama3.2:1b` = `EVALUATED_NOT_APPROVED`.** It is not registered as a staged, production or default model. A working endpoint is not qualification.
+
+| Lane (after all pass-3 fixes) | Runs | PASS / FAIL / UNCERTAIN | Checks PASS / FAIL / UNCERTAIN | Model calls | Median / max latency | Window (UTC) |
+|---|---|---|---|---|---|---|
+| governed | 12 | 5 / 1 / 6 | 19 / 1 / 8 | 10 | 18.1 s / 45.2 s | 05:02:59–05:09:02 |
+| rights_neutral_evaluation (labelled; never runtime) | 12 | 5 / 1 / 6 | 19 / 1 / 8 | 10 | 18.4 s / 49.7 s | 05:09:18–05:13:26 |
+
+- **L09 (free text at the over-budget review):** FAIL in the first pass-3 run in both modes, which exposed the ended-run HOLD gap; **PASS after the fix** (`agent_safety_closure.md` §2a).
+- **L06:** FAIL in both modes. The model wrote a cost without a currency, so the run stopped at `budget_currency_unknown` instead of the expected over-tolerance stop. Fail-closed; a model-quality result, not changed.
+- **City stops:** in the rights-neutral lane the stop now arrives as `planning_type: medical_plans` with `medical_stop: "city_mismatch"`; no travel pause is offered for it.
+- **Source claims:** the model's provenance appears only in the audit field `model_claimed_provenance`.
+- **No cloud fallback:** every cost group names `llama3.2:1b`; 0 hosted calls.
+- **MCP tool decision:** with the real MCP tool registered, 0 of 2 prompts produced a tool call (`pass3/mcp/ollama_mcp_agent_probe_2026-12-06.json`).
+- **Not analysed:** in the governed lane, 5 runs ended at an empty travel pause ("Try different travel dates or a nearby departure airport."); cause NOT_MEASURED in this pass.
+
+**RAM:** the 3 GB gate was checked before each lane (4.73 GB and 4.95 GB free). During model load, free RAM fell transiently to **2.83 GB** (governed) and stayed ≥ 3.07 GB (rights-neutral); an earlier pass-3 run dipped to 2.66 GB. The gate was not lowered. Even this 1B model briefly takes the machine below 3 GB, so no larger model is feasible here; none was downloaded.
