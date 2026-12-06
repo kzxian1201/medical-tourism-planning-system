@@ -1,0 +1,30 @@
+{
+ "package": "final_completion_2026_12_06",
+ "date": "2026-12-06",
+ "branch": "overhaul/2026-11",
+ "commit_tested": "b3f8989ad6dca5cab168a0e4ee1e60c573e93d37",
+ "main_at": "e5bc7914241b26cb355ad6adbb1206ddd3a2fcdb",
+ "ci_on_commit_tested": {"run_id": 47534138502, "workflow": "CI", "conclusion": "success", "source": "public GitHub API, read-only"},
+ "network": "no model, tool or provider call; one read-only GitHub API read of public Actions run metadata",
+ "external_operations": "none",
+ "results_sha256_working_tree": {
+  "rag/rag_ablation_2026-12-06.json": "6c35927e268b2704ac1720fb10045aab52509e88804294a4f4ef70174905f9ff",
+  "agent_system/agent_system_2026-12-06T013101Z.json": "442d4bac8204036827fa0c983db8357491e797e7e602d5f649b5a115b4503bc8",
+  "agent_system/security_2026-12-06T013102Z.json": "f5aa91f501d82d1596e503680b84a7b06eed52e1e2aa1b60f582622bff9de9a6",
+  "agent_system/junit_final_eval_v1.xml": "6e15078e33e8c244a9811afe7eca1576ae5941f21fda7347786f3ca9536007b2",
+  "governance/governance_tally_2026-12-06.json": "1e9092188ab1822ece44850b3b8a4985a5639838e643ae5d53c30accd4e576ca"
+ },
+ "inputs": {
+  "rag_runner": "ai_service/evaluation/final_engineering_completion_2026_12/rag_ablation/run_ablation.py",
+  "rag_dataset": "final-eval-v1.0 (101 chunks, 41 queries; precomputed MiniLM vectors from 2026-12-01)",
+  "live_scenarios_sha256": "dc7d099ea6a0686afabe2af2b942bf6f043f94ae828e4f8c1c0f1cb6e07960fa"
+ },
+ "counts": {
+  "backend_offline": {"passed": 3860, "failed": 0, "skipped": 26},
+  "postgres_modules": {"passed": 76, "failed": 0, "skipped": 0},
+  "frontend": {"passed": 347, "failed": 0, "skipped": 0},
+  "scenarios": {"scenarios": 30, "checks": 137, "passed_checks": 137},
+  "firebase_emulator": {"passed": 6, "failed": 0},
+  "rag_metric_diffs_vs_2026_12_05": 0
+ }
+}

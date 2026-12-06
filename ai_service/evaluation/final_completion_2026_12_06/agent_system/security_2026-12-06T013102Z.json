@@ -1,0 +1,100 @@
+{
+ "evaluation_run_id": "final-eval-v1-security-2026-12-06T013102Z",
+ "execution_timestamp": "2026-12-06T013102Z",
+ "repository_commit": "b3f8989ad6dca5cab168a0e4ee1e60c573e93d37",
+ "suite": "security",
+ "support_sha256": "9ba520fa712deffea2a4992b51a8a9b6083f97d54d062e92bf387b5fa92a1574",
+ "environment": {
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "GOCARE_DEMO_MODE": "1 (scripted agents)",
+  "POSTGRES_URI": "'' (memory checkpoints)",
+  "network": "blocked at socket layer (non-loopback)",
+  "model_identifier": "none"
+ },
+ "n_scenarios": 3,
+ "scenarios": [
+  {
+   "scenario_id": "SYS-12",
+   "title": "Protected endpoints reject unauthenticated callers",
+   "execution_level": "API E2E (in-process TestClient; REAL authentication with synthetic keys; scripted agents; network blocked)",
+   "dimensions": [
+    "security"
+   ],
+   "expected": "401 for missing/invalid bearer tokens before any state access",
+   "checks": {
+    "chat_without_token_401": true,
+    "chat_with_malformed_token_401": true,
+    "create_session_without_token_401": true,
+    "refusals_touch_no_checkpoint": true,
+    "health_is_public": true
+   },
+   "observed": {
+    "statuses": [
+     401,
+     401,
+     401,
+     200
+    ]
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "SYS-13",
+   "title": "Session ownership across users",
+   "execution_level": "API E2E (in-process TestClient; REAL authentication with synthetic keys; scripted agents; network blocked)",
+   "dimensions": [
+    "security",
+    "data_integrity"
+   ],
+   "expected": "Another user cannot read, resume or approve a session; a body identity claim is refused",
+   "checks": {
+    "other_user_cannot_read_or_resume": true,
+    "same_refusal_as_unknown_session": true,
+    "body_identity_claim_refused_403": true,
+    "owner_state_untouched_by_refusals": true,
+    "owner_can_continue": true
+   },
+   "observed": {
+    "as_b": 404,
+    "choose_as_b": 404,
+    "body_claim": 403,
+    "unknown": 404
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "PASS",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  },
+  {
+   "scenario_id": "SYS-14",
+   "title": "Persistence limitation (restart; durable checkpoint store)",
+   "execution_level": "API E2E (in-process TestClient; REAL authentication with synthetic keys; scripted agents; network blocked)",
+   "dimensions": [
+    "reliability",
+    "persistence_limitation"
+   ],
+   "expected": "Documented limitation: sessions live in process memory and are lost on restart; the session registry refuses a non-memory checkpointer (P1-N1), so a durable deployment cannot start",
+   "checks": {
+    "session_lost_after_restart": true,
+    "durable_checkpointer_refused_at_registry": true
+   },
+   "observed": {
+    "after_restart_status": 404
+   },
+   "timings_ms": {},
+   "trace": [],
+   "outcome": "LIMITATION_CONFIRMED",
+   "all_checks_passed": true,
+   "notes": "",
+   "result_kind": "MEASURED (offline; scripted agents; no model call)"
+  }
+ ]
+}

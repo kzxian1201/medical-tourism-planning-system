@@ -1,0 +1,38 @@
+Test summary for the 2026-12-06 final completion pass, at commit b3f8989 (overhaul/2026-11 = origin/overhaul/2026-11).
+Tracked tree clean at the start; only owner-untracked paths present. Windows 11, Python 3.11 (.venv), Node 22.
+Counts are copied from the local logs in this folder; the raw .log files are git-ignored (repository convention).
+
+1. Full backend suite, offline (POSTGRES_URI empty; free RAM 3.09 GB at start, dipped to 1.67 GB mid-run from other apps, recovered):
+   pytest -q -p no:cacheprovider -rs ai_service/test
+   3860 passed, 0 failed, 26 skipped, 603 warnings in 290.96s
+   Skipped: 24 need GOCARE_TEST_POSTGRES_URI (run in step 2); 1 live Gemini lane (not authorised); 1 local Ollama lane (not configured).
+
+2. PostgreSQL modules + monitoring against a disposable local PostgreSQL 18 (127.0.0.1:55432, trust, scratchpad data dir, deleted afterwards):
+   GOCARE_TEST_POSTGRES_URI=postgresql://postgres@127.0.0.1:55432/gowell_test pytest -q test_db01_postgres_process_restart.py
+     test_db02_durable_session_registry.py test_r2b_persistence_and_api.py test_r3_s1_redo_session.py
+     test_wave0_1c_retry_ledger_migration.py test_monitoring_health_20261205.py
+   76 passed, 0 failed, 0 skipped in 29.62s
+
+3. Frontend: node --import ./test/support/register.mjs --test test/*.test.mjs  ->  tests 347, pass 347, fail 0, skipped 0
+4. npx tsc --noEmit -p tsconfig.json --strict  ->  exit 0, no output
+5. npm run lint  ->  "No ESLint warnings or errors"
+6. python scripts/gen_frontend_types.py --check  ->  exit 0
+
+7. RAG ablation reproduction (PYTHON_DOTENV_DISABLED=1 POSTGRES_URI=):
+   python -m ai_service.evaluation.final_engineering_completion_2026_12.rag_ablation.run_ablation --date 2026-12-06 --out <scratch>
+   exit 0; BM25/DENSE/HYBRID 41/41 identical top-10 lists; 0 metric or ranking differences from rag_ablation_2026-12-05.json
+   (108 differences, all timings, dates or paths).
+
+8. Scripted agent/system scenarios:
+   FINAL_EVAL_RESULTS_DIR=<scratch> pytest test_final_eval_v1_scenarios.py test_final_eval_v1_security.py
+   30 passed; 30/30 scenarios all_checks_passed; 137/137 checks true; repository_commit b3f8989 recorded in the result JSON.
+
+9. Daily monitor, local (not GitHub): python -m ai_service.evaluation.monitoring.daily --skip-frontend (PG URI as step 2)
+   health HEALTHY; 0 critical failures; groups auth_security 460/0, rag_governance 308/0, agent_workflow 163/0,
+   api_contract 9/0, persistence_postgres 55/0; secret scan 1480 tracked files, 0 hits; flight provider BLOCKED (non-critical, known).
+
+10. Firebase emulator (demo-gowell-e2e project, emulators only, no real Firebase): node test/emulator/run_emulator_test.mjs
+    tests 6, pass 6, fail 0 (account deletion, idempotency, cross-user rules, signed-out refusal, partial failure).
+
+Not run: signed-out Playwright browser E2E (needs both dev servers; RAM headroom), signed-in E2E (no test account),
+any hosted model, any external tool, local Ollama graph pass (RAM gate needs >= 4.5 GB free).

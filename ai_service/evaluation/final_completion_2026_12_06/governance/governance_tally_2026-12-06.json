@@ -1,0 +1,84 @@
+{
+ "generated": "2026-12-06",
+ "commit": "b3f8989",
+ "method": "python -m ai_service.evaluation.qualification.build_qualification --out <scratchpad> (offline, deterministic); counts only, no excerpts",
+ "builder_sha256": "bd2040dbe6f8f204b235ff19989bef15db0bce85641f030c77d5f695d41be74b",
+ "sources": {
+  "total": 30,
+  "verification": {
+   "Partially Verified": 16,
+   "Unverified": 5,
+   "Verified": 9
+  },
+  "rights": {
+   "ATTRIBUTION_REQUIRED": 1,
+   "PROHIBITED": 2,
+   "RESTRICTED": 8,
+   "RIGHTS_UNCLEAR": 19
+  },
+  "access": {
+   "Accessible": 28,
+   "Inaccessible": 1,
+   "Restricted": 1
+  },
+  "suitability": {
+   "CANDIDATE - pending review and rights": 25,
+   "LIMITED - general UK guidance; not Malaysian, not individual": 1,
+   "NO - automated access prohibited": 2,
+   "NO - inaccessible": 2
+  }
+ },
+ "claims": {
+  "total": 135,
+  "check_result": {
+   "EXCLUDED": 7,
+   "NOT_CHECKED": 89,
+   "NOT_FOUND": 8,
+   "SUPPORTED": 26,
+   "WEAK": 5
+  },
+  "disposition": {
+   "CONFIRMED": 7,
+   "CONFLICT": 1,
+   "EXCLUDED": 7,
+   "NOT_CHECKED": 88,
+   "NOT_FOUND": 8,
+   "PARTIALLY_SUPPORTED": 15,
+   "UNRESOLVED": 4,
+   "WEAK": 5
+  },
+  "review_status": {
+   "EXCLUDED - doctor personal data (owner decision OD-03)": 7,
+   "PENDING_INDEPENDENT_REVIEW": 128
+  },
+  "eligibility": {
+   "EXCLUDED (OD-03)": 7,
+   "NOT_APPROVED (no rights approval or independent review)": 123,
+   "REQUIRES_HUMAN_REVERIFICATION": 5
+  },
+  "open_contradictions": {
+   "NONE": 125,
+   "OPEN": 10
+  }
+ },
+ "rights_register_entries": {
+  "total": 12,
+  "classification": {
+   "ATTRIBUTION_REQUIRED": 1,
+   "PROHIBITED": 1,
+   "RESTRICTED": 1,
+   "RIGHTS_UNCLEAR": 9
+  }
+ },
+ "contradiction_register": {
+  "total": 16,
+  "finding": {
+   "CONFLICT": 2,
+   "NOT_FOUND": 12,
+   "OUTDATED": 1,
+   "SUPPORTED": 1
+  }
+ },
+ "independent_reviews_completed": 0,
+ "correction_vs_prompt_baseline": "prompt stated claims 25 supported / 5 weak / 7 not found / 7 excluded / 91 not checked; current register gives 26 / 5 / 8 / 7 / 89 (total 135 unchanged)"
+}
