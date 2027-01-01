@@ -59,7 +59,7 @@ jobs:
         run: python -m ai_service.evaluation.monitoring.daily
       - name: Upload report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: daily-monitoring-report
           path: ai_service/evaluation/monitoring/reports/daily_*.json
